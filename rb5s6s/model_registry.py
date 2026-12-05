@@ -755,7 +755,7 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "mirror at its focal plane. For a lens displaced by delta the round trip is, to first "
                 "order, minus a free propagation of 2 delta and a weak lens that vanishes only for d = f, "
                 "so the returning focus sits Delta = 2 delta + 2 z_R^2 (f - d)/f^2 away, positive toward "
-                "the lens. The experimenter gives d as 25 to 35 mm (2026-09-25): at d = 30 mm the fixed part is "
+                "the lens. The distance d is recalled as 25 to 35 mm: at d = 30 mm the fixed part is "
                 "0.344 mm (0.061 z_R), the power overlap of the two modes 0.99908, and a lens 1 mm out "
                 "puts the returning focus 2.34 mm (0.41 z_R) away (probe:1ec2face). At d = f it is 2 delta "
                 "alone. The two "

@@ -696,7 +696,7 @@ def main() -> int:
                     f"rho={C.RHO_RETRO}"])
         w.writerow(["beta_self_joint", "primary", f"{beta_fit:.4f}", "",
                     "MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the "
-                    "x53 density lever -- no Stark prior, no transit-derived "
+                    "x48 density lever -- no Stark prior, no transit-derived "
                     "beta prior, the two coefficients' covariance propagated"])
         for b in SL_BLOCKS:
             w.writerow(["sigma_laser", b, f"{best_q[I_SL + SL_IX[b] - 1]:.3f}", "",

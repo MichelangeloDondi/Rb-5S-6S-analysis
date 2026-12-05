@@ -120,7 +120,7 @@ def test_neglected_without_a_size_is_refused():
 
 def test_neglected_without_tracked_evidence_is_refused():
     with pytest.raises(ValueError, match="is not a tracked path"):
-        _row(status_fitter_2025="neglected:0.4 kHz", evidence="the experimenter said so once")
+        _row(status_fitter_2025="neglected:0.4 kHz", evidence="a note without a number")
 
 
 def test_owed_without_a_tag_is_refused():

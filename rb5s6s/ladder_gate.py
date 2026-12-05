@@ -948,7 +948,7 @@ def _self_test() -> List[str]:
 
         want = ("noiseless", "n001", "n003", "n01", "n03", "n10", "low", "archive")
         if rungs_of("moment_window_bias") != want:
-            bad.append(f"window-bias: the profile is {rungs_of('moment_window_bias')}, not the experimenter's grid")
+            bad.append(f"window-bias: the profile is {rungs_of('moment_window_bias')}, not the required grid")
         if "n300" in rungs_of("moment_window_bias"):
             bad.append("window-bias: a 3.0 rung entered a surface that is a bias table and not a death curve")
         for r, v in (("n001", 0.001), ("n003", 0.003)):
@@ -1015,7 +1015,6 @@ def check_caller(loader: str) -> None:
         raise LadderRefused(
             f"{base} called {loader} without climbing the ladder. Call "
             f"rb5s6s.ladder_gate.real_traces(<analysis id>, __file__) instead: it refuses "
-            f"until the noiseless, low and archive rungs are recorded and read PASS. A new "
-            f"harness cannot be born with a direct route to the archive, and PREDATES_THE_GATE "
-            f"carries the ones that came before the gate and may only shrink.")
+            f"until the noiseless, low and archive rungs are recorded and read PASS. PREDATES_THE_GATE "
+            f"lists the analyses written before this gate.")
     return

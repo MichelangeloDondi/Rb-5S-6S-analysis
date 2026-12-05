@@ -580,14 +580,14 @@ def main() -> int:
         print(f"    3 fractional gain inside the pre-stated 1.1 to 1.8 bracket: "
               f"{'HOLDS' if p3 else 'FAILS'} (x{gain:.2f})")
         if not (p1 and p3):
-            print("    -> section 5: STOP and escalate to the experimenter before "
-                  "anything is written on this.")
+            print("    -> section 5: STOP, check before "
+                  "anything is concluded from this.")
         if not p2:
-            print("    -> section 5: a finding about a per-line systematic. It "
-                  "goes to the experimenter with the pooling left unadopted.")
+            print("    -> section 5: a finding about a per-line systematic. The "
+                  "pooling is left unadopted.")
         print("  The verdict is BOUND by note section 3 whatever the pooled "
               "signal-to-noise says, and these rows are headline='no': "
-              "adopting the pooled bound is the experimenter's decision.")
+              "the pooled bound is not adopted.")
 
     with open(C.RESULTS_DIR / "beta_self_probe.csv", "w", newline="") as f:
         if probe_rows:

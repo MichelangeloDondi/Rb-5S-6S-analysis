@@ -64,8 +64,8 @@ def main() -> int:
     print(f"    5S tune-out  = {t0:9.3f} nm  (measured 790.032326(32))")
     print("\n  THE DIFFERENTIAL AT 993 nm: results/polarizability_deep.csv, the dynamic sum")
     print("    to 12P with the 6s continuum, is the value of record; this module's own sum, explicit")
-    print("    to 10P with a static tail above, is not printed. The sign (6S pushed up, a blue shift)")
-    print("    is the experimenter's ruling.")
+    print("    to 10P with a static tail above, is not printed. Sign: 6S pushed up, a blue shift")
+    print("    (see docs/METHODS.md).")
     print("\n  DESIGN NUMBERS (unpublished; ENVELOPE):")
     print(f"    alpha_6S(1064) = {a6_1064:+.1f} au  (a 1064 trap arm is NOT line-neutral)")
     bands = {}

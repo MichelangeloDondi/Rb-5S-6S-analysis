@@ -4,7 +4,7 @@ S0_225mW_ub95,primary,0.126,,"MHz, transition axis, at the campaign's maximum po
 kappa_min,primary,0.250,,"MHz per W, profile minimum -- NOT a detection unless dchi2_kappa0 is large",WITHDRAWN
 dchi2_kappa0,primary,1.64,,chi2(kappa=0) - chi2(min),WITHDRAWN
 kappa_pred,prediction,3.241,,"MHz per W at w0=42 um, rho=0.94",WITHDRAWN
-beta_self_joint,primary,0.0043,,"MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the x53 density lever -- no Stark prior, no transit-derived beta prior, the two coefficients' covariance propagated",PRELIM
+beta_self_joint,primary,0.0043,,"MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the x48 density lever -- no Stark prior, no transit-derived beta prior, the two coefficients' covariance propagated",PRELIM
 sigma_laser,camp70,0.061,,"MHz, transition axis, free per session/temperature block",PRELIM
 sigma_laser,camp90,0.683,,"MHz, transition axis, free per session/temperature block",PRELIM
 sigma_laser,camp110,0.730,,"MHz, transition axis, free per session/temperature block",PRELIM
