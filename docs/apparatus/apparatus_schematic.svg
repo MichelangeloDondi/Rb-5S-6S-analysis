@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 58 880 785" font-family="Helvetica, Arial, sans-serif">
+  <!-- The 2025 5S->6S bench. Components numbered 1-13 as in the annotated
+       bench photograph (defense presentation, slide 9). Delivery
+       (RECOLLECTION, 2026-08-03): the M Squared head lies horizontal; a
+       fibre (coil symbol) runs vertically from it to the WS-8 wavemeter,
+       and the beam leaves it vertically through the optical isolator, then
+       the lambda/2 + PBS working in reflection set the power sent to the
+       cell and turn the beam onto the horizontal arm, to the fold mirror
+       and up the cell axis. Both mirrors sit in x-y kinematic mounts. All
+       lenses are 1 inch and drawn equal. Distances on the cell axis are to
+       scale: 150 mm = 180 px, both f150s at 150 mm from the waist, the f18
+       at about 25 mm = 30 px from the focus, reaching the waist through an
+       aperture in the oven wall. The oven is tilted about 3 degrees
+       against window reflections, the pipes reach inside the foil wrap
+       without touching the cell, and the focus sits near the cell's lower
+       corner on the detection side so the f18 re-images the fluorescence
+       spot onto the PMT; the signal chain runs in line, PMT to preamp to
+       scope. The dashed return retraces and is stopped by the isolator.
+       993 nm dark red #a63430 (infrared), 795 nm red #d62728 (visible).
+       2026-08-03. -->
+  <rect x="-85" y="58" width="880" height="785" fill="#fcfcfb"/>
+
+  <!-- ===================== the 993 nm beam ===================== -->
+  <rect x="566" y="660" width="8" height="108" fill="#a63430" opacity="0.6"/>
+  <polygon points="166,776 558,776 558,784 174,784" fill="#a63430" opacity="0.6"/>
+  <polygon points="166,620 174,620 174,784 166,776" fill="#a63430" opacity="0.6"/>
+  <polygon points="166,620 174,620 170.4,448 170.4,440 169.6,440 169.6,448" fill="#a63430" opacity="0.6"/>
+  <polygon points="169.6,440 170.4,440 170.4,432 174,260 166,260 169.6,432" fill="#a63430" opacity="0.6"/>
+  <rect x="166" y="92" width="8" height="168" fill="#a63430" opacity="0.6"/>
+  <polygon points="476,776 476,784 464,780" fill="#a63430"/>
+  <polygon points="166,726 174,726 170,714" fill="#a63430"/>
+  <text x="360" y="768" text-anchor="middle" font-size="11" fill="#a63430" font-weight="bold">993 nm</text>
+
+  <!-- return beam, dashed: down the axis, along the arm, up into the isolator -->
+  <line x1="178" y1="94" x2="178" y2="788" stroke="#7b1f1f" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <line x1="178" y1="788" x2="562" y2="788" stroke="#7b1f1f" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <line x1="562" y1="788" x2="562" y2="706" stroke="#7b1f1f" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <polygon points="557,716 562,704 567,716" fill="#7b1f1f"/>
+
+  <!-- ===================== source column ===================== -->
+  <rect x="535" y="498" width="150" height="34" rx="5" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="610" y="519" text-anchor="middle" font-size="11" fill="#2b2b2a">WS-8 wavemeter</text>
+  <line x1="610" y1="590" x2="610" y2="568" stroke="#8a8a87" stroke-width="1.6"/>
+  <circle cx="610" cy="559" r="9" fill="none" stroke="#8a8a87" stroke-width="1.6"/>
+  <line x1="610" y1="550" x2="610" y2="532" stroke="#8a8a87" stroke-width="1.6"/>
+
+  <rect x="470" y="590" width="280" height="70" rx="6" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="610" y="614" text-anchor="middle" font-size="14" fill="#2b2b2a" font-weight="bold">M Squared SolsTiS</text>
+  <text x="610" y="634" text-anchor="middle" font-size="11.5" fill="#2b2b2a">993 nm, Verdi V-18 pump</text>
+  <text x="610" y="652" text-anchor="middle" font-size="10.5" fill="#6b6b69">triangle-wave cavity scan</text>
+
+  <rect x="552" y="668" width="36" height="36" rx="4" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <line x1="570" y1="676" x2="570" y2="692" stroke="#2b2b2a" stroke-width="1.6"/>
+  <polygon points="565,690 570,700 575,690" fill="#2b2b2a"/>
+  <text x="598" y="690" font-size="10.5" fill="#6b6b69">optical isolator</text>
+
+  <rect x="554" y="710" width="32" height="6" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <circle cx="596" cy="713" r="5" fill="none" stroke="#2b2b2a" stroke-width="1.1"/>
+  <text x="606" y="717" font-size="10.5" fill="#6b6b69">λ/2</text>
+  <rect x="558" y="768" width="24" height="24" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <line x1="558" y1="792" x2="582" y2="768" stroke="#2b2b2a" stroke-width="1.2"/>
+  <text x="590" y="786" font-size="10.5" fill="#6b6b69">PBS</text>
+  <line x1="570" y1="792" x2="570" y2="812" stroke="#a9a9a5" stroke-width="1.2"/>
+  <polygon points="566,808 570,816 574,808" fill="#a9a9a5"/>
+
+  <!-- fold mirror in its kinematic mount -->
+  <line x1="152" y1="762" x2="188" y2="798" stroke="#2b2b2a" stroke-width="5"/>
+  <line x1="146" y1="772" x2="178" y2="804" stroke="#8a8a87" stroke-width="3"/>
+  <circle cx="143" cy="777" r="2.8" fill="none" stroke="#6b6b69" stroke-width="1.2"/>
+  <circle cx="173" cy="807" r="2.8" fill="none" stroke="#6b6b69" stroke-width="1.2"/>
+  <text x="120" y="817" text-anchor="end" font-size="10.5" fill="#6b6b69">fold mirror</text>
+
+  <!-- ===================== the cell axis ===================== -->
+  <rect x="146" y="728" width="48" height="7" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <line x1="162" y1="734" x2="178" y2="729" stroke="#2b2b2a" stroke-width="1"/>
+  <text x="212" y="736" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">1</tspan> · polarizing filter</text>
+
+  <rect x="148" y="706" width="44" height="6" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <circle cx="199" cy="709" r="6.5" fill="none" stroke="#2b2b2a" stroke-width="1.2"/>
+  <text x="216" y="713" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">2</tspan> · λ/2</text>
+
+  <rect x="128" y="636" width="84" height="56" rx="6" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <rect x="160" y="636" width="20" height="56" fill="none" stroke="#a9a9a5" stroke-width="1"/>
+  <text x="122" y="659" text-anchor="end" font-size="12.5" fill="#2b2b2a" font-weight="bold">3 · EOM</text>
+  <text x="122" y="675" text-anchor="end" font-size="10.5" fill="#6b6b69">12.5 MHz resonant</text>
+  <text x="222" y="656" font-size="10.5" fill="#6b6b69">AFG31021, 12.5 MHz, 10 Vpp</text>
+  <text x="222" y="671" font-size="10.5" fill="#6b6b69">frequency-ruler sidebands</text>
+
+  <path d="M 146 620 C 156 611 184 611 194 620 C 184 629 156 629 146 620 Z" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="212" y="624" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">4</tspan> · f = 150 mm</text>
+
+  <rect x="152" y="456" width="36" height="78" rx="4" fill="none" stroke="#6b6b69" stroke-width="1.5"/>
+  <text x="140" y="500" text-anchor="end" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">5</tspan> · pipe</text>
+
+  <g transform="rotate(3 170 394)">
+    <rect x="104" y="318" width="132" height="152" rx="12" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+    <rect x="156" y="354" width="28" height="94" rx="3" fill="none" stroke="#a9a9a5" stroke-width="1.2"/>
+    <rect x="228" y="406" width="14" height="68" fill="#fcfcfb" stroke="none"/>
+  </g>
+  <circle cx="170" cy="440" r="2.4" fill="#2b2b2a"/>
+  <text x="88" y="345" text-anchor="end" font-size="12" fill="#2b2b2a" font-weight="bold">6 · Rb cell in oven</text>
+  <text x="88" y="363" text-anchor="end" font-size="10.5" fill="#6b6b69">70–130 °C, foil-wrapped</text>
+  <text x="88" y="377" text-anchor="end" font-size="10.5" fill="#6b6b69">thermocouples 1–4</text>
+  <text x="88" y="391" text-anchor="end" font-size="10.5" fill="#6b6b69">tilted ≈ 3° against window reflections</text>
+  <text x="88" y="409" text-anchor="end" font-size="10.5" fill="#2b2b2a">two-photon 5S₁/₂→6S₁/₂</text>
+  <text x="88" y="452" text-anchor="end" font-size="10.5" fill="#2b2b2a">w₀ ≈ 43 µm</text>
+  <text x="88" y="463" text-anchor="end" font-size="9" fill="#6b6b69">accepted ansatz, ±1 µm;</text>
+  <text x="88" y="474" text-anchor="end" font-size="9" fill="#6b6b69">bore calculation 42.38 µm</text>
+  <line x1="92" y1="448" x2="164" y2="442" stroke="#a9a9a5" stroke-width="0.8" stroke-dasharray="2 3"/>
+
+  <rect x="152" y="272" width="36" height="58" rx="4" fill="none" stroke="#6b6b69" stroke-width="1.5"/>
+  <text x="196" y="298" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">7</tspan> · pipe</text>
+
+  <path d="M 146 260 C 156 251 184 251 194 260 C 184 269 156 269 146 260 Z" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="212" y="256" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">8</tspan> · f = 150 mm</text>
+
+  <line x1="170" y1="162" x2="216" y2="157" stroke="#8a8a87" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <rect x="216" y="140" width="96" height="34" rx="5" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="264" y="156" text-anchor="middle" font-size="10.5" fill="#6b6b69">power meter</text>
+  <text x="264" y="169" text-anchor="middle" font-size="10" fill="#6b6b69">(flip-in)</text>
+
+  <rect x="140" y="84" width="60" height="8" fill="#2b2b2a"/>
+  <line x1="146" y1="78" x2="194" y2="78" stroke="#8a8a87" stroke-width="3"/>
+  <circle cx="152" cy="72" r="2.8" fill="none" stroke="#6b6b69" stroke-width="1.2"/>
+  <circle cx="188" cy="72" r="2.8" fill="none" stroke="#6b6b69" stroke-width="1.2"/>
+  <text x="212" y="90" font-size="12" fill="#2b2b2a" font-weight="bold">9 · flat mirror (self-imaging retro)</text>
+
+  <!-- ===================== detection: the f18 at 25 mm, through the oven aperture =====================
+       Corrected from recollection, 2026-08-05 (RECOLLECTION): the collection
+       cone opens from the fluorescence spot to the EDGE of the f18 lens and
+       is re-imaged, converging through the half-inch 795 nm filter to a
+       focus on the side window of the PMT. The PMT tube's AXIS IS PARALLEL
+       TO THE BEAM (here "vertical" means beam-parallel, not
+       along gravity: on the bench the tube lies horizontal in the bench
+       plane, window toward the cell, as the 2025-07-18 detection photograph
+       shows, with the heat sink on the holder beside the tube). The page
+       draws the beam axis vertically, so the tube is drawn tall.
+       Half-inch optics drawn to the axis scale (12.7 mm = 15 px).
+       The electronics keep the amplifier triangle (the standard symbol) and
+       a scope box sized like the other instrument boxes, no longer the
+       largest thing on the bench. -->
+  <polygon points="170,440 200,432 200,448" fill="#d62728" opacity="0.6"/>
+  <polygon points="200,432 200,448 258,441 258,439" fill="#d62728" opacity="0.6"/>
+  <rect x="190" y="427" width="62" height="26" rx="3" fill="none" stroke="#6b6b69" stroke-width="1.5"/>
+  <path d="M 200 431 C 206 435 206 445 200 449 C 194 445 194 435 200 431 Z" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <rect x="215" y="432.5" width="5" height="15" fill="none" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="225" y="468" text-anchor="middle" font-size="10.5" fill="#d62728" font-weight="bold">795 nm</text>
+
+  <rect x="258" y="356" width="46" height="184" rx="6" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <rect x="258" y="424" width="5" height="32" fill="#e8e8e6" stroke="#6b6b69" stroke-width="1"/>
+  <circle cx="262" cy="440" r="1.8" fill="#d62728"/>
+  <g stroke="#6b6b69" stroke-width="2">
+    <line x1="304" y1="472" x2="318" y2="472"/><line x1="304" y1="482" x2="318" y2="482"/>
+    <line x1="304" y1="492" x2="318" y2="492"/><line x1="304" y1="502" x2="318" y2="502"/>
+  </g>
+  <text x="324" y="500" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">11</tspan> · heat sink</text>
+  <text x="312" y="374" font-size="11.5" fill="#2b2b2a" font-weight="bold">13 · PMT (R636-10, side-on)</text>
+  <text x="312" y="390" font-size="10.5" fill="#6b6b69">axis parallel to the beam, in <tspan font-weight="bold" fill="#2b2b2a">12</tspan> · holder, Thorlabs PXT1/M</text>
+  <text x="312" y="404" font-size="10.5" fill="#6b6b69">focus on the side window</text>
+
+  <text x="330" y="562" text-anchor="middle" font-size="10.5" fill="#6b6b69"><tspan font-weight="bold" fill="#2b2b2a">10</tspan> · f = 18 mm lens + 795 nm filter (Ø 12.7 mm)</text>
+  <text x="330" y="575" text-anchor="middle" font-size="10.5" fill="#6b6b69">in a tube on the PMT holder</text>
+  <text x="330" y="588" text-anchor="middle" font-size="10.5" fill="#6b6b69">6S → 5P₁/₂ → 5S cascade</text>
+
+  <line x1="304" y1="440" x2="318" y2="440" stroke="#a9a9a5" stroke-width="1.4"/>
+  <polygon points="318,424 318,456 356,440" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="337" y="472" text-anchor="middle" font-size="10.5" fill="#6b6b69">preamp</text>
+  <text x="337" y="485" text-anchor="middle" font-size="10.5" fill="#6b6b69">G = 10⁶</text>
+  <line x1="356" y1="440" x2="368" y2="440" stroke="#a9a9a5" stroke-width="1.4"/>
+  <rect x="368" y="414" width="170" height="50" rx="6" fill="#ffffff" stroke="#2b2b2a" stroke-width="1.5"/>
+  <text x="453" y="435" text-anchor="middle" font-size="11.5" fill="#2b2b2a" font-weight="bold">Keysight DSO-X 3054A</text>
+  <text x="453" y="453" text-anchor="middle" font-size="10" fill="#6b6b69">two channels: scan ramp, PMT signal</text>
+
+  <!-- provenance -->
+  <text x="780" y="818" text-anchor="end" font-size="9.5" fill="#a9a9a5">source: docs/APPARATUS.md · hand-drawn, no regenerate script</text>
+  <text x="780" y="832" text-anchor="end" font-size="9.5" fill="#a9a9a5">numbering 1–13 as in the annotated bench photograph</text>
+</svg>

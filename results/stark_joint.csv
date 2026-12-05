@@ -1,0 +1,45 @@
+quantity,key,value,err,unit,status
+kappa_min,primary,0.25,,"MHz per W, profile minimum, priors, dir -1, NOT a detection (see dchi2_kappa0)",WITHDRAWN
+dchi2_kappa0,primary,1.22,,"chi2(kappa=0) - chi2(min), the strength of the kappa>0 preference",WITHDRAWN
+kappa_ub95,primary,0.791,,"MHz per W, 95% one-sided profile-likelihood bound -- THE quoted construction (negative kappa is flat by construction: the ramp model broadens one side only)",WITHDRAWN
+S0_225mW_ub95,primary,0.178,,"MHz, transition axis, joint three-session bound at the campaign's maximum power",WITHDRAWN
+S0_270mW_ub95,primary,0.214,,"MHz, at the evening session's maximum power",WITHDRAWN
+kappa_pred,prediction,3.211,,"MHz per W, the PREDICTED coefficient at the current priors (w0 = 43 um, rho = 0.94), computed from constants -- what the bound is compared against",WITHDRAWN
+S0_225mW_pred,prediction,0.722,,"MHz, transition axis, the prediction at 225 mW",WITHDRAWN
+kappa_ub95_drop4192,robustness,1.123,,"MHz per W, 95% bound with peak 4192 dropped, which removes the ENTIRE campaign-morning session -- the most conservative subset",WITHDRAWN
+S0_225mW_ub95_drop4192,robustness,0.253,,"MHz, the drop-4192 bound at 225 mW",WITHDRAWN
+kappa_ub95_camponly,robustness,0.695,,"MHz per W, campaign rows of the same profile -- the bound does not lean on the evening session's soft rate anchor",WITHDRAWN
+kappa_min_wing,robustness,0.25,,"MHz per W, minimum with the red-wing nuisance free",WITHDRAWN
+kappa_ub95_wing,robustness,0.612,,"MHz per W, bound with the wing marginalized -- quote alongside the primary, the gap IS the wing systematic",WITHDRAWN
+direction_dchi2_max,robustness,6.03,,"max |chi2 difference| between evening-session axis directions across the profile, small = indifferent",WITHDRAWN
+lopo_dchi2_pred,4121,+82.92,,"chi2(kappa_pred) - min with this peak dropped. compare against 2.706 and not against zero, since positivity was never the test, and reading these as all-positive-and-similar is the error withdrawn 2026-08-27. Each arm is a fit with one peak REMOVED measured against its OWN minimum, so the four are separate likelihoods. kappa_pred is whatever the constants gave at run time (this file's kappa_pred row). At another coefficient each arm is bracketed between its value here and that value plus its own secant slope to the 2.62 checkpoint, which RESULTS.md C3f computes from these rows, and a count of arms is read only from brackets clear of 2.706",WITHDRAWN
+lopo_dchi2_262,4121,+50.31,,chi2(kappa=2.62)-min with this peak dropped. This is a legacy checkpoint well above kappa_pred and it cannot speak to the exclusion at the prediction,WITHDRAWN
+lopo_dchi2_pred,4154,+50.19,,"chi2(kappa_pred) - min with this peak dropped. compare against 2.706 and not against zero, since positivity was never the test, and reading these as all-positive-and-similar is the error withdrawn 2026-08-27. Each arm is a fit with one peak REMOVED measured against its OWN minimum, so the four are separate likelihoods. kappa_pred is whatever the constants gave at run time (this file's kappa_pred row). At another coefficient each arm is bracketed between its value here and that value plus its own secant slope to the 2.62 checkpoint, which RESULTS.md C3f computes from these rows, and a count of arms is read only from brackets clear of 2.706",WITHDRAWN
+lopo_dchi2_262,4154,+28.62,,chi2(kappa=2.62)-min with this peak dropped. This is a legacy checkpoint well above kappa_pred and it cannot speak to the exclusion at the prediction,WITHDRAWN
+lopo_dchi2_pred,4192,+34.30,,"chi2(kappa_pred) - min with this peak dropped. compare against 2.706 and not against zero, since positivity was never the test, and reading these as all-positive-and-similar is the error withdrawn 2026-08-27. Each arm is a fit with one peak REMOVED measured against its OWN minimum, so the four are separate likelihoods. kappa_pred is whatever the constants gave at run time (this file's kappa_pred row). At another coefficient each arm is bracketed between its value here and that value plus its own secant slope to the 2.62 checkpoint, which RESULTS.md C3f computes from these rows, and a count of arms is read only from brackets clear of 2.706",WITHDRAWN
+lopo_dchi2_262,4192,+20.79,,chi2(kappa=2.62)-min with this peak dropped. This is a legacy checkpoint well above kappa_pred and it cannot speak to the exclusion at the prediction,WITHDRAWN
+lopo_dchi2_pred,4207,+49.20,,"chi2(kappa_pred) - min with this peak dropped. compare against 2.706 and not against zero, since positivity was never the test, and reading these as all-positive-and-similar is the error withdrawn 2026-08-27. Each arm is a fit with one peak REMOVED measured against its OWN minimum, so the four are separate likelihoods. kappa_pred is whatever the constants gave at run time (this file's kappa_pred row). At another coefficient each arm is bracketed between its value here and that value plus its own secant slope to the 2.62 checkpoint, which RESULTS.md C3f computes from these rows, and a count of arms is read only from brackets clear of 2.706",WITHDRAWN
+lopo_dchi2_262,4207,+29.23,,chi2(kappa=2.62)-min with this peak dropped. This is a legacy checkpoint well above kappa_pred and it cannot speak to the exclusion at the prediction,WITHDRAWN
+gamma_coll_post,4121,0.238,,"MHz, posterior under the beta_self prior 0.224+/-0.030",PRELIM
+reh_rate,4121,0.01323,,"MHz per ms, transition, fitted evening-session scan rate",CALIB
+gamma_coll_post,4154,0.211,,"MHz, posterior under the beta_self prior 0.227+/-0.017",PRELIM
+reh_rate,4154,0.01388,,"MHz per ms, transition, fitted evening-session scan rate",CALIB
+gamma_coll_post,4192,0.178,,"MHz, posterior under the beta_self prior 0.174+/-0.020",PRELIM
+reh_rate,4192,0.01306,,"MHz per ms, transition, fitted evening-session scan rate",CALIB
+gamma_coll_post,4207,0.251,,"MHz, posterior under the beta_self prior 0.283+/-0.026",PRELIM
+reh_rate,4207,0.01263,,"MHz per ms, transition, fitted evening-session scan rate",CALIB
+Vsat_camp,nuisance,403.4,,"V, detector saturation, campaign -- large = linear",DIAGNOSTIC
+Vsat_reh,nuisance,386.0,,"V, detector saturation, evening session",DIAGNOSTIC
+n_traces,camp/reh/pil,100/46/26,,canonical p_sweep / usable evening session (4 files corrupt or lineless) / campaign-morning sweep,DIAGNOSTIC
+pilot_rate_scale,nuisance,1.0081,,"campaign-morning axis = campaign 4192 bracket rate x this factor, box = measured M26 value +/- 5 sigma, the raw 210 vs 225 mW width ratio 0.971 justified the tight band",CALIB
+profile_point,0.00,224584.01,70183.88,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,0.25,224582.79,70176.45,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,0.50,224583.46,70177.54,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,0.75,224585.09,70179.61,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,1.00,224587.59,70183.06,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,1.50,224595.36,70191.02,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,2.00,224605.38,70202.45,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,2.62,224625.83,70223.78,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,3.21,224654.51,70255.03,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,3.50,224671.11,70271.00,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN
+profile_point,5.00,224811.68,70386.76,"chi2 total (value) and campaign-only (err column), primary settings",WITHDRAWN

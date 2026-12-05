@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rb5s6s"
+version = "1.0.0"
+description = "Line-shape analysis and digital twin of the Rb 5S-6S two-photon transition (OIST, 2025)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Michelangelo Dondi" },
+]
+dependencies = [
+    "numpy>=2.5",
+    "scipy>=1.16",
+    "mpmath>=1.3",   # coulomb_approx.py: Whittaker functions of the Bates-Damgaard radial functions
+    "pandas>=2.2.3",
+    "matplotlib>=3.9.4",
+]
+
+keywords = [
+    "atomic physics", "spectroscopy", "two-photon", "rubidium",
+    "lineshape", "AC Stark", "light shift", "vapor cell",
+]
+
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/MichelangeloDondi/Rb-5S-6S-analysis"
+Methods = "https://github.com/MichelangeloDondi/Rb-5S-6S-analysis/blob/main/docs/METHODS.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+cascade = ["sympy>=1.12"]
+
+[tool.setuptools]
+packages = ["rb5s6s"]
+
+[tool.setuptools.package-data]
+rb5s6s = ["README.md", "data/*.tsv"]
+
+[tool.pytest.ini_options]
+addopts = "-rfE"
+testpaths = ["tests"]
+markers = [
+    "slow: high-statistics closure test, skipped by default; run with --runslow",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E702", "E741", "E731", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# the package surface deliberately re-exports names it does not itself use
+"rb5s6s/__init__.py" = ["F401"]
+# analysis drivers put sys.path setup before their local imports
+"scripts/*.py" = ["E402"]
+"tests/conftest.py" = ["E402"]

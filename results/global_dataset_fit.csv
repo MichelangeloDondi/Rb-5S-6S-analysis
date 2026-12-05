@@ -1,0 +1,171 @@
+quantity,key,value,err,unit,status
+kappa_ub95,primary,0.560,,"MHz per W, 95% one-sided profile-likelihood bound on the AC-Stark coefficient, beta_self free (not a prior)",WITHDRAWN
+S0_225mW_ub95,primary,0.126,,"MHz, transition axis, at the campaign's maximum power",WITHDRAWN
+kappa_min,primary,0.250,,"MHz per W, profile minimum -- NOT a detection unless dchi2_kappa0 is large",WITHDRAWN
+dchi2_kappa0,primary,1.64,,chi2(kappa=0) - chi2(min),WITHDRAWN
+kappa_pred,prediction,3.241,,"MHz per W at w0=42 um, rho=0.94",WITHDRAWN
+beta_self_joint,primary,0.0043,,"MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the x53 density lever -- no Stark prior, no transit-derived beta prior, the two coefficients' covariance propagated",PRELIM
+sigma_laser,camp70,0.061,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser,camp90,0.683,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser,camp110,0.730,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser,camp130,0.983,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser,reh,2.222,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser,pil,0.050,,"MHz, transition axis, free per session/temperature block",PRELIM
+sigma_laser_sp,camp110_4121,0.702,-0.029,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp110 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp110_4154,0.373,-0.357,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp110 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp110_4192,0.796,+0.066,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp110 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp110_4207,1.051,+0.321,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp110 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp130_4121,0.936,-0.047,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp130 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp130_4154,0.921,-0.062,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp130 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp130_4192,0.897,-0.086,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp130 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp130_4207,1.178,+0.195,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp130 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp70_4121,0.065,+0.003,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp70 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp70_4154,0.050,-0.011,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp70 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp70_4192,0.067,+0.005,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp70 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp70_4207,0.065,+0.003,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp70 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp90_4121,0.838,+0.156,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp90 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp90_4154,0.728,+0.046,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp90 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp90_4192,0.793,+0.110,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp90 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,camp90_4207,0.372,-0.311,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the camp90 pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,pil_4192,0.050,-0.000,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the pil pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,reh_4121,2.532,+0.310,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the reh pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,reh_4154,2.800,+0.577,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the reh pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,reh_4192,2.083,-0.139,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the reh pooled mean (err column: deviation from that mean)",PRELIM
+sigma_laser_sp,reh_4207,1.474,-0.748,"MHz, transition axis, per-(session,peak) sigma_laser, hierarchical shrinkage prior width 150 kHz toward the reh pooled mean (err column: deviation from that mean)",PRELIM
+reh_rate,4121,0.01309,,"MHz per ms, transition, fitted evening-session scan rate",PRELIM
+reh_rate,4154,0.01376,,"MHz per ms, transition, fitted evening-session scan rate",PRELIM
+reh_rate,4192,0.01317,,"MHz per ms, transition, fitted evening-session scan rate",PRELIM
+reh_rate,4207,0.01260,,"MHz per ms, transition, fitted evening-session scan rate",PRELIM
+pilot_rate_scale,nuisance,1.0081,,"campaign-morning axis = campaign 4192 rate x this, bounded [0.9,1.1]",PRELIM
+n_traces,camp_p/camp_t/reh/pil/ruler,100/59/46/26/61,,"404609 points total (4 evening-session files unusable), rulers enter as five-tooth combs with free tooth amplitudes",PRELIM
+profile_point,0.000,336177.97,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,0.250,336176.33,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,0.500,336178.32,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,0.750,336181.31,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,1.000,336186.94,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,2.000,336226.19,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,2.620,336268.41,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,3.241,336328.06,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,3.500,336354.00,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+profile_point,5.000,336613.37,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
+beta_self_min,joint_region,0.00430,,"MHz per 1e12 cm^-3, beta at the 2D profile minimum, on the refined grid of step 0.00005",PRELIM
+beta_self_lo95,joint_region,0.00412,,"MHz per 1e12 cm^-3, 1-parameter 95% (dchi2 < 3.841), kappa profiled out at each beta, edges interpolated in sqrt(dchi2) on a grid refined until the interval spans it",PRELIM
+beta_self_hi95,joint_region,0.00455,,"MHz per 1e12 cm^-3, upper edge of the same interval",PRELIM
+beta_grid_step,joint_region,0.00005,,"MHz per 1e12 cm^-3, the spacing the interval above was resolved on, refined down from 0.01000 by the loop of addendum 30 -- quote it whenever the interval is quoted",PRELIM
+joint_chi2,k0.000_b0.0014,+565.958,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0043,+3.041,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0072,+716.762,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0101,+3428.451,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0130,+9601.620,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0159,+19425.267,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0188,+36058.938,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.000_b0.0217,+48811.850,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0014,+555.127,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0043,+0.074,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0072,+711.842,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0101,+3421.204,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0130,+9594.257,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0159,+19336.483,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0188,+32467.708,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.250_b0.0217,+48807.110,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0014,+556.689,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0043,+1.901,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0072,+714.930,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0101,+3431.248,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0130,+9612.419,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0159,+19363.669,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0188,+32500.671,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.500_b0.0217,+48848.821,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0014,+559.113,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0043,+5.766,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0072,+721.561,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0101,+3447.365,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0130,+9643.845,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0159,+19409.286,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0188,+32559.623,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k0.750_b0.0217,+48920.279,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0014,+563.359,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0043,+11.132,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0072,+729.306,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0101,+3471.167,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0130,+9688.057,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0159,+19473.356,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0188,+32642.842,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k1.000_b0.0217,+49024.375,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0014,+594.342,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0043,+53.634,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0072,+808.287,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0101,+3656.298,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0130,+10022.578,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0159,+19936.789,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0188,+33232.706,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.000_b0.0217,+49721.805,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0014,+627.134,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0043,+99.781,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0072,+885.629,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0101,+3834.111,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0130,+10327.252,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0159,+20445.014,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0188,+33801.480,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k2.620_b0.0217,+50405.523,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0014,+677.177,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0043,+156.713,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0072,+1015.778,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0101,+4129.252,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0130,+10737.241,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0159,+20980.621,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0188,+34526.264,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.241_b0.0217,+51279.397,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0014,+696.872,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0043,+193.663,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0072,+1075.234,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0101,+4201.177,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0130,+10935.716,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0159,+21232.421,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0188,+34884.626,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k3.500_b0.0217,+51702.022,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0014,+900.661,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0043,+456.112,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0072,+1425.447,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0101,+5158.341,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0130,+12520.780,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0159,+23386.859,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0188,+37583.065,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+joint_chi2,k5.000_b0.0217,+54922.810,,"dchi2 above the joint minimum on the (kappa, beta) grid -- the confidence REGION, not two separate bounds",PRELIM
+beta_profile,0.00145,+555.127,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00217,+343.253,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00253,+251.459,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00290,+168.904,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00326,+97.668,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00362,+42.909,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00398,+10.054,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00407,+5.718,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00412,+3.826,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00416,+2.329,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00421,+1.198,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00425,+0.398,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00430,+0.000,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00434,+0.074,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00439,+0.307,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00443,+0.944,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00448,+1.786,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00453,+3.082,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00457,+4.702,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00462,+6.686,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00471,+12.028,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00507,+45.823,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00543,+101.231,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00579,+179.128,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00615,+279.434,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00652,+400.780,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.00724,+711.842,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.01014,+3421.204,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.01303,+9594.257,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.01593,+19336.483,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.01883,+32467.708,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+beta_profile,0.02172,+48807.110,,"dchi2 above the beta profile minimum, kappa profiled out on the kappa grid -- the curve the 95% interval is read off, coarse and refined points together",PRELIM
+w0_scan,41um,0.596,0.0025,"value=95% kappa bound, err=beta_self, at transit_ref 1.457 MHz -- how both coefficients depend on the ASSUMED waist, which the dataset cannot pin",WITHDRAWN
+w0_scan,42um,0.607,0.0043,"value=95% kappa bound, err=beta_self, at transit_ref 1.410 MHz -- how both coefficients depend on the ASSUMED waist, which the dataset cannot pin",WITHDRAWN
+w0_scan,45um,0.731,0.0073,"value=95% kappa bound, err=beta_self, at transit_ref 1.328 MHz -- how both coefficients depend on the ASSUMED waist, which the dataset cannot pin",WITHDRAWN
+w0_scan,50um,0.771,0.0110,"value=95% kappa bound, err=beta_self, at transit_ref 1.195 MHz -- how both coefficients depend on the ASSUMED waist, which the dataset cannot pin",WITHDRAWN
+w0_scan,56um,0.806,0.0137,"value=95% kappa bound, err=beta_self, at transit_ref 1.067 MHz -- how both coefficients depend on the ASSUMED waist, which the dataset cannot pin",WITHDRAWN

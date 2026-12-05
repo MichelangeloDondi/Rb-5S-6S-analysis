@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+local/
+# the raw traces are never committed
+data_raw/*/
+data_raw/*.npz
+.ruff_cache/

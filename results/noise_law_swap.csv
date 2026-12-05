@@ -1,0 +1,5 @@
+peak,isotope,beta_m1_law,beta_uniform,shift,unit,status
+4121,87,0.0063,0.0050,-0.0012,MHz per 1e12 cm^-3,DIAGNOSTIC
+4154,85,0.0064,0.0054,-0.0010,MHz per 1e12 cm^-3,DIAGNOSTIC
+4192,85,0.0049,0.0037,-0.0012,MHz per 1e12 cm^-3,DIAGNOSTIC
+4207,87,0.0080,0.0084,+0.0004,MHz per 1e12 cm^-3,DIAGNOSTIC
