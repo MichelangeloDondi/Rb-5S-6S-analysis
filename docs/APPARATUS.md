@@ -20,16 +20,13 @@ contemporaneous record).
 | item | value | provenance |
 |---|---|---|
 | Pump | Coherent Verdi v-18, 18.50 W set, 50.37 A | PHOTO 2025-07-29 |
-| Ti:Sapph | M-Squared SolsTiS (unit 196010) | PHOTO 2025-06-10 |
+| Ti:Sapph | M-Squared SolsTiS | PHOTO 2025-06-10 |
 | Pump chiller | 18.02 °C (set 18.0), stable to ~0.03 °C | PHOTO 2025-07-29 |
 | Ti:Sapph chiller | 20.00 °C (set 20.0), stable to ~0.01 °C | PHOTO 2025-07-29 |
 | SolsTiS internal temperature | 40.000 °C | PHOTO 2025-06-10/11 |
 | Scan mode | **"Cavity triangular"**, continuous | PHOTO 2025-06-10/11, 07-29 |
 
-<img src="apparatus/2025-07-29_source_chain_overhead.jpg" width="49%" alt="Source chain from above: Verdi v-18 pump into the M Squared SolsTiS chain"> <img src="apparatus/2025-07-29_verdi_v18_panel.jpg" width="49%" alt="Coherent Verdi v-18 front panel: 18.50 W set, 50.37 A">
-
-*The source chain (2025-07-29): the Verdi v-18 pump feeding the M Squared SolsTiS modules (left), and the Verdi front
-panel at its campaign set point (right).*
+ <img src="apparatus/2025-07-29_verdi_v18_panel.jpg" width="49%" alt="Coherent Verdi v-18 front panel: 18.50 W set, 50.37 A">
 
 The triangular scan stated on the control page is the same sweep [the methods](METHODS.md#the-measurement) infers from the traces, with a
 fold at each apex.
@@ -43,11 +40,6 @@ Three dated photographs of the SolsTiS control page show which locks were engage
 | 2025-06-10 | Locked | **Not Locked** | **Not Locked** |
 | 2025-06-11 | Locked | Locked | **Not Locked** |
 | 2025-07-29 (teardown) | Not Locked | Not Locked | Not Locked |
-
-<img src="apparatus/2025-06-11_solstis_lock_page.jpg" width="80%" alt="SolsTiS control page: Etalon lock Locked, Ref cav lock Locked, ECD lock Not Locked, scan Cavity triangular">
-
-*The SolsTiS control page (2025-06-11, 23:33): etalon locked, reference cavity locked, ECD not locked, scan "Cavity
-triangular".*
 
 ECD is the External Cavity Doubler, the second-harmonic stage. This experiment uses the 993 nm fundamental, so the
 doubler's lock reads Not Locked in every photograph and has no role in the measurement.
@@ -166,12 +158,12 @@ module housing the R636-10 below it, lens tube toward the cell, and the dual-cha
 | **Scope of record** | Agilent/Keysight **InfiniiVision DSO-X 3054A**, 500 MHz, 4 GSa/s | PHOTO 2025-06-10 + **DATA** (CSV signature) + RECOLLECTION |
 | Also on the bench (not used for the dataset) | LeCroy **WaveSurfer 3104z** (1 GHz, 4 gs/s); LeCroy **WaveSurfer 10** (1 GHz, 10 gs/s) | PHOTO 2025-07-29 |
 | Trace format | 2000 points, 0.5 ms step, 1.000 s window | DATA |
-| Wavemeter | HighFinesse **Ångstrom ws-8** (ws/8l, unit 4039) | PHOTO |
+| Wavemeter | HighFinesse **Ångstrom ws-8** (ws/8l) | PHOTO |
 | Wavemeter autocal | every 8 minutes | PHOTO 2025-06-08 |
 | Wavemeter feed | fibre directly from the laser head | RECOLLECTION 2026-08-03 |
 | Wavemeter short-term StdDev | 100 kHz (floating, 10 measurements) | PHOTO 2025-07-18 |
 
-**The acquisition mode, and what no file recorded.** No per-trace instrument setting was stored with the archive.
+**The acquisition mode, and what no file recorded.** The 2025 files carry no instrument settings. A new campaign logs them with every trace.
 
 * The traces were taken in **High Resolution** mode. The quantisation grid of the campaign files spans
   **11.86 bits**, which an eight-bit converter cannot write. The InfiniiVision 3000 X-Series manual gives High
@@ -183,9 +175,9 @@ module housing the R636-10 below it, lens tube toward the cell, and the dual-cha
   the detection chain, which the 4 July evening session bounds as faster than 10 µs at the same gain. The leading
   candidate is the stage that produces the 2000 stored points from a deeper record, which a bench test with a known
   input would settle.
-* The vertical range was changed at every rung of every power ladder and was never written down.
+* The vertical range changed with the power at every step.
   [`results/digitiser_scale.csv`](../results/digitiser_scale.csv) recovers it from the traces' own quantisation grid.
-  The next session stores scale, offset, coupling and mode with every trace.
+  
 
 OPEN: where the ws-8's fibre taps the beam is not on record.
 
@@ -214,11 +206,6 @@ sweep's linearity, which the odd moments of the line are sensitive to.
 *The frequency ruler on the scope (2025-07-15): the two-photon comb at 200 ms/div, with carrier, first sidebands and
 faint outer teeth. The comb runs to ±3 orders and the fit models seven teeth, because the sixth and seventh rise above
 the noise only on the brighter traces. The spacing is Ω/2 = 6.25 MHz on the laser axis.*
-
-<img src="apparatus/2025-07-29_lecroy_ws3104z.jpg" width="60%" alt="Teledyne LeCroy WaveSurfer 3104z with SiP fy24-06 asset tag">
-
-*The LeCroy WaveSurfer 3104z (2025-07-29), the scope of the 4 July evening session and not of the dataset. Both
-attributions rest on file signatures.*
 
 The 4 July evening session ran on the LeCroy: its files carry `LECROYWS3104z` headers. Three of its features matter
 when it is fitted beside the campaign. The LeCroy auto-triggered, so repeat traces place the line up to 0.45 s apart

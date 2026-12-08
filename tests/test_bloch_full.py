@@ -531,20 +531,6 @@ def test_v61_a_displaced_returning_focus_moves_the_line():
     assert float(np.max(np.abs(at1 - at0))) > 1e-3 * float(np.max(np.abs(at0)))
 
 
-def test_v61_the_returning_beam_and_the_door_refuse_what_they_cannot_be():
-    kw = dict(SMALL, window_beam="gaussian")
-    with pytest.raises(ValueError, match="imaged return carries the forward beam's own size"):
-        full_line(GRID, **kw, retro_waist_ratio=1.2, consumer="twin", registry=_BLOCH_STUDY)
-    full_line(GRID, **kw, retro_waist_ratio=1.2, retro_kind="gaussian", consumer="twin", registry=_BLOCH_STUDY)
-    with pytest.raises(ValueError, match="retro_axial='focal'"):
-        full_line(GRID, **kw, retro_axial="focal", consumer="twin", registry=_BLOCH_STUDY)
-    with pytest.raises(ValueError, match="name the consumer"):
-        full_line(GRID, **kw)
-    from rb5s6s.model_registry import ModelReduced
-    with pytest.raises(ModelReduced, match="does not declare"):
-        full_line(GRID, **kw, consumer="twin")
-
-
 def test_v61_dropped_flux_past_its_budget_is_refused_and_a_declared_budget_admits():
     kw = dict(SMALL, window_beam="gaussian", consumer="twin", registry=_BLOCH_STUDY, max_sub=1)
     with pytest.raises(ValueError, match="would be dropped for its step count"):

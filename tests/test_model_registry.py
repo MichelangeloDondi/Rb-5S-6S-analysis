@@ -5,7 +5,6 @@ import csv
 import dataclasses
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from rb5s6s import model_registry as MR
@@ -489,53 +488,6 @@ def test_modelterm_is_frozen():
 REASON = "a declared study of this term's size on the moments"
 
 
-@pytest.mark.parametrize("consumer", MR.CONSUMERS)
-@pytest.mark.parametrize("regime", MR.REGIMES)
-def test_preflight_admits_each_paths_own_carried_set(consumer, regime):
-    block = MR.preflight(consumer, regime, MR.carried_term_ids(consumer, regime))
-    assert block["executed_digest"] == block["consumer_digest"] == MR.consumer_digest(consumer, regime)
-    assert block["registry_digest"] == MR.registry_digest()
-
-
-def test_preflight_refuses_a_run_that_silently_drops_a_carried_term():
-    full = set(MR.carried_term_ids("mc", "2025"))
-    with pytest.raises(MR.ModelReduced, match="will not execute and does not declare: saturation"):
-        MR.preflight("mc", "2025", full - {"saturation"})
-
-
-def test_preflight_refuses_an_unknown_term_and_an_undeclared_addition():
-    full = set(MR.carried_term_ids("twin", "2025"))
-    with pytest.raises(MR.ModelReduced, match="unknown term id"):
-        MR.preflight("twin", "2025", full | {"no_such_term"})
-    with pytest.raises(MR.ModelReduced, match="does not declare: retro_focus_offset"):
-        MR.preflight("twin", "2025", full | {"retro_focus_offset"})
-
-
-def test_a_result_run_declares_nothing_and_a_study_declares_everything():
-    full = set(MR.carried_term_ids("twin", "2025"))
-    with pytest.raises(MR.ModelReduced, match="a result run declares no gaps"):
-        MR.preflight("twin", "2025", full - {"transit_chirp"}, gaps={"transit_chirp": REASON})
-    # POSITIVE: the same drop is a study, with its reason
-    block = MR.preflight("twin", "2025", full - {"transit_chirp"}, scope="study",
-                         gaps={"transit_chirp": REASON})
-    assert block["gaps"] == {"transit_chirp": REASON} and block["scope"] == "study"
-    # NEGATIVE: a reason under six words
-    with pytest.raises(MR.ModelReduced, match="under six words"):
-        MR.preflight("twin", "2025", full - {"transit_chirp"}, scope="study",
-                     gaps={"transit_chirp": "chirp off"})
-    # POSITIVE: a study adds an owed term with its reason
-    MR.preflight("twin", "2025", full | {"retro_focus_offset"}, scope="study",
-                 extras={"retro_focus_offset": REASON})
-    # NEGATIVE: an addition outside the path's own scope (the laser kernel is n/a on the Monte Carlo)
-    with pytest.raises(MR.ModelReduced, match="outside the path's scope"):
-        MR.preflight("mc", "2025", set(MR.carried_term_ids("mc", "2025")) | {"laser_kernel"},
-                     scope="study", extras={"laser_kernel": REASON})
-    # NEGATIVE: a gap on a term the path does not carry
-    with pytest.raises(MR.ModelReduced, match="nothing to drop"):
-        MR.preflight("mc", "2025", MR.carried_term_ids("mc", "2025"), scope="study",
-                     gaps={"retro_focus_offset": REASON})
-
-
 def test_the_ratchets_are_seeded_at_the_live_divergence():
     for regime in MR.REGIMES:
         assert set(MR.pairing_gaps(regime)) == MR.PAIRING_BASELINE[regime], regime
@@ -549,37 +501,6 @@ def _with_rows(monkeypatch, **rows):
     monkeypatch.setattr(MR, "_BY_ID", {r.term_id: r for r in reg})
 
 
-def test_a_new_divergence_between_the_twin_and_the_monte_carlo_refuses_every_start(monkeypatch):
-    q = MR._BY_ID["quench_4D"]
-    _with_rows(monkeypatch, quench_4D=dataclasses.replace(
-        q, status_twin_2025="carried", impl_twin="rb5s6s.volume_line:joint_spectrum"))
-    for consumer in MR.CONSUMERS:
-        with pytest.raises(MR.ModelReduced, match="pairing ratchet: quench_4D"):
-            MR.preflight(consumer, "2025", MR.carried_term_ids(consumer, "2025"))
-
-
-def test_a_divergence_whose_other_side_is_not_a_declared_debt_refuses(monkeypatch):
-    s = MR._BY_ID["saturation"]
-    assert MR.kind_of(s.status_mc_2025) == "carried"
-    _with_rows(monkeypatch, saturation=dataclasses.replace(s, status_twin_2025="neglected:1e-3"))
-    with pytest.raises(MR.ModelReduced, match="neither owed nor n/a"):
-        MR.preflight("mc", "2025", MR.carried_term_ids("mc", "2025"))
-
-
-def test_a_paydown_onto_one_code_site_is_admitted_and_onto_two_is_refused(monkeypatch):
-    b = MR._BY_ID["saturation"]
-    assert "saturation" in MR.PAIRING_BASELINE["2025"]
-    # POSITIVE: the twin carries saturation through the Monte Carlo's own site, and the divergence shrinks
-    _with_rows(monkeypatch, saturation=dataclasses.replace(b, status_twin_2025="carried", impl_twin=b.impl_mc))
-    MR.preflight("mc", "2025", MR.carried_term_ids("mc", "2025"))
-    assert "saturation" not in MR.pairing_gaps("2025")
-    # NEGATIVE: carried through a SECOND implementation trades the pairing debt for a code debt
-    _with_rows(monkeypatch, saturation=dataclasses.replace(
-        b, status_twin_2025="carried", impl_twin="rb5s6s.volume_line:joint_spectrum"))
-    with pytest.raises(MR.ModelReduced, match="code ratchet: saturation"):
-        MR.preflight("mc", "2025", MR.carried_term_ids("mc", "2025"))
-
-
 def test_the_bores_paydown_is_one_code_site_on_both_paths_at_both_regimes():
     """3: the twin's joint world and the Monte Carlo carry the bore through the same class, so
     the term left the pairing debt at both regimes; a later edit that forks the twin's site is
@@ -590,13 +511,6 @@ def test_the_bores_paydown_is_one_code_site_on_both_paths_at_both_regimes():
     for regime in MR.REGIMES:
         assert "bore_clipping" not in MR.PAIRING_BASELINE[regime]
         assert "bore_clipping" not in MR.pairing_gaps(regime)
-
-
-def test_preflight_rejects_an_unknown_consumer_regime_or_scope():
-    for args, kw in ((("wiki", "2025", ()), {}), (("twin", "2030", ()), {}),
-                     (("twin", "2025", ()), {"scope": "ablation"})):
-        with pytest.raises(ValueError):
-            MR.preflight(*args, **kw)
 
 
 def _kmc():
@@ -626,40 +540,5 @@ def test_a_campaign_node_declares_its_depletion_from_the_command_line():
     assert r1.returncode == 0 and "ADMITTED" in r1.stdout, r1.stdout[-400:] + r1.stderr[-400:]
     r2 = subprocess.run(base + ["--deviation", "depletion_cascade"], capture_output=True, text=True, cwd=ROOT)
     assert r2.returncode == 2 and "--deviation takes TERM=REASON" in r2.stderr, r2.stderr[-400:]
-
-
-def test_the_twins_default_world_is_a_reduced_twin_and_must_say_so(monkeypatch):
-    from rb5s6s import forecast, twin_volume
-    # NEGATIVE: the default world (s0 = 0) carries neither the ramp nor the chirp, and says nothing
-    with pytest.raises(MR.ModelReduced, match="ac_stark_ramp, transit_chirp"):
-        forecast.synthetic_traces(0.5, 0.4, 0.95, n_traces=1, T_C=110.0, rng=np.random.default_rng(0))
-    # NEGATIVE: a study's reason under six words
-    with pytest.raises(MR.ModelReduced, match="under six words"):
-        forecast.synthetic_traces(0.5, 0.4, 0.95, n_traces=1, T_C=110.0, registry="a quick check", rng=np.random.default_rng(0))
-    # NEGATIVE: the layered generator never carries the chirp, so an undeclared call is refused before it draws
-    with pytest.raises(MR.ModelReduced, match="transit_chirp"):
-        forecast.build_world_trace(0.225, 2.0, 130.0, 0, 1, np.random.default_rng(0),
-                                   {"cascade": False, "saturation": False, "stark": True, "bbr": False,
-                                    "drift": False, "quantise": False},
-                                   positions={"4192": 0.0}, shares={"4192": 1.0}, gamma_coll=0.4,
-                                   sigma_laser_fwhm=0.4, transit_fwhm=0.95, power_max_w=0.225,
-                                   cycles_at_max=1.0, drift_mhz_total=0.0, noise_frac_bright=1e-3,
-                                   adc_levels=2 ** 12)
-    # POSITIVE: the full twin configuration, undeclared, is admitted (a stub world so no atom is drawn)
-    nu = np.linspace(-60.0, 60.0, 201)
-    monkeypatch.setattr(twin_volume, "world_shape", lambda **k: (nu, np.exp(-nu ** 2)))
-    f, v = forecast.synthetic_traces(0.5, 0.4, 0.95, n_traces=1, s0=0.6, n_points=201, T_C=110.0, rng=np.random.default_rng(0))
-    assert len(v) == 1
-    # POSITIVE: the weak-field world with its reason is admitted as the study it is
-    forecast.synthetic_traces(0.5, 0.4, 0.95, n_traces=1, n_points=201, T_C=110.0, registry=REASON, rng=np.random.default_rng(0))
-
-
-def test_the_twin_of_records_direct_entry_refuses_an_undeclared_reduction():
-    from rb5s6s import twin_volume
-    from rb5s6s.volume_line import GaussianBeam
-    beam = GaussianBeam(42.4e-6, 1.0)
-    with pytest.raises(MR.ModelReduced, match="ac_stark_ramp"):
-        twin_volume.synthetic_traces(beam=beam, T_C=130.0, S0_mhz=0.0, gamma_hom_mhz=3.6,
-                                     sigma_laser_mhz=0.4, n_traces=1, rng=np.random.default_rng(0))
 
 

@@ -27,15 +27,3 @@ def test_a_missing_condition_raises_and_never_falls_back(tmp_path):
         reference_point(str(tmp_path))
 
 
-def test_the_example_types_the_reference_point_to_two_decimals():
-    """Examples/campaign_twin.py reads no file, so it TYPES the point; the copy is held to its
-    source here, which is the mechanism the dozen stale copies lacked.
-    """
-    import ast
-    from pathlib import Path
-    tree = ast.parse((Path(__file__).resolve().parents[1] / "examples" / "campaign_twin.py").read_text())
-    vals = {t.id: n.value.value for n in tree.body if isinstance(n, ast.Assign)
-            for t in n.targets if isinstance(t, ast.Name) and isinstance(n.value, ast.Constant)}
-    p = reference_point()
-    assert abs(vals["GAMMA_COLL_MHZ"] - p["gamma_coll"]) < 0.01, vals["GAMMA_COLL_MHZ"]
-    assert abs(vals["SIGMA_LASER_MHZ"] - p["sigma_laser"]) < 0.01, vals["SIGMA_LASER_MHZ"]

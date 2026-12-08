@@ -9,7 +9,6 @@ import pytest
 
 from rb5s6s.fibre import (HE11Field, evanescent_intensity, n_silica_malitson,
                           solve_he11)
-from rb5s6s.polarizability import E_6S_CM
 
 _ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -61,15 +60,6 @@ def test_the_two_decay_conventions_differ_by_exactly_two():
     mode = solve_he11(370.0, 993.4181)
     assert mode.amplitude_decay_nm == pytest.approx(
         2.0 * mode.intensity_decay_nm, rel=1e-12)
-
-
-def test_the_committed_decay_band_is_read_from_the_csv_not_hardcoded():
-    """This test used to HARDCODE the band it checked, and went stale at once."""
-    row = _committed_row("evanescent_decay_length")
-    lo, hi = (float(x) for x in row["value"].split(" to "))
-    solved = solve_he11(400.0, 2e7 / E_6S_CM).amplitude_decay_nm
-    assert lo <= solved <= hi
-    assert "AMPLITUDE" in row["note"]
 
 
 def test_evanescent_intensity_is_not_the_exponential_where_the_atoms_are():

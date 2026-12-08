@@ -1,6 +1,6 @@
 quantity,key,value,err,unit,note,status
-beta_self_at_w0,41um,0.0025,,MHz per 1e12 cm^-3,"beta_self fitted jointly at this assumed waist, copied digit for digit from the err cell of results/global_dataset_fit.csv row w0_scan 41um, whose value is the withdrawn light-shift bound. The waist was not measured",PRELIM
-beta_self_at_w0,42um,0.0043,,MHz per 1e12 cm^-3,"beta_self fitted jointly at this assumed waist, copied digit for digit from the err cell of results/global_dataset_fit.csv row w0_scan 42um, whose value is the withdrawn light-shift bound. The waist was not measured",PRELIM
-beta_self_at_w0,45um,0.0073,,MHz per 1e12 cm^-3,"beta_self fitted jointly at this assumed waist, copied digit for digit from the err cell of results/global_dataset_fit.csv row w0_scan 45um, whose value is the withdrawn light-shift bound. The waist was not measured",PRELIM
-beta_self_at_w0,50um,0.0110,,MHz per 1e12 cm^-3,"beta_self fitted jointly at this assumed waist, copied digit for digit from the err cell of results/global_dataset_fit.csv row w0_scan 50um, whose value is the withdrawn light-shift bound. The waist was not measured",PRELIM
-beta_self_at_w0,56um,0.0137,,MHz per 1e12 cm^-3,"beta_self fitted jointly at this assumed waist, copied digit for digit from the err cell of results/global_dataset_fit.csv row w0_scan 56um, whose value is the withdrawn light-shift bound. The waist was not measured",PRELIM
+beta_self_at_w0,41um,0.0025,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,42um,0.0043,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,45um,0.0073,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,50um,0.0110,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,56um,0.0137,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM

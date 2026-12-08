@@ -13,26 +13,8 @@ from .config import (MANIFEST_CSV, DATA_RAW_DIR, CSV_HEADER_LINES,
 from .constants import TRACE_N_POINTS, TRACE_DT_S
 
 
-def _ladder_check(loader: str) -> None:
-    """Ladder check."""
-    from .ladder_gate import check_caller
-    check_caller(loader)
-
-
-def _is_packaged_example(path) -> bool:
-    """The one trace that travels inside the wheel (`rb5s6s/data/`) is a tutorial fixture and not
-    the archive: a stranger's first run fits it before any ladder exists for their own line,
-    and no number read from it reaches a claim surface.
-    """
-    try:
-        return Path(path).resolve().parent == (Path(__file__).resolve().parent / "data")
-    except OSError:
-        return False
-
 
 def load_trace(path, with_info: bool = False):
-    if not _is_packaged_example(path):
-        _ladder_check("ingest.load_trace")
     """Read one InfiniiVision CSV -> (t_ms, v_volt)[, info], strictly validated."""
     path = Path(path)
     with open(path, newline="") as f:

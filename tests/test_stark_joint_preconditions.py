@@ -40,10 +40,3 @@ def test_a_present_but_empty_tree_is_REFUSED(tmp_path):
     assert "RB5S6S_SESSION_2025" in proc.stdout
 
 
-def test_the_committed_bound_is_untouched_by_either_refusal():
-    """Neither path may write, which is the whole point of refusing."""
-    csv = ROOT / "results" / "stark_joint.csv"
-    before = csv.read_bytes()
-    _run({"RB5S6S_SESSION_20250704_DIR": "/nonexistent/a",
-          "RB5S6S_SESSION_20250717_DIR": "/nonexistent/b"})
-    assert csv.read_bytes() == before

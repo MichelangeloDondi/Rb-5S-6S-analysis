@@ -15,8 +15,8 @@ The modules of the `rb5s6s` package.
 | `config.py` | Tunable analysis parameters and paths. |
 | `constants.py` | Physical constants and fixed apparatus parameters. |
 | `cooperative.py` | Two-atom (cooperative) two-photon channels, and the sublevel satellites they open that a single atom must refuse. |
-| `coulomb_approx.py` | Coulomb-approximation radial integrals for Rb ns-n'p and ns-n'd channels, calibrated on the held 6s-8p pair with the step from the 6s-7p pair as its spread, every other held element a check on the class (M41). |
-| `coverage.py` | Injection-recovery coverage of the collisional bound (M13). |
+| `coulomb_approx.py` | Coulomb-approximation radial integrals for Rb ns-n'p and ns-n'd channels, calibrated on the held 6s-8p pair with the step from the 6s-7p pair as its spread, every other held element a check on the class. |
+| `coverage.py` | Injection-recovery coverage of the collisional bound. |
 | `density.py` | Rb vapor number density vs temperature. |
 | `detection.py` | Which decay branch the experiment collects, and what that choice costs. |
 | `fibre.py` | The fibre twin, minimal first. |
@@ -26,7 +26,7 @@ The modules of the `rb5s6s` package.
 | `fullmodel.py` | The full forward model for the ultra-joint maximum-likelihood fit. |
 | `global_fit.py` | Hierarchical cross-peak + cross-temperature fit. |
 | `hyperpolarizability.py` | Trap-design corrections at the 5S-6S magic crossings: the fourth-order (hyperpolarizability) differential shift, the vector shift under imperfect polarization, and trap-photon scattering. |
-| `identifiability.py` | Identifiability of the width decomposition (M12). |
+| `identifiability.py` | Identifiability of the width decomposition. |
 | `ingest.py` | Trace loading and format validation. |
 | `instruments.py` | The oscilloscopes as objects the twin can acquire with. |
 | `kernel_gate.py` | A node of the full model is used only after its Monte Carlo agrees with it. |
@@ -46,7 +46,7 @@ The modules of the `rb5s6s` package.
 | `platforms.py` | Where the atoms are, and how the signal leaves: the platform layer. |
 | `pmfmt.py` | One place for the value-uncertainty cell format. |
 | `polarisation.py` | What an imperfect polarisation does to this line, and what it cannot do. |
-| `polarizability.py` | Dynamic scalar polarizabilities of Rb 5S1/2 and 6S1/2 (M16). |
+| `polarizability.py` | Dynamic scalar polarizabilities of Rb 5S1/2 and 6S1/2. |
 | `qc.py` | Per-trace objective quality metrics and the curation audit. |
 | `ramp_transit.py` | Does atomic motion wash out the AC-Stark ramp? |
 | `rate_model.py` | Time-resolved sweep-rate model — replacing bracket averages with rate(t). |
@@ -61,7 +61,7 @@ The modules of the `rb5s6s` package.
 | `trim.py` | Residual-tail trimming. |
 | `twin.py` | The digital twin: what an instrument would record, for either platform. |
 | `twin_bias.py` | The twin's bias on a windowed statistic, read from the window surface and never interpolated. |
-| `twin_bloch.py` | The twin's clean line from the full-model line (W1): one path for the twin and the Monte Carlo. |
+| `twin_bloch.py` | The twin's clean line from the full-model line: one path for the twin and the Monte Carlo. |
 | `twin_volume.py` | Synthetic traces drawn from the atom-sampled line of volume_line.joint_spectrum, so that a fit is tested against a world built independently of its own form. |
 | `vanderwaals.py` | Van der Waals C6 for the 5S+6S asymptote, and the beta_self it implies. |
 | `volume_line.py` | The non-convolving joint per-path line: the atom sampler, the beam interface, the two-time correlation spectrum, and its fast tabulated form. |

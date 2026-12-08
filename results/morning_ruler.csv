@@ -28,4 +28,4 @@ trace_rate,initial/eom_n_adj3.csv,0.042670,0.000053,"MHz/ms laser; delta 146.47 
 trace_rate,initial/eom_n_adj4.csv,0.042623,0.000051,"MHz/ms laser; delta 146.63 ms, chi2_red 1.03",CALIB
 trace_rate,initial/eom_n_adj5.csv,0.042667,0.000062,"MHz/ms laser; delta 146.48 ms, chi2_red 1.04",CALIB
 group_rate,initial,0.042679,0.000070,"MHz/ms laser; n=8, PDG-inflated, chi2_red 27.68",CALIB
-pilot_rate_scale_measured,def_vs_camp4192,1.00216,0.00119,"the MEASURED replacement for M23/M25's fitted pilot_rate_scale (which both fits put at 1.02-1.03 inside a [0.9, 1.1] box); Def group only -- the 'Initial attempts' group is configuration-adjustment data and is reported above, not used",CALIB
+pilot_rate_scale_measured,def_vs_camp4192,1.00216,0.00119,"the MEASURED replacement for M23/M25's fitted pilot_rate_scale (which both fits put at 1.02-1.03 inside a [0.9, 1.1] box)",CALIB

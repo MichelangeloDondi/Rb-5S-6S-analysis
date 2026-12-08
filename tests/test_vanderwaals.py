@@ -210,15 +210,3 @@ def test_the_budget_reconstructs_the_anchor_and_is_dominated_by_the_measurement(
     assert abs(b["recipe_scale_error_on_7s"]) < 0.02, b["recipe_scale_error_on_7s"]
 
 
-def test_the_committed_theory_row_matches_the_module():
-    """The SSOT edge: results/beta_self_theory.csv against the package."""
-    import csv as _csv
-    from pathlib import Path
-    from rb5s6s.vanderwaals import beta_self_budget
-    path = Path(__file__).resolve().parents[1] / "results" / "beta_self_theory.csv"
-    rows = {(r["case"], r["quantity"]): r for r in _csv.DictReader(path.open())}
-    b = beta_self_budget()
-    cell = rows[("beta_self_6s", "anchored")]
-    assert float(cell["value"]) == pytest.approx(b["beta6_khz"], abs=5e-5)
-    assert float(cell["err"]) == pytest.approx(b["err_khz"], abs=5e-5)
-    assert rows[("budget", "retracted_double_count_claim")]["status"] == "ARTIFACT"

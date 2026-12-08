@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rb5s6s"
-version = "1.0.0"
+version = "5.0.1"
 description = "Line-shape analysis and digital twin of the Rb 5S-6S two-photon transition (OIST, 2025)"
 readme = "README.md"
 license = { text = "MIT" }

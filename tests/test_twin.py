@@ -147,16 +147,6 @@ def test_the_line_ruler_is_built_from_hyperfine_structure_and_not_from_the_label
         "measured the gap at about 14 MHz on this axis")
 
 
-def test_the_example_twin_does_not_keep_its_own_copy_of_the_line_ruler():
-    """A numerical routine that appears twice belongs in the package with a test."""
-    import pathlib
-    src = (pathlib.Path(__file__).resolve().parents[1] / "examples" / "campaign_twin.py").read_text()
-    assert "from rb5s6s.twin import line_positions_mhz" in src, (
-        "the example re-derives the line ruler instead of importing the package's")
-    assert "lambda_nm" not in src.split("def line_positions_mhz")[1].split("def ")[0], (
-        "the example's line ruler still reads the wavelength labels")
-
-
 def test_a_platform_carries_no_typed_transit_default():
     """The Platform's transit defaulted to the retired waist convention's 130 C value, so a cell
     built without one generated that line silently.

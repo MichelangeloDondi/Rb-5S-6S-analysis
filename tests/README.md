@@ -91,7 +91,6 @@ Run `pytest -q`, or `pytest -q --runslow` for the high-statistics closure tests.
 | `test_sharing_bic.py` | Closure for the sigma_laser sharing BIC (rb5s6s/sharing_bic.py). |
 | `test_stark.py` | Tests for the AC-Stark power-sweep bound (rb5s6s/stark.py, M4e). |
 | `test_stark_centres.py` | The centre channel is a NULL, and the null must stay stated. |
-| `test_stark_joint.py` | M23 joint two-session Stark fit: the committed record and its premises. |
 | `test_stark_joint_families.py` | Stark joint families. |
 | `test_stark_joint_preconditions.py` | The joint fit refuses a session tree that exists and is empty. |
 | `test_stark_joint_units.py` | Plant for the chain-level checkpoints of `scripts/run_stark_joint.py`. |
@@ -106,7 +105,7 @@ Run `pytest -q`, or `pytest -q --runslow` for the high-statistics closure tests.
 | `test_trim.py` | Closure tests for the residual-tail trimmer (rb5s6s/trim.py) and for the group outlier rule that lands with it (rb5s6s/qc.py). |
 | `test_twin.py` | The digital twin: does it record what the instrument would record. |
 | `test_twin_bias.py` | The twin-bias reader recovers a planted bias exactly and refuses every cell it does not hold. |
-| `test_twin_bloch.py` | The twin's clean line from the full-model line (W1): the same line, cached honestly, with the twin's own noise. |
+| `test_twin_bloch.py` | The twin's clean line from the full-model line: the same line, cached honestly, with the twin's own noise. |
 | `test_twin_noise_correlation.py` | The twin injects the measured noise correlation, which the charter requires. |
 | `test_twin_volume.py` | Tests for `rb5s6s/twin_volume.py`, the digital twin's WORLD on the joint per-path line. |
 | `test_twin_world_fit_door.py` | The twin's world/fitter door: a synthetic trace carries the world it was drawn from, the twin's fitter refuses a world it does not describe, and no twin harness calls the fitter around the door. |

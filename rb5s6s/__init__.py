@@ -1,6 +1,6 @@
 """Rb5s6s: from-scratch analysis of the OIST Rb 5S1/2 to 6S1/2 two-photon campaigns."""
 
-__version__ = "1.0.0"
+__version__ = "5.0.1"
 
 from .constants import (                                    # noqa: F401
     DELTA_ALPHA_AU,

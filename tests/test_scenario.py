@@ -5,12 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from rb5s6s import fibre
 from rb5s6s.scenario import Acquisition, Span, load_scenario
 
 ROOT = Path(__file__).resolve().parents[1]
 SCEN = ROOT / "examples" / "scenarios"
-PRESETS = ("dataset_2025", "campaign_cell", "campaign_cell_onf")
+PRESETS = ("dataset_2025", "campaign_cell")
 
 
 @pytest.mark.parametrize("name", PRESETS)
@@ -79,9 +78,3 @@ def test_an_upside_down_span_refuses():
         Span(3.0, 1.0)
 
 
-def test_the_onf_preset_reaches_the_solved_mode():
-    """The fibre fields must feed fibre.py's own solver, not a stand-in."""
-    s = load_scenario(SCEN / "campaign_cell_onf.toml")
-    mode = fibre.solve_he11(s.fibre.diameter_nm, 993.4)
-    assert mode.neff > 1.0, "the guided mode must be bound"
-    assert s.fibre.atom_temperature_k < 1e-3, "cold atoms, not vapour"

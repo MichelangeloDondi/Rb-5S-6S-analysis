@@ -15,7 +15,7 @@ The scripts behind the main tables and figure 1. Those that read raw traces need
 | `run_linefit.py` | M3 real-data shakedown: joint lineshape fit of every canonical RF-off condition, end-to-end through M0->M1->M2->M3. |
 | `run_noise.py` | Run the M1 noise model over every canonical RF-off condition. |
 | `run_polarizability.py` | Dynamic polarizabilities of 5S/6S, the independent Delta_alpha recompute, and the 5S-6S magic wavelengths. |
-| `run_polarizability_deep.py` | The differential polarizability at the drive, re-derived to 12P and beyond, with the quadrupole and magnetic-dipole channels bounded and every uncertainty propagated (M41). |
+| `run_polarizability_deep.py` | The differential polarizability at the drive, re-derived to 12P and beyond, with the quadrupole and magnetic-dipole channels bounded and every uncertainty propagated. |
 | `run_qc.py` | Quality-control metrics for every trace in the manifest, with each trace's z-scores against its siblings, written to results/qc_metrics.csv. |
 | `run_quantisation_check.py` | Is the digitiser's quantisation step below the analogue noise? |
 | `run_ruler.py` | M2 real-data run: calibrate the frequency axis from every EOM ruler block. |

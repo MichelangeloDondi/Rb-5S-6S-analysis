@@ -1,9 +1,4 @@
 quantity,key,value,err,unit,status
-kappa_ub95,primary,0.560,,"MHz per W, 95% one-sided profile-likelihood bound on the AC-Stark coefficient, beta_self free (not a prior)",WITHDRAWN
-S0_225mW_ub95,primary,0.126,,"MHz, transition axis, at the campaign's maximum power",WITHDRAWN
-kappa_min,primary,0.250,,"MHz per W, profile minimum -- NOT a detection unless dchi2_kappa0 is large",WITHDRAWN
-dchi2_kappa0,primary,1.64,,chi2(kappa=0) - chi2(min),WITHDRAWN
-kappa_pred,prediction,3.241,,"MHz per W at w0=42 um, rho=0.94",WITHDRAWN
 beta_self_joint,primary,0.0043,,"MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the x48 density lever -- no Stark prior, no transit-derived beta prior, the two coefficients' covariance propagated",PRELIM
 sigma_laser,camp70,0.061,,"MHz, transition axis, free per session/temperature block",PRELIM
 sigma_laser,camp90,0.683,,"MHz, transition axis, free per session/temperature block",PRELIM
@@ -38,16 +33,6 @@ reh_rate,4192,0.01317,,"MHz per ms, transition, fitted evening-session scan rate
 reh_rate,4207,0.01260,,"MHz per ms, transition, fitted evening-session scan rate",PRELIM
 pilot_rate_scale,nuisance,1.0081,,"campaign-morning axis = campaign 4192 rate x this, bounded [0.9,1.1]",PRELIM
 n_traces,camp_p/camp_t/reh/pil/ruler,100/59/46/26/61,,"404609 points total (4 evening-session files unusable), rulers enter as five-tooth combs with free tooth amplitudes",PRELIM
-profile_point,0.000,336177.97,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,0.250,336176.33,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,0.500,336178.32,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,0.750,336181.31,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,1.000,336186.94,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,2.000,336226.19,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,2.620,336268.41,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,3.241,336328.06,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,3.500,336354.00,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
-profile_point,5.000,336613.37,,"chi2 at this kappa, beta and all nuisances re-minimized",WITHDRAWN
 beta_self_min,joint_region,0.00430,,"MHz per 1e12 cm^-3, beta at the 2D profile minimum, on the refined grid of step 0.00005",PRELIM
 beta_self_lo95,joint_region,0.00412,,"MHz per 1e12 cm^-3, 1-parameter 95% (dchi2 < 3.841), kappa profiled out at each beta, edges interpolated in sqrt(dchi2) on a grid refined until the interval spans it",PRELIM
 beta_self_hi95,joint_region,0.00455,,"MHz per 1e12 cm^-3, upper edge of the same interval",PRELIM

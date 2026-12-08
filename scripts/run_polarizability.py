@@ -101,8 +101,8 @@ def main() -> int:
                     "au, POSITIVE -- 993 nm is red of the D1/D2 lines (795/780 nm)", "DIAGNOSTIC"])
         w.writerow(["alpha_6s_993", "model", f"{alpha_6s(LAM_DRIVE_NM):.1f}",
                     f"{b_a6_993['lo']:.1f}", f"{b_a6_993['hi']:.1f}",
-                    "au, NEGATIVE -- 993 nm is blue of the 6S->5P cascade "
-                    "(1324/1367 nm), the dominant 6S term", "DIAGNOSTIC"])
+                    "au, NEGATIVE -- the 6S->6P term (-847 au) outweighs "
+                    "the 6S->5P term (+624 au)", "DIAGNOSTIC"])
         _w_cm = 1e7 / LAM_DRIVE_NM
         _enh = lambda e_cm: (e_cm - E_6S_CM) ** 2 / (
             (e_cm - E_6S_CM) ** 2 - _w_cm ** 2)

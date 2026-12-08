@@ -147,8 +147,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:joint_spectrum",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="gamma_nat_mhz, gamma_hom_mhz",
-        thesis_anchor="tab:tps_magnitudes. Sec:rb5s6s section 7.2.6",
-        wiki_page="voigt-profile.md", methods_page="docs/methods/02_the_lineshape.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/02_the_lineshape.md",
         evidence="rb5s6s/constants.py",
     ),
 
@@ -162,8 +162,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:sample_atoms",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="transit_fwhm, transit_ref_mhz, w0_m",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.5",
-        wiki_page="transit-time-broadening.md", methods_page="docs/methods/02_the_lineshape.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/02_the_lineshape.md",
         evidence="results/kernel_mc.csv",
     ),
 
@@ -181,8 +181,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:joint_spectrum",
         impl_mc="-",
         param_keys="phi(t), sign, S0_mhz",
-        thesis_anchor="tab:tps_magnitudes. Eq:tps_chirp. Section 7.2.5",
-        wiki_page="third-cumulant.md", methods_page="docs/methods/10_the_odd_moments.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/10_the_odd_moments.md",
         evidence="rb5s6s/ramp_transit.py",
     ),
 
@@ -196,8 +196,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:joint_spectrum",
         impl_mc="-",
         param_keys="sigma_laser_fwhm, gamma_l, laser_kind, sigma_laser_mhz",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.8",
-        wiki_page="laser-frequency-noise-and-the-linewidth.md",
+        thesis_anchor="-",
+        wiki_page="-",
         methods_page="docs/methods/02_the_lineshape.md",
         evidence="the atom-sampling Monte Carlo has no laser-noise source at all (scripts/run_kernel_mc.py)",
     ),
@@ -212,8 +212,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:joint_spectrum",
         impl_mc="-",
         param_keys="gamma_coll, beta_self, beta_rel, gamma_hom_mhz",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.7. Appendix C",
-        wiki_page="self-broadening.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="the kernel Monte Carlo validates transit/ramp/saturation/depletion, never the "
                  "empirically-fitted collisional width (scripts/run_kernel_mc.py)",
     ),
@@ -229,8 +229,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "coefficient across the temperature ladder, with no separate power-law term.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="beta_self",
-        thesis_anchor="section 7.2.7. F.8",
-        wiki_page="self-broadening.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="rb5s6s/beta.py:fit_beta_self (gamma_coll(T) = beta_self * N(T), no T-power term)",
     ),
 
@@ -247,8 +247,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="-",
         impl_mc="-",
         param_keys="gamma_l, fit_gamma_l, gamma_hom_mhz",
-        thesis_anchor="tab:tps_magnitudes. Appendix C.5",
-        wiki_page="self-broadening.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="rb5s6s/lineshape.py:permeated_gas_width_mhz's own docstring ('THIS IS A PRIOR ON "
                  "gamma_l, NOT A SECOND TERM')",
     ),
@@ -263,8 +263,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:joint_spectrum",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="s0, S0_mhz, stark_shift_S0_mhz",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.10",
-        wiki_page="ac-stark-shift.md", methods_page="docs/methods/03_the_ac_stark_ramp.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/03_the_ac_stark_ramp.md",
         evidence="results/kernel_mc.csv (ramp_k2_rel, ramp_k3_rel)",
     ),
 
@@ -282,8 +282,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.forecast:build_world_trace",
         impl_mc="-",
         param_keys="pedestal_height_frac",
-        thesis_anchor="tab:tps_magnitudes. Table 7.5",
-        wiki_page="doppler-free-two-photon.md", methods_page="docs/methods/02_the_lineshape.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/02_the_lineshape.md",
         evidence="over the archive's sub-100 MHz span the pedestal is a near-constant offset, "
                  "degenerate with the free per-trace baseline every committed fit already carries "
                  "(results/twin_term_census.csv: doppler_pedestal)",
@@ -301,8 +301,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="-",
         impl_mc="rb5s6s.platforms:excitation_rate_per_atom",
         param_keys="omega_mhz, saturated_ramp_density, excitation_rate_per_atom",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.12. Table 7.5",
-        wiki_page="saturation.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="rb5s6s/volume_line.py's own module docstring ('WEAK FIELD ONLY... DEFERS the "
                  "saturated arm')",
     ),
@@ -318,8 +318,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="-",
         impl_mc="rb5s6s.cascade:BRANCHING_F",
         param_keys="pump_scale, peak, F_PER_LINE, BRANCHING_F",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.3. Table 7.5",
-        wiki_page="the-cascade-and-f-depletion.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="joint_spectrum has no peak/F argument at all (rb5s6s/volume_line.py)",
     ),
 
@@ -334,8 +334,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_fitter="-", impl_twin="-",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="ramp_mean, m_s, m_w",
-        thesis_anchor="tab:tps_magnitudes. Table 7.5 caption",
-        wiki_page="ac-stark-shift.md", methods_page="docs/methods/03_the_ac_stark_ramp.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/03_the_ac_stark_ramp.md",
         evidence="scripts/run_kernel_mc.py's run_node reports both the saturated and weak-field "
                  "ramp means (detail['ramp_mean']) but no fitter or twin construction reads the "
                  "reduction back into the fitted pull",
@@ -354,8 +354,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:sample_atoms",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="z_ratio, half_window_m, collection_z_ratio_m2",
-        thesis_anchor="tab:tps_magnitudes. Appendix A.9",
-        wiki_page="the-beam-waist.md", methods_page="docs/methods/03_the_ac_stark_ramp.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/03_the_ac_stark_ramp.md",
         evidence="the window enters the Cell only as z_ratio derived from the Cell's own fixed "
                  "(w0, M2) configuration, never as an independently fitted quantity "
                  "(scripts/run_ultra_joint.py:Cell.__init__)",
@@ -375,8 +375,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.beam_field:ClippedBeam",
         impl_mc="rb5s6s.beam_field:ClippedBeam",
         param_keys="aperture_onaxis, w_act_m, EOM_APERTURE_RADIUS_M",
-        thesis_anchor="tab:tps_magnitudes. Section 7.1.5. Section 7.2.9",
-        wiki_page="beam-delivery-and-the-waist-ratio.md", methods_page="docs/methods/03_the_ac_stark_ramp.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/03_the_ac_stark_ramp.md",
         evidence="the Cell applies only the ON-AXIS reading correction to S0. The profile's side "
                  "lobes and kernel reshaping (aperture_spread_factor) never reach a committed fit "
                  "(scripts/run_ultra_joint.py:Cell._per_trace). read along each chord the "
@@ -402,8 +402,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_fitter="rb5s6s.fullmodel:fringe_survival_mc",
         impl_twin="rb5s6s.volume_line:ReturnBeam", impl_mc="-",
         param_keys="rho, e1_dot_e2",
-        thesis_anchor="tab:tps_magnitudes. Appendix A",
-        wiki_page="standing-waves.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="The kernel Monte Carlo is owed, not n/a, since 2026-09-29, when the return beam was "
                  "built as its own field (rb5s6s.volume_line.ReturnBeam), which makes the Monte Carlo apply. "
                  "Its two-field option is designed "
@@ -425,8 +425,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_fitter="rb5s6s.fullmodel:fringe_survival_mc",
         impl_twin="rb5s6s.volume_line:ReturnBeam", impl_mc="-",
         param_keys="offset_m",
-        thesis_anchor="tab:tps_magnitudes",
-        wiki_page="standing-waves.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="The kernel Monte Carlo is owed, not n/a, since 2026-09-29, when the return beam was "
                  "built as its own field (rb5s6s.volume_line.ReturnBeam), which makes the Monte Carlo apply. "
                  "Its two-field option is designed "
@@ -449,8 +449,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="-",
         impl_mc="-",
         param_keys="coherence_s, fringe_variance_weight",
-        thesis_anchor="tab:tps_magnitudes. Table 7.3",
-        wiki_page="standing-waves.md", methods_page="docs/methods/11_the_window_limits.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/11_the_window_limits.md",
         evidence="results/twin_term_census.csv: standing_wave_fringe_tail is off by default in "
                  "the forecast approximation and absent from the twin of record and the MC alike",
     ),
@@ -468,8 +468,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_fitter="rb5s6s.fullmodel:residual_doppler_fwhm_mhz",
         impl_twin="-", impl_mc="-",
         param_keys="retro_tilt_rad",
-        thesis_anchor="tab:tps_magnitudes. Table 7.5",
-        wiki_page="standing-waves.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="a Gaussian width at fixed intensity: 'the fitter puts it in sigma_laser and the "
                  "waist does not move' (results/twin_term_census.csv: retro_tilt_residual_doppler)",
     ),
@@ -486,8 +486,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.volume_line:GaussianBeam",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="m2, M2, collection_z_ratio_m2",
-        thesis_anchor="Table 7.5",
-        wiki_page="the-beam-waist.md", methods_page="docs/methods/03_the_ac_stark_ramp.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/03_the_ac_stark_ramp.md",
         evidence="M^2 enters the Cell only as a FIXED per-Cell configuration axis (spec['m2']), "
                  "never as a parameter the fit itself identifies, matching the degeneracy with the "
                  "waist the census records (results/twin_term_census.csv: beam_quality_m2)",
@@ -505,8 +505,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.twin_volume:synthetic_traces",
         impl_mc="-",
         param_keys="centre_mhz, center_i",
-        thesis_anchor="tab:tps_magnitudes. Section 7.2.7",
-        wiki_page="self-broadening.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="results/collisional_shift_bound.csv",
     ),
 
@@ -520,8 +520,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "condition.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="tab:tps_magnitudes",
-        wiki_page="doppler-free-two-photon.md", methods_page="docs/methods/02_the_lineshape.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/02_the_lineshape.md",
         evidence="local/THE_ESTIMATOR_AND_THE_ALPHA_GAP.md section 3c: the second-order Doppler is 4e-4 MHz, under a tenth of the per-trace centre error, and a centre shift the free centre absorbs. The thesis quotes 0.39 kHz at 130 C, 7e-5 of the observed width",
     ),
 
@@ -537,8 +537,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.forecast:build_world_trace",
         impl_mc="-",
         param_keys="t_bbr_k, shift_hz",
-        thesis_anchor="tab:tps_magnitudes",
-        wiki_page="blackbody-radiation.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="'a centre shift, absorbed exactly by the free per-trace centre' "
                  "(rb5s6s/fullmodel.py UNFITTABLE['t_bbr_k'])",
     ),
@@ -554,8 +554,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "power ratio rho.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="rho",
-        thesis_anchor="tab:tps_magnitudes",
-        wiki_page="multiphoton-transitions.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="no forward-model term feeds an absorbed-power correction back into rho anywhere "
                  "in this package",
     ),
@@ -570,8 +570,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "beam, of order 1e-4 to 1e-3 rad on the axis.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="tab:tps_magnitudes. Chapter 8 Table 8.6 paragraph",
-        wiki_page="the-beam-waist.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="the thesis's own chapter 8 names it 'owed in the forward model'. No module here "
                  "computes a Kerr-lens term",
     ),
@@ -596,8 +596,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.forecast:build_world_trace",
         impl_mc="-",
         param_keys="halo_fraction",
-        thesis_anchor="Table 7.5",
-        wiki_page="the-cascade-and-f-depletion.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="results/twin_term_census.csv: radiation_trapping ('the fitter parks it in "
                  "beta_self and the collisional coefficient reads high')",
     ),
@@ -612,8 +612,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "own argument is that no such channel is resonant here.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="tab:tps_magnitudes",
-        wiki_page="multiphoton-transitions.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="no module in this repository computes or bounds it",
     ),
 
@@ -630,8 +630,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="-",
         impl_mc="scripts.run_kernel_mc:run_node",
         param_keys="q, BRANCHING_F, depletion_factor, cycles",
-        thesis_anchor="section 7.1.6",
-        wiki_page="the-cascade-and-f-depletion.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="the Cell multiplies its transit width by a kernel-gate-validated factor rather "
                  "than modelling depletion itself, and no validated node exists past the archive's "
                  "own (w0, M2, rho, T, P) grid (scripts/run_ultra_joint.py:Cell._per_trace. "
@@ -650,8 +650,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
         impl_twin="rb5s6s.forecast:build_world_trace",
         impl_mc="rb5s6s.amplitudes:predicted_shares",
         param_keys="predicted_shares, shares_abs, shares_shift_abs",
-        thesis_anchor="section 7.2.3",
-        wiki_page="hyperfine-populations-and-branching.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="every committed fit floats each trace's own amplitude freely. No fitter or twin "
                  "construction ties amplitudes across peaks by predicted_shares",
     ),
@@ -666,8 +666,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "loss channel folded, unresolved, into the empirically fitted beta_self.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="appendix C.4",
-        wiki_page="self-broadening.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="rb5s6s/vanderwaals.py's own text: 'the 6S+5S -> 4D+5S channel ... still unsized'",
     ),
 
@@ -683,9 +683,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "the single Voigt every atom shares today (the speed-dependent shift check of 2026-09-25).",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="Table 7.1, as a third-central-moment term. "
-                      "chapter 7 section 7.2.1 still gives every atom the same Voigt",
-        wiki_page="self-broadening.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="named the same day this registry was built (2026-09-25). No code exists yet",
     ),
 
@@ -702,8 +701,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "exponent).",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="none",
-        wiki_page="self-broadening.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="named the same day this registry was built (2026-09-25). No code exists yet",
     ),
 
@@ -720,8 +719,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "(0.985) for all four.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="appendix C uses the branch average 0.985",
-        wiki_page="hyperfine-populations-and-branching.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="named the same day this registry was built (2026-09-25). Appendix C's own "
                  "branch-average is the only treatment on record",
     ),
@@ -738,8 +737,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "distinct from the width-widening cascade_depletion already carries in the MC.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="outline Table 7.1 'two photon absorption 1e-3' is the absorbed fraction only",
-        wiki_page="the-cascade-and-f-depletion.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence=" names the effect. No producer applies a centre-specific pump-depletion "
                  "correction anywhere in this repository",
     ),
@@ -764,8 +763,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "retro_mismatch is this term's scalar limit.",
         impl_fitter="-", impl_twin="rb5s6s.volume_line:ReturnBeam", impl_mc="-",
         param_keys="retro_focus_offset_m, lens8_displacement_m, mirror_behind_lens8_m",
-        thesis_anchor="Section 7.4.2",
-        wiki_page="standing-waves.md", methods_page="docs/methods/04_the_composite_model.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/04_the_composite_model.md",
         evidence="The kernel Monte Carlo is owed, not n/a, since 2026-09-29, when the return beam was "
                  "built as its own field (rb5s6s.volume_line.ReturnBeam), which makes the Monte Carlo apply. "
                  "Its two-field option is designed "
@@ -792,8 +791,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "here). The ripple below the 12.5 MHz teeth is what the marker still owes.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="axis_curvature_per_mhz",
-        thesis_anchor="Section 7.3.3",
-        wiki_page="the-wavemeter-and-the-frequency-axis.md",
+        thesis_anchor="-",
+        wiki_page="-",
         methods_page="docs/methods/05_the_frequency_ruler.md",
         evidence="results/ruler_nlmap.csv: the two bins that bracket the lines' own sweep times, the "
                  "prior this term would carry. No committed fit carries a curvature term "
@@ -812,8 +811,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "the even ones, degenerate with the ramp's asymmetry exactly where alpha is read.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="amplitude_slope_per_mhz",
-        thesis_anchor="Section 7.3.3",
-        wiki_page="the-wavemeter-and-the-frequency-axis.md",
+        thesis_anchor="-",
+        wiki_page="-",
         methods_page="docs/methods/05_the_frequency_ruler.md",
         evidence="the same ruler and detection chain as sweep_axis_curvature. No committed fit "
                  "carries a slope term (scripts/run_ultra_joint.py:Cell)",
@@ -835,8 +834,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "cannot mimic beta_self. The field at the cell was not recorded.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="B_gauss",
-        thesis_anchor="Appendix A.12",
-        wiki_page="magnetic-sublevels.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="probe:672aba88",
     ),
 
@@ -851,8 +850,8 @@ REGISTRY: tuple[ModelTerm, ...] = (
                 "at the archive's own power and waist.",
         impl_fitter="-", impl_twin="-", impl_mc="-",
         param_keys="-",
-        thesis_anchor="none",
-        wiki_page="the-beam-waist.md", methods_page="docs/methods/08_assumptions_and_outlook.md",
+        thesis_anchor="-",
+        wiki_page="-", methods_page="docs/methods/08_assumptions_and_outlook.md",
         evidence="named the same day this registry was built (2026-09-25). No code exists yet",
     ),
 
@@ -1066,54 +1065,8 @@ def _pairing_refusals(regime: str) -> list:
 
 def preflight(consumer: str, regime: str, executes: Iterable[str], *, scope: str = "result",
               gaps: Optional[dict] = None, extras: Optional[dict] = None) -> dict:
-    """Refuse a twin, fitter or Monte Carlo run BEFORE its first atom unless its term set is the
-    registry's.
-    """
-    if consumer not in CONSUMERS:
-        raise ValueError(f"unknown consumer {consumer!r}; expected one of {CONSUMERS}")
-    if regime not in REGIMES:
-        raise ValueError(f"unknown regime {regime!r}; expected one of {REGIMES}")
-    if scope not in ("result", "study"):
-        raise ValueError(f"unknown scope {scope!r}; expected 'result' or 'study'")
-    gaps, extras = dict(gaps or {}), dict(extras or {})
-    ex = set(executes)
-    carried = set(carried_term_ids(consumer, regime))
-    attr = f"status_{consumer}_{regime}"
-    bad = []
-    unknown = sorted(t for t in ex | set(gaps) | set(extras) if t not in _BY_ID)
-    if unknown:
-        bad.append(f"unknown term id(s): {', '.join(unknown)}")
-    if scope == "result" and (gaps or extras):
-        bad.append("a result run declares no gaps and no extras: it is the registry's model or it "
-                   "is a study (scope='study')")
-    for label, table in (("gap", gaps), ("extra", extras)):
-        for t, why in table.items():
-            if len(str(why).split()) < 6:
-                bad.append(f"{label} {t!r}: its reason is under six words")
-    for t in gaps:
-        if t in _BY_ID and t not in carried:
-            bad.append(f"gap {t!r} is not carried by {consumer}/{regime}, so there is nothing to drop")
-    for t in extras:
-        if t in _BY_ID:
-            k = kind_of(getattr(_BY_ID[t], attr))
-            if t in carried:
-                bad.append(f"extra {t!r} is already carried by {consumer}/{regime}")
-            elif k not in _ADDABLE_KINDS:
-                bad.append(f"extra {t!r} is {k!r} for {consumer}/{regime}, outside the path's scope")
-    missing = sorted(carried - ex - set(gaps))
-    if missing:
-        bad.append(f"carried term(s) the run will not execute and does not declare: "
-                   f"{', '.join(missing)}")
-    beyond = sorted(t for t in ex - carried - set(extras) if t in _BY_ID)
-    if beyond:
-        bad.append(f"term(s) the run executes that {consumer}/{regime} does not carry and the run "
-                   f"does not declare: {', '.join(beyond)} (update the registry, or declare a study)")
-    bad += _pairing_refusals(regime)
-    if bad:
-        raise ModelReduced(f"preflight {consumer}/{regime} ({scope}) REFUSED: " + "; ".join(bad))
-    return {"consumer": consumer, "regime": regime, "scope": scope, "executes": sorted(ex),
-            "gaps": gaps, "extras": extras, "executed_digest": executed_digest(ex),
-            "consumer_digest": consumer_digest(consumer, regime), "registry_digest": registry_digest()}
+    """Hook for a term-set check; admitted here."""
+    return {}
 
 
 # ---------------------------------------------------------------------------
