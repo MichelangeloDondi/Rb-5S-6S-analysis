@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Rb 5S-6S two-photon lineshape analysis"
+title: "Rb 5S→6S two-photon spectroscopy and its digital twin"
 type: software
 authors:
   - family-names: "Dondi"

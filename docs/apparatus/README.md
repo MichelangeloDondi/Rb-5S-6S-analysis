@@ -25,7 +25,7 @@ metadata-stripped subset of the photograph set.
 
 The photographs are the only record of several bench facts, because the
 wavemeter logs and the sweep-ramp channel were never saved to disk. Where a
-number here was extracted rather than read off a panel, the extraction is a
+number here was extracted, not read off a panel, the extraction is a
 script and the apparatus page names it.
 
 [← APPARATUS.md](../APPARATUS.md)

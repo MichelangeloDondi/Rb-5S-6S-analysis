@@ -119,7 +119,7 @@ def main() -> int:
                         f"nm, alpha there {aval:.0f} au (trapping both states), "
                         f"unpublished (searched 2026-07-17), scalar only -- "
                         f"vector shifts near the 6S-5P lines need their own "
-                        f"treatment before a trap design", "ENVELOPE"])
+                        f"treatment before a trap design", "CALCULATED"])
     print("\n  Wrote results/polarizability.csv.")
     return 0
 

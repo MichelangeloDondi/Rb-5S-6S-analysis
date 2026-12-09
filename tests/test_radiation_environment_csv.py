@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 VOCAB = {"BOUND", "NULL", "MEASURED", "PRELIM", "ARTIFACT", "DIAGNOSTIC",
-         "CALIB", "ENVELOPE", "WITHDRAWN"}
+         "CALIB", "CALCULATED", "ENVELOPE", "WITHDRAWN"}
 FILES = ("trapping_channels.csv", "blackbody_channels.csv",
          "cascade_branching.csv")
 

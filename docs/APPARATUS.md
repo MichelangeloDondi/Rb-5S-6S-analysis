@@ -51,25 +51,25 @@ steps between condition blocks are partly deliberate re-centrings and partly dro
 
 The consequence shapes every result in this repository. The etalon and the reference cavity hold the laser over the
 short term, so line shapes and positions within a block are stable. Nothing ties the laser to an absolute reference,
-and the zero of the frequency axis was re-chosen by hand between blocks. Line centres therefore carry no metrological
+and the zero of the frequency axis was re-chosen by hand between blocks. Line centers therefore carry no metrological
 meaning, while line shapes do. On this system the outer loop that would close the gap is the HighFinesse wavemeter
 link (`Wavemeter link: On` on the control page). The reference-cavity lock was repaired in August 2026, and its
 residual drift has not yet been measured.
 
-## 1.2 The optical isolator before the cell
+### 1.2 The optical isolator before the cell
 
 | item | value | provenance |
 |---|---|---|
 | Optical isolator | Isowave **I-98T-5L** | RECOLLECTION, 2026-08-01 |
-| Clear aperture | **5 mm** | manufacturer datasheet (Isowave DS9010-012010, 900–1000 nm series) |
-| Design wavelength | centred at 980 nm standard, orderable anywhere 900–1000 nm | manufacturer datasheet |
+| Clear aperture | **5 mm** | manufacturer datasheet (Isowave DS9010-012010, 900 to 1000 nm series) |
+| Design wavelength | centered at 980 nm standard, orderable anywhere from 900 to 1000 nm | manufacturer datasheet |
 | Isolation / insertion loss | 35 dB min (38 typical) / 0.3 dB typical, 0.5 dB max | manufacturer datasheet |
 | Tunable | yes (input polarizer rotates to maximize isolation) | manufacturer datasheet |
 | Housing diameter / length | 34.9 mm / 102 mm | manufacturer datasheet |
 
 The beam runs from the laser through a half-wave plate and a polarizing beam splitter, which set the power sent to the
 cell, then to the fold mirror and onto the vertical cell axis. The isolator stands just after the fold, before the
-polarizing filter (RECOLLECTION). A fibre runs directly from the laser head to the ws-8 wavemeter. The isolator before
+polarizing filter (RECOLLECTION). A fiber runs directly from the laser head to the ws-8 wavemeter. The isolator before
 the focusing lens matches the order described by [Nieddu 2019](https://doi.org/10.1364/OE.27.006528) and the
 Rajasree 2020 thesis.
 
@@ -101,7 +101,7 @@ was set on the morning of the campaign (2025-07-17).
 | EOM | Photonics Technologies **Eom-02-12.5-v**, ×2 units | PHOTO (certificates) |
 | EOM resonance | **12.5 MHz** (both units) | PHOTO |
 | EOM 3 dB bandwidth | 550 kHz / 546 kHz | PHOTO |
-| EOM ar coating | **650–1000 nm**, covers 993.4 nm | PHOTO |
+| EOM ar coating | **650 to 1000 nm**, covers 993.4 nm | PHOTO |
 | EOM impedance / SWR | 52 Ω, 1.29:1 / 50 Ω, 1.09:1 | PHOTO |
 | EOM clear aperture | **3 mm** (both crystal variants, eom-01 and eom-02) | manufacturer's "Standard Characteristics" table, `photonicstechnologies.com`, confirmed 2026-08-01, not on the test certificates |
 | Drive for 100% modulation | 15.4 V / 16.0 V pk-pk | PHOTO |
@@ -111,7 +111,7 @@ The modulation frequency Ω = 12.5 MHz is set to 0.1 Hz on the generator and is 
 ([the methods](METHODS.md#the-measurement)), and the certificates' own full-modulation traces show the
 same comb pattern the dataset's rulers show.
 
-The campaign ran at 10.00 Vpp, about 54 to 60 per cent of full modulation by the certificates. The certificates were
+The campaign ran at 10.00 Vpp, about 54 to 60 percent of full modulation by the certificates. The certificates were
 taken at 780 nm, and the phase-modulation index scales as 1/λ, so at 993 nm the index is about 0.79 times the
 780 nm figure at equal drive. The AFG31021 tops out at 25 MHz, so a higher-frequency EOM would need a different
 generator as well.
@@ -130,23 +130,23 @@ generator as well.
 | Collection optics | f = 18 mm lens and the 795 nm filter, mounted in a tube fastened to the PMT holder | RECOLLECTION 2026-08-03 |
 | Focus position in the cell | **not the cell's mid-plane**. The 993 nm focus was placed close to the collection lens to raise the collected solid angle. The standoff from the near window is not recorded | RECOLLECTION 2026-08-09 |
 | Signal chain | PMT → **pre-amplifier, G = 10⁶ V/A** → scope | DATA: the 4 July evening session's filenames record `G=10^6`, confirmed by recollection. The measured noise budget (`results/quantisation.csv`) puts the electronics floor well under the light-linked noise at operating power |
-| IR receiver on the bench | **New Focus 2153 IR femtowatt photoreceiver**, gain to 2×10¹¹ V/A, DC–750 Hz | PHOTO 2025-07-29 |
+| IR receiver on the bench | **New Focus 2153 IR femtowatt photoreceiver**, gain to 2×10¹¹ V/A, DC to 750 Hz | PHOTO 2025-07-29 |
 
-The PXT1/M module houses the R636-10, so the tube and its 3 × 12 mm cathode are the ones the record assumes. The tube
+The PXT1/M module houses the R636-10, so the tube and its 3 × 12 mm cathode are the ones the analysis assumes. The tube
 sits in a commercial housing, so its orientation is set by rotating the module.
 
 OPEN: the PMT's high-voltage supply and its setting are not on record.
 
-The off-centre focus moves two numbers the analysis uses. The collected axial half-length is
+The off-center focus moves two numbers the analysis uses. The collected axial half-length is
 $Z_c = L_\parallel/2M$, with $L_\parallel$ the cathode's 12 mm along the beam and $M$ the collection magnification,
 which rises steeply as the source approaches the f = 18 mm lens. At an object distance of 25.2 mm, $M = 2.5$ and
-$Z_c = 2.4$ mm, the value the record carries. At 21 mm, $M = 6$ and $Z_c = 1.0$ mm with 1.44 times the solid angle.
+$Z_c = 2.4$ mm, the value the analysis uses. At 21 mm, $M = 6$ and $Z_c = 1.0$ mm with 1.44 times the solid angle.
 The same choice that raised the signal also shortens the axial average over the beam, so the standoff is a quantity a
 new session has to set on purpose and record.
 
 <img src="apparatus/2025-07-18_detection_region_overview.jpg" width="80%" alt="Detection region: foil-wrapped cell, Thorlabs PXT1/M PMT module, MTCD temperature controller">
 
-*The detection region as it ran (2025-07-18, in campaign): the foil-wrapped cell at centre-right, the Thorlabs PXT1/M
+*The detection region as it ran (2025-07-18, in campaign): the foil-wrapped cell at center-right, the Thorlabs PXT1/M
 module housing the R636-10 below it, lens tube toward the cell, and the dual-channel temperature controller top-right.*
 
 ---
@@ -156,19 +156,19 @@ module housing the R636-10 below it, lens tube toward the cell, and the dual-cha
 | item | value | provenance |
 |---|---|---|
 | **Scope of record** | Agilent/Keysight **InfiniiVision DSO-X 3054A**, 500 MHz, 4 GSa/s | PHOTO 2025-06-10 + **DATA** (CSV signature) + RECOLLECTION |
-| Also on the bench (not used for the dataset) | LeCroy **WaveSurfer 3104z** (1 GHz, 4 gs/s); LeCroy **WaveSurfer 10** (1 GHz, 10 gs/s) | PHOTO 2025-07-29 |
+| Also on the bench (not used for the dataset) | LeCroy **WaveSurfer 3104z** (1 GHz, 4 gs/s) and LeCroy **WaveSurfer 10** (1 GHz, 10 gs/s) | PHOTO 2025-07-29 |
 | Trace format | 2000 points, 0.5 ms step, 1.000 s window | DATA |
 | Wavemeter | HighFinesse **Ångstrom ws-8** (ws/8l) | PHOTO |
 | Wavemeter autocal | every 8 minutes | PHOTO 2025-06-08 |
-| Wavemeter feed | fibre directly from the laser head | RECOLLECTION 2026-08-03 |
+| Wavemeter feed | fiber directly from the laser head | RECOLLECTION 2026-08-03 |
 | Wavemeter short-term StdDev | 100 kHz (floating, 10 measurements) | PHOTO 2025-07-18 |
 
 **The acquisition mode, and what no file recorded.** The 2025 files carry no instrument settings. A new campaign logs them with every trace.
 
-* The traces were taken in **High Resolution** mode. The quantisation grid of the campaign files spans
+* The traces were taken in **High Resolution** mode. The quantization grid of the campaign files spans
   **11.86 bits**, which an eight-bit converter cannot write. The InfiniiVision 3000 X-Series manual gives High
   Resolution a twelve-bit ceiling at sweep speeds of 20 µs/div and slower, and the campaign ran at 100 ms/div. The one
-  photograph of an acquisition mode, "Averaging 32, 12.5 kSa/s", disagrees with the archive's 2 kSa/s format and most
+  photograph of an acquisition mode, "Averaging 32, 12.5 kSa/s", disagrees with the 2 kSa/s format of the data files and most
   likely records a different configuration.
 * High Resolution on this instrument averages the raw samples inside each stored point's own interval, so adjacent
   stored points share no samples. It cannot produce the 1.9 ms correlation the campaign traces carry, and neither can
@@ -176,10 +176,10 @@ module housing the R636-10 below it, lens tube toward the cell, and the dual-cha
   candidate is the stage that produces the 2000 stored points from a deeper record, which a bench test with a known
   input would settle.
 * The vertical range changed with the power at every step.
-  [`results/digitiser_scale.csv`](../results/digitiser_scale.csv) recovers it from the traces' own quantisation grid.
+  [`results/digitiser_scale.csv`](../results/digitiser_scale.csv) recovers it from the traces' own quantization grid.
   
 
-OPEN: where the ws-8's fibre taps the beam is not on record.
+OPEN: where the ws-8's fiber taps the beam is not on record.
 
 ### 4.1 Identification of the Agilent oscilloscope
 
@@ -220,10 +220,10 @@ times in this programme's data.
 
 | item | value | provenance |
 |---|---|---|
-| Cell | glass vapour cell in a copper block, Kapton-taped, foil-wrapped in operation. A cylinder of about 25 mm diameter and 100 mm length, a standard size, recalled and not measured, so ±10% on both | PHOTO 2025-07-01, 07-18 + RECOLLECTION 2026-08-09 |
+| Cell | glass vapor cell in a copper block, Kapton-taped, foil-wrapped in operation. A cylinder of about 25 mm diameter and 100 mm length, a standard size, recalled and not measured, so ±10% on both | PHOTO 2025-07-01, 07-18 + RECOLLECTION 2026-08-09 |
 | Beam position in the cell | about 2.0 ± 1.0 mm from the wall, placed there for a short escape path for the decay photons, which cuts the optical density that drives radiation trapping, and for a larger collected solid angle | the author, 2026-09-09 |
 | Temperature controller | 2-channel. The 4 July evening session's filenames pair the thermocouple reading with the variac set point, `130C(90C-0.65A)`. Which positions each channel drives is not established | PHOTO 2025-07-18 |
-| Operating range | 70–130 °C across the campaign's condition grid | DATA (manifest) |
+| Operating range | 70 to 130 °C across the campaign's condition grid | DATA (manifest) |
 | Thermocouple/heater positions | **four**, marked 1, 2 (one end) and 3, 4 (the other) | PHOTO 2025-07-01 |
 | Rb condensation | visible on the cell windows when unwrapped | PHOTO 2025-07-01 |
 | Oven tilt | about 3° off the beam normal, keeping window back-reflections out of the retro path | RECOLLECTION 2026-08-03 |
@@ -233,12 +233,12 @@ times in this programme's data.
 *The cell unwrapped (2025-07-01): copper block, Kapton-taped thermocouples, positions 3 and 4 annotated on the frame,
 and Rb condensation on the window. In operation the assembly is foil-wrapped.*
 
-Four monitored positions along the cell are the instrumentation that would characterise a cold spot, and the window
+Four monitored positions along the cell are the instrumentation that would characterize a cold spot, and the window
 condensation shows where the rubidium collects. Whether the four channels were logged during the campaign is not
 established.
 
 OPEN: the cell's glass type and its seal and fill date are not on record. Helium permeation through borosilicate glass
-is a documented long-term drift mechanism in two-photon vapour-cell experiments: [Feng et al. 2026](https://doi.org/10.1364/OL.589640)
+is a documented long-term drift mechanism in two-photon vapor-cell experiments: [Feng et al. 2026](https://doi.org/10.1364/OL.589640)
 bake their own cell for over 300 days to equilibrate it. Whether it matters for this cell is open. A helium component
 would add a foreign-gas term beside the Rb-Rb self-broadening this programme fits.
 
@@ -247,11 +247,11 @@ would add a foreign-gas term beside the Rb-Rb self-broadening this programme fit
 ## 6. Laser drift across ten wavemeter records
 
 The wavemeter's long-term logs were not saved, so these records are read off dated screen photographs, to about ±20 per
-cent, with the band centre of a swept trace estimated by eye. Two of them fall inside the 17 to 18 July campaign.
+cent, with the band center of a swept trace estimated by eye. Two of them fall inside the 17 to 18 July campaign.
 
 | date | span | lock state | reading |
 |---|---|---|---|
-| 2025-06-16 | 1 h 50 min | — | **~85 GHz of settling** after a tuning change, asymptoting to StdDev 400 kHz |
+| 2025-06-16 | 1 h 50 min | not recorded | **~85 GHz of settling** after a tuning change, asymptoting to StdDev 400 kHz |
 | 2025-06-11 | 53 min | etalon **+ reference cavity** | **±0.19 MHz/min** |
 | 2025-06-18 | 2 min, unswept | **cavity error** (scan stopped) | RMS 0.05 MHz, drift −0.05 MHz/min (digitised) |
 | 2025-06-19 | 11 min, unswept | **etalon only** (cavity lock off) | **+1.0 MHz/min** |
@@ -259,8 +259,8 @@ cent, with the band centre of a swept trace estimated by eye. Two of them fall i
 | 2025-06-19 | 6 min | etalon only | +0.5 MHz/min |
 | 2025-07-02 | 5.5 min, unswept | **cavity error** (scan stopped) | RMS 0.04 MHz, drift −0.005 MHz/min (digitised) |
 | **2025-07-18 02:37** | **24 min** | not recorded | **in campaign, mid-acquisition.** StdDev 100 kHz, min-to-max 2 MHz over the whole record |
-| **2025-07-18 17:03** | **8.5 min** | — | **~4.35 MHz/min avg**, **in campaign**, a settling tail (local slope 9.0 → 2.4 MHz/min) |
-| 2025-07-23 | 3 h 30 min | — | −0.17 MHz/min |
+| **2025-07-18 17:03** | **8.5 min** | not recorded | **~4.35 MHz/min avg**, **in campaign**, a settling tail (local slope 9.0 → 2.4 MHz/min) |
+| 2025-07-23 | 3 h 30 min | not recorded | −0.17 MHz/min |
 
 <img src="apparatus/2025-06-11_wavemeter_drift_23min.jpg" width="49%" alt="WLM LongTerm 23-minute record, 2025-06-11 22:52"> <img src="apparatus/2025-06-11_wavemeter_drift_53min.jpg" width="49%" alt="WLM LongTerm 53-minute two-regime record, 2025-06-11 23:22">
 
@@ -277,7 +277,7 @@ the drift during acquisition.*
 and calibrates it against the plot's own ticks. The record is a sawtooth: between re-locks the servo holds the laser
 to a reference that is still settling thermally, so the frequency ramps through each interval, and each re-lock ends
 the ramp with a step about 2.6 s long. About ten re-locks occur, one every five to seven minutes, and the fitted ramps
-fall from −8.9 to −0.4 MHz/min across the record as the reference settles. With the steps and the ramps removed, the
+fall from −8.9 to −0.4 MHz/min across the recording as the reference settles. With the steps and the ramps removed, the
 laser motion that remains is
 [0.620](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11") ±
 [0.027](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11:err")

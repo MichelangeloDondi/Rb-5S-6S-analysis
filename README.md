@@ -3,16 +3,38 @@
 [![tests](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/MichelangeloDondi/Rb-5S-6S-analysis/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-I am a PhD candidate in experimental cold-atom physics, working on rubidium in hollow-core fibers. In 2025 I
-proposed, built and ran a Doppler-free two-photon experiment on the rubidium 5S → 6S line at 993 nm at OIST. This
-repository is its analysis: a line model built atom by atom, a digital twin of the measurement, and the settings that
-let one experiment separate effects that look alike.
+In 2025 I proposed, built and ran a Doppler-free two-photon experiment on the rubidium 5S → 6S line at 993 nm at OIST.
+This repository is its analysis: a line model built atom by atom, a digital twin of the measurement, and the settings
+that let one experiment separate effects that look alike.
+
+**Status:** version 5.0.1, tests passing on Python 3.12 and 3.14. The code and the fitted tables are public, the raw
+oscilloscope traces are not.
 
 <p align="center">
-  <img src="figures/bench_2025.jpg" width="560" alt="Five panels of the 2025 bench: the vapor cell in its oven, its thermocouples, the modulator's drive, the sideband ruler, and the optical path">
+  <img src="figures/fig0_spectrum.png" width="720" alt="One of the four hyperfine-resolved 5S-6S lines at 130 C and 225 mW, with the fitted line and its residuals">
 </p>
 
-*The 2025 bench at OIST.*
+**Figure 1. A recorded line and the line built atom by atom.** *The ⁸⁵Rb F = 3 → F′ = 3 component at 130 °C and
+225 mW, one of five repeats fitted jointly. The fitted line sums each atom's excitation along its path through the
+focused beam, with the natural, collisional and laser widths: total width 5.310 ± 0.021 MHz, collisional width
+0.226 ± 0.013 MHz, reduced χ² 1.04. The residuals are in units of the noise law measured on the bench.*
+
+## Results
+
+| quantity | value | kind | table |
+|---|---|---|---|
+| Δα = α(6S) − α(5S) at 993 nm, sum over states | −1131.8 ± 5.9 a.u. | calculated | [polarizability_deep](results/polarizability_deep.csv) |
+| magic wavelengths of the 5S and 6S pair | 1203.69 (+0.82, −0.86), 1287.88 ± 0.16 and 1339.570 ± 0.060 nm | calculated | [polarizability](results/polarizability.csv) |
+| self-broadening of the 5S → 6S line, theory, at 130 °C | 3.50 ± 0.37 kHz per 10¹² cm⁻³ | calculated | [beta_self_theory](results/beta_self_theory.csv) |
+| self-broadening of the 5S → 6S line, 2025 data, 70 to 130 °C | below 26 kHz per 10¹² cm⁻³ at 95 percent | measured | [beta_self_probe](results/beta_self_probe.csv) |
+
+The measured bound is the slope of the total width against the atomic density over the temperature arm, pooled over the
+four lines, with the uncertainty of the density scale included. The 2025 data do not yet determine the self-broadening
+itself: fits give between about 4 and 8 kHz per 10¹² cm⁻³, depending on the line model and on how the fit is built,
+and the unmeasured beam waist alone moves one of them from 2.5 to 7.3
+([methods](docs/METHODS.md#the-self-broadening-of-the-5s-6s-line)). Orson et al. (2021) computed a differential
+polarizability of the same magnitude within 4 percent and of the opposite sign. [The methods](docs/METHODS.md#the-sign-of-the-differential-polarizability)
+give the reasons for the sign used here.
 
 ## What is here
 
@@ -20,31 +42,45 @@ let one experiment separate effects that look alike.
   excitation and its light shift follow the intensity along that path. The natural, collisional and laser widths, the
   same for every atom, are then applied to the sum ([methods](docs/METHODS.md)).
 - **A digital twin.** Synthetic traces from the line model, with noise following the law measured on the bench, to test
-  an estimator on a known truth before it meets data and to forecast new measurements. A short example on the simpler
-  separable line: [an injection and recovery](examples/synthetic_recovery.py).
+  an estimator on a known truth before it meets data and to forecast new measurements. A short example draws five
+  repeats of the condition of Figure 1 and recovers both widths ([the example](examples/synthetic_recovery.py),
+  Figure 2).
 - **An atomic-structure calculation.** The differential polarizability of the transition at 993 nm from a sum over
   states, and the magic wavelengths of the pair.
 
 <p align="center">
-  <img src="figures/fig0_spectrum.png" width="720" alt="One of the four hyperfine-resolved 5S-6S lines at 130 C and 225 mW, with the fitted line and its residuals">
+  <img src="figures/twin_recovery.png" width="640" alt="A synthetic repeat of the line built atom by atom, its fit and its residuals in units of the bench noise law">
 </p>
 
-## Results
+**Figure 2. The digital twin recovers what it was given.** *One of five synthetic repeats of the condition of Figure 1,
+drawn from the line built atom by atom with the bench's noise law, and the same line fitted. Over twelve sets the
+fitted collisional and laser widths fall within their standard errors of the truth (rms pulls 0.90 and 1.06), at a
+mean reduced χ² of 1.03.*
 
-| quantity | value | table |
-|---|---|---|
-| Δα = α(6S) − α(5S) at 993 nm, sum over states | −1131.8 ± 5.9 a.u. | [polarizability_deep](results/polarizability_deep.csv) |
-| magic wavelengths of the 5S–6S pair | 1203.7 ± 0.8, 1287.9 ± 0.2 and 1339.57 ± 0.06 nm | [polarizability](results/polarizability.csv) |
-| self-broadening of the 5S–6S line, theory, at 130 °C | 3.50 ± 0.37 kHz per 10¹² cm⁻³ | [beta_self_theory](results/beta_self_theory.csv) |
+## What carries over
 
-The 2025 data do not yet determine the self-broadening: fits give between about 4 and 8 kHz per 10¹² cm⁻³, depending
-on the line model and on how the fit is built, and the unmeasured beam waist alone moves one of them from 2.5 to 7.3
-([methods](docs/METHODS.md#the-self-broadening-of-the-5s6s-line)). Orson et al. (2021) computed a differential
-polarizability of the same magnitude within 4 % and of the opposite sign; [the methods](docs/METHODS.md#the-sign-of-the-differential-polarizability) give the reasons for the sign used here.
+- Reading a distribution of light shifts from a line's higher moments, with each estimator tested on the twin before it
+  meets data ([moments](rb5s6s/moments.py), [identifiability](rb5s6s/identifiability.py)).
+- A sum-over-states polarizability, explicit up to 40P with the Rydberg remainder and the continuum, its radial
+  integrals from a calibrated Coulomb approximation, and magic wavelengths for trapping two states alike.
+- The twin's method, as a general package for any fitted model: [twinfit](https://github.com/MichelangeloDondi/twinfit)
+  ([doi:10.5281/zenodo.24731495](https://doi.org/10.5281/zenodo.24731495)), which locates what a model is missing.
+
+<p align="center">
+  <img src="figures/fig_identifiability.png" width="720" alt="A matrix of four quantities of the line against the 2025 data and four added measurements, each cell the status the quantity reaches">
+</p>
+
+**Figure 3. What each added measurement would identify.** *Columns are four quantities of the line, rows the 2025 data
+and four configurations, each adding one measurement to the row above. The fill is the status a quantity reaches and
+the hatch marks a status that needs new data. Only the first row is a result: the others are the status each
+configuration would reach under the line model, and none of them has been run.*
 
 <p align="center">
   <img src="figures/fig17_magic_wavelengths.png" width="720" alt="The 5S and 6S polarizabilities between 1050 and 1420 nm and the three wavelengths where they cross">
 </p>
+
+**Figure 4. The magic wavelengths of the pair.** *The dynamic polarizabilities of 5S and 6S between 1050 and 1420 nm,
+which cross at the three wavelengths of the results table.*
 
 ## What the 2025 data leave open
 
@@ -55,7 +91,10 @@ polarizability of the same magnitude within 4 % and of the opposite sign; [the m
 
 ## Running it
 
+Python 3.12 or later:
+
 ```bash
+python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
@@ -63,16 +102,34 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
+The tests take about 15 minutes. Tests that need the raw traces skip.
+
 ```bash
 python examples/synthetic_recovery.py
 ```
+
+About 30 seconds. It ends with `VERDICT: PASS` and `--figure figures/twin_recovery.png` draws Figure 2.
+
+```bash
+python scripts/run_polarizability_deep.py
+```
+
+About 40 seconds. It writes `results/polarizability_deep.csv` again, and its printed row `delta_alpha` at `at_drive`
+reads `-1131.8 +- 5.9 a.u.`
+
+```bash
+python scripts/run_polarizability.py
+```
+
+About 1 second. It writes `results/polarizability.csv` again and prints the three magic wavelengths, the first
+`MAGIC 5S-6S:  1203.69 nm (alpha +547 au)`.
 
 ## Layout
 
 | folder | contents |
 |---|---|
 | [rb5s6s/](rb5s6s/README.md) | the library: atomic data, line model, noise, fits, digital twin |
-| [scripts/](scripts/README.md) | the scripts behind the main tables and figure 1 |
+| [scripts/](scripts/README.md) | the scripts behind the main tables and Figures 1 and 3 |
 | [results/](results/README.md) | the tables |
 | [docs/](docs/METHODS.md) | the methods, and the [apparatus](docs/APPARATUS.md) with photographs |
 | [tests/](tests/README.md) | the tests |
@@ -82,15 +139,29 @@ full study that are not included here.
 
 The data are 297 oscilloscope files from the 2025 campaign: 159 line traces on four hyperfine components (a power arm
 at 130 °C from 25 to 225 mW and a temperature arm at 225 mW from 70 to 130 °C), 105 frequency-ruler traces and 33 files
-excluded before fitting ([manifest](data_raw/MANIFEST.csv)). The raw traces are not included; the fitted tables are.
+excluded before fitting ([manifest](data_raw/MANIFEST.csv)). The raw traces are not included. The fitted tables are.
+
+## The bench
+
+<p align="center">
+  <img src="figures/bench_2025.jpg" width="560" alt="Five panels of the 2025 bench: the vapor cell in its oven, its thermocouples, the modulator's drive, the sideband ruler, and the optical path">
+</p>
+
+**Figure 5. The 2025 bench at OIST.** *(a) The table, (b) the vapor cell in its oven with two of its thermocouples,
+(c) the 12.5 MHz drive of the modulator, (d) the sidebands that serve as a frequency ruler, and (e) the optical path.
+The [apparatus page](docs/APPARATUS.md) describes each part.*
+
+## How to cite
+
+M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 5.0.1 (2026),
+https://github.com/MichelangeloDondi/Rb-5S-6S-analysis. DOI: to be added with the release.
 
 ## Author
 
 Michelangelo Dondi, PhD candidate in experimental cold-atom physics at the University of Bologna (EU project CRYST³),
 working on transporting and cooling cold ⁸⁷Rb atoms in hollow-core fibers. The data were taken during a six-month
-visit to the unit of Prof. Síle Nic Chormaic at OIST in 2025.
-
-This repository was developed with the assistance of Claude Code for coding, documentation and workflow support. The
-experiment, the data analysis and the scientific decisions are the author's own.
+visit to the unit of Prof. Síle Nic Chormaic at OIST in 2025. This repository was developed with the assistance of
+Claude Code for coding, documentation and workflow support. The experiment, the data analysis and the scientific
+decisions are the author's own.
 
 michelangelo.dondi@unibo.it · [ORCID 0009-0006-9050-2881](https://orcid.org/0009-0006-9050-2881)

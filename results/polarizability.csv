@@ -5,6 +5,6 @@ tuneout_5s,model,790.0339,790.0269,790.0409,"nm, validation vs measured 790.0323
 alpha_5s_993,model,832.4,831.4,833.4,"au, POSITIVE -- 993 nm is red of the D1/D2 lines (795/780 nm)",DIAGNOSTIC
 alpha_6s_993,model,-302.2,-307.6,-296.7,"au, NEGATIVE -- the 6S->6P term (-847 au) outweighs the 6S->5P term (+624 au)",DIAGNOSTIC
 alpha_6s_1064,model,-111.4,-117.6,-105.0,"au, small and negative -- a 1064 nm trap arm adds nearly the full alpha_5S(1064) ~ +687 au to the differential shift",ENVELOPE
-magic_5s6s,1204nm,1203.69,1202.83,1204.51,"nm, alpha there 547 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",ENVELOPE
-magic_5s6s,1288nm,1287.88,1287.72,1288.04,"nm, alpha there 501 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",ENVELOPE
-magic_5s6s,1340nm,1339.57,1339.51,1339.63,"nm, alpha there 480 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",ENVELOPE
+magic_5s6s,1204nm,1203.69,1202.83,1204.51,"nm, alpha there 547 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",CALCULATED
+magic_5s6s,1288nm,1287.88,1287.72,1288.04,"nm, alpha there 501 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",CALCULATED
+magic_5s6s,1340nm,1339.57,1339.51,1339.63,"nm, alpha there 480 au (trapping both states), unpublished (searched 2026-07-17), scalar only -- vector shifts near the 6S-5P lines need their own treatment before a trap design",CALCULATED

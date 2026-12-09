@@ -40,10 +40,20 @@ def test_the_example_reads_no_dataset_and_no_private_tree():
         assert forbidden not in code, f"example reaches for {forbidden}"
 
 
-def test_the_example_uses_the_declared_public_surface():
-    """Generation comes from the public builder, not a private helper."""
+def test_the_example_uses_the_line_built_atom_by_atom():
+    """Generation and fit use the joint line, never the separable convolution, and no private helper."""
     src = EX.read_text()
-    assert "composite_profile" in src
+    assert "joint_condition_profile" in src and 'model="joint"' in src
+    assert "composite_profile" not in src and "convolution" not in src
     assert "_shared_profile_grid" not in src
-    import rb5s6s
-    assert "composite_profile" in rb5s6s.__all__
+
+
+def test_the_example_noise_law_is_the_bench_row():
+    """The three coefficients the example draws its noise with are the committed row of the bench's noise law."""
+    import ast
+    import csv
+    law = next(ast.literal_eval(n.value) for n in ast.parse(EX.read_text()).body
+               if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "LAW")
+    row = next(r for r in csv.DictReader((ROOT / "results" / "noise_model.csv").open(encoding="utf-8"))
+               if (r["role"], r["peak"], r["temperature_C"], r["power_mW"]) == ("p_sweep", "4192", "130", "225"))
+    assert (law["a"], law["b"], law["c"]) == (float(row["a_V"]), float(row["b_V"]), float(row["c"]))

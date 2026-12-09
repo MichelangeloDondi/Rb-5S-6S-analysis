@@ -35,7 +35,9 @@ from run_stark_joint import PEAKS, SESSION_20250717, SESSION_20250704, load_sess
 
 PK_IX = {p: i for i, p in enumerate(PEAKS)}
 DNU_FLOOR = 2e-2
-KAPPA_PRED = kappa_pred_per_watt(C.W0_CENTRAL_M, C.RHO_RETRO)   # per RECORDED watt
+W0_FIT_M = 42.38e-6   # the waist of results/global_dataset_fit.csv, the calculated focus of the beam clipped by the modulator's aperture.
+                      # The adopted 43 um of rb5s6s.constants came after the table, which needs the raw traces to be made again.
+KAPPA_PRED = kappa_pred_per_watt(W0_FIT_M, C.RHO_RETRO)   # per recorded watt
 KAPPAS = tuple(sorted({0.0, 0.25, 0.5, 0.75, 1.0, round(KAPPA_PRED, 3),
                        2.0, 2.62, 3.5, 5.0}))
 
@@ -449,7 +451,7 @@ def profile2d(resid, Sf, lo, hi, q0, kappas, betas, tag="2D"):
 
 # The waists the conditionality scan walks (its reasons are stated at its call in main), and the wave
 # units they make: 0 the kappa profiles, 1 the joint region, then one per waist.
-W0_SCAN_M = (41e-6, C.W0_CENTRAL_M, 45e-6, 50e-6, 56e-6)
+W0_SCAN_M = (41e-6, W0_FIT_M, 45e-6, 50e-6, 56e-6)
 GDF_UNITS = 2 + len(W0_SCAN_M)
 
 
@@ -692,7 +694,7 @@ def main() -> int:
         w.writerow(["dchi2_kappa0", "primary", f"{prof[0.0]-min(cs):.2f}", "",
                     "chi2(kappa=0) - chi2(min)"])
         w.writerow(["kappa_pred", "prediction", f"{KAPPA_PRED:.3f}", "",
-                    f"MHz per W at w0={C.W0_CENTRAL_M*1e6:.0f} um, "
+                    f"MHz per W at w0={W0_FIT_M*1e6:.0f} um, "
                     f"rho={C.RHO_RETRO}"])
         w.writerow(["beta_self_joint", "primary", f"{beta_fit:.4f}", "",
                     "MHz per 1e12 cm^-3, fitted JOINTLY with kappa over the "

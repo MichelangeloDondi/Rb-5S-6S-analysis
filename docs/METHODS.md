@@ -42,10 +42,10 @@ The twin draws synthetic traces from the atom-by-atom line, or from the earlier 
 law σ(V) measured per condition on the 2025 traces with the correlation time of the fit residuals, and can quantize
 them as the digitizer did (`rb5s6s/forecast.py`, `rb5s6s/noise.py`). Fitting such traces with the estimator used on
 data tests it on a known truth, so a bias or a too-small error bar shows up before any real trace is read. The same
-twin forecasts the precision of a configuration that has not been measured. The short example uses the separable line
-with simpler noise.
+twin forecasts the precision of a configuration that has not been measured. The short example draws repeats of one condition from the line built atom by atom, with the
+bench's noise law, and recovers both widths ([example](../examples/synthetic_recovery.py)).
 
-## The self-broadening of the 5S–6S line
+## The self-broadening of the 5S-6S line
 
 The 2025 data do not yet determine it. Fits one peak at a time give 4.9 to 8.0 kHz per 10¹² cm⁻³
 ([table](../results/beta_self.csv)). A joint fit of 2025 line traces (the 159 of the campaign and 72 from two other July
@@ -53,9 +53,10 @@ sessions), with the light-shift coefficient profiled out, gives 4.30 (95 %: 4.12
 ([table](../results/global_dataset_fit.csv)). That joint fit used the separable line model and left the laser width free at
 each temperature, where it rose from 0.06 to 0.98 MHz between 70 and 130 °C, so the collisional width is set mainly by
 the line's Lorentzian shape. The waist is the largest uncertainty: between 41 and 45 µm the estimate runs from 2.5 to
-7.3 ([table](../results/beta_self_waist_scan.csv)). The script has since moved to the adopted 43 µm.
+7.3 ([table](../results/beta_self_waist_scan.csv)). The script holds that waist, 42.38 µm, the calculated focus at which the table was made, and the other
+tables use the adopted 43 µm.
 
-The theoretical expectation scales the measured self-broadening of the 5S–7S line (Zameroski et al. 2014) to 5S–6S by
+The theoretical expectation scales the measured self-broadening of the 5S → 7S line (Zameroski et al. 2014) to 5S → 6S by
 the 2/5 power of the ratio of the van der Waals coefficient differences, as impact theory gives, with a small exchange
 correction: 3.50 ± 0.37 kHz per 10¹² cm⁻³ at 130 °C ([table](../results/beta_self_theory.csv)).
 
@@ -64,11 +65,11 @@ correction: 3.50 ± 0.37 kHz per 10¹² cm⁻³ at 130 °C ([table](../results/b
 Δα = α(6S) − α(5S) at 993 nm comes from a sum over states. The 5S dipole elements are from Volz and Schmoranzer (1996),
 Herold et al. (2012) and Leonard et al. (2015). The 6S elements up to 8P are those of the Safronova group (Safronova and
 Safronova 2011), with the core of Safronova et al. (2004). The 6S elements from 9P to 40P come from a Coulomb
-approximation calibrated on the 6S–8P elements, followed by a remainder and the continuum. The 6S–5P elements agree with those of
+approximation calibrated on the 6S-8P elements, followed by a remainder and the continuum. The 6S-5P elements agree with those of
 Arora and Sahoo (2012) to within 0.7 %. The result is −1131.8 ± 5.9 a.u.
 ([table](../results/polarizability_deep.csv)). The scalar polarizabilities cross at 1203.7 ± 0.8, 1287.9 ± 0.2 and
 1339.57 ± 0.06 nm ([table](../results/polarizability.csv)): at these magic wavelengths a linearly polarized trap shifts
-5S and 6S equally. Light shifts of the related 5S–5D two-photon line were measured by Martin et al. (2019).
+5S and 6S equally. Light shifts of the related 5S-5D two-photon line were measured by Martin et al. (2019).
 
 ### The sign of the differential polarizability
 

@@ -52,7 +52,7 @@ def main() -> int:
         "differences and of exchange-branch factors",
         "THE ADOPTED VALUE. Quoted in prose as 3.50 +- 0.37 under LANGUAGE 8a.2, two "
         "significant digits on the bar with the value matching its decimals",
-        "ENVELOPE")
+        "CALCULATED")
     add("beta_self_6s", "first_principles", f"{a['beta6_first_principles_khz']:.4f}", "", unit_k,
         "the Lindholm-Foley impact width run directly on the 6S pair coefficient",
         "an independent route, not an independent bar: it carries the recipe's own "
