@@ -10,3 +10,4 @@ local/
 data_raw/*/
 data_raw/*.npz
 .ruff_cache/
+.producer_locks/

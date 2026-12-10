@@ -14,10 +14,10 @@ oscilloscope traces are not.
   <img src="figures/fig0_spectrum.png" width="720" alt="One of the four hyperfine-resolved 5S-6S lines at 130 C and 225 mW, with the fitted line and its residuals">
 </p>
 
-**Figure 1. A recorded line and the line built atom by atom.** *The ⁸⁵Rb F = 3 → F′ = 3 component at 130 °C and
+**Fig. 1. A recorded line and the line built atom by atom.** *The ⁸⁵Rb F = 3 → F′ = 3 component at 130 °C and
 225 mW, one of five repeats fitted jointly. The fitted line sums each atom's excitation along its path through the
 focused beam, with the natural, collisional and laser widths: total width 5.310 ± 0.021 MHz, collisional width
-0.226 ± 0.013 MHz, reduced χ² 1.04. The residuals are in units of the noise law measured on the bench.*
+0.226 ± 0.013 MHz at the adopted 43 µm waist, reduced χ² 1.04. The residuals are in units of the noise law measured on the bench.*
 
 ## Results
 
@@ -43,16 +43,18 @@ give the reasons for the sign used here.
   same for every atom, are then applied to the sum ([methods](docs/METHODS.md)).
 - **A digital twin.** Synthetic traces from the line model, with noise following the law measured on the bench, to test
   an estimator on a known truth before it meets data and to forecast new measurements. A short example draws five
-  repeats of the condition of Figure 1 and recovers both widths ([the example](examples/synthetic_recovery.py),
-  Figure 2).
+  repeats of the condition of Fig. 1 and recovers both widths ([the example](examples/synthetic_recovery.py),
+  Fig. 2).
 - **An atomic-structure calculation.** The differential polarizability of the transition at 993 nm from a sum over
   states, and the magic wavelengths of the pair.
+- **Concept pages.** Short pages on the ideas the analysis rests on, from the digital twin to identifiability
+  ([the pages](docs/wiki/README.md)).
 
 <p align="center">
   <img src="figures/twin_recovery.png" width="640" alt="A synthetic repeat of the line built atom by atom, its fit and its residuals in units of the bench noise law">
 </p>
 
-**Figure 2. The digital twin recovers what it was given.** *One of five synthetic repeats of the condition of Figure 1,
+**Fig. 2. The digital twin recovers what it was given.** *One of five synthetic repeats of the condition of Fig. 1,
 drawn from the line built atom by atom with the bench's noise law, and the same line fitted. Over twelve sets the
 fitted collisional and laser widths fall within their standard errors of the truth (rms pulls 0.90 and 1.06), at a
 mean reduced χ² of 1.03.*
@@ -70,7 +72,7 @@ mean reduced χ² of 1.03.*
   <img src="figures/fig_identifiability.png" width="720" alt="A matrix of four quantities of the line against the 2025 data and four added measurements, each cell the status the quantity reaches">
 </p>
 
-**Figure 3. What each added measurement would identify.** *Columns are four quantities of the line, rows the 2025 data
+**Fig. 3. What each added measurement would identify.** *Columns are four quantities of the line, rows the 2025 data
 and four configurations, each adding one measurement to the row above. The fill is the status a quantity reaches and
 the hatch marks a status that needs new data. Only the first row is a result: the others are the status each
 configuration would reach under the line model, and none of them has been run.*
@@ -79,7 +81,7 @@ configuration would reach under the line model, and none of them has been run.*
   <img src="figures/fig17_magic_wavelengths.png" width="720" alt="The 5S and 6S polarizabilities between 1050 and 1420 nm and the three wavelengths where they cross">
 </p>
 
-**Figure 4. The magic wavelengths of the pair.** *The dynamic polarizabilities of 5S and 6S between 1050 and 1420 nm,
+**Fig. 4. The magic wavelengths of the pair.** *The dynamic polarizabilities of 5S and 6S between 1050 and 1420 nm,
 which cross at the three wavelengths of the results table.*
 
 ## What the 2025 data leave open
@@ -108,7 +110,7 @@ The tests take about 15 minutes. Tests that need the raw traces skip.
 python examples/synthetic_recovery.py
 ```
 
-About 30 seconds. It ends with `VERDICT: PASS` and `--figure figures/twin_recovery.png` draws Figure 2.
+About 30 seconds. It ends with `VERDICT: PASS` and `--figure figures/twin_recovery.png` draws Fig. 2.
 
 ```bash
 python scripts/run_polarizability_deep.py
@@ -147,14 +149,24 @@ excluded before fitting ([manifest](data_raw/MANIFEST.csv)). The raw traces are 
   <img src="figures/bench_2025.jpg" width="560" alt="Five panels of the 2025 bench: the vapor cell in its oven, its thermocouples, the modulator's drive, the sideband ruler, and the optical path">
 </p>
 
-**Figure 5. The 2025 bench at OIST.** *(a) The table, (b) the vapor cell in its oven with two of its thermocouples,
+**Fig. 5. The 2025 bench at OIST.** *(a) The table, (b) the vapor cell in its oven with two of its thermocouples,
 (c) the 12.5 MHz drive of the modulator, (d) the sidebands that serve as a frequency ruler, and (e) the optical path.
 The [apparatus page](docs/APPARATUS.md) describes each part.*
+
+## Related work
+
+Two other public works by the same author:
+
+- [twinfit](https://github.com/MichelangeloDondi/twinfit): a Python package that compares a joint fit's residuals with
+  those of its digital twin to locate what the model is missing, with a study of a Rydberg probe atom.
+- [Rb87-D1-clock-EIT-infiber-cooling](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling): a
+  design study of EIT ground-state cooling of ⁸⁷Rb atoms in a hollow-core fiber lattice, refined one physical effect
+  at a time.
 
 ## How to cite
 
 M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 5.0.1 (2026),
-https://github.com/MichelangeloDondi/Rb-5S-6S-analysis. DOI: to be added with the release.
+https://github.com/MichelangeloDondi/Rb-5S-6S-analysis.
 
 ## Author
 

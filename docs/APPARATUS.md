@@ -212,7 +212,7 @@ when it is fitted beside the campaign. The LeCroy auto-triggered, so repeat trac
 within 84 s, and that session's absolute peak positions carry no frequency. Its scan ran about four times slower, the
 same line spanning about 490 ms against about 140 ms, so a per-peak rate fit is needed before its time axis means
 anything. And each of its files embeds a wall-clock `TrigTime` per segment, the only instrument-stamped acquisition
-times in this programme's data.
+times in this program's data.
 
 ---
 
@@ -240,7 +240,7 @@ established.
 OPEN: the cell's glass type and its seal and fill date are not on record. Helium permeation through borosilicate glass
 is a documented long-term drift mechanism in two-photon vapor-cell experiments: [Feng et al. 2026](https://doi.org/10.1364/OL.589640)
 bake their own cell for over 300 days to equilibrate it. Whether it matters for this cell is open. A helium component
-would add a foreign-gas term beside the Rb-Rb self-broadening this programme fits.
+would add a foreign-gas term beside the Rb-Rb self-broadening this program fits.
 
 ---
 
@@ -253,11 +253,11 @@ cent, with the band center of a swept trace estimated by eye. Two of them fall i
 |---|---|---|---|
 | 2025-06-16 | 1 h 50 min | not recorded | **~85 GHz of settling** after a tuning change, asymptoting to StdDev 400 kHz |
 | 2025-06-11 | 53 min | etalon **+ reference cavity** | **±0.19 MHz/min** |
-| 2025-06-18 | 2 min, unswept | **cavity error** (scan stopped) | RMS 0.05 MHz, drift −0.05 MHz/min (digitised) |
+| 2025-06-18 | 2 min, unswept | **cavity error** (scan stopped) | RMS 0.05 MHz, drift −0.05 MHz/min (digitized) |
 | 2025-06-19 | 11 min, unswept | **etalon only** (cavity lock off) | **+1.0 MHz/min** |
 | 2025-06-19 | 27 min | etalon only | ~0.4 MHz/min |
 | 2025-06-19 | 6 min | etalon only | +0.5 MHz/min |
-| 2025-07-02 | 5.5 min, unswept | **cavity error** (scan stopped) | RMS 0.04 MHz, drift −0.005 MHz/min (digitised) |
+| 2025-07-02 | 5.5 min, unswept | **cavity error** (scan stopped) | RMS 0.04 MHz, drift −0.005 MHz/min (digitized) |
 | **2025-07-18 02:37** | **24 min** | not recorded | **in campaign, mid-acquisition.** StdDev 100 kHz, min-to-max 2 MHz over the whole record |
 | **2025-07-18 17:03** | **8.5 min** | not recorded | **~4.35 MHz/min avg**, **in campaign**, a settling tail (local slope 9.0 → 2.4 MHz/min) |
 | 2025-07-23 | 3 h 30 min | not recorded | −0.17 MHz/min |
@@ -273,7 +273,7 @@ reference cavity locked.*
 transient after the daytime break, settling toward the 100 kHz short-term StdDev in the statistics panel. It is not
 the drift during acquisition.*
 
-**The 2025-06-11 record, digitised.** `scripts/run_wavemeter_reconstruction.py` extracts the trace from the photograph
+**The 2025-06-11 record, digitized.** `scripts/run_wavemeter_reconstruction.py` extracts the trace from the photograph
 and calibrates it against the plot's own ticks. The record is a sawtooth: between re-locks the servo holds the laser
 to a reference that is still settling thermally, so the frequency ramps through each interval, and each re-lock ends
 the ramp with a step about 2.6 s long. About ten re-locks occur, one every five to seven minutes, and the fitted ramps
@@ -281,7 +281,7 @@ fall from −8.9 to −0.4 MHz/min across the recording as the reference settles
 laser motion that remains is
 [0.620](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11") ±
 [0.027](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11:err")
-MHz ([`results/wavemeter_reconstruction.csv`](../results/wavemeter_reconstruction.csv)). The 2025-06-12 photograph of the cavity scan is digitised the
+MHz ([`results/wavemeter_reconstruction.csv`](../results/wavemeter_reconstruction.csv)). The 2025-06-12 photograph of the cavity scan is digitized the
 same way (`scripts/run_cavity_scan.py`): its eight narrow spikes are the four hyperfine lines crossed once per sweep
 direction, and their up-sweep areas rank in the order the ground-state populations predict.
 

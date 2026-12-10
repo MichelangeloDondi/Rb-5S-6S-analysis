@@ -38,7 +38,7 @@ at the focus, and the current fits adopt 43 ± 1 µm.
 
 ## The digital twin
 
-The twin draws synthetic traces from the atom-by-atom line, or from the earlier separable one, adds noise following the
+The twin draws synthetic traces from the atom-by-atom line, or from the earlier [separable](wiki/the-light-shift-distribution.md#each-atom-carries-its-own-line) one, adds noise following the
 law σ(V) measured per condition on the 2025 traces with the correlation time of the fit residuals, and can quantize
 them as the digitizer did (`rb5s6s/forecast.py`, `rb5s6s/noise.py`). Fitting such traces with the estimator used on
 data tests it on a known truth, so a bias or a too-small error bar shows up before any real trace is read. The same
@@ -50,7 +50,7 @@ bench's noise law, and recovers both widths ([example](../examples/synthetic_rec
 The 2025 data do not yet determine it. Fits one peak at a time give 4.9 to 8.0 kHz per 10¹² cm⁻³
 ([table](../results/beta_self.csv)). A joint fit of 2025 line traces (the 159 of the campaign and 72 from two other July
 sessions), with the light-shift coefficient profiled out, gives 4.30 (95 %: 4.12 to 4.55) at a waist of 42.4 µm
-([table](../results/global_dataset_fit.csv)). That joint fit used the separable line model and left the laser width free at
+([table](../results/global_dataset_fit.csv)). That joint fit used the [separable](wiki/the-light-shift-distribution.md#each-atom-carries-its-own-line) line model and left the laser width free at
 each temperature, where it rose from 0.06 to 0.98 MHz between 70 and 130 °C, so the collisional width is set mainly by
 the line's Lorentzian shape. The waist is the largest uncertainty: between 41 and 45 µm the estimate runs from 2.5 to
 7.3 ([table](../results/beta_self_waist_scan.csv)). The script holds that waist, 42.38 µm, the calculated focus at which the table was made, and the other

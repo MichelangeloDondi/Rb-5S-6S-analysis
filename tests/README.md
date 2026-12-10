@@ -39,7 +39,7 @@ Run `pytest -q`, or `pytest -q --runslow` for the high-statistics closure tests.
 | `test_four_peak_contrasts_producer.py` | The four-peak design's rows carry the contrasts the record can read. |
 | `test_fringe_tail.py` | The single-block estimator at the reference draw reproduces the earlier direct Monte Carlo to the digit, and pooling blocks tames the third-moment noise into a stable, byte-reproducible fact. |
 | `test_fullmodel.py` | The full model adds terms without moving the default path. |
-| `test_fullmodel_volume.py` | `full_profile`'s `volume_table` branch: wiring in the non-convolving joint line, and the byte-identity of everything else. |
+| `test_fullmodel_volume.py` | `full_profile`'s `volume_table` branch: wiring in the joint line built atom by atom, and the byte-identity of everything else. |
 | `test_gamma_l_identity.py` | The mixed G+L laser kernel: its default is inert, its submodels are exact. |
 | `test_global_fit.py` | Closure tests for the hierarchical fit (rb5s6s/global_fit.py). |
 | `test_hyperpolarizability.py` | Anchors and regression pins for rb5s6s/hyperpolarizability.py. |
@@ -81,7 +81,7 @@ Run `pytest -q`, or `pytest -q --runslow` for the high-statistics closure tests.
 | `test_ramp_side_matches_the_polarizability.py` | The ramp's coded side and the adopted polarizability must agree. |
 | `test_ramp_sign_convention.py` | The AC-Stark ramp sits on one side of the line, and the package states that side once. |
 | `test_ramp_threading.py` | The two axial terms reach the world builder through one mixture, and the default path is untouched. |
-| `test_ramp_transit.py` | The ramp survives atomic motion, so the ramp/transit convolution is legitimate. |
+| `test_ramp_transit.py` | Atoms crossing the beam reproduce the static ramp's mean and excess variance across the adiabaticity range, and the excess variance grows as the square of the shift. |
 | `test_rate_model.py` | Tests for rb5s6s.rate_model, the time-resolved sweep-rate overlay. |
 | `test_reference_point.py` | The archive point is read from the committed fit and the waist, never typed. |
 | `test_resolving.py` | M17 closure tests: inject a known answer, check the module recovers it. |
