@@ -5,7 +5,7 @@ which limits of this measurement that would lift.
 
 It is theory. The 2025 measurement used a heated vapor cell, and the guided platforms here are models in the package,
 used to study a design before any hardware is committed to it. A reader with no interest in fibers can skip this page:
-nothing on the main path of the analysis depends on it, and the analysis imports and runs with the fiber layer deleted
+nothing on the main path of the analysis depends on it. The analysis imports and runs with the fiber layer deleted
 ([`tests/test_fibre_free_clone.py`](../../tests/test_fibre_free_clone.py)).
 
 ## The two geometries
@@ -14,8 +14,8 @@ A hollow-core fiber puts the atoms inside the light. The guided mode runs down a
 so the interaction length becomes a design choice, centimeters or more where a free-space focus gives millimeters.
 
 A nanofiber puts the atoms outside the light. The glass is drawn below the wavelength, so much of the mode travels as an
-evanescent field in the vacuum around it, and in nanofiber experiments the atoms are held there, a few hundred
-nanometers from the surface.
+evanescent field in the vacuum around it. In nanofiber experiments the atoms are held there, a few hundred nanometers
+from the surface.
 
 | | hollow core | nanofiber |
 |---|---|---|
@@ -37,13 +37,13 @@ a design estimate.
 - **Two decay lengths differ by exactly two.** The amplitude decays over twice the length the intensity does, so a decay
   length quoted without its convention is ambiguous by a factor of two.
 - **The mode area has a convention.** The effective area is the power over an intensity, so an area taken at the peak of
-  the azimuthal pattern is smaller than one taken at its mean, and an area is not quotable without saying which.
+  the azimuthal pattern is smaller than one taken at its mean. An area is not quotable without saying which.
 
 ## What a free-space intuition gets wrong
 
 **A guided mode has no Rayleigh range.** A focused beam concentrates the two-photon rate within about one Rayleigh range
 of its waist, so its useful length is short and a tighter focus shortens it further. A guided mode keeps its size along
-the whole fiber, so the interaction length turns from a property of the beam into a choice of hardware
+the whole fiber. The interaction length therefore turns from a property of the beam into a choice of hardware
 ([`platforms.py`](../../rb5s6s/platforms.py), whose tests check that a guided length is never capped at the Rayleigh
 range).
 
@@ -61,18 +61,19 @@ atoms sit close to, so the design question becomes which power the signal needs 
 ## A lever on the degeneracy
 
 At one temperature the widths of the cell's line trade against each other through the waist
-([identifiability](identifiability.md)). The transit width is set by how long an atom stays in the light: in the cell by
-a thermal velocity crossing the waist, which cannot be turned off, and in a guide by a geometry and an atom temperature
-that can be stepped. A guide therefore turns the transit width into a knob, a lever that the cell does not have: a trap
-turned on and off, its color ratio scanning the distance to the surface, or a molasses temperature stepped along a
-ladder, each moving a different term of the width budget.
+([identifiability](identifiability.md)). The transit width is set by how long an atom stays in the light. In the cell
+that time is set by a thermal velocity crossing the waist, which cannot be turned off. In a guide it is set by a
+geometry and an atom temperature that can be stepped. A guide therefore turns the transit width into a knob, a lever
+that the cell does not have. The lever is a trap turned on and off, its color ratio scanning the distance to the
+surface, or a molasses temperature stepped along a ladder. Each moves a different term of the width budget.
 
 The knob needs care, because a narrow broadening does not add to a wide line as a width adds. For cold atoms each atom's
-transit through the guided mode gives its own line a width of tens of kilohertz, against a line several megahertz wide,
-so the observed width of the sum over atoms grows by an amount of second order in that transit width, as its square. Over molasses temperatures from 10 to 170 µK the added width then grows with a log-log slope of
-0.972 to 0.978 in the temperature, close to one and far from the one half that the transit width itself follows
-([`results/transit_additivity.csv`](../../results/transit_additivity.csv)). A design that fits a $\sqrt{T}$ column to such
-a ladder recovers an amplitude that is not the transit width.
+transit through the guided mode gives its own line a width of tens of kilohertz, against a line several megahertz wide.
+The observed width of the sum over atoms therefore grows by an amount of second order in that transit width, as its
+square. Over molasses temperatures from 10 to 170 µK the added width then grows with a log-log slope of 0.972 to 0.978
+in the temperature. That slope is close to one and far from the one half that the transit width itself follows
+([`results/transit_additivity.csv`](../../results/transit_additivity.csv)). A design that fits a $\sqrt{T}$ column to
+such a ladder recovers an amplitude that is not the transit width.
 
 ## New systematics
 
@@ -81,9 +82,9 @@ and the thermal field of the glass adds to it. Removing the transit width while 
 until that term is measured.
 
 **The trap's own light shift.** A two-color trap imposes its own distribution of light shifts, the same class of
-problem as [the light-shift distribution](the-light-shift-distribution.md) in the cell: the atoms see a spread of shifts,
-and a measurement that assumes one number inherits the spread as a systematic. Trapping at a magic wavelength, where
-both states shift alike, removes the first-order part ([the AC Stark shift](ac-stark-shift.md)).
+problem as [the light-shift distribution](the-light-shift-distribution.md) in the cell. The atoms see a spread of
+shifts, and a measurement that assumes one number inherits the spread as a systematic. Trapping at a magic wavelength,
+where both states shift alike, removes the first-order part ([the AC Stark shift](ac-stark-shift.md)).
 
 **The radiation temperature.** In the heated cell the atoms sit inside the radiating body, so the blackbody shift is
 evaluated at the cell temperature. Near a nanofiber, microkelvin atoms sit in a room-temperature laboratory, and the

@@ -11,7 +11,7 @@ The modules of the `rb5s6s` package.
 | `blackbody.py` | Blackbody radiation as a campaign boundary: how hot the cell may run. |
 | `bloch_full.py` | The full-model Monte Carlo line: a per-atom four-level optical-Bloch integration along each atom's chord through a focused, retro-reflected beam. |
 | `cascade.py` | Hyperfine populations under repeated excitation: the cascade and what it depletes. |
-| `cavity_scan.py` | The 2025-06-12 cavity-scan photograph, read through its digitisation: the cavity ramp and the four hyperfine components crossed in each sweep direction. |
+| `cavity_scan.py` | The 2025-06-12 cavity-scan photograph, read through its digitization: the cavity ramp and the four hyperfine components crossed in each sweep direction. |
 | `config.py` | Tunable analysis parameters and paths. |
 | `constants.py` | Physical constants and fixed apparatus parameters. |
 | `cooperative.py` | Two-atom (cooperative) two-photon channels, and the sublevel satellites they open that a single atom must refuse. |
@@ -23,7 +23,7 @@ The modules of the `rb5s6s` package.
 | `fitutil.py` | Shared fit utilities. |
 | `forecast.py` | The digital twin: simulate the experiment you have not built, then read its precision. |
 | `fringe_tail.py` | Fringe-tail Monte Carlo of the standing-wave AC-Stark ramp. |
-| `fullmodel.py` | The full forward model for the ultra-joint maximum-likelihood fit. |
+| `fullmodel.py` | The full forward model for the joint maximum-likelihood fit across every trace. |
 | `global_fit.py` | Hierarchical cross-peak + cross-temperature fit. |
 | `hyperpolarizability.py` | Trap-design corrections at the 5S-6S magic crossings: the fourth-order (hyperpolarizability) differential shift, the vector shift under imperfect polarization, and trap-photon scattering. |
 | `identifiability.py` | Identifiability of the width decomposition. |

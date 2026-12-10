@@ -43,14 +43,14 @@ frequency references, this one included (Nieddu et al. 2019).
 ## Application in this repository
 
 It is the measurement. The 5S₁/₂ → 6S₁/₂ transition of rubidium is driven by two 993 nm photons in a retro-reflected
-beam through a heated cell, and the excited atoms are detected on their cascade through 5P₁/₂, as 795 nm fluorescence
+beam through a heated cell. The excited atoms are detected on their cascade through 5P₁/₂, as 795 nm fluorescence
 ([methods](../METHODS.md#the-measurement)). Four hyperfine components are recorded: ⁸⁷Rb F = 2 → 2 and 1 → 1, and ⁸⁵Rb
 F = 3 → 3 and 2 → 2.
 
 ![One of the four hyperfine-resolved 5S-6S lines at 130 C and 225 mW, with the fitted line and its residuals](../../figures/fig0_spectrum.png)
 
-**Fig. 1.** A Doppler-free line of the 2025 data: the ⁸⁵Rb F = 3 → F′ = 3 component at 130 °C and 225 mW, a few
-megahertz wide although the vapor is hot, with the fitted line and its residuals in units of the noise law.
+**Fig. 1.** A Doppler-free line of the 2025 data, a few megahertz wide although the vapor is hot. It is the ⁸⁵Rb
+F = 3 → F′ = 3 component at 130 °C and 225 mW, shown with the fitted line and its residuals in units of the noise law.
 
 Two of the consequences above carry weight here. A frequency on the wrong axis is a factor-of-two error in a width. And
 the doubled sensitivity to laser noise puts a laser width into every fitted line, which no independent diagnostic of
@@ -69,8 +69,8 @@ feature, where the ordinary dip has only the class at rest.
 
 The mechanism needs two ingredients, and this geometry supplies neither.
 
-- **A shared level**, so that a hole burnt by one transition is visible to the other. The components here differ in both
-  their ground and their excited level, so they share no state in which a hole could be burnt.
+- **A shared level**, so that a hole burned by one transition is visible to the other. The components here differ in both
+  their ground and their excited level, so they share no state in which a hole could be burned.
 - **Velocity selection**, so that one velocity class can link two different frequencies. In Doppler-free two-photon
   spectroscopy every velocity class contributes at the same summed frequency, which is the point of the
   counter-propagating geometry, so no class is singled out.

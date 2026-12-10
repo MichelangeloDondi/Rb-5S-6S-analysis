@@ -187,7 +187,7 @@ def load_conditions(rows, peak, trates, prates=None):
 POOL_CONDITIONS_C = (70.0, 90.0, 110.0, 130.0)
 POOLED_ANCHOR_C = 70.0        # the coldest, weakest-trace end of the lever
 POOLED_VARIANT = ("70-130C pooled across the four lines (shared slope, "
-                  "per-line floors, prereg beta_self_pooling)")
+                  "per-line floors, pooling rule fixed before the fit)")
 
 
 def pooled_width_table(rows, peaks, trates, prates):
@@ -375,7 +375,7 @@ def pooled_probe_rows(fields, pooled, split, anchor, chi2_line, gain, worst_peak
             f"share of the pooled slope carried by the {anchor['anchor_C']:.0f} C "
             "low-SNR narrowing", beta_eff=anchor["share"]),
         row("pooled_isotope_split",
-            f"{split['label']} Rb pooled slope, an expected null (note section 1)",
+            f"{split['label']} Rb pooled slope, an expected null",
             beta_eff=split["diff"], formal_err=split["se"], snr=split["sigma"]),
         row("pooled_perline_chi2",
             "four per-line slopes against the shared slope, chi2 per dof on "

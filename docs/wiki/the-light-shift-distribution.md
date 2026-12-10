@@ -22,9 +22,9 @@ used here the shifts lie on the high-frequency side of the unshifted line ([meth
 A two-photon signal scales as the square of the intensity, so the bright center of the beam is over-represented.
 Consider the focal slice of a Gaussian beam, where the shift at radius $r$ is $s = S_0 e^{-2r^2/w_0^2}$. The area
 between $r$ and $r + dr$ is proportional to $d(r^2)$, and so to $ds/s$. Weighting each point by the $n$-th power of the
-intensity gives a density proportional to $s^{n-1}$ between zero and $S_0$: uniform for a one-photon signal, and rising
-linearly from zero to $S_0$ for a two-photon signal ([`lineshape.local_ramp_density`](../../rb5s6s/lineshape.py)). The
-two-photon distribution has
+intensity gives a density proportional to $s^{n-1}$ between zero and $S_0$. The density is uniform for a one-photon
+signal and rises linearly from zero to $S_0$ for a two-photon signal
+([`lineshape.local_ramp_density`](../../rb5s6s/lineshape.py)). The two-photon distribution has
 
 $$\langle s\rangle = \frac{2}{3}S_0, \qquad \mathrm{Var}(s) = \frac{S_0^2}{18}, \qquad \mu_3 = -\frac{S_0^3}{135},$$
 
@@ -64,10 +64,10 @@ distribution to one fixed line, the separable line, sets the second term to zero
 ## What a line can read
 
 The mean shift moves the line center. In the 2025 traces each frequency origin was arbitrary, because the oscilloscope
-was not triggered by the scan, so a free center per trace absorbs the mean and the centers cannot measure the shift
-([README](../../README.md#what-the-2025-data-leave-open)). What survives a free center is the shape of the line: its
-width and its asymmetry, read from the windowed central moments, taken in a window about the line center, because the
-Lorentzian natural and collisional widths leave the line with no finite higher moments
+was not triggered by the scan. A free center per trace therefore absorbs the mean, and the centers cannot measure the
+shift ([README](../../README.md#what-the-2025-data-leave-open)). What survives a free center is the shape of the line:
+its width and its asymmetry, read from the windowed central moments. The moments are taken in a window about the line
+center, because the Lorentzian natural and collisional widths leave the line with no finite higher moments
 ([`moments.py`](../../rb5s6s/moments.py)). The 2025 data do not measure the light shift.
 
 ## Failure modes

@@ -42,7 +42,7 @@ def _a6(kw6, lam):
 
 def main() -> int:
     print("=" * 74)
-    print("(M16) DYNAMIC POLARIZABILITIES 5S/6S -- validation, Delta_alpha, magic")
+    print("DYNAMIC POLARIZABILITIES 5S/6S: validation, Delta_alpha, magic wavelengths")
     a5s, a6s = alpha_5s(0.0), alpha_6s(0.0)
     t0 = tuneout_5s()
     LAM_DRIVE_NM = 2e7 / E_6S_CM
@@ -63,7 +63,7 @@ def main() -> int:
     print(f"    alpha_6S(0)  = {a6s:8.1f} au   (Safronova-group 5167(22); tail calibrated)")
     print(f"    5S tune-out  = {t0:9.3f} nm  (measured 790.032326(32))")
     print("\n  THE DIFFERENTIAL AT 993 nm: results/polarizability_deep.csv, the dynamic sum")
-    print("    to 12P with the 6s continuum, is the value of record; this module's own sum, explicit")
+    print("    to 40P with the remainder and the 6S continuum, is the adopted value. This module's own sum, explicit")
     print("    to 10P with a static tail above, is not printed. Sign: 6S pushed up, a blue shift")
     print("    (see docs/METHODS.md).")
     print("\n  DESIGN NUMBERS (unpublished; ENVELOPE):")
@@ -83,7 +83,7 @@ def main() -> int:
     # already-computed pair of columns carries all of them, not a substring
     # inside "unit" that only four of ten rows ever had.
     with open(C.RESULTS_DIR / "polarizability.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["quantity", "key", "value", "err_lo16", "err_hi84", "unit",
                     "status"])
         w.writerow(["alpha_5s_static", "model", f"{a5s:.2f}",

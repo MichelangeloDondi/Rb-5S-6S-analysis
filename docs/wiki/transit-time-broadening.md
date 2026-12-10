@@ -36,7 +36,7 @@ $v_\mathrm{th} = \sqrt{2k_BT/m}$ ([`constants.transit_fwhm_from_w0`](../../rb5s6
 
 **Where the shift and the transit share a path.** The derivation holds for an atom whose light shift is negligible.
 Where the light shift and the transit come from the same path through the beam, as on this bench at the campaign's
-powers, the line is a sum over the atoms' crossings, not this kernel applied to a shifted line
+powers, the line is a sum over the atoms' crossings. It is not this kernel applied to a shifted line
 ([methods](../METHODS.md#the-line-model)).
 
 **A thin-slice result.** The derivation assumes that the atoms are observed over a length small against the Rayleigh
@@ -57,16 +57,16 @@ temperature, reports the waist that produced it.
 
 The transit width enters every line of the model, alongside the natural width of 6S, the collisional width and the
 laser width. [`transit_mc.py`](../../rb5s6s/transit_mc.py) computes the transit line by Monte Carlo over trajectories,
-because the analytic forms idealize twice: a real atom moves in three dimensions through a beam of varying radius, and
-the two-photon signal weights each atom by the square of the intensity while the collection optics see only part of
-the beam.
+because the analytic forms idealize twice. First, a real atom moves in three dimensions through a beam of varying
+radius. Second, the two-photon signal weights each atom by the square of the intensity while the collection optics see
+only part of the beam.
 
 The width depends on the beam waist, which was calculated, not measured. For the beam clipped by the modulator's 3 mm
 aperture the calculated waist is 42.4 µm, and the fits adopt 43 ± 1 µm
 ([methods](../METHODS.md#the-line-model)). At one temperature, a wider transit width and a narrower laser width give
 nearly the same line, so the transit and laser widths trade through the waist
 ([README](../../README.md#what-the-2025-data-leave-open)). The cusp is a prediction the 2025 data were not designed to
-test: on each of the four lines the comparison of a Gaussian transit form with the cusped one is a null result
+test. On each of the four lines the comparison of a Gaussian transit form with the cusped one is a null result
 ([`results/modelform.csv`](../../results/modelform.csv)).
 
 ## Failure modes
@@ -79,7 +79,7 @@ is conditional on the waist, and the waist band is stated for that reason.
 
 **Weighting the speeds wrongly.** Averaging over speeds needs the weighting for the flux of atoms crossing the beam. An
 unweighted average over trajectories gives a spurious divergence at zero speed, an infinitely sharp cusp that looks
-physical. The choice is not a detail: in the guided geometry of [the fiber page](guided-atoms-and-nanofibers.md) the
+physical. The choice is not a detail. In the guided geometry of [the fiber page](guided-atoms-and-nanofibers.md) the
 kernel factors for a single speed, a flux-weighted ensemble and a speed-weighted ensemble are 0.6436, 0.4387 and 0.2422
 ([`results/transit_additivity.csv`](../../results/transit_additivity.csv)).
 

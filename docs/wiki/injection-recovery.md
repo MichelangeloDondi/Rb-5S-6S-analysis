@@ -37,11 +37,11 @@ The sharpest case is a shared omission. If the world builder and the estimator b
 it injected to any precision, and the same estimator misses on real data, where the term is present. Nothing inside the
 test can see this. It is found by reading the world builder against the derivation of each term. In this repository
 [`results/twin_term_census.csv`](../../results/twin_term_census.csv) lists every term of the forward model and whether the
-twin and the fitter each carry it, and one of the twin's generators draws its lines from an atom-sampled construction
-that the fitter does not use ([`twin_volume.py`](../../rb5s6s/twin_volume.py)).
+twin and the fitter each carry it. One of the twin's generators draws its lines from an atom-sampled construction that
+the fitter does not use ([`twin_volume.py`](../../rb5s6s/twin_volume.py)).
 
-Evidence that the model is right needs other tests: a nested model comparison that lets the data reject a component, a
-noise law measured on the data, and residual audits that look for structure no fitted component absorbs.
+Evidence that the model is right needs other tests. They are a nested model comparison that lets the data reject a
+component, a noise law measured on the data, and residual audits that look for structure no fitted component absorbs.
 
 ## The noise ladder
 
@@ -56,9 +56,9 @@ recovery fails even without noise, while a parameter that only the noise hides i
 it.
 
 The ladder also shows how a bias grows. The finite-sample bias of a maximum-likelihood estimator vanishes as the noise
-falls, at leading order as the square of the noise amplitude, and a bias that follows this law can be measured on the
-twin and subtracted. A bias present at zero noise, or one that grows in some other way, belongs to the model, the
-generator or the code. It is diagnosed, not subtracted.
+falls, at leading order as the square of the noise amplitude. A bias that follows this law can be measured on the twin
+and subtracted. A bias present at zero noise, or one that grows in some other way, belongs to the model, the generator
+or the code. It is diagnosed, not subtracted.
 
 A bias is reported together with its standard error and the coverage of the error bars behind it, and
 [`report.py`](../../rb5s6s/report.py) refuses to print one without both.
@@ -75,10 +75,10 @@ refitted, and its exclusion is read from that distribution.
 
 ## Application in this repository
 
-[`examples/synthetic_recovery.py`](../../examples/synthetic_recovery.py) is the short version. It states its assumptions,
-draws five repeats of one 2025 condition from the line built atom by atom with the bench's noise law, fits them with the
-same function the analysis uses, and reports each width's pull against its own fit error. Over twelve sets the rms pulls
-are 0.90 and 1.06 for the collisional and laser widths, at a mean reduced χ² of 1.03
+[`examples/synthetic_recovery.py`](../../examples/synthetic_recovery.py) is the short version. It states its assumptions
+and draws five repeats of one 2025 condition from the line built atom by atom with the bench's noise law. It fits them
+with the same function the analysis uses and reports each width's pull against its own fit error. Over twelve sets the
+rms pulls are 0.90 and 1.06 for the collisional and laser widths, at a mean reduced χ² of 1.03
 ([README](../../README.md#what-is-here)). The same line generates and fits, so this checks the estimator and its error
 bars, not the line.
 

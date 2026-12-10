@@ -1,7 +1,8 @@
 # The AC Stark shift
 
-This page answers what an oscillating field does to the two levels of a transition, how this repository computes the
-coefficient for the 5S to 6S line, and what the same calculation offers to traps that must hold two states alike.
+This page answers what an oscillating field does to the two levels of a transition and how this repository computes the
+coefficient for the 5S to 6S line. It also answers what the same calculation offers to traps that must hold two states
+alike.
 
 ## Definition
 
@@ -31,24 +32,25 @@ trap moves the transition at all. At a magic wavelength it does not.
 The polarizabilities come from a sum over states ([methods](../METHODS.md#the-differential-polarizability)). At the
 drive, $\alpha(5S)$ is positive, 832.4 a.u., because 993 nm lies to the red of the D lines
 ([`results/polarizability.csv`](../../results/polarizability.csv)). $\alpha(6S)$ is negative: the transitions from 6S
-to 6P, 7P and 8P lie below the drive frequency, so each of them lowers it, and the 6S to 6P term alone, at −847 a.u.,
+to 6P, 7P and 8P lie below the drive frequency, so each of them lowers it. The 6S to 6P term alone, at −847 a.u.,
 outweighs the downward 6S to 5P term of +624 a.u. The result is
 
 $$\Delta\alpha = -1131.8 \pm 5.9 \text{ a.u.}$$
 
 at 993 nm ([`results/polarizability_deep.csv`](../../results/polarizability_deep.csv)), which puts the shifted line on
 its high-frequency side. The magic wavelengths below come from
-[`results/polarizability.csv`](../../results/polarizability.csv), which carries the states above 10P as a flat tail and
-gives $\alpha(6S) = -302.2$ a.u. at the drive, 2.8 a.u. from the full sum's −299.4 a.u. and inside the uncertainty.
+[`results/polarizability.csv`](../../results/polarizability.csv), which carries the states above 10P as a flat tail.
+That file gives $\alpha(6S) = -302.2$ a.u. at the drive, 2.8 a.u. from the full sum's −299.4 a.u. and inside the
+uncertainty.
 
-The 5S dipole elements are those of Volz and Schmoranzer (1996), Herold et al.
-(2012) and Leonard et al. (2015), and the 6S elements up to 8P are those of the Safronova group. From 9P to 40P the radial integrals come from a Coulomb approximation calibrated on the
-6S to 8P elements, by a factor of 0.949 with the step from the 6S to 7P pair, 0.041, as its spread
-([`coulomb_approx.py`](../../rb5s6s/coulomb_approx.py)). Above 40P a remainder carries the discrete series, and the
-continuum comes from a model potential with energy-normalized continuum waves
+The 5S dipole elements are those of Volz and Schmoranzer (1996), Herold et al. (2012) and Leonard et al. (2015), and the
+6S elements up to 8P are those of the Safronova group. From 9P to 40P the radial integrals come from a Coulomb
+approximation calibrated on the 6S to 8P elements. The calibration factor is 0.949, with the step from the 6S to 7P
+pair, 0.041, as its spread ([`coulomb_approx.py`](../../rb5s6s/coulomb_approx.py)). Above 40P a remainder carries the
+discrete series, and the continuum comes from a model potential with energy-normalized continuum waves
 ([`model_potential.py`](../../rb5s6s/model_potential.py)). At the drive the group from 9P upward contributes
-15.0 ± 1.3 a.u. and the continuum 1.21 ± 0.52 a.u. The quadrupole and magnetic-dipole channels are bounded at about
-10⁻⁴ and 6 × 10⁻⁶ of the dipole shift.
+15.0 ± 1.3 a.u. and the continuum 1.21 ± 0.52 a.u. The quadrupole and magnetic-dipole channels are bounded at about 10⁻⁴
+and 6 × 10⁻⁶ of the dipole shift.
 
 The calculation is checked where measurements exist. It gives a static 5S polarizability of 318.28 a.u. against the
 measured 318.79(1.42), and a 5S tune-out wavelength of 790.0339 nm against the measured 790.032326(32) nm
@@ -62,10 +64,10 @@ methods give the two arguments for the sign used here, and a measurement of the 
 
 For an S to S line, the four hyperfine components share one coefficient to a very good approximation. The scalar shift
 moves every magnetic sublevel of a level together. The dependence on the hyperfine level enters only through the
-hyperfine constant over the optical detuning, a small ratio, and the four components are driven at wavelengths so close
-that the dispersion of $\Delta\alpha$ between them is negligible. The splittings between the components are therefore
-free of the light shift to that order, which makes the internal geometry of the spectrum a null channel at full power.
-No magic wavelength falls between the components either: the zeros of $\Delta\alpha$ lie hundreds of nanometers away.
+hyperfine constant over the optical detuning, a small ratio. The four components are driven at wavelengths so close that
+the dispersion of $\Delta\alpha$ between them is negligible. The splittings between the components are therefore free of
+the light shift to that order, which makes the internal geometry of the spectrum a null channel at full power. No magic
+wavelength falls between the components either: the zeros of $\Delta\alpha$ lie hundreds of nanometers away.
 
 ## Magic wavelengths, and what carries over to traps
 
@@ -80,10 +82,10 @@ states.
 **Fig. 1.** The dynamic polarizabilities of 5S and 6S between 1050 and 1420 nm, which cross at the three magic
 wavelengths.
 
-These are scalar crossings. Near the 6S to 5P lines the vector shift needs its own treatment before a trap is designed,
-and [`hyperpolarizability.py`](../../rb5s6s/hyperpolarizability.py) computes the corrections at the crossings: the
-fourth-order (hyperpolarizability) differential shift, the vector shift under imperfect polarization, and the scattering
-of trap photons.
+These are scalar crossings. Near the 6S to 5P lines the vector shift needs its own treatment before a trap is designed.
+The module [`hyperpolarizability.py`](../../rb5s6s/hyperpolarizability.py) computes the corrections at the crossings:
+the fourth-order (hyperpolarizability) differential shift, the vector shift under imperfect polarization, and the
+scattering of trap photons.
 
 Two parts of this calculation carry over beyond this line.
 
@@ -93,17 +95,18 @@ Two parts of this calculation carry over beyond this line.
   first order, and the residual is set by the corrections listed above.
 - **Highly excited states.** The 6S sum needs what a Rydberg polarizability needs: its tail runs up the nP series, with
   a remainder and a continuum. Its ingredients are the ones a polarizability of a more highly excited state needs where
-  tabulated elements run out: radial integrals from a Coulomb approximation calibrated on held elements, a remainder for
-  the discrete series, and continuum waves from a model potential, each checked against a published residual.
+  tabulated elements run out. They are radial integrals from a Coulomb approximation calibrated on held elements, a
+  remainder for the discrete series, and continuum waves from a model potential, each checked against a published
+  residual.
 
 ## Failure modes
 
 - **Treating the shift as a single number.** For a focused beam "the light shift" can mean the peak shift on the axis,
-  the mean over the illuminated atoms, or the mean weighted by the signal, and not saying which leaves an ambiguity of
-  order one in every derived quantity.
+  the mean over the illuminated atoms, or the mean weighted by the signal. Not saying which leaves an ambiguity of order
+  one in every derived quantity.
 - **Ignoring the collection geometry.** The distribution depends on which atoms are collected as well as illuminated, so
   the collection optics enter the line shape. A wider collection window can reverse the sign of the skew
-  ([`results/waist_ladder.csv`](../../results/waist_ladder.csv)), and a distribution carried from one bench to another
+  ([`results/waist_ladder.csv`](../../results/waist_ladder.csv)). A distribution carried from one bench to another
   without recomputing the geometry is likely wrong in a way no fit reveals.
 - **Fitting one power.** The shift distribution broadens as well as shifts, so at fixed power it trades with the other
   widths. Separating it needs a power ladder, not a better fit at one power.

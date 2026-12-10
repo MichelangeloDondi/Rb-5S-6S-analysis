@@ -221,7 +221,7 @@ def main() -> int:
         f"alpha_6s - alpha_5s at {LAM_DRIVE_NM:.4f} nm with the 9P-and-above group summed dynamically and the continuum carried as its own term. "
         f"Orson 2021 carries {DELTA_ALPHA_AU_ORSON2021:.0f} in magnitude", "CALCULATED")
     add("delta_alpha_shift_from_module", "at_drive", f"{d_alpha - delta_alpha(LAM_DRIVE_NM):+.1f}", "", "a.u.",
-        "against the module's own sum at the drive, rb5s6s.polarizability.delta_alpha, which carries 9P and 10P explicitly since C6b (2026-09-25). the move is the 11P-and-above group, read dynamically here and through the module's flat tail there")
+        "against the module's own sum at the drive, rb5s6s.polarizability.delta_alpha, which carries 9P and 10P explicitly. The move is the 11P-and-above group, read dynamically here and through the module's flat tail there")
     add("delta_alpha_vs_orson", "at_drive", f"{(abs(d_alpha) - abs(DELTA_ALPHA_AU_ORSON2021)) / sig:+.1f}", "", "sigma",
         "magnitude against Orson 2021's, over this derivation's sigma alone (Orson's own uncertainty is not carried by the record)")
 

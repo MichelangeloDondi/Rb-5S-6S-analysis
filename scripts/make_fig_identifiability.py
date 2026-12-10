@@ -1,9 +1,10 @@
 """Figure 3 of the README: what each addition to the 2025 measurement would identify.
 
 Ported from the full study's figure of the same name. Columns are the four quantities of the line, rows the 2025 data
-and four configurations that add one measurement each to the row above. The fill is the status a quantity reaches, the
-hatch marks a status that needs new data. Only the first row is a result: the other rows are the status each
-configuration would reach under the line model, and none of them has been run.
+and four configurations that each add one measurement to the 2025 data. The fill is the status a quantity reaches, the
+hatch marks a status that needs new data. Only the first row is a result: the other rows are the full study's
+assessment of what each configuration would reach under the line model. None of them has been run, and the statuses
+below are set by hand from that assessment.
 
     python scripts/make_fig_identifiability.py      writes figures/fig_identifiability.png
 """
@@ -25,8 +26,8 @@ TEXT = {MEASURED: "white", IDENTIFIED: "#2A2A26", BOUNDED: "#2A2A26", NOT_IDENTI
 COLUMNS = ["collision\ncoefficient", "laser\nwidth", "light-shift\namplitude", "beam\nwaist"]
 ROWS = [          # (row, [(status, needs new data) for each column])
     ("the 2025 data", [(BOUNDED, False), (BOUNDED, False), (BOUNDED, False), (NOT_IDENTIFIED, False)]),
-    ("plus an independent\nlaser-width measurement", [(IDENTIFIED, True), (MEASURED, True), (BOUNDED, True), (NOT_IDENTIFIED, False)]),
-    ("plus a wide span with\nthe pedestal fitted", [(IDENTIFIED, True), (IDENTIFIED, True), (BOUNDED, True), (NOT_IDENTIFIED, False)]),
+    ("plus an independent\nlaser-width measurement", [(IDENTIFIED, True), (MEASURED, True), (BOUNDED, False), (NOT_IDENTIFIED, False)]),
+    ("plus a wide span with\nthe pedestal fitted", [(IDENTIFIED, True), (IDENTIFIED, True), (BOUNDED, False), (NOT_IDENTIFIED, False)]),
     ("plus a randomized\npower ladder", [(IDENTIFIED, True), (IDENTIFIED, True), (MEASURED, True), (NOT_IDENTIFIED, False)]),
     ("plus a beam profile\nmeasured on the day", [(IDENTIFIED, True), (IDENTIFIED, True), (IDENTIFIED, True), (MEASURED, True)]),
 ]

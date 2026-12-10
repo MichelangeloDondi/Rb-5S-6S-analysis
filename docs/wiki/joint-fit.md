@@ -17,7 +17,7 @@ background at the time. All are fitted at once, by minimizing one objective over
 The gain is that every repeat contributes to the shared parameter with its full weight, while what drifted is absorbed
 where it belongs. For a model linear in its parameters with Gaussian noise, the inverse-variance average of separate fits
 equals the joint fit. For a nonlinear model, or at low signal-to-noise ratio, it does not: each separate fit pays for its
-own nuisances with its own degrees of freedom, its estimate can be biased or its error bar misleading, and information
+own nuisances with its own degrees of freedom. Its estimate can be biased or its error bar misleading, and information
 about the shared quantity is lost before the averaging starts.
 
 Deciding at which level to share is where the physics enters, and it is a modeling choice, not a technical one. Sharing
@@ -61,11 +61,11 @@ across blocks recorded hours apart, in a session where the laser was drifting, i
 drifting laser width is caught eventually, because the width has an independently known scale. This one is not, because
 nothing in the fit is out of range. Suppose the shared quantity scales as one over the square of a beam radius, and the
 groups were recorded at different, unlogged focus settings. Each group then has its own true value of the shared
-parameter, the fit returns an average of them with a small formal error, and no per-trace audit or goodness of fit
+parameter, and the fit returns an average of them with a small formal error. No per-trace audit or goodness of fit
 reports anything, because every group is fitted well by its own free offset and gain.
 
-The test is mechanical, not statistical. Write down what the shared parameter depends on, list the ways the groups
-differ, and look for a dependency that appears in the first list, differs between groups, and has no nuisance opposite
+The test is mechanical, not statistical. Write down what the shared parameter depends on and list the ways the groups
+differ. Then look for a dependency that appears in the first list, differs between groups, and has no nuisance opposite
 it in the model.
 
 **Correlated data.** A joint fit assumes that the repeats contribute independent information, and repeats that share a

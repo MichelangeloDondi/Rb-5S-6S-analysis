@@ -50,8 +50,8 @@ def main() -> int:
     add("beta_self_6s", "anchored", *cells(b["beta6_khz"], b["err_khz"]), unit_k,
         "Zameroski's measured 7S rate carried to 6S by the ratio of pair-coefficient "
         "differences and of exchange-branch factors",
-        "THE ADOPTED VALUE. Quoted in prose as 3.50 +- 0.37 under LANGUAGE 8a.2, two "
-        "significant digits on the bar with the value matching its decimals",
+        "The adopted value, quoted in prose as 3.50 +- 0.37 with two significant digits on the "
+        "bar and the value matching its decimals",
         "CALCULATED")
     add("beta_self_6s", "first_principles", f"{a['beta6_first_principles_khz']:.4f}", "", unit_k,
         "the Lindholm-Foley impact width run directly on the 6S pair coefficient",
@@ -136,8 +136,8 @@ def main() -> int:
         "temperature. Retracted the same day it was written",
         "ENVELOPE")
     add("anchor", "t_factor_to_403k", f"{a['t_factor']:.6f}", "", "dimensionless",
-        "(403.15/393)^0.3, and the 0.3 is measured on `beta_self_vdw` to six digits",
-        "the second of the two steps, and the one that was missing entirely",
+        "(403.15/T_eff)^0.3 with T_eff the effective temperature above, and the 0.3 is measured on `beta_self_vdw` to six digits",
+        "the second of the two steps, from the anchor's temperature to 130 C",
         "CALIB")
 
     for k, lab in (("c6_5s5s_au", "c6_5s_5s"), ("c6_5s6s_au", "c6_5s_6s"),
@@ -160,7 +160,7 @@ def main() -> int:
 
     dest = os.path.join(str(_CFG.RESULTS_DIR), "beta_self_theory.csv")
     with open(dest, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {dest} with {len(rows)} rows")

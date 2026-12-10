@@ -39,10 +39,10 @@ line ([README](../../README.md#what-the-2025-data-leave-open)).
 When the collisional and laser widths are both Lorentzian, they add exactly and only their sum appears in the line.
 [`results/kernel_identifiability.csv`](../../results/kernel_identifiability.csv) shows the difference between the exact
 and the practical case. With a Lorentzian laser kernel, a move that keeps the sum of the two widths fixed changes the line
-by $2.28\times10^{-16}$ of its peak, zero to machine precision, against $1.67\times10^{-2}$ for a move that changes the
-sum. With a Gaussian laser kernel the same move changes the line by $7.76\times10^{-3}$ of its peak against
-$1.05\times10^{-2}$, so the degeneracy is practical, not exact. A foreign gas that permeates the cell adds another constant
-Lorentzian width, exactly degenerate with a Lorentzian laser width at one temperature.
+by $2.28\times10^{-16}$ of its peak, zero to machine precision. A move that changes the sum gives $1.67\times10^{-2}$.
+With a Gaussian laser kernel the same move changes the line by $7.76\times10^{-3}$ of its peak against
+$1.05\times10^{-2}$, so the degeneracy is practical, not exact. A foreign gas that permeates the cell adds another
+constant Lorentzian width, exactly degenerate with a Lorentzian laser width at one temperature.
 
 No fit breaks an exact degeneracy. A change of the experiment does. The collisional width scales with the vapor density
 and the laser width does not, so a ladder in temperature separates them. Across the temperature arm of 2025 the density
@@ -53,9 +53,9 @@ of the Lorentzian widths is recovered, and a temperature ladder recovers each of
 ![A matrix of four quantities of the line against the 2025 data and four added measurements, each cell the status the quantity reaches](../../figures/fig_identifiability.png)
 
 **Fig. 1.** What each added measurement would identify. Columns are four quantities of the line, rows the 2025 data and
-four configurations, each adding one measurement to the row above. The fill is the status a quantity reaches and the
-hatch marks a status that needs new data. Only the first row is a result: the others are the status each configuration
-would reach under the line model, and none of them has been run.
+four configurations, each adding one measurement to the 2025 data. The fill is the status a quantity reaches and the
+hatch marks a status that needs new data. Only the first row is a result: the others are the full study's assessment of
+what each configuration would reach under the line model. None of them has been run.
 
 ## What breaking a degeneracy is worth
 
@@ -67,12 +67,12 @@ approaches one, which is the case where more data barely helps and an external c
 
 ## The waist as an external input
 
-The terms of the line depend on the beam waist $w_0$ with different powers: the transit width as $w_0^{-1}$, the peak
-light shift $S_0$ and the two-photon Rabi frequency as $w_0^{-2}$, and the excitation rate at the focus as $w_0^{-4}$ at
-fixed power ([`results/waist_ladder.csv`](../../results/waist_ladder.csv)). Different powers of one parameter are the
-structure that lets a ladder in that parameter separate the terms. In 2025 the waist was neither varied nor measured, so
-it enters every absolute width as an input. Between 41 and 45 µm the self-broadening estimate runs from 2.5 to 7.3 kHz
-per 10¹² cm⁻³ ([methods](../METHODS.md#the-self-broadening-of-the-5s-6s-line)).
+The terms of the line depend on the beam waist $w_0$ with different powers. The transit width goes as $w_0^{-1}$, the
+peak light shift $S_0$ and the two-photon Rabi frequency as $w_0^{-2}$, and the excitation rate at the focus as
+$w_0^{-4}$ at fixed power ([`results/waist_ladder.csv`](../../results/waist_ladder.csv)). Different powers of one
+parameter are the structure that lets a ladder in that parameter separate the terms. In 2025 the waist was neither
+varied nor measured, so it enters every absolute width as an input. Between 41 and 45 µm the self-broadening estimate
+runs from 2.5 to 7.3 kHz per 10¹² cm⁻³ ([methods](../METHODS.md#the-self-broadening-of-the-5s-6s-line)).
 
 For a Gaussian beam the transit width goes as $\sqrt{T}/w_0$ and the peak shift as $\Delta\alpha(1+\rho)P/w_0^2$, with
 $\rho$ the retro-reflected power ratio, so
@@ -118,7 +118,7 @@ cannot. A coordinate is kept if its bias is measured precisely, can be forecast 
 the coordinate's numerical floor, and if the coordinate responds to the parameter at all
 ([`moment_coords.select_coordinates`](../../rb5s6s/moment_coords.py)).
 
-**The budget is finite.** A trace of half-width $W$ carries about $2Wt_c$ independent numbers, where
+**The budget is finite.** A trace of half-width $W$ carries about $2Wt_c$ independent numbers. Here
 $t_c = \ln(\mathrm{SNR})/(\pi\Gamma)$ is the time at which the Fourier transform of a Lorentzian of full width $\Gamma$
 falls to $1/\mathrm{SNR}$ of its peak ([`moment_coords.shannon_coordinate_budget`](../../rb5s6s/moment_coords.py)). No
 number of further moments buys more.

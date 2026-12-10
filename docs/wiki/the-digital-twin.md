@@ -67,8 +67,8 @@ lists every term of the forward model and whether the twin and the fitter each c
 
 [`examples/synthetic_recovery.py`](../../examples/synthetic_recovery.py) draws five repeats of one 2025 condition, at
 130 °C and 225 mW, from the line built atom by atom with that condition's noise law, and fits the same line to them.
-Over twelve sets the fitted collisional and laser widths fall within their standard errors of the truth, with rms pulls
-of 0.90 and 1.06 at a mean reduced χ² of 1.03 ([README](../../README.md#what-is-here)). The twin knows the waist, which
+Over twelve sets the fitted collisional and laser widths scatter about the truth as their standard errors predict, with
+rms pulls of 0.90 and 1.06 at a mean reduced χ² of 1.03 ([README](../../README.md#what-is-here)). The twin knows the waist, which
 was not measured in 2025, so this shows that the method works, not that the 2025 data determine both widths.
 
 ![A synthetic repeat of the line built atom by atom, its fit and its residuals in units of the bench noise law](../../figures/twin_recovery.png)

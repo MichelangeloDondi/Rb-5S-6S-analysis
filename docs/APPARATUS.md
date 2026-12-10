@@ -6,7 +6,7 @@ its source. A curated subset of the photographs, with metadata stripped, is in [
 
 <img src="apparatus/apparatus_schematic.svg" width="95%" alt="Apparatus schematic: full beam path from pump to detection">
 
-*The bench in one drawing, components numbered 1 to 13 as on the annotated bench photograph, which also fixes the
+**Fig. A1.** *The bench in one drawing, components numbered 1 to 13 as on the annotated bench photograph, which also fixes the
 drawing's handedness.*
 
 Provenance tags: **PHOTO** (read off a dated setup photograph), **DATA** (established from the dataset files),
@@ -26,10 +26,11 @@ contemporaneous record).
 | SolsTiS internal temperature | 40.000 °C | PHOTO 2025-06-10/11 |
 | Scan mode | **"Cavity triangular"**, continuous | PHOTO 2025-06-10/11, 07-29 |
 
- <img src="apparatus/2025-07-29_verdi_v18_panel.jpg" width="49%" alt="Coherent Verdi v-18 front panel: 18.50 W set, 50.37 A">
+<img src="apparatus/2025-07-29_verdi_v18_panel.jpg" width="49%" alt="Coherent Verdi v-18 front panel: 18.50 W set, 50.37 A">
 
-The triangular scan stated on the control page is the same sweep [the methods](METHODS.md#the-measurement) infers from the traces, with a
-fold at each apex.
+**Fig. A2.** *The front panel of the pump laser (2025-07-29): the Verdi v-18 at 18.50 W set, 50.37 A.*
+
+The triangular scan stated on the control page is the sweep the traces show, with a fold at each apex (Fig. A4).
 
 ### 1.1 Lock configuration
 
@@ -47,7 +48,7 @@ doubler's lock reads Not Locked in every photograph and has no role in the measu
 During the campaign the reference cavity was locked, and its set point was moved by hand from time to time to follow
 the drift (RECOLLECTION). The cavity lock also dropped out on its own, typically within a few tens of minutes, most
 often while the etalon was still settling thermally, about two hours after the lock was engaged (RECOLLECTION). So the
-steps between condition blocks are partly deliberate re-centrings and partly drop-and-recapture events.
+steps between condition blocks are partly deliberate re-centerings and partly drop-and-recapture events.
 
 The consequence shapes every result in this repository. The etalon and the reference cavity hold the laser over the
 short term, so line shapes and positions within a block are stable. Nothing ties the laser to an absolute reference,
@@ -108,8 +109,8 @@ was set on the morning of the campaign (2025-07-17).
 
 The modulation frequency Ω = 12.5 MHz is set to 0.1 Hz on the generator and is also the EOM's designed resonance. The
 6.25 MHz tooth spacing on the laser axis follows as Ω/2 from the two-photon selection rules
-([the methods](METHODS.md#the-measurement)), and the certificates' own full-modulation traces show the
-same comb pattern the dataset's rulers show.
+([the methods](METHODS.md#the-measurement)). The certificates' own full-modulation traces show the same comb pattern
+the dataset's rulers show.
 
 The campaign ran at 10.00 Vpp, about 54 to 60 percent of full modulation by the certificates. The certificates were
 taken at 780 nm, and the phase-modulation index scales as 1/λ, so at 993 nm the index is about 0.79 times the
@@ -146,7 +147,7 @@ new session has to set on purpose and record.
 
 <img src="apparatus/2025-07-18_detection_region_overview.jpg" width="80%" alt="Detection region: foil-wrapped cell, Thorlabs PXT1/M PMT module, MTCD temperature controller">
 
-*The detection region as it ran (2025-07-18, in campaign): the foil-wrapped cell at center-right, the Thorlabs PXT1/M
+**Fig. A3.** *The detection region as it ran (2025-07-18, in campaign): the foil-wrapped cell at center-right, the Thorlabs PXT1/M
 module housing the R636-10 below it, lens tube toward the cell, and the dual-channel temperature controller top-right.*
 
 ---
@@ -191,19 +192,20 @@ files, and the other two carry a corrupted first line already tracked as `header
 
 <img src="apparatus/2025-06-10_agilent_ramp_and_hyperfine_peaks.jpg" width="90%" alt="Agilent DSO-X 3054A: triangle ramp on channel 1 and the hyperfine fluorescence peaks on channel 2, with fold-mirror echoes at the ramp apex">
 
-*The acquisition in one frame (2025-06-10): the Agilent DSO-X 3054A of record, channel 1 the cavity triangle,
-channel 2 the fluorescence, four hyperfine peaks riding Doppler pedestals, and their mirror images folding at the ramp
-apex. Averaging 32, 12.5 kSa/s.*
+**Fig. A4.** *The acquisition in one frame (2025-06-10) on the Agilent DSO-X 3054A of record. Channel 1 is the cavity
+triangle and channel 2 the fluorescence: four hyperfine peaks riding Doppler pedestals, and their mirror images folding
+at the ramp apex. Averaging 32, 12.5 kSa/s.*
 
 The ramp monitor on channel 1 was not saved with the dataset's traces (RECOLLECTION). Which output fed it, and the
-trigger source, level and slope, are not on record. The EOM comb already calibrates every trace's frequency axis, so a
-ramp channel adds nothing to the calibration. What it adds is the position of each trace on the triangle, which
-[the methods](METHODS.md#the-measurement) has to infer and which a recorded ramp makes a measured per-trace quantity. It also witnesses the
-sweep's linearity, which the odd moments of the line are sensitive to.
+trigger source, level and slope, are not on record. The scan did not trigger the oscilloscope, so each trace's
+frequency origin is arbitrary. The EOM comb already calibrates every trace's frequency axis, so a ramp channel adds
+nothing to the calibration. What it adds is the position of each trace on the triangle, which the analysis has to
+infer and which a recorded ramp makes a measured per-trace quantity. It also witnesses the sweep's linearity, which
+the odd moments of the line are sensitive to.
 
 <img src="apparatus/2025-07-15_eom_comb_five_teeth.jpg" width="80%" alt="Five-tooth EOM comb on the scope: carrier, two sidebands, two faint outer teeth">
 
-*The frequency ruler on the scope (2025-07-15): the two-photon comb at 200 ms/div, with carrier, first sidebands and
+**Fig. A5.** *The frequency ruler on the scope (2025-07-15): the two-photon comb at 200 ms/div, with carrier, first sidebands and
 faint outer teeth. The comb runs to ±3 orders and the fit models seven teeth, because the sixth and seventh rise above
 the noise only on the brighter traces. The spacing is Ω/2 = 6.25 MHz on the laser axis.*
 
@@ -230,7 +232,7 @@ times in this program's data.
 
 <img src="apparatus/2025-07-01_cell_thermocouples.jpg" width="70%" alt="Unwrapped cell in its copper block, thermocouple positions 3 and 4 annotated, Rb condensation visible on the window">
 
-*The cell unwrapped (2025-07-01): copper block, Kapton-taped thermocouples, positions 3 and 4 annotated on the frame,
+**Fig. A6.** *The cell unwrapped (2025-07-01): copper block, Kapton-taped thermocouples, positions 3 and 4 annotated on the frame,
 and Rb condensation on the window. In operation the assembly is foil-wrapped.*
 
 Four monitored positions along the cell are the instrumentation that would characterize a cold spot, and the window
@@ -246,8 +248,8 @@ would add a foreign-gas term beside the Rb-Rb self-broadening this program fits.
 
 ## 6. Laser drift across ten wavemeter records
 
-The wavemeter's long-term logs were not saved, so these records are read off dated screen photographs, to about ±20 per
-cent, with the band center of a swept trace estimated by eye. Two of them fall inside the 17 to 18 July campaign.
+The wavemeter's long-term logs were not saved, so these records are read off dated screen photographs, to about ±20
+percent, with the band center of a swept trace estimated by eye. Two of them fall inside the 17 to 18 July campaign.
 
 | date | span | lock state | reading |
 |---|---|---|---|
@@ -264,26 +266,27 @@ cent, with the band center of a swept trace estimated by eye. Two of them fall i
 
 <img src="apparatus/2025-06-11_wavemeter_drift_23min.jpg" width="49%" alt="WLM LongTerm 23-minute record, 2025-06-11 22:52"> <img src="apparatus/2025-06-11_wavemeter_drift_53min.jpg" width="49%" alt="WLM LongTerm 53-minute two-regime record, 2025-06-11 23:22">
 
-*The two 2025-06-11 records (22:52 and 23:22): scan-modulated bands whose envelope drifts at ±0.19 MHz/min with the
+**Fig. A7.** *The two 2025-06-11 records (22:52 and 23:22): scan-modulated bands whose envelope drifts at ±0.19 MHz/min with the
 reference cavity locked.*
 
 <img src="apparatus/2025-07-18_wavemeter_relock_settling.jpg" width="80%" alt="WLM LongTerm settling record, 2025-07-18 17:03, the post-break re-lock transient, with StdDev 100 kHz in the settled tail">
 
-*The later in-campaign record (17:03, 2025-07-18), eighteen minutes before the 90 °C dwell resumed: the re-lock
+**Fig. A8.** *The later in-campaign record (17:03, 2025-07-18), eighteen minutes before the 90 °C dwell resumed: the re-lock
 transient after the daytime break, settling toward the 100 kHz short-term StdDev in the statistics panel. It is not
 the drift during acquisition.*
 
 **The 2025-06-11 record, digitized.** `scripts/run_wavemeter_reconstruction.py` extracts the trace from the photograph
-and calibrates it against the plot's own ticks. The record is a sawtooth: between re-locks the servo holds the laser
-to a reference that is still settling thermally, so the frequency ramps through each interval, and each re-lock ends
-the ramp with a step about 2.6 s long. About ten re-locks occur, one every five to seven minutes, and the fitted ramps
+and calibrates it against the plot's own ticks. The record is a sawtooth. Between re-locks the servo holds the laser
+to a reference that is still settling thermally, so the frequency ramps through each interval. Each re-lock ends the
+ramp with a step about 2.6 s long. About ten re-locks occur, one every five to seven minutes, and the fitted ramps
 fall from −8.9 to −0.4 MHz/min across the recording as the reference settles. With the steps and the ramps removed, the
 laser motion that remains is
 [0.620](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11") ±
 [0.027](../results/wavemeter_reconstruction.csv "ref:wavemeter_reconstruction:settled_noise_floor:2025-06-11:err")
-MHz ([`results/wavemeter_reconstruction.csv`](../results/wavemeter_reconstruction.csv)). The 2025-06-12 photograph of the cavity scan is digitized the
-same way (`scripts/run_cavity_scan.py`): its eight narrow spikes are the four hyperfine lines crossed once per sweep
-direction, and their up-sweep areas rank in the order the ground-state populations predict.
+MHz ([`results/wavemeter_reconstruction.csv`](../results/wavemeter_reconstruction.csv)). The 2025-06-12 photograph of
+the cavity scan is digitized the same way (`scripts/run_cavity_scan.py`). Its eight narrow spikes are the four
+hyperfine lines crossed once per sweep direction, and their up-sweep areas rank in the order the ground-state
+populations predict.
 
 **What the records say together.** After a tuning change the laser settles through tens of GHz over about 1.5 h.
 Thermally settled, it drifts at 0.4 to 1.0 MHz/min on the etalon lock alone and at about 0.2 MHz/min with the reference
@@ -294,10 +297,10 @@ of kHz RMS for minutes. The campaign ran with the reference cavity locked, so th
 **The campaign's own drift, from its data.** `scripts/run_drift_settling.py` differences block positions against the
 recovered acquisition clock, which the 4 July session's embedded trigger times validate to a few seconds. The held-lock
 drift is bounded at about 0.02 MHz/min on the laser axis across the five-hour power session. What settles is the
-re-centring: a transient restarted at every re-lock, about 4.4 MHz on the laser axis decaying over about 97 min, which
+re-centering: a transient restarted at every re-lock, about 4.4 MHz on the laser axis decaying over about 97 min, which
 matches the two-hour thermal settle of the etalon. Within a block, the positions show no trend with repeat index, so a
-median five-repeat block spans less than about 70 s, a prediction made before the timestamps were recovered and passed
-at a median of 34 s.
+median five-repeat block spans less than about 70 s. That prediction was made before the timestamps were recovered,
+and it passed at a median of 34 s.
 
 *Nothing on this page changes a result. It records what the measurement was made with, which facts are verified, and
 which are inherited assumptions still to be checked.*
