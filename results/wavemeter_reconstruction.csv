@@ -1,0 +1,20 @@
+quantity,key,value,err,unit,status
+record_length,2025-06-11,53.8,,min. Digitized from the screen photograph,DIAGNOSTIC
+scan_band_width,2025-06-11,19.3,,"MHz. The scan modulation, laser axis",DIAGNOSTIC
+settled_noise_floor,2025-06-11,0.620,0.027,"MHz. Scatter of the laser frequency that remains after removal of the re-lock steps and of the ramp of each interval, at long times",DIAGNOSTIC
+noise_settling_time,2025-06-11,1.27,1.79,min. Settling time of the scatter. The uncertainty is the standard error of a bootstrap of the residuals,DIAGNOSTIC
+n_relock_events,2025-06-11,12,,"count. Candidate jumps found in the trace, about one every 5 to 7 min",DIAGNOSTIC
+n_modeled_steps,2025-06-11,11,,"count. Candidates included in the sawtooth model. The first jump, at 0.22 min, lies inside the excluded first 0.4 min",DIAGNOSTIC
+n_upward_relocks,2025-06-11,8,,"count. Modeled steps above +1 MHz, the re-locks",DIAGNOSTIC
+n_downward_steps,2025-06-11,1,,count. Modeled steps below -1 MHz,DIAGNOSTIC
+n_null_events,2025-06-11,2,,count. Candidates whose modeled step is within 1 MHz of zero. They mark the end of a steep ramp and are not re-locks,DIAGNOSTIC
+relock_rise_time,2025-06-11,0.0428,,"min. Rise time common to all steps (logistic width). It is about one digitized pixel, the resolution of the recording",DIAGNOSTIC
+ramp_rate_first_interval,2025-06-11,-8.87,,MHz/min. Fitted ramp of the first interval between re-locks,DIAGNOSTIC
+settle_tau_min,2025-06-11,12.6,1.2,"min. Thermal settling time of the lock, fitted to the decay of the ramp rates of the intervals. 11 of 12 intervals are used and the others have a positive rate",DIAGNOSTIC
+settle_rate_at_start,2025-06-11,7.4,,MHz/min. Ramp rate extrapolated to the start of the recording with the settling time above,DIAGNOSTIC
+ramp_rate_last_interval,2025-06-11,-0.43,,MHz/min. Fitted ramp of the last interval,DIAGNOSTIC
+pull_width,2025-06-11,1.000,,dimensionless. Standard deviation of the normalized residuals. A value of 1.0 means that the noise model describes the scatter,DIAGNOSTIC
+residual_rms,2025-06-11,0.660,,MHz. Over the fitted points,DIAGNOSTIC
+residual_runs_z,2025-06-11,-0.21,,dimensionless. Wald-Wolfowitz runs statistic on the signs of the residuals,DIAGNOSTIC
+residual_acf1,2025-06-11,0.108,,dimensionless. Lag-1 autocorrelation of the residuals,DIAGNOSTIC
+nll,2025-06-11,26.156,,"dimensionless. Negative log-likelihood at the optimum, 28 parameters for 481 points",DIAGNOSTIC

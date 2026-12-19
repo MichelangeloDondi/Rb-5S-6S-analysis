@@ -1,0 +1,16 @@
+quantity,value,unit,basis,note,status
+gamma_coll_5traces_err,0.01457,MHz,5 traces,median of the uncertainty reported by the fit over 200 synthetic datasets,ENVELOPE
+gamma_coll_5traces_err_spread,9e-05,MHz,5 traces,standard deviation of the reported uncertainty across the 200 datasets,DIAGNOSTIC
+gamma_coll_5traces_scatter,0.01134,MHz,5 traces,"standard deviation of the fitted collisional width across the 200 datasets, to be compared with the reported uncertainty",DIAGNOSTIC
+sigma_laser_5traces_err,0.07198,MHz,5 traces,"median of the reported uncertainty of the residual Gaussian width, an effective parameter that includes the laser linewidth",ENVELOPE
+corr_laser_coll_5traces,-0.9348,correlation,5 traces,median correlation of the collisional width with the residual Gaussian width in the fit. A value near -1 means that the two widths compensate each other,DIAGNOSTIC
+gamma_coll_20traces_err,0.00728,MHz,20 traces,median of the uncertainty reported by the fit over 200 synthetic datasets,ENVELOPE
+gamma_coll_20traces_err_spread,2e-05,MHz,20 traces,standard deviation of the reported uncertainty across the 200 datasets,DIAGNOSTIC
+gamma_coll_20traces_scatter,0.00612,MHz,20 traces,"standard deviation of the fitted collisional width across the 200 datasets, to be compared with the reported uncertainty",DIAGNOSTIC
+sigma_laser_20traces_err,0.03597,MHz,20 traces,"median of the reported uncertainty of the residual Gaussian width, an effective parameter that includes the laser linewidth",ENVELOPE
+corr_laser_coll_20traces,-0.9348,correlation,20 traces,median correlation of the collisional width with the residual Gaussian width in the fit. A value near -1 means that the two widths compensate each other,DIAGNOSTIC
+gamma_coll_80traces_err,0.00364,MHz,80 traces,median of the uncertainty reported by the fit over 200 synthetic datasets,ENVELOPE
+gamma_coll_80traces_err_spread,1e-05,MHz,80 traces,standard deviation of the reported uncertainty across the 200 datasets,DIAGNOSTIC
+gamma_coll_80traces_scatter,0.00325,MHz,80 traces,"standard deviation of the fitted collisional width across the 200 datasets, to be compared with the reported uncertainty",DIAGNOSTIC
+sigma_laser_80traces_err,0.01802,MHz,80 traces,"median of the reported uncertainty of the residual Gaussian width, an effective parameter that includes the laser linewidth",ENVELOPE
+corr_laser_coll_80traces,-0.9348,correlation,80 traces,median correlation of the collisional width with the residual Gaussian width in the fit. A value near -1 means that the two widths compensate each other,DIAGNOSTIC

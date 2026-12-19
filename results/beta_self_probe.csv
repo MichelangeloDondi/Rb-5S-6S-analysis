@@ -1,0 +1,16 @@
+peak,variant,single_line,beta_eff,formal_err,syst_err,resid_rms,snr,dof,t95,bound95,n_frac_syst,bound95_nscale,verdict,monotonic,status
+4121,"70 to 130 C, four temperatures in one optical configuration, density ratio 48.1",yes,0.0075343798860618705,0.001526728516186445,0.0064203596388831535,0.1599223989714708,1.1735136830080293,2,2.9199855803537242,0.026281737452285722,0.2425522850902685,0.03265643292748012,BOUND,True,BOUND
+4154,"70 to 130 C, four temperatures in one optical configuration, density ratio 48.1",yes,0.00682520986877555,0.0012015951735071244,0.00933294338029982,0.2514363416991735,0.7313030402801277,2,2.9199855803537242,0.03407726996150877,0.2425522850902685,0.04234278966031069,BOUND,False,BOUND
+4192,"70 to 130 C, four temperatures in one optical configuration, density ratio 48.1",yes,0.004372219291429225,0.001473680780755483,0.005294842473277789,0.13715080398200954,0.8257505890864755,2,2.9199855803537242,0.01983308296364482,0.2425522850902685,0.024643642556861745,BOUND,True,BOUND
+4207,"70 to 130 C, four temperatures in one optical configuration, density ratio 48.1",yes,0.013094547673683593,0.0013557351185472426,0.006859018983614017,0.1837406423094152,1.9090992028110814,2,2.9199855803537242,0.03312278420120898,0.2425522850902685,0.04115679119776407,BOUND,False,BOUND
+pooled_slope,"70 to 130 C, the four lines with one common slope and one intercept per line",no,0.010207764271357722,0.0012210372118647691,0.0035395109209698595,0.0976352829002287,2.883947669403065,2.0,2.9199855803537242,0.02054308512209424,0.2425522850902685,0.0255258573612621,BOUND,True,BOUND
+pooled_s_c,"width scatter common to the lines of one condition (MHz), restricted maximum likelihood on the sixteen widths",no,0.0714173573633849,,,,,,,,,,,,BOUND
+pooled_s_ind,"width scatter of the single lines (MHz), restricted maximum likelihood on the sixteen widths. It contains the error within a block",no,0.13314968320260115,,,,,,,,,,,,BOUND
+pooled_rms_within,"rms width error within a block (MHz), from the repeats and the sweep rate",no,0.07746323253803754,,,,,,,,,,,,BOUND
+pooled_f_common,"fraction of the variance common to the lines, s_c^2/(s_c^2+s_ind^2)",no,0.2234165767576551,,,,,,,,,,,,BOUND
+pooled_f_common_lo,"the same fraction, lower end of the 95% profile interval (dchi2 < 3.841)",no,0.0,,,,,,,,,,,,BOUND
+pooled_f_common_hi,"the same fraction, upper end of the 95% profile interval (dchi2 < 3.841)",no,0.9102,,,,,,,,,,,,BOUND
+pooled_gain_vs_worst_perline,largest 95% upper value of a single line (4154) divided by the pooled one,no,1.6588194888438839,,,,,,,,,,,,BOUND
+pooled_share_70C,"fraction of the pooled slope due to the widths at 70 C, which lie below the fitted line and have the lowest signal-to-noise ratio",no,0.1525949372886226,,,,,,,,,,,,BOUND
+pooled_isotope_split,"87 minus 85 Rb, difference between the pooled slopes of the two isotopes. Expected to be zero",no,0.0027821386674741905,0.004826992290285871,,,0.5763710609343904,,,,,,,,BOUND
+pooled_perline_chi2,"chi2 per degree of freedom of the four single-line slopes about the common slope, with their total errors",no,0.5655131427962669,,,,,3,,,,,,,BOUND

@@ -1,0 +1,47 @@
+scope,quantity,value,unit,note,status
+all,transit_fwhm_fixed,1.3892833,MHz,"transit width at 130 C, fixed in every fit. It follows from the adopted waist (transit_fwhm_from_w0)",DIAGNOSTIC
+all,waist_assumed_um,43.0,um,waist from which the fixed transit width is computed. Every width in this table is conditional on it,DIAGNOSTIC
+4121,n_conditions,4,count,number of conditions of this peak in the fit,DIAGNOSTIC
+4121,gamma_l_equiv,0.114625,MHz,"additional Lorentzian width of the G+L fit, independent of the density. The fit does not attribute it to the laser",DIAGNOSTIC
+4121,gamma_l_equiv_err,0.055304,MHz,standard error from the covariance of the fit,DIAGNOSTIC
+4121,delta_chi2_G_minus_GL,13.4990,chi2,chi2 of the G fit minus chi2 of the G+L fit. G is the limit gamma_l = 0 of G+L,DIAGNOSTIC
+4121,p_boundary,1.193e-04,p-value,"half the tail probability of a chi2 with one degree of freedom, because the null hypothesis lies on the boundary gamma_l = 0",DIAGNOSTIC
+4121,beta_self_G,0.006292,MHz per 1e12 cm^-3,beta_self of the G fit,DIAGNOSTIC
+4121,beta_self_GL,0.003966,MHz per 1e12 cm^-3,beta_self of the G+L fit,DIAGNOSTIC
+4121,beta_self_err_GL,0.001413,MHz per 1e12 cm^-3,standard error of beta_self in the G+L fit,DIAGNOSTIC
+4154,n_conditions,4,count,number of conditions of this peak in the fit,DIAGNOSTIC
+4154,gamma_l_equiv,0.060668,MHz,"additional Lorentzian width of the G+L fit, independent of the density. The fit does not attribute it to the laser",DIAGNOSTIC
+4154,gamma_l_equiv_err,0.045673,MHz,standard error from the covariance of the fit,DIAGNOSTIC
+4154,delta_chi2_G_minus_GL,15.9612,chi2,chi2 of the G fit minus chi2 of the G+L fit. G is the limit gamma_l = 0 of G+L,DIAGNOSTIC
+4154,p_boundary,3.233e-05,p-value,"half the tail probability of a chi2 with one degree of freedom, because the null hypothesis lies on the boundary gamma_l = 0",DIAGNOSTIC
+4154,beta_self_G,0.006386,MHz per 1e12 cm^-3,beta_self of the G fit,DIAGNOSTIC
+4154,beta_self_GL,0.004875,MHz per 1e12 cm^-3,beta_self of the G+L fit,DIAGNOSTIC
+4154,beta_self_err_GL,0.001236,MHz per 1e12 cm^-3,standard error of beta_self in the G+L fit,DIAGNOSTIC
+4192,n_conditions,4,count,number of conditions of this peak in the fit,DIAGNOSTIC
+4192,gamma_l_equiv,0.149760,MHz,"additional Lorentzian width of the G+L fit, independent of the density. The fit does not attribute it to the laser",DIAGNOSTIC
+4192,gamma_l_equiv_err,0.031045,MHz,standard error from the covariance of the fit,DIAGNOSTIC
+4192,delta_chi2_G_minus_GL,110.8420,chi2,chi2 of the G fit minus chi2 of the G+L fit. G is the limit gamma_l = 0 of G+L,DIAGNOSTIC
+4192,p_boundary,3.204e-26,p-value,"half the tail probability of a chi2 with one degree of freedom, because the null hypothesis lies on the boundary gamma_l = 0",DIAGNOSTIC
+4192,beta_self_G,0.004887,MHz per 1e12 cm^-3,beta_self of the G fit,DIAGNOSTIC
+4192,beta_self_GL,0.002333,MHz per 1e12 cm^-3,beta_self of the G+L fit,DIAGNOSTIC
+4192,beta_self_err_GL,0.000778,MHz per 1e12 cm^-3,standard error of beta_self in the G+L fit,DIAGNOSTIC
+4207,n_conditions,4,count,number of conditions of this peak in the fit,DIAGNOSTIC
+4207,gamma_l_equiv,0.026437,MHz,"additional Lorentzian width of the G+L fit, independent of the density. The fit does not attribute it to the laser",DIAGNOSTIC
+4207,gamma_l_equiv_err,0.048018,MHz,standard error from the covariance of the fit,DIAGNOSTIC
+4207,delta_chi2_G_minus_GL,2.9047,chi2,chi2 of the G fit minus chi2 of the G+L fit. G is the limit gamma_l = 0 of G+L,DIAGNOSTIC
+4207,p_boundary,4.416e-02,p-value,"half the tail probability of a chi2 with one degree of freedom, because the null hypothesis lies on the boundary gamma_l = 0",DIAGNOSTIC
+4207,beta_self_G,0.007955,MHz per 1e12 cm^-3,beta_self of the G fit,DIAGNOSTIC
+4207,beta_self_GL,0.007405,MHz per 1e12 cm^-3,beta_self of the G+L fit,DIAGNOSTIC
+4207,beta_self_err_GL,0.001232,MHz per 1e12 cm^-3,standard error of beta_self in the G+L fit,DIAGNOSTIC
+4121,beta_self_G_vs_table,0.00e+00,relative,relative difference between beta_self of the G fit and the value in results/beta_self.csv,DIAGNOSTIC
+4154,beta_self_G_vs_table,0.00e+00,relative,relative difference between beta_self of the G fit and the value in results/beta_self.csv,DIAGNOSTIC
+4192,beta_self_G_vs_table,0.00e+00,relative,relative difference between beta_self of the G fit and the value in results/beta_self.csv,DIAGNOSTIC
+4207,beta_self_G_vs_table,0.00e+00,relative,relative difference between beta_self of the G fit and the value in results/beta_self.csv,DIAGNOSTIC
+all,worst_beta_self_G_vs_table,0.00e+00,relative,largest of the four differences above. The comparison of G and G+L is valid only if it is below about 1e-3,DIAGNOSTIC
+all,gamma_l_weighted_mean,0.102481,MHz,inverse-variance mean of the four values of gamma_l,DIAGNOSTIC
+all,heterogeneity_chi2,5.7136,chi2,"chi2 of the 4 values of gamma_l about their weighted mean, with 3 degrees of freedom",DIAGNOSTIC
+all,heterogeneity_p,1.2641e-01,p-value,tail probability of the chi2 above. A small value means that the peaks do not share one gamma_l,DIAGNOSTIC
+all,heterogeneity_verdict,COMMON_WIDTH,verdict,"COMMON_WIDTH if the p-value above exceeds 0.05, otherwise HETEROGENEOUS",DIAGNOSTIC
+all,U_statistical,0.001165,MHz per 1e12 cm^-3,mean over the peaks of the standard error of beta_self in the G+L fits,DIAGNOSTIC
+all,U_model,0.000868,MHz per 1e12 cm^-3,half the mean absolute difference of beta_self between the G and G+L fits,DIAGNOSTIC
+all,R_model,0.7450,dimensionless,"U_model / U_statistical. Above one, the choice between G and G+L changes beta_self by more than its statistical error",DIAGNOSTIC

@@ -1,0 +1,12 @@
+block,kind,corr_gamma_sigma,sv_ratio,null_dir_gamma,null_dir_sigma,note,status
+fixed_condition_jacobian,gaussian,0.9787424434,1.421e-01,-0.305469,+0.952202,"components of the least constrained direction on (gamma_coll, sigma_laser). Components of magnitude 1/sqrt(2) = 0.7071 with opposite signs mean that only the sum of the two widths is constrained",DIAGNOSTIC
+fixed_condition_jacobian,lorentzian,1.0000000000,2.125e-11,+0.707107,-0.707107,"components of the least constrained direction on (gamma_coll, sigma_laser). Components of magnitude 1/sqrt(2) = 0.7071 with opposite signs mean that only the sum of the two widths is constrained",DIAGNOSTIC
+sum_invariance,gaussian,,7.362e-01,7.756e-03,1.053e-02,"a move of 0.05 MHz that keeps the sum of the two widths fixed changes the line by 7.76e-03 of its peak, and a move that changes the sum by 1.05e-02. The last two columns hold these two values and sv_ratio their ratio",DIAGNOSTIC
+sum_invariance,lorentzian,,0.000e+00,0.000e+00,1.668e-02,"a move of 0.05 MHz that keeps the sum of the two widths fixed changes the line by 0.00e+00 of its peak, and a move that changes the sum by 1.67e-02. The last two columns hold these two values and sv_ratio their ratio",DIAGNOSTIC
+mixed_model_validation,gamma_L->0,,0.000e+00,,,"largest difference, as a fraction of the peak, between the profile with both widths in this limit and the profile with one laser line shape (column sv_ratio): they agree",DIAGNOSTIC
+mixed_model_validation,sigma_G->0,,0.000e+00,,,"largest difference, as a fraction of the peak, between the profile with both widths in this limit and the profile with one laser line shape (column sv_ratio): they agree",DIAGNOSTIC
+mixed_model_jacobian,G+L,1.0000000000,2.141e-11,+0.707107,-0.707107,"four parameters (gamma_coll, sigma_G, gamma_l, transit width) at one condition. The correlation and the direction refer to gamma_coll and gamma_l",DIAGNOSTIC
+fisher_transit_fixed,gaussian,,1.421e-01,-0.305469,+0.952202,2 parameters. The least constrained direction has the component 0.9522 on the laser width,DIAGNOSTIC
+fisher_transit_free,gaussian,,4.720e-02,-0.624498,+0.694837,3 parameters. The least constrained direction has the component 0.6948 on the laser width,DIAGNOSTIC
+fisher_transit_fixed,lorentzian,,2.125e-11,+0.707107,-0.707107,2 parameters. The least constrained direction has the component 0.7071 on the laser width,DIAGNOSTIC
+fisher_transit_free,lorentzian,,1.604e-11,+0.707107,-0.707107,3 parameters. The least constrained direction has the component 0.7071 on the laser width,DIAGNOSTIC

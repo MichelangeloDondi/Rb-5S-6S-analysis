@@ -1,0 +1,10 @@
+quantity,key,value,err_lo16,err_hi84,unit,status
+alpha_5s_static,model,318.28,317.88,318.66,"a.u., to be compared with the measured 318.79(1.42) (Holmgren 2010), which the calculation does not use",DIAGNOSTIC
+alpha_6s_static,model,5167.0,5144.5,5189.6,"a.u., the tail of the sum is set to reproduce the calculated 5167(22) of the Safronova group",DIAGNOSTIC
+tuneout_5s,model,790.0339,790.0269,790.0409,"nm, to be compared with the measured 790.032326(32) (Leonard 2015 as corrected by the 2017 erratum), which the calculation does not use",DIAGNOSTIC
+alpha_5s_993,model,832.4,831.4,833.4,"a.u., positive: 993 nm is red-detuned from the D1 and D2 lines (795 and 780 nm)",DIAGNOSTIC
+alpha_6s_993,model,-302.2,-307.6,-296.7,"a.u., negative: the 6S-6P term (-847 a.u.) outweighs the 6S-5P term (+624 a.u.)",DIAGNOSTIC
+alpha_6s_1064,model,-111.4,-117.6,-105.0,"a.u., small and negative. A 1064 nm trap beam adds nearly the full alpha_5S(1064), about +687 a.u., to the differential shift",ENVELOPE
+magic_5s6s,1204nm,1203.69,1202.83,1204.51,"nm, where both states have alpha = 547 a.u. and are trapped. Scalar polarizabilities only. The vector shifts near the 6S-5P lines are not included",CALCULATED
+magic_5s6s,1288nm,1287.88,1287.72,1288.04,"nm, where both states have alpha = 501 a.u. and are trapped. Scalar polarizabilities only. The vector shifts near the 6S-5P lines are not included",CALCULATED
+magic_5s6s,1340nm,1339.57,1339.51,1339.63,"nm, where both states have alpha = 480 a.u. and are trapped. Scalar polarizabilities only. The vector shifts near the 6S-5P lines are not included",CALCULATED

@@ -1,0 +1,7 @@
+quantity,key,value,err,unit,note,status
+beta_self_at_w0,41um,0.0025,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,42um,0.0038,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,43um,0.0050,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,45um,0.0073,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,50um,0.0110,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM
+beta_self_at_w0,56um,0.0137,,MHz per 1e12 cm^-3,The waist was not measured,PRELIM

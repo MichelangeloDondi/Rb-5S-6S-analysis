@@ -1,0 +1,97 @@
+scope,quantity,value,unit,note,status
+excluded_4154_130_125,sigma_over_lsb,13.5,LSB,"baseline noise in units of the true quantization step, over 8 traces. Lattice fraction 0.91, peak 2695 LSB, 11.4 bits of range",DIAGNOSTIC
+excluded_4154_130_125,quantization_noise_inflation,0.023,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+excluded_4154_130_225,sigma_over_lsb,63.6,LSB,"baseline noise in units of the true quantization step, over 6 traces. Lattice fraction 0.85, peak 2227 LSB, 11.1 bits of range",DIAGNOSTIC
+excluded_4154_130_225,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+excluded_4154_130_25,sigma_over_lsb,73.2,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.92, peak 1790 LSB, 10.8 bits of range",DIAGNOSTIC
+excluded_4154_130_25,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4121_130_125,sigma_over_lsb,33.4,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.36, peak 4398 LSB, 12.1 bits of range",DIAGNOSTIC
+p_sweep_4121_130_125,quantization_noise_inflation,0.004,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4121_130_175,sigma_over_lsb,7.3,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.85, peak 1353 LSB, 10.4 bits of range",DIAGNOSTIC
+p_sweep_4121_130_175,quantization_noise_inflation,0.078,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4121_130_225,sigma_over_lsb,6.1,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.95, peak 1254 LSB, 10.3 bits of range",DIAGNOSTIC
+p_sweep_4121_130_225,quantization_noise_inflation,0.112,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4121_130_25,sigma_over_lsb,39.6,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.01, peak 663 LSB, 9.4 bits of range",DIAGNOSTIC
+p_sweep_4121_130_25,quantization_noise_inflation,0.003,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4121_130_75,sigma_over_lsb,52.4,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.01, peak 4217 LSB, 12.0 bits of range",DIAGNOSTIC
+p_sweep_4121_130_75,quantization_noise_inflation,0.002,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4154_130_125,sigma_over_lsb,26.1,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.02, peak 5209 LSB, 12.3 bits of range",DIAGNOSTIC
+p_sweep_4154_130_125,quantization_noise_inflation,0.006,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4154_130_175,sigma_over_lsb,6.4,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.89, peak 1313 LSB, 10.4 bits of range",DIAGNOSTIC
+p_sweep_4154_130_175,quantization_noise_inflation,0.102,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4154_130_225,sigma_over_lsb,5.5,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 1.00, peak 1271 LSB, 10.3 bits of range",DIAGNOSTIC
+p_sweep_4154_130_225,quantization_noise_inflation,0.140,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4154_130_25,sigma_over_lsb,64.2,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.00, peak 1586 LSB, 10.6 bits of range",DIAGNOSTIC
+p_sweep_4154_130_25,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4154_130_75,sigma_over_lsb,36.8,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.02, peak 4468 LSB, 12.1 bits of range",DIAGNOSTIC
+p_sweep_4154_130_75,quantization_noise_inflation,0.003,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4192_130_125,sigma_over_lsb,26.9,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.47, peak 4949 LSB, 12.3 bits of range",DIAGNOSTIC
+p_sweep_4192_130_125,quantization_noise_inflation,0.006,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4192_130_175,sigma_over_lsb,38.5,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.79, peak 5334 LSB, 12.4 bits of range",DIAGNOSTIC
+p_sweep_4192_130_175,quantization_noise_inflation,0.003,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4192_130_225,sigma_over_lsb,5.2,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.94, peak 1444 LSB, 10.5 bits of range",DIAGNOSTIC
+p_sweep_4192_130_225,quantization_noise_inflation,0.155,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4192_130_25,sigma_over_lsb,109.7,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.04, peak 3577 LSB, 11.8 bits of range",DIAGNOSTIC
+p_sweep_4192_130_25,quantization_noise_inflation,0.000,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4192_130_75,sigma_over_lsb,16.8,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.15, peak 2498 LSB, 11.3 bits of range",DIAGNOSTIC
+p_sweep_4192_130_75,quantization_noise_inflation,0.015,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4207_130_125,sigma_over_lsb,36.8,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.02, peak 5047 LSB, 12.3 bits of range",DIAGNOSTIC
+p_sweep_4207_130_125,quantization_noise_inflation,0.003,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4207_130_175,sigma_over_lsb,24.5,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.41, peak 4489 LSB, 12.1 bits of range",DIAGNOSTIC
+p_sweep_4207_130_175,quantization_noise_inflation,0.007,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4207_130_225,sigma_over_lsb,236.5,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.16, peak 5228 LSB, 12.4 bits of range",DIAGNOSTIC
+p_sweep_4207_130_225,quantization_noise_inflation,0.000,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4207_130_25,sigma_over_lsb,246.0,LSB,"baseline noise in units of the true quantization step, over 6 traces. Lattice fraction 0.94, peak 1374 LSB, 10.4 bits of range",DIAGNOSTIC
+p_sweep_4207_130_25,quantization_noise_inflation,0.000,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+p_sweep_4207_130_75,sigma_over_lsb,57.1,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.01, peak 4722 LSB, 12.2 bits of range",DIAGNOSTIC
+p_sweep_4207_130_75,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4121_110_,sigma_over_lsb,39.9,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.01, peak 4912 LSB, 12.3 bits of range",DIAGNOSTIC
+t_sweep_4121_110_,quantization_noise_inflation,0.003,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4121_70_,sigma_over_lsb,86.9,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.96, peak 1637 LSB, 10.7 bits of range",DIAGNOSTIC
+t_sweep_4121_70_,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4121_90_,sigma_over_lsb,59.7,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.01, peak 4312 LSB, 12.1 bits of range",DIAGNOSTIC
+t_sweep_4121_90_,quantization_noise_inflation,0.001,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4154_110_,sigma_over_lsb,42.0,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.87, peak 5032 LSB, 12.3 bits of range",DIAGNOSTIC
+t_sweep_4154_110_,quantization_noise_inflation,0.002,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4154_70_,sigma_over_lsb,127.2,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.04, peak 4069 LSB, 12.0 bits of range",DIAGNOSTIC
+t_sweep_4154_70_,quantization_noise_inflation,0.000,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4154_90_,sigma_over_lsb,10.9,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.78, peak 1302 LSB, 10.3 bits of range",DIAGNOSTIC
+t_sweep_4154_90_,quantization_noise_inflation,0.035,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4192_110_,sigma_over_lsb,11.8,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.80, peak 2185 LSB, 11.1 bits of range",DIAGNOSTIC
+t_sweep_4192_110_,quantization_noise_inflation,0.030,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4192_70_,sigma_over_lsb,10.6,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.73, peak 484 LSB, 8.9 bits of range",DIAGNOSTIC
+t_sweep_4192_70_,quantization_noise_inflation,0.037,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4192_90_,sigma_over_lsb,24.5,LSB,"baseline noise in units of the true quantization step, over 6 traces. Lattice fraction 0.11, peak 2316 LSB, 11.2 bits of range",DIAGNOSTIC
+t_sweep_4192_90_,quantization_noise_inflation,0.007,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4207_110_,sigma_over_lsb,13.5,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.92, peak 2316 LSB, 11.2 bits of range",DIAGNOSTIC
+t_sweep_4207_110_,quantization_noise_inflation,0.023,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4207_70_,sigma_over_lsb,168.8,LSB,"baseline noise in units of the true quantization step, over 6 traces. Lattice fraction 0.04, peak 3615 LSB, 11.8 bits of range",DIAGNOSTIC
+t_sweep_4207_70_,quantization_noise_inflation,0.000,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+t_sweep_4207_90_,sigma_over_lsb,7.9,LSB,"baseline noise in units of the true quantization step, over 5 traces. Lattice fraction 0.87, peak 574 LSB, 9.2 bits of range",DIAGNOSTIC
+t_sweep_4207_90_,quantization_noise_inflation,0.067,percent,"contribution of the quantizer to the analog noise, added in quadrature as LSB/sqrt(12)",DIAGNOSTIC
+all_conditions,n_conditions,35,count,"conditions included: radio frequency off, quality control passed",DIAGNOSTIC
+all_conditions,sigma_over_lsb_lo,5.2,LSB,smallest value over the conditions,DIAGNOSTIC
+all_conditions,sigma_over_lsb_median,36.8,LSB,median over the conditions,DIAGNOSTIC
+all_conditions,sigma_over_lsb_hi,246.0,LSB,largest value over the conditions,DIAGNOSTIC
+all_conditions,median_inflation,0.0031,percent,median over the conditions,DIAGNOSTIC
+all_conditions,inflation_hi,0.155,percent,largest value over the conditions,DIAGNOSTIC
+all_conditions,lattice_fraction_median,0.47,fraction,"fraction of the samples that lie on the inferred grid. Below about 0.9 the stored values have structure finer than one step, so the ratio above is a lower bound on the noise in units of the step",DIAGNOSTIC
+eight_bit,median_inflation,0.91,percent,median over the conditions for the same hypothetical configuration,DIAGNOSTIC
+eight_bit,inflation_hi,4.82,percent,the same traces converted to a hypothetical eight-bit front end with the line peak filling the screen,DIAGNOSTIC
+peak_4121,a_vs_P_slope,0.0198,mV per mW,slope of a straight line fitted to the baseline noise a against the power. The correlation coefficient of a with the power is 0.976 and with the square root of the power 0.940,DIAGNOSTIC
+peak_4121,a_at_P0,0.579,mV,intercept of the straight line at zero power. A negative value shows that the straight line does not describe the noise down to zero power,DIAGNOSTIC
+peak_4121,a_ratio_highest_to_lowest_power,4.1,ratio,baseline noise at 225 mW divided by that at 25 mW,DIAGNOSTIC
+peak_4154,a_vs_P_slope,0.0549,mV per mW,slope of a straight line fitted to the baseline noise a against the power. The correlation coefficient of a with the power is 0.970 and with the square root of the power 0.925,DIAGNOSTIC
+peak_4154,a_at_P0,-1.047,mV,intercept of the straight line at zero power. A negative value shows that the straight line does not describe the noise down to zero power,DIAGNOSTIC
+peak_4154,a_ratio_highest_to_lowest_power,8.3,ratio,baseline noise at 225 mW divided by that at 25 mW,DIAGNOSTIC
+peak_4192,a_vs_P_slope,0.0712,mV per mW,slope of a straight line fitted to the baseline noise a against the power. The correlation coefficient of a with the power is 0.984 and with the square root of the power 0.946,DIAGNOSTIC
+peak_4192,a_at_P0,-1.419,mV,intercept of the straight line at zero power. A negative value shows that the straight line does not describe the noise down to zero power,DIAGNOSTIC
+peak_4192,a_ratio_highest_to_lowest_power,9.9,ratio,baseline noise at 225 mW divided by that at 25 mW,DIAGNOSTIC
+peak_4207,a_vs_P_slope,0.0394,mV per mW,slope of a straight line fitted to the baseline noise a against the power. The correlation coefficient of a with the power is 0.967 and with the square root of the power 0.921,DIAGNOSTIC
+peak_4207,a_at_P0,-0.392,mV,intercept of the straight line at zero power. A negative value shows that the straight line does not describe the noise down to zero power,DIAGNOSTIC
+peak_4207,a_ratio_highest_to_lowest_power,6.6,ratio,baseline noise at 225 mW divided by that at 25 mW,DIAGNOSTIC
+noise_model,a_at_P0_median,-0.72,mV,median over the peaks of the intercept at zero power,DIAGNOSTIC
+noise_model,b_median,0.981,mV,median over the conditions of the coefficient of the variance proportional to the signal level,DIAGNOSTIC
+noise_model,a_ratio_highest_to_lowest_power_min,4.1,ratio,"smallest growth of the baseline noise over the power series, across the peaks",DIAGNOSTIC
+noise_model,a_ratio_highest_to_lowest_power_max,9.9,ratio,"largest growth of the baseline noise over the power series, across the peaks",DIAGNOSTIC
+summary,quantization_limits_the_noise,False,boolean,True if the quantizer adds 5 percent or more to the analog noise in any condition. The largest contribution is 0.155 percent and the baseline noise is at least 5.2 quantization steps,DIAGNOSTIC

@@ -1,0 +1,157 @@
+quantity,key,value,err,unit,status
+beta_self_joint,primary,0.0051,,"MHz per 1e12 cm^-3, from the best fit of all traces on the grid of the light-shift coefficient kappa, over the factor of 48 in density, with no prior on beta",PRELIM
+sigma_laser,camp70,0.220,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser,camp90,0.782,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser,camp110,0.822,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser,camp130,0.999,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser,jul04,2.221,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser,jul17,0.050,,"MHz on the transition axis, one free value for each temperature of the campaign and for each other session",PRELIM
+sigma_laser_sp,camp110_4121,0.794,-0.027,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp110. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp110_4154,0.490,-0.332,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp110. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp110_4192,0.881,+0.059,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp110. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp110_4207,1.122,+0.300,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp110. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp130_4121,0.952,-0.047,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp130. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp130_4154,0.938,-0.061,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp130. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp130_4192,0.915,-0.084,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp130. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp130_4207,1.191,+0.192,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp130. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp70_4121,0.231,+0.011,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp70. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp70_4154,0.175,-0.045,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp70. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp70_4192,0.245,+0.025,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp70. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp70_4207,0.228,+0.008,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp70. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp90_4121,0.944,+0.163,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp90. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp90_4154,0.838,+0.057,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp90. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp90_4192,0.897,+0.116,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp90. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,camp90_4207,0.446,-0.335,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session camp90. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,jul04_4121,2.532,+0.311,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session jul04. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,jul04_4154,2.802,+0.581,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session jul04. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,jul04_4192,2.081,-0.139,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session jul04. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,jul04_4207,1.468,-0.753,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session jul04. The err column gives the difference from that value",PRELIM
+sigma_laser_sp,jul17_4192,0.050,-0.000,"MHz on the transition axis, laser width of one line in one session, with a Gaussian prior of width 150 kHz about the value of the session jul17. The err column gives the difference from that value",PRELIM
+sweep_rate_jul04,4121,0.01308,,"MHz per ms on the transition axis, fitted sweep rate of the session of 4 July",PRELIM
+sweep_rate_jul04,4154,0.01375,,"MHz per ms on the transition axis, fitted sweep rate of the session of 4 July",PRELIM
+sweep_rate_jul04,4192,0.01316,,"MHz per ms on the transition axis, fitted sweep rate of the session of 4 July",PRELIM
+sweep_rate_jul04,4207,0.01258,,"MHz per ms on the transition axis, fitted sweep rate of the session of 4 July",PRELIM
+sweep_rate_scale_jul17,nuisance,1.0081,,sweep rate of the session of 17 July relative to that of the campaign for the 4192 component,PRELIM
+n_traces,power_series/temperature_series/jul04/jul17/ruler,100/59/46/26/61,,"404609 points in total, 4 files of 4 July unreadable. The frequency calibration traces enter as five-line combs with free line amplitudes",PRELIM
+beta_self_min,joint_region,0.00506,,"MHz per 1e12 cm^-3, beta at the 2D profile minimum, on the refined grid of step 0.00005",PRELIM
+beta_self_lo95,joint_region,0.00485,,"MHz per 1e12 cm^-3, one-parameter 95% interval (dchi2 < 3.841) with kappa profiled out at each beta. The edges are interpolated in sqrt(dchi2) on a grid refined until the interval spans it",PRELIM
+beta_self_hi95,joint_region,0.00529,,"MHz per 1e12 cm^-3, upper edge of the same interval",PRELIM
+beta_grid_step,joint_region,0.00005,,"MHz per 1e12 cm^-3, the grid spacing at which the interval above was resolved, refined from 0.00341. It is quoted with the interval",PRELIM
+joint_chi2,k0.000_b0.0017,+711.967,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0051,+1.106,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0085,+1004.124,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0119,+5073.901,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0153,+14081.178,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0187,+27898.338,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0221,+46239.703,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.000_b0.0255,+68793.503,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0017,+698.831,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0051,+0.804,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0085,+985.268,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0119,+5073.740,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0153,+14083.523,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0187,+27897.248,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0221,+46232.062,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.250_b0.0255,+68804.870,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0017,+700.325,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0051,+2.319,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0085,+988.665,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0119,+5086.521,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0153,+14107.722,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0187,+27929.613,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0221,+46272.141,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.500_b0.0255,+68853.253,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0017,+708.773,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0051,+5.700,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0085,+995.335,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0119,+5106.358,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0153,+14143.629,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0187,+27982.662,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0221,+46341.531,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k0.750_b0.0255,+68936.933,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0017,+707.014,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0051,+11.432,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0085,+1004.909,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0119,+5137.505,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0153,+14197.178,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0187,+28057.785,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0221,+46437.805,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k1.000_b0.0255,+69051.684,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0017,+740.332,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0051,+49.992,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0085,+1099.876,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0119,+5362.136,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0153,+14627.333,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0187,+28618.949,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0221,+47122.526,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.000_b0.0255,+69866.901,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0017,+770.584,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0051,+90.467,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0085,+1185.685,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0119,+5577.186,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0153,+15018.325,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0187,+29232.720,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0221,+47777.969,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k2.620_b0.0255,+70657.731,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0017,+820.244,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0051,+144.913,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0085,+1300.149,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0119,+5896.245,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0153,+15413.719,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0187,+29755.473,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0221,+48741.201,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.211_b0.0255,+75764.577,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0017,+848.095,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0051,+179.879,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0085,+1295.896,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0119,+6146.206,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0153,+15674.975,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0187,+30117.531,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0221,+49034.453,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k3.500_b0.0255,+72203.838,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0017,+1047.563,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0051,+436.532,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0085,+1777.647,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0119,+7349.535,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0153,+17516.923,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0187,+32617.664,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0221,+52126.587,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+joint_chi2,k5.000_b0.0255,+75802.100,,"dchi2 above the joint minimum on the (kappa, beta) grid. It defines the joint confidence region of the two coefficients",PRELIM
+beta_profile,0.00170,+698.831,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00255,+432.323,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00298,+317.682,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00341,+216.283,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00383,+129.312,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00426,+58.028,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00468,+13.508,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00479,+7.208,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00484,+3.919,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00490,+2.751,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00495,+1.100,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00500,+0.180,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00506,+0.000,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00511,+0.804,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00516,+0.711,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00522,+1.555,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00527,+3.096,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00532,+4.859,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00537,+6.824,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00543,+9.614,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00553,+16.998,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00596,+63.662,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00639,+140.921,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00681,+248.830,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00724,+387.118,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00766,+555.826,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.00851,+985.268,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.01192,+5073.740,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.01533,+14081.178,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.01873,+27897.248,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.02214,+46232.062,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+beta_profile,0.02555,+68793.503,,"dchi2 above the minimum of the beta profile, with kappa profiled out on the kappa grid. The 95% interval is read from this curve, with the coarse and refined points together",PRELIM
+w0_scan,41um,0.0025,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.457 MHz at 110 C). The data do not determine the waist",PRELIM
+w0_scan,42um,0.0038,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.422 MHz at 110 C). The data do not determine the waist",PRELIM
+w0_scan,43um,0.0050,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.389 MHz at 110 C). The data do not determine the waist",PRELIM
+w0_scan,45um,0.0073,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.328 MHz at 110 C). The data do not determine the waist",PRELIM
+w0_scan,50um,0.0110,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.195 MHz at 110 C). The data do not determine the waist",PRELIM
+w0_scan,56um,0.0137,,"MHz per 1e12 cm^-3, beta_self with the transit width of this assumed waist (1.067 MHz at 110 C). The data do not determine the waist",PRELIM

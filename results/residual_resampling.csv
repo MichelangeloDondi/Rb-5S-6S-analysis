@@ -1,0 +1,84 @@
+quantity,key,value,err,unit,note,status
+resampled_from_a_zero_pool,noiseless,0.0000,,,largest absolute value that the resampler returns from a pool that is identically zero,DIAGNOSTIC
+sd_mu4_bootstrap_over_gaussian,low,2.3127,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: spread of the fourth central moment over block-bootstrap replicas, relative to Gaussian samples of the same standard deviation",DIAGNOSTIC
+sd_mu4_direct_over_gaussian,low,2.4283,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: the same ratio for fresh draws from the Student-t law",DIAGNOSTIC
+bootstrap_fraction_of_direct,low,0.9524,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: ratio of the two rows above, the fraction of the spread that the block bootstrap reproduces",DIAGNOSTIC
+sigma_resampled_over_gaussian,low,0.9985,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: standard deviation of a block-bootstrap replica relative to that of the Gaussian samples",DIAGNOSTIC
+sd_mu4_bootstrap_over_gaussian,full,2.2183,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: spread of the fourth central moment over block-bootstrap replicas, relative to Gaussian samples of the same standard deviation",DIAGNOSTIC
+sd_mu4_direct_over_gaussian,full,2.4043,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: the same ratio for fresh draws from the Student-t law",DIAGNOSTIC
+bootstrap_fraction_of_direct,full,0.9227,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: ratio of the two rows above, the fraction of the spread that the block bootstrap reproduces",DIAGNOSTIC
+sigma_resampled_over_gaussian,full,1.0025,,,"test on a Student-t pool with an excess kurtosis of 0.82, at this fraction of unit standard deviation: standard deviation of a block-bootstrap replica relative to that of the Gaussian samples",DIAGNOSTIC
+conditions_pooled,measured,32.0000,,count,"conditions with at least four traces, whose wing residuals form the pool",DIAGNOSTIC
+tau_resid,4121_110C_225mW,1.1833,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_110C_225mW,0.0795,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_130C_125mW,1.0455,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_130C_125mW,0.0684,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_130C_175mW,1.0741,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_130C_175mW,0.0873,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_130C_225mW,1.0270,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_130C_225mW,0.0969,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_130C_25mW,1.7484,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_130C_25mW,0.2527,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_130C_75mW,1.2994,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_130C_75mW,0.0896,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_70C_225mW,1.5343,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_70C_225mW,0.1353,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4121_90C_225mW,1.1112,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4121_90C_225mW,0.0872,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_110C_225mW,0.9503,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_110C_225mW,0.0917,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_130C_125mW,1.0972,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_130C_125mW,0.0886,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_130C_175mW,1.0849,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_130C_175mW,0.1090,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_130C_225mW,0.9779,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_130C_225mW,0.0691,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_130C_25mW,1.2299,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_130C_25mW,0.1081,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_130C_75mW,1.1682,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_130C_75mW,0.1161,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_70C_225mW,1.2929,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_70C_225mW,0.1194,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4154_90C_225mW,1.0155,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4154_90C_225mW,0.0871,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_110C_225mW,0.9688,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_110C_225mW,0.0724,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_130C_125mW,1.1105,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_130C_125mW,0.0928,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_130C_175mW,0.9730,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_130C_175mW,0.1132,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_130C_225mW,0.9188,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_130C_225mW,0.0593,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_130C_25mW,1.3358,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_130C_25mW,0.1259,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_130C_75mW,1.1764,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_130C_75mW,0.0869,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_70C_225mW,1.2709,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_70C_225mW,0.1051,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4192_90C_225mW,1.0574,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4192_90C_225mW,0.0849,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_110C_225mW,1.0355,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_110C_225mW,0.0765,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_130C_125mW,1.1031,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_130C_125mW,0.1177,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_130C_175mW,0.9502,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_130C_175mW,0.0860,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_130C_225mW,1.0366,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_130C_225mW,0.0771,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_130C_25mW,1.5383,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_130C_25mW,0.2002,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_130C_75mW,1.3307,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_130C_75mW,0.1468,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_70C_225mW,1.3743,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_70C_225mW,0.1848,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid,4207_90C_225mW,1.3544,,samples,"integrated correlation time of the wing residuals of this condition, after a quadratic baseline",MEASURED
+tau_resid_err,4207_90C_225mW,0.1607,,samples,standard error of the row above from a block bootstrap with 64-sample blocks,MEASURED
+tau_resid_median,measured,1.1068,,samples,median of tau_resid over the conditions,MEASURED
+pool_size_per_condition_median,measured,3577.0000,,samples,median number of wing residuals of one condition,DIAGNOSTIC
+pool_size_shared,measured,118677.0000,,samples,"number of residuals in the pool of all conditions, each divided by the standard deviation of its condition",DIAGNOSTIC
+excess_kurtosis_per_condition_median,measured,0.4485,,,median over the conditions of the excess kurtosis of the wing residuals,MEASURED
+excess_kurtosis_shared,measured,0.9063,,,excess kurtosis of the pooled residuals,MEASURED
+mixture_check_ratio_to_largest_condition,measured,0.3245,,,pooled excess kurtosis relative to the largest value of one condition. A value above one would mean that pooling conditions of different shapes inflates the kurtosis,DIAGNOSTIC
+sd_mu2_over_gaussian,measured,1.3698,,,"spread of the sample variance over block-bootstrap replicas of 2000 pooled residuals, relative to Gaussian samples of the same standard deviation",ENVELOPE
+sd_mu4_over_gaussian,measured,2.8477,,,the same ratio for the fourth central moment,ENVELOPE
+sd_mu4_over_gaussian_corrected,measured,3.1641,,,"the row above divided by 0.9, the fraction of the spread that the block bootstrap reproduces",ENVELOPE
