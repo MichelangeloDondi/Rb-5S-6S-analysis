@@ -1,0 +1,33 @@
+# Design of the next campaign
+
+The campaign of 2025 determines the self-broadening coefficient to 1.1 kHz per 10¹² cm⁻³. The digital twin shows what limits this result and what would improve it. The proposal below keeps the apparatus and the conditions of 2025 and changes the calibrations.
+
+<p align="center">
+  <img src="../figures/campaign.png" width="100%" alt="Proposed layout, one simulated record of the frequency scan, and the schedule of eight days">
+</p>
+
+**Fig. C1. Proposal.** *(a) Layout, with the changes in blue. (b) Simulated fast sweep across the four components in both directions, without the Doppler-broadened background. The inset shows a slow sweep of one component with its sidebands. (c) Schedule in days in the laboratory.*
+
+## Changes
+
+**A frequency scale in every sweep.** In 2025 the modulator was on only in separate calibration sweeps, and the sweep rate changed between them and the measurement. With the modulator always on, each sweep carries its own scale. For the strongest line the sidebands of a single sweep give this scale to 0.07 percent, and to 0.2 percent for a typical condition. The error of the collisional width grows by only 10 percent. Before and after each condition, fast sweeps across all four components add the known hyperfine intervals as a scale of several gigahertz. The ramp is recorded with the signal, which gives the direction of every sweep and shows the hysteresis between the two directions.
+
+**A clean and measured beam.** A single-mode fiber after the modulator removes the clipped edge of the beam. A mirror on a flip mount sends the beam to a camera at the position of the focus. The waist is then known to one percent, and a second pair of lenses gives a second waist. The transit broadening changes with the waist and the collisional broadening does not, which tests the separation of the two.
+
+**A measured vapor density.** The transmission of a weak probe beam at 780 nm gives the density of the vapor independently of the thermocouples. At 130 °C the vapor is opaque at the center of the D lines, so the density follows from their wings. The absorption of rubidium on the D lines agrees with the calculation within 0.2 percent at room temperature ([Siddons et al. 2008](https://doi.org/10.1088/0953-4075/41/15/155004)) and within 0.1 percent at the densities used here ([Weller et al. 2011](https://doi.org/10.1088/0953-4075/44/19/195006)). The 795 nm filter of the detector blocks the probe light. The forecast assumes 2 percent for the density.
+
+## Forecast
+
+Figure 6c of the [README](../README.md#digital-twin-and-next-measurement) shows the uncertainty that the twin predicts. With the calibrations of 2025 it falls only from 1.0 to 0.8 kHz per 10¹² cm⁻³ when the number of sweeps grows a hundredfold. With the three changes it falls below the uncertainty of the theory of 0.37 before 20 sweeps per condition, and reaches 0.18 after 100. The [forecast](../analysis/5_campaign_forecast.py) uses the noise of 2025 and the frequency scale that the sidebands of each sweep give.
+
+A hundred slow sweeps of one second in each of the 32 conditions take one hour of recording. The time of the campaign goes into the temperature of the cell, which needs hours to settle, and into the calibrations.
+
+## Schedule
+
+The first day serves the lock of the laser, the beam profile and the frequency scale. The temperature series then runs once upward and once downward, so that a drift appears as a difference between the two. The power series runs in random order and at two waists. The spectra at low power, where the light shift is smallest, test the transit broadening alone. The last day is reserved for conditions that failed a check.
+
+The power series can also measure the light shift, if sweeps at low and at high power alternate faster than the laser drifts. The center of the line and its [asymmetry](METHODS.md#light-shift-distribution) change with the power, and the recorded sweep direction gives the sign. This decides between the two calculated values of the [differential polarizability](METHODS.md#sign-of-the-light-shift).
+
+## Before the campaign
+
+The twin can simulate the slow sweeps of any list of conditions and send them through the [analysis](../analysis/4_twin_recovery.py). The proposed conditions replace the [settings](../rb5s6s/twin.py) of 2025 for this purpose. The sidebands are part of the forecast but not yet of the simulated sweeps. The ramp and the probe beam are still to be added.

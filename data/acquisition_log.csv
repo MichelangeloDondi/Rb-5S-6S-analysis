@@ -1,0 +1,298 @@
+file,kind,series,peak,temperature_C,power_mW,block,repeat,used,reason,md5
+p_sweep/4121nm_T130C_P125mW_RFoff_r1.csv,line,power,4121,130,125,,1,yes,,1dc451c362fc2b795d3d3884b70aabe6
+p_sweep/4121nm_T130C_P125mW_RFoff_r2.csv,line,power,4121,130,125,,2,yes,,15e6878310dbbd81a3e937c2a986ca30
+p_sweep/4121nm_T130C_P125mW_RFoff_r3.csv,line,power,4121,130,125,,3,yes,,5303b227c4cc51e73f949d7531f32c0c
+p_sweep/4121nm_T130C_P125mW_RFoff_r4.csv,line,power,4121,130,125,,4,yes,,6297b628e468cbad9284b27fedbdc2c7
+p_sweep/4121nm_T130C_P125mW_RFoff_r5.csv,line,power,4121,130,125,,5,yes,,6e01ecff4ce1741294d740ec89f4745a
+p_sweep/4121nm_T130C_P175mW_RFoff_r1.csv,line,power,4121,130,175,,1,yes,,c6f54e6fa28b917667578df5982a2e80
+p_sweep/4121nm_T130C_P175mW_RFoff_r2.csv,line,power,4121,130,175,,2,yes,,4f475c46597e37798336b6ae12a83f3c
+p_sweep/4121nm_T130C_P175mW_RFoff_r3.csv,line,power,4121,130,175,,3,yes,,57290384591ad7c935078dbf3b1c4428
+p_sweep/4121nm_T130C_P175mW_RFoff_r4.csv,line,power,4121,130,175,,4,yes,,3ca1c5d8221538cdefe633d58b96b472
+p_sweep/4121nm_T130C_P175mW_RFoff_r5.csv,line,power,4121,130,175,,5,yes,,1c9dab46f40c7d354d05ccb27dfee43b
+p_sweep/4121nm_T130C_P225mW_RFoff_r1.csv,line,power,4121,130,225,,1,yes,,ffca1f8faf6ec8d707e831e10aac28f8
+p_sweep/4121nm_T130C_P225mW_RFoff_r2.csv,line,power,4121,130,225,,2,yes,,503de6ad22b34207a06d392de7403514
+p_sweep/4121nm_T130C_P225mW_RFoff_r3.csv,line,power,4121,130,225,,3,yes,,4408caf35233fe29dde7f2132f39b134
+p_sweep/4121nm_T130C_P225mW_RFoff_r4.csv,line,power,4121,130,225,,4,yes,,694455f98fd98273ba02c9eca399afad
+p_sweep/4121nm_T130C_P225mW_RFoff_r5.csv,line,power,4121,130,225,,5,yes,,3684c92257088b5eecb6605abc707822
+p_sweep/4121nm_T130C_P25mW_RFoff_r1.csv,line,power,4121,130,25,,1,yes,,8973952f797707e96f0d8d14c12b1aa6
+p_sweep/4121nm_T130C_P25mW_RFoff_r2.csv,line,power,4121,130,25,,2,yes,,5f5a3da270f534e179e9ba7e1447e395
+p_sweep/4121nm_T130C_P25mW_RFoff_r3.csv,line,power,4121,130,25,,3,yes,,f847b46d09409f7dc5d3a61aee56428a
+p_sweep/4121nm_T130C_P25mW_RFoff_r4.csv,line,power,4121,130,25,,4,yes,,9ef8f6750f46b9ff70d97a748a51083c
+p_sweep/4121nm_T130C_P25mW_RFoff_r5.csv,line,power,4121,130,25,,5,yes,,f2aa5eb09adf3c67d21f82debbf3592a
+p_sweep/4121nm_T130C_P75mW_RFoff_r1.csv,line,power,4121,130,75,,1,yes,,25e9b9fdf3740d0492f05b4a7660ae81
+p_sweep/4121nm_T130C_P75mW_RFoff_r2.csv,line,power,4121,130,75,,2,yes,,f1b173a843ddac5cd9eb82abec6ed32e
+p_sweep/4121nm_T130C_P75mW_RFoff_r3.csv,line,power,4121,130,75,,3,yes,,d301e82a0c3eff805b99da352016f869
+p_sweep/4121nm_T130C_P75mW_RFoff_r4.csv,line,power,4121,130,75,,4,yes,,984cc15fd806fee673bab70bcd0f680b
+p_sweep/4121nm_T130C_P75mW_RFoff_r5.csv,line,power,4121,130,75,,5,yes,,da3368c134272505936de53dd1913808
+p_sweep/4154nm_T130C_P125mW_RFoff_r1.csv,line,power,4154,130,125,,1,yes,,65836b21f66098b830eafb702493d349
+p_sweep/4154nm_T130C_P125mW_RFoff_r2.csv,line,power,4154,130,125,,2,yes,,4623aeb3ecaf9a507002d201feb35290
+p_sweep/4154nm_T130C_P125mW_RFoff_r3.csv,line,power,4154,130,125,,3,yes,,c1668f95e8a124d891f2355a3ff7f1bb
+p_sweep/4154nm_T130C_P125mW_RFoff_r4.csv,line,power,4154,130,125,,4,yes,,0d80c5f77758ed4842477a08f3db6cac
+p_sweep/4154nm_T130C_P125mW_RFoff_r5.csv,line,power,4154,130,125,,5,yes,,1890299fc4025584c9a0480a4ee8e2aa
+p_sweep/4154nm_T130C_P175mW_RFoff_r1.csv,line,power,4154,130,175,,1,yes,,4eeb4ffba8bbef0109b03b6114212843
+p_sweep/4154nm_T130C_P175mW_RFoff_r2.csv,line,power,4154,130,175,,2,yes,,2d9706a75037fb6a4791e323fb085994
+p_sweep/4154nm_T130C_P175mW_RFoff_r3.csv,line,power,4154,130,175,,3,yes,,2a1d092c9c531c1c2e0cefe271c2923f
+p_sweep/4154nm_T130C_P175mW_RFoff_r4.csv,line,power,4154,130,175,,4,yes,,fd3bef7b8476dc3b6fe7b3b4d321cfde
+p_sweep/4154nm_T130C_P175mW_RFoff_r5.csv,line,power,4154,130,175,,5,yes,,ef7549f0d7639b10d54b56794f61e1e1
+p_sweep/4154nm_T130C_P225mW_RFoff_r1.csv,line,power,4154,130,225,,1,yes,,7b277abb9957e4cb4294b25c9dd397e4
+p_sweep/4154nm_T130C_P225mW_RFoff_r2.csv,line,power,4154,130,225,,2,yes,,ffee6e836890b253f546ac714bfcb461
+p_sweep/4154nm_T130C_P225mW_RFoff_r3.csv,line,power,4154,130,225,,3,yes,,17be174c728918329f5851ecb469bbb2
+p_sweep/4154nm_T130C_P225mW_RFoff_r4.csv,line,power,4154,130,225,,4,yes,,e8326991d9f8fcd215c757a04b2350cf
+p_sweep/4154nm_T130C_P225mW_RFoff_r5.csv,line,power,4154,130,225,,5,yes,,fade0710a418eb1768038353d2cdac6a
+p_sweep/4154nm_T130C_P25mW_RFoff_r1.csv,line,power,4154,130,25,,1,yes,,7ffe824537db1f03eb9e36e4f1c19544
+p_sweep/4154nm_T130C_P25mW_RFoff_r2.csv,line,power,4154,130,25,,2,yes,,fcf98b539a86eb8622dceebee6202c08
+p_sweep/4154nm_T130C_P25mW_RFoff_r3.csv,line,power,4154,130,25,,3,yes,,e92d959af71a68adb6f1bf13a27b40bb
+p_sweep/4154nm_T130C_P25mW_RFoff_r4.csv,line,power,4154,130,25,,4,yes,,cf3c182012081346928f5c9b7b63f0c6
+p_sweep/4154nm_T130C_P25mW_RFoff_r5.csv,line,power,4154,130,25,,5,yes,,cf86d33bdca55e35ad9f59e3600ceebe
+p_sweep/4154nm_T130C_P75mW_RFoff_r1.csv,line,power,4154,130,75,,1,yes,,3651ed60f75f892f5ec931e4ab2b4c8b
+p_sweep/4154nm_T130C_P75mW_RFoff_r2.csv,line,power,4154,130,75,,2,yes,,dc50f65dad890b90fd9e23ea1d3c509f
+p_sweep/4154nm_T130C_P75mW_RFoff_r3.csv,line,power,4154,130,75,,3,yes,,bb4ae88e5fc81b5255ebd13c435ae386
+p_sweep/4154nm_T130C_P75mW_RFoff_r4.csv,line,power,4154,130,75,,4,yes,,f8a5b76de14864b0a28ad55fd5fe2c71
+p_sweep/4154nm_T130C_P75mW_RFoff_r5.csv,line,power,4154,130,75,,5,yes,,4086121d08a15c4628b73262111f63a5
+p_sweep/4192nm_T130C_P125mW_RFoff_r1.csv,line,power,4192,130,125,,1,yes,,50ea1e4c0ced14a4dfd920df6b42b0ab
+p_sweep/4192nm_T130C_P125mW_RFoff_r2.csv,line,power,4192,130,125,,2,yes,,58885e98ee2cb8423200cd9c6a83ce33
+p_sweep/4192nm_T130C_P125mW_RFoff_r3.csv,line,power,4192,130,125,,3,yes,,655988ab7be866e7473b9cc091c9bd27
+p_sweep/4192nm_T130C_P125mW_RFoff_r4.csv,line,power,4192,130,125,,4,yes,,a80d79e1bf670cb877bd7d12ace5664f
+p_sweep/4192nm_T130C_P125mW_RFoff_r5.csv,line,power,4192,130,125,,5,yes,,20777e6c0bb81be3d62177de9a7d3db9
+p_sweep/4192nm_T130C_P175mW_RFoff_r1.csv,line,power,4192,130,175,,1,yes,,0e45306b4456a16998d186a89db82ec7
+p_sweep/4192nm_T130C_P175mW_RFoff_r2.csv,line,power,4192,130,175,,2,yes,,987c5facdd66ef34faedd66317e518b9
+p_sweep/4192nm_T130C_P175mW_RFoff_r3.csv,line,power,4192,130,175,,3,yes,,44ec550342f1ff90a8e09601f375262e
+p_sweep/4192nm_T130C_P175mW_RFoff_r4.csv,line,power,4192,130,175,,4,yes,,6dc5367e53fa069691d357a846b87c75
+p_sweep/4192nm_T130C_P175mW_RFoff_r5.csv,line,power,4192,130,175,,5,yes,,4677e9db4ae5afa42d1dd76a3b949009
+p_sweep/4192nm_T130C_P225mW_RFoff_r1.csv,line,power,4192,130,225,,1,yes,,4c5539da6cf9193881fb5cba1e65495c
+p_sweep/4192nm_T130C_P225mW_RFoff_r2.csv,line,power,4192,130,225,,2,yes,,e0a2630514882c03559280d8975cb847
+p_sweep/4192nm_T130C_P225mW_RFoff_r3.csv,line,power,4192,130,225,,3,yes,,0cb8f9d0df318f57384f496c480242d6
+p_sweep/4192nm_T130C_P225mW_RFoff_r4.csv,line,power,4192,130,225,,4,yes,,ea205bcd1e507f6d0b969ff0a00b78ce
+p_sweep/4192nm_T130C_P225mW_RFoff_r5.csv,line,power,4192,130,225,,5,yes,,d2717f4569503726de4390512139f50c
+p_sweep/4192nm_T130C_P25mW_RFoff_r1.csv,line,power,4192,130,25,,1,yes,,cc442ea3ab5191e16592c1443fe40b0e
+p_sweep/4192nm_T130C_P25mW_RFoff_r2.csv,line,power,4192,130,25,,2,yes,,c05867b787adbf64036885f2519cb3c6
+p_sweep/4192nm_T130C_P25mW_RFoff_r3.csv,line,power,4192,130,25,,3,yes,,03be2635a475cd33d85ef08269501ad4
+p_sweep/4192nm_T130C_P25mW_RFoff_r4.csv,line,power,4192,130,25,,4,yes,,aad3c6d73ae479489bffa80c59b77fba
+p_sweep/4192nm_T130C_P25mW_RFoff_r5.csv,line,power,4192,130,25,,5,yes,,36fa62648915936ccb2c4ad6344f74db
+p_sweep/4192nm_T130C_P75mW_RFoff_r1.csv,line,power,4192,130,75,,1,yes,,9a4c4c6cd85b47a0b20946e226156391
+p_sweep/4192nm_T130C_P75mW_RFoff_r2.csv,line,power,4192,130,75,,2,yes,,8f4d810e961aebff2068660f79f54af8
+p_sweep/4192nm_T130C_P75mW_RFoff_r3.csv,line,power,4192,130,75,,3,yes,,1ccc8ad2cfd44d159ce83790758b0510
+p_sweep/4192nm_T130C_P75mW_RFoff_r4.csv,line,power,4192,130,75,,4,yes,,f2a33b96461efb67db66ef6ccb883207
+p_sweep/4192nm_T130C_P75mW_RFoff_r5.csv,line,power,4192,130,75,,5,yes,,62ade956d638d5a44fff75c1ae342e40
+p_sweep/4207nm_T130C_P125mW_RFoff_r1.csv,line,power,4207,130,125,,1,yes,,d6745dd736652385a72bdc419c53aef3
+p_sweep/4207nm_T130C_P125mW_RFoff_r2.csv,line,power,4207,130,125,,2,yes,,8d1a331ff59867e0737327c45d670f38
+p_sweep/4207nm_T130C_P125mW_RFoff_r3.csv,line,power,4207,130,125,,3,yes,,49ed5a10d62b716cc3a31ef20656b4ec
+p_sweep/4207nm_T130C_P125mW_RFoff_r4.csv,line,power,4207,130,125,,4,yes,,ec6cff0843987b12755e516e072ae7e6
+p_sweep/4207nm_T130C_P125mW_RFoff_r5.csv,line,power,4207,130,125,,5,yes,,837e7b065b50aa74fd25215e3a7d3eb0
+p_sweep/4207nm_T130C_P175mW_RFoff_r1.csv,line,power,4207,130,175,,1,yes,,ab66dc776fdfc9943aaaabbef3f466e8
+p_sweep/4207nm_T130C_P175mW_RFoff_r2.csv,line,power,4207,130,175,,2,yes,,7546df6379cec279cb254ebd35c26bb3
+p_sweep/4207nm_T130C_P175mW_RFoff_r3.csv,line,power,4207,130,175,,3,yes,,202c0aa49014cf10e314071494c843d8
+p_sweep/4207nm_T130C_P175mW_RFoff_r4.csv,line,power,4207,130,175,,4,yes,,2deb1c635397e49da93f777f2c394969
+p_sweep/4207nm_T130C_P175mW_RFoff_r5.csv,line,power,4207,130,175,,5,yes,,3dbae4af4c7bfc58c17ec3378f5db0c3
+p_sweep/4207nm_T130C_P225mW_RFoff_r1.csv,line,power,4207,130,225,,1,yes,,1f924358f4372b43dfdeb236aebb6707
+p_sweep/4207nm_T130C_P225mW_RFoff_r2.csv,line,power,4207,130,225,,2,yes,,66ea22fb87e3f012089f6b97bca5cfec
+p_sweep/4207nm_T130C_P225mW_RFoff_r3.csv,line,power,4207,130,225,,3,yes,,f75eaf71d7c77a49c8bbda00c1817ca0
+p_sweep/4207nm_T130C_P225mW_RFoff_r4.csv,line,power,4207,130,225,,4,yes,,0cd929707a615c094e047a3262a0fcbd
+p_sweep/4207nm_T130C_P225mW_RFoff_r5.csv,line,power,4207,130,225,,5,yes,,262f5675bb60a7fd9cc59448964acb38
+p_sweep/4207nm_T130C_P25mW_RFoff_r1.csv,line,power,4207,130,25,,1,yes,,ba383216990dd63856f2085caf3c8138
+p_sweep/4207nm_T130C_P25mW_RFoff_r2.csv,line,power,4207,130,25,,2,yes,,26bfc6424a1ef9304581322f84f196f8
+discarded/4207nm_T130C_P25mW_RFoff_r2.csv,line,power,4207,130,25,,2,no,second file saved under the same name,7ec1bf1a1f3cb00f5583b26917c18b4b
+p_sweep/4207nm_T130C_P25mW_RFoff_r3.csv,line,power,4207,130,25,,3,yes,,fd1d139e3f8d16bb5d5f01af3a0609f0
+p_sweep/4207nm_T130C_P25mW_RFoff_r4.csv,line,power,4207,130,25,,4,yes,,93a1963124afef625390f91686b92e2a
+p_sweep/4207nm_T130C_P25mW_RFoff_r5.csv,line,power,4207,130,25,,5,yes,,18c90cb23e6c1eb25df7b1469483e620
+p_sweep/4207nm_T130C_P75mW_RFoff_r1.csv,line,power,4207,130,75,,1,yes,,d78d3da42ca0a0b68000d2e80b8cbc9e
+p_sweep/4207nm_T130C_P75mW_RFoff_r2.csv,line,power,4207,130,75,,2,yes,,4984f12823bd179e50ddd5d58ae03340
+p_sweep/4207nm_T130C_P75mW_RFoff_r3.csv,line,power,4207,130,75,,3,yes,,87d678abffafa6d7b6693d6380a194ef
+p_sweep/4207nm_T130C_P75mW_RFoff_r4.csv,line,power,4207,130,75,,4,yes,,ef53c38da86951a2626e84343ef50cdb
+p_sweep/4207nm_T130C_P75mW_RFoff_r5.csv,line,power,4207,130,75,,5,yes,,4196a47ddc690d9604d1f1012f580921
+excluded/4154nm_T130C_Punknown_RFon_after_r1.csv,calibration,power,4154,130,,after,1,no,"first power series of this component, interrupted and then repeated in full",a63a3238277369deefd525d4ec9078c9
+excluded/4154nm_T130C_Punknown_RFon_after_r2.csv,calibration,power,4154,130,,after,2,no,"first power series of this component, interrupted and then repeated in full",30f45fd9dbd7a4f1c886a54fb9c3abe1
+excluded/4154nm_T130C_Punknown_RFon_after_r3.csv,calibration,power,4154,130,,after,3,no,"first power series of this component, interrupted and then repeated in full",ae5fb0d91237aa7848c4be40011de80c
+excluded/4154nm_T130C_Punknown_RFon_after_r4.csv,calibration,power,4154,130,,after,4,no,"first power series of this component, interrupted and then repeated in full",9263b60e665df0ed863c729d84fd26ba
+excluded/4154nm_T130C_Punknown_RFon_after_r5.csv,calibration,power,4154,130,,after,5,no,"first power series of this component, interrupted and then repeated in full",2a530875a6df3057cf4e4b1097e87d9c
+excluded/4154nm_T130C_Punknown_RFon_before_r1.csv,calibration,power,4154,130,,before,1,no,"first power series of this component, interrupted and then repeated in full",274526d0709d4a8deac1e3987213864b
+excluded/4154nm_T130C_Punknown_RFon_before_r2.csv,calibration,power,4154,130,,before,2,no,"first power series of this component, interrupted and then repeated in full",42a797988a4724189f7c6c9d98a728dc
+excluded/4154nm_T130C_Punknown_RFon_before_r3.csv,calibration,power,4154,130,,before,3,no,"first power series of this component, interrupted and then repeated in full",9b3976f504c0f994556e0609674d219a
+excluded/4154nm_T130C_Punknown_RFon_before_r4.csv,calibration,power,4154,130,,before,4,no,"first power series of this component, interrupted and then repeated in full",6e4db7edd4849cc58a115139d751cfd0
+excluded/4154nm_T130C_Punknown_RFon_before_r5.csv,calibration,power,4154,130,,before,5,no,"first power series of this component, interrupted and then repeated in full",177213b84085d0b30c5edc968aaa9609
+excluded/4154nm_T130C_P125mW_RFoff_r1.csv,line,power,4154,130,125,,1,no,"first power series of this component, interrupted and then repeated in full",3bf55a21e723a01f684751057b876d81
+excluded/4154nm_T130C_P125mW_RFoff_r2.csv,line,power,4154,130,125,,2,no,"first power series of this component, interrupted and then repeated in full",5e1b6f9e22fd7d5d4b379b7e286ad7c1
+excluded/4154nm_T130C_P125mW_RFoff_r3.csv,line,power,4154,130,125,,3,no,"first power series of this component, interrupted and then repeated in full",30a2766cafa22860c74d42ad0ab0330f
+excluded/4154nm_T130C_P125mW_RFoff_r4.csv,line,power,4154,130,125,,4,no,"first power series of this component, interrupted and then repeated in full",20da39825d0021147d76bfb51cd0ce95
+excluded/4154nm_T130C_P125mW_RFoff_r5.csv,line,power,4154,130,125,,5,no,"first power series of this component, interrupted and then repeated in full",c1b565633ee8b4f85b76ecd03a21e1c3
+excluded/4154nm_T130C_P125mW_RFoff_r6.csv,line,power,4154,130,125,,6,no,"first power series of this component, interrupted and then repeated in full",0ec680570a76b0ae943308abd39255ea
+excluded/4154nm_T130C_P125mW_RFoff_r7.csv,line,power,4154,130,125,,7,no,"first power series of this component, interrupted and then repeated in full",13301a2644ea42986b31cda862cdc22e
+excluded/4154nm_T130C_P125mW_RFoff_r8.csv,line,power,4154,130,125,,8,no,"first power series of this component, interrupted and then repeated in full",68ff2e79a86a3c81d94ee152b589852a
+excluded/4154nm_T130C_P225mW_RFoff_r1.csv,line,power,4154,130,225,,1,no,"first power series of this component, interrupted and then repeated in full",1fae3355da6e37c8995ede59d9e29e34
+excluded/4154nm_T130C_P225mW_RFoff_r2.csv,line,power,4154,130,225,,2,no,"first power series of this component, interrupted and then repeated in full",39f93b4f7aa01e382f10670dd83bd5dc
+excluded/4154nm_T130C_P225mW_RFoff_r3.csv,line,power,4154,130,225,,3,no,"first power series of this component, interrupted and then repeated in full",afe2b33e4e7a5e2fcbb86dc5f7939ae0
+excluded/4154nm_T130C_P225mW_RFoff_r4.csv,line,power,4154,130,225,,4,no,"first power series of this component, interrupted and then repeated in full",7514640e4b00bae87270e7568e2327aa
+excluded/4154nm_T130C_P225mW_RFoff_r6.csv,line,power,4154,130,225,,6,no,"first power series of this component, interrupted and then repeated in full",1727a72f04a56e2f76ef7310f50520b4
+excluded/4154nm_T130C_P225mW_RFoff_r7.csv,line,power,4154,130,225,,7,no,"first power series of this component, interrupted and then repeated in full",51983f4fa16969813b86b5e8f511bf24
+excluded/4154nm_T130C_P25mW_RFoff_r1.csv,line,power,4154,130,25,,1,no,"first power series of this component, interrupted and then repeated in full",5403f5a8e0d1269bf5937e3bf456634b
+excluded/4154nm_T130C_P25mW_RFoff_r2.csv,line,power,4154,130,25,,2,no,"first power series of this component, interrupted and then repeated in full",3abac202365ffdc2a582454e2682b448
+excluded/4154nm_T130C_P25mW_RFoff_r3.csv,line,power,4154,130,25,,3,no,"first power series of this component, interrupted and then repeated in full",1eac3c52036c98543912b9cc7fbde668
+excluded/4154nm_T130C_P25mW_RFoff_r4.csv,line,power,4154,130,25,,4,no,"first power series of this component, interrupted and then repeated in full",4ee51e1138b9a2fef2ba1a321b844999
+excluded/4154nm_T130C_P25mW_RFoff_r5.csv,line,power,4154,130,25,,5,no,"first power series of this component, interrupted and then repeated in full",3f3819916b09a0bd5272568561647363
+rulers_p/4121nm_T130C_Punknown_RFon_after_r1.csv,calibration,power,4121,130,,after,1,yes,,2742ba08dfdce466a9d1fc4f17916fa4
+rulers_p/4121nm_T130C_Punknown_RFon_after_r2.csv,calibration,power,4121,130,,after,2,yes,,8fa3308604069f5aa729e4f6132f38b1
+rulers_p/4121nm_T130C_Punknown_RFon_after_r3.csv,calibration,power,4121,130,,after,3,yes,,0007b50db80c76d54ea9246943689014
+rulers_p/4121nm_T130C_Punknown_RFon_after_r4.csv,calibration,power,4121,130,,after,4,yes,,c50f7d85b495793a0bee43de9e706a44
+rulers_p/4121nm_T130C_Punknown_RFon_after_r5.csv,calibration,power,4121,130,,after,5,yes,,ad120caaf7bebe5d0251aeaaabc493e9
+rulers_p/4121nm_T130C_Punknown_RFon_after_r6.csv,calibration,power,4121,130,,after,6,yes,,6caa9fd31a42d5c7caf83fb2d893c9f5
+rulers_p/4121nm_T130C_P225mWi_RFon_before_r1.csv,calibration,power,4121,130,225,before,1,yes,,e3026b6d9eaed7305b275fa87c1cf604
+rulers_p/4121nm_T130C_P225mWi_RFon_before_r2.csv,calibration,power,4121,130,225,before,2,yes,,0fe6771f8571437b5f6dd14233b96a31
+rulers_p/4121nm_T130C_P225mWi_RFon_before_r3.csv,calibration,power,4121,130,225,before,3,yes,,599642760074c32d2bd8a7cbfdfd4fcb
+rulers_p/4121nm_T130C_P225mWi_RFon_before_r4.csv,calibration,power,4121,130,225,before,4,yes,,e5c05c21783d0eecd170be0f351bb690
+rulers_p/4121nm_T130C_P225mWi_RFon_before_r5.csv,calibration,power,4121,130,225,before,5,yes,,fa0b7935c1de08e328652b751c6c946e
+rulers_p/4154nm_T130C_Punknown_RFon_after_r1.csv,calibration,power,4154,130,,after,1,yes,,f77af5755519fe7a3b3b9a85d368a75f
+rulers_p/4154nm_T130C_Punknown_RFon_after_r2.csv,calibration,power,4154,130,,after,2,yes,,c4b160a7e820469454ce0b4dee1dbb4f
+rulers_p/4154nm_T130C_Punknown_RFon_after_r3.csv,calibration,power,4154,130,,after,3,yes,,7a797e9f78fd75b1b331571e6ef4429f
+rulers_p/4154nm_T130C_Punknown_RFon_after_r4.csv,calibration,power,4154,130,,after,4,yes,,35b8fb4e37dd37e7aa92fdaeed978f79
+rulers_p/4154nm_T130C_Punknown_RFon_after_r5.csv,calibration,power,4154,130,,after,5,yes,,afcaf3cef3f04cb185769c122dddee47
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r1.csv,calibration,power,4154,130,225,before,1,yes,,f5dabe598f1d01d6294e05cf90c2b18b
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r2.csv,calibration,power,4154,130,225,before,2,yes,,80a75366a19c2ec77466d369c4d9e5e9
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r3.csv,calibration,power,4154,130,225,before,3,yes,,78e98c38db36ca180cedc4d6da932303
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r4.csv,calibration,power,4154,130,225,before,4,yes,,cadf23b665a68476b834be6c2143e9ea
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r5.csv,calibration,power,4154,130,225,before,5,yes,,66afc7e2c978e7ab37d995bc8843f5d3
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r6.csv,calibration,power,4154,130,225,before,6,yes,,b17d9e08fb490aac17866615c6b5c421
+rulers_p/4154nm_T130C_P225mWi_RFon_before_r7.csv,calibration,power,4154,130,225,before,7,yes,,7c76b2680c973f5083e390f6a1ba0e13
+rulers_p/4192nm_T130C_Punknown_RFon_after_r1.csv,calibration,power,4192,130,,after,1,yes,,0e7d6da93d3156b74ec598bd0bff72b7
+rulers_p/4192nm_T130C_Punknown_RFon_after_r2.csv,calibration,power,4192,130,,after,2,yes,,2a3b80c04e439818c9e28b75b05c6695
+rulers_p/4192nm_T130C_Punknown_RFon_after_r3.csv,calibration,power,4192,130,,after,3,yes,,1d55b47cdbcc72bf4bcf2ebecbb94795
+rulers_p/4192nm_T130C_Punknown_RFon_after_r5.csv,calibration,power,4192,130,,after,5,yes,,981caffc0f9cedd117134fff9d7ba823
+rulers_p/4192nm_T130C_Punknown_RFon_after_r6.csv,calibration,power,4192,130,,after,6,yes,,9d9854a121ced59c9c32e970c68b3d6c
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r1.csv,calibration,power,4192,130,225,before,1,yes,,620cac0a359e3a3cdeb3d5c6439c69e5
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r2.csv,calibration,power,4192,130,225,before,2,yes,,377a1550a599a0bf8dcc43c8f33e77f4
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r3.csv,calibration,power,4192,130,225,before,3,yes,,f811d92c79e5ba62ca0479cc5b9536b8
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r4.csv,calibration,power,4192,130,225,before,4,yes,,2326a02f59565fd5886b954200305afe
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r5.csv,calibration,power,4192,130,225,before,5,yes,,fb9fe7b4026cf60cef83d9684afcc904
+rulers_p/4192nm_T130C_P225mWi_RFon_before_r6.csv,calibration,power,4192,130,225,before,6,yes,,120060a723ad42b4d160ed1e6f93c60a
+rulers_p/4207nm_T130C_Punknown_RFon_after_r1.csv,calibration,power,4207,130,,after,1,yes,,eabd71049d4a5262b71ab54e3cc14f19
+rulers_p/4207nm_T130C_Punknown_RFon_after_r2.csv,calibration,power,4207,130,,after,2,yes,,f34fbf0650b7ebf22d68c23fd68bf6b6
+rulers_p/4207nm_T130C_Punknown_RFon_after_r3.csv,calibration,power,4207,130,,after,3,yes,,6ff5161373322dcce37724f32a838ff7
+rulers_p/4207nm_T130C_Punknown_RFon_after_r4.csv,calibration,power,4207,130,,after,4,yes,,52c5bca4caa9f5c6ad322c80159e9813
+rulers_p/4207nm_T130C_Punknown_RFon_after_r5.csv,calibration,power,4207,130,,after,5,yes,,fb09474bae8ad14207bd2d98cbd52fac
+rulers_p/4207nm_T130C_P225mWi_RFon_before_r1.csv,calibration,power,4207,130,225,before,1,yes,,1a234b6754bff58762cc9c38137ef33d
+rulers_p/4207nm_T130C_P225mWi_RFon_before_r2.csv,calibration,power,4207,130,225,before,2,yes,,8d886be9eb66a43450265a41472a4cec
+rulers_p/4207nm_T130C_P225mWi_RFon_before_r3.csv,calibration,power,4207,130,225,before,3,yes,,808da58a36e3f98e2d0958134f9fd283
+rulers_p/4207nm_T130C_P225mWi_RFon_before_r4.csv,calibration,power,4207,130,225,before,4,yes,,64816b2b4ceff8e6033ab925df15ffa7
+rulers_p/4207nm_T130C_P225mWi_RFon_before_r5.csv,calibration,power,4207,130,225,before,5,yes,,aa4d16a651352396af46e5012a82d883
+rulers_t/4121nm_T110C_P225mWi_RFon_r1.csv,calibration,temperature,4121,110,225,,1,yes,,d1c5cc831df319137be2cea3cac447a2
+rulers_t/4121nm_T110C_P225mWi_RFon_r2.csv,calibration,temperature,4121,110,225,,2,yes,,9ea03ed6182e631d55e090d485e5e75f
+rulers_t/4121nm_T110C_P225mWi_RFon_r3.csv,calibration,temperature,4121,110,225,,3,yes,,d926563bd6a18957a976017447e9899e
+rulers_t/4121nm_T110C_P225mWi_RFon_r4.csv,calibration,temperature,4121,110,225,,4,yes,,7dbbe87c1dd7625c76f1019aa4b1faf2
+rulers_t/4121nm_T110C_P225mWi_RFon_r5.csv,calibration,temperature,4121,110,225,,5,yes,,70019581020d0ee1b85ef862a1bf2b29
+rulers_t/4121nm_T70C_P225mWi_RFon_r1.csv,calibration,temperature,4121,70,225,,1,yes,,9316fbb2a97bb32c440748c13e8b3a4c
+rulers_t/4121nm_T70C_P225mWi_RFon_r2.csv,calibration,temperature,4121,70,225,,2,yes,,106dbd3df5d064a17f93aaad733cb109
+rulers_t/4121nm_T70C_P225mWi_RFon_r3.csv,calibration,temperature,4121,70,225,,3,yes,,38abddcd588e02670a6f5544e1f928ff
+rulers_t/4121nm_T70C_P225mWi_RFon_r4.csv,calibration,temperature,4121,70,225,,4,yes,,8700359846ec15c3c79f02311dcd0554
+rulers_t/4121nm_T70C_P225mWi_RFon_r5.csv,calibration,temperature,4121,70,225,,5,yes,,44b3010c019405898f09890f6dc676b1
+rulers_t/4121nm_T90C_P225mWi_RFon_r1.csv,calibration,temperature,4121,90,225,,1,yes,,c2597ee7552c02151aebfb38f3482089
+rulers_t/4121nm_T90C_P225mWi_RFon_r2.csv,calibration,temperature,4121,90,225,,2,yes,,07bf57b0e957e37d46f1fee54985af2a
+rulers_t/4121nm_T90C_P225mWi_RFon_r3.csv,calibration,temperature,4121,90,225,,3,yes,,e24a7eae69ef8869721f69abd0d149f8
+rulers_t/4121nm_T90C_P225mWi_RFon_r4.csv,calibration,temperature,4121,90,225,,4,yes,,b5ad8130089ecf86c98f6c7f93c60ca2
+rulers_t/4121nm_T90C_P225mWi_RFon_r5.csv,calibration,temperature,4121,90,225,,5,yes,,43a5c7c3ff0668a1aa505cd7b3d3c96a
+rulers_t/4154nm_T110C_P225mWi_RFon_r1.csv,calibration,temperature,4154,110,225,,1,yes,,be5892f2766fd3f495c3a59231cf7efb
+rulers_t/4154nm_T110C_P225mWi_RFon_r2.csv,calibration,temperature,4154,110,225,,2,yes,,47149adbccdd753fbe4a3f25baf23f2c
+rulers_t/4154nm_T110C_P225mWi_RFon_r3.csv,calibration,temperature,4154,110,225,,3,yes,,c0742a097f41c9d03376b1e03814cc95
+rulers_t/4154nm_T110C_P225mWi_RFon_r4.csv,calibration,temperature,4154,110,225,,4,yes,,d185b2ab6b73985c16abc3a72ed3fb6e
+rulers_t/4154nm_T110C_P225mWi_RFon_r5.csv,calibration,temperature,4154,110,225,,5,yes,,9d6daa79aee07250898a0cf205bd93b9
+rulers_t/4154nm_T70C_P225mWi_RFon_r1.csv,calibration,temperature,4154,70,225,,1,yes,,107d858f24740e562dd4b4769447cafb
+rulers_t/4154nm_T70C_P225mWi_RFon_r2.csv,calibration,temperature,4154,70,225,,2,yes,,025034af0a2c5d02889a88b60201ab2b
+rulers_t/4154nm_T70C_P225mWi_RFon_r3.csv,calibration,temperature,4154,70,225,,3,yes,,2e1ba58a31231a30aa238e9b219d15ec
+rulers_t/4154nm_T70C_P225mWi_RFon_r4.csv,calibration,temperature,4154,70,225,,4,yes,,beedbf6973e9797af463b338c208b6d3
+rulers_t/4154nm_T70C_P225mWi_RFon_r5.csv,calibration,temperature,4154,70,225,,5,yes,,e8023a7ac2215b9bb9295e7e6ad7fc05
+rulers_t/4154nm_T90C_P225mWi_RFon_r1.csv,calibration,temperature,4154,90,225,,1,yes,,d38a0f3702bd48b1e1d65f0abd2bf476
+rulers_t/4154nm_T90C_P225mWi_RFon_r2.csv,calibration,temperature,4154,90,225,,2,yes,,26888831b1c61ee5f3f0b73584fd90e1
+rulers_t/4154nm_T90C_P225mWi_RFon_r3.csv,calibration,temperature,4154,90,225,,3,yes,,cb0792d800e1dc80b5796bc6c9e8cdcd
+rulers_t/4154nm_T90C_P225mWi_RFon_r4.csv,calibration,temperature,4154,90,225,,4,yes,,d51dbd3deafd52763bc36593f2b51106
+rulers_t/4154nm_T90C_P225mWi_RFon_r5.csv,calibration,temperature,4154,90,225,,5,yes,,abbf8235145e95fe6a06617575b4b600
+rulers_t/4192nm_T110C_P225mWi_RFon_r1.csv,calibration,temperature,4192,110,225,,1,yes,,2334455305fb61452b32319ea97b126e
+rulers_t/4192nm_T110C_P225mWi_RFon_r2.csv,calibration,temperature,4192,110,225,,2,yes,,ad579b6a2201d8553d4169fa7dbf1a92
+rulers_t/4192nm_T110C_P225mWi_RFon_r3.csv,calibration,temperature,4192,110,225,,3,yes,,ab891f7c8690401dae7dfa5d185178be
+rulers_t/4192nm_T110C_P225mWi_RFon_r4.csv,calibration,temperature,4192,110,225,,4,yes,,a7bec3998e3cc598be882ea9e58ec596
+rulers_t/4192nm_T110C_P225mWi_RFon_r5.csv,calibration,temperature,4192,110,225,,5,yes,,dfc82f7f4476ce466c6ee0cda0ef5225
+rulers_t/4192nm_T70C_P225mWi_RFon_r1.csv,calibration,temperature,4192,70,225,,1,yes,,f9393d0d0b37a72c265e2dadd9c7b7e7
+rulers_t/4192nm_T70C_P225mWi_RFon_r2.csv,calibration,temperature,4192,70,225,,2,yes,,64cc048582fd6a798398d4c7785355b5
+rulers_t/4192nm_T70C_P225mWi_RFon_r3.csv,calibration,temperature,4192,70,225,,3,yes,,5cb906ac9f48f6a274fe233c30d9cc1c
+rulers_t/4192nm_T70C_P225mWi_RFon_r4.csv,calibration,temperature,4192,70,225,,4,yes,,9cc71ff203440b5cae6b74c8c47d3db2
+rulers_t/4192nm_T70C_P225mWi_RFon_r5.csv,calibration,temperature,4192,70,225,,5,yes,,3b73729699e99a7892ccb7f071b71ce8
+rulers_t/4192nm_T90C_P225mWi_RFon_r1.csv,calibration,temperature,4192,90,225,,1,yes,,eeed78a81f56ed8803de20598ba0a1ba
+rulers_t/4192nm_T90C_P225mWi_RFon_r2.csv,calibration,temperature,4192,90,225,,2,yes,,c5ed929c39f28a582c2b24c3c7b85478
+rulers_t/4192nm_T90C_P225mWi_RFon_r3.csv,calibration,temperature,4192,90,225,,3,yes,,dcb01abab5f76ace0f1dfca4c0231f42
+rulers_t/4192nm_T90C_P225mWi_RFon_r5.csv,calibration,temperature,4192,90,225,,5,yes,,26f6b98f17491a6fadc34c747554951a
+rulers_t/4192nm_T90C_P225mWi_RFon_r6.csv,calibration,temperature,4192,90,225,,6,yes,,27d07d2d1118b3967e05ff474e2b2f0f
+rulers_t/4207nm_T110C_P225mWi_RFon_r1.csv,calibration,temperature,4207,110,225,,1,yes,,c17a317095f27279243b34ca64e0d69f
+rulers_t/4207nm_T110C_P225mWi_RFon_r2.csv,calibration,temperature,4207,110,225,,2,yes,,35efa8757bb1494229ebd4e1fc557126
+rulers_t/4207nm_T110C_P225mWi_RFon_r3.csv,calibration,temperature,4207,110,225,,3,yes,,61c83ba610fedcf045580969729a98d0
+rulers_t/4207nm_T110C_P225mWi_RFon_r4.csv,calibration,temperature,4207,110,225,,4,yes,,f30103ab290559999b33d414683eba28
+rulers_t/4207nm_T110C_P225mWi_RFon_r5.csv,calibration,temperature,4207,110,225,,5,yes,,ba1b29eb4e453b1dd217b5fba804c701
+rulers_t/4207nm_T70C_P225mWi_RFon_r1.csv,calibration,temperature,4207,70,225,,1,yes,,4355be82ab8add7e794cb516d4f7d670
+rulers_t/4207nm_T70C_P225mWi_RFon_r2.csv,calibration,temperature,4207,70,225,,2,yes,,808fe8d2194100889a7fb037bae196a7
+rulers_t/4207nm_T70C_P225mWi_RFon_r3.csv,calibration,temperature,4207,70,225,,3,yes,,3be164f79b74f654ac09b0004e9ba113
+rulers_t/4207nm_T70C_P225mWi_RFon_r4.csv,calibration,temperature,4207,70,225,,4,yes,,f61315305db4907cc82710913ec55e74
+rulers_t/4207nm_T70C_P225mWi_RFon_r5.csv,calibration,temperature,4207,70,225,,5,yes,,54c03dc6363a03a3ee2ee997b311999f
+rulers_t/4207nm_T90C_P225mWi_RFon_r1.csv,calibration,temperature,4207,90,225,,1,yes,,01939ff544ef94fa492aafc575d2f056
+rulers_t/4207nm_T90C_P225mWi_RFon_r2.csv,calibration,temperature,4207,90,225,,2,yes,,86ba65b15ef510d5bc25cba5aec134f0
+rulers_t/4207nm_T90C_P225mWi_RFon_r3.csv,calibration,temperature,4207,90,225,,3,yes,,307414e6cd031c2c96feab0f120d8b63
+rulers_t/4207nm_T90C_P225mWi_RFon_r4.csv,calibration,temperature,4207,90,225,,4,yes,,e0a2e9dc31224d3dcf759edbbc568ca1
+rulers_t/4207nm_T90C_P225mWi_RFon_r5.csv,calibration,temperature,4207,90,225,,5,yes,,b72979ccef4a27548aff65756edce71f
+rulers_t/4207nm_T90C_P225mWi_RFon_r6.csv,calibration,temperature,4207,90,225,,6,yes,,13c366886131bba09f4512442a57bd0d
+t_sweep/4121nm_T110C_P225mWi_RFoff_r1.csv,line,temperature,4121,110,225,,1,yes,,f42a6df078fc9d678afda13ae560321c
+t_sweep/4121nm_T110C_P225mWi_RFoff_r2.csv,line,temperature,4121,110,225,,2,yes,,8cd92b4eeb89d2a92bbca1786fa8031f
+t_sweep/4121nm_T110C_P225mWi_RFoff_r3.csv,line,temperature,4121,110,225,,3,yes,,bee53200f2c4f12ee8c6b807ff1992ec
+t_sweep/4121nm_T110C_P225mWi_RFoff_r4.csv,line,temperature,4121,110,225,,4,yes,,040def4e888ce28e9a06f29e0b04f4b2
+t_sweep/4121nm_T110C_P225mWi_RFoff_r5.csv,line,temperature,4121,110,225,,5,yes,,754b5c17f390c3068dadbbcd190b1fd8
+t_sweep/4121nm_T70C_P225mWi_RFoff_r1.csv,line,temperature,4121,70,225,,1,yes,,d8f2414f886add5b1a9aa3b7f3ca4a7a
+t_sweep/4121nm_T70C_P225mWi_RFoff_r2.csv,line,temperature,4121,70,225,,2,yes,,f210803f8a694d021d8e2559eb184365
+t_sweep/4121nm_T70C_P225mWi_RFoff_r3.csv,line,temperature,4121,70,225,,3,yes,,41774c464046ed974a7202080dabd76e
+t_sweep/4121nm_T70C_P225mWi_RFoff_r4.csv,line,temperature,4121,70,225,,4,yes,,eb6f4a399844f8dbcb04db33bfec8e23
+t_sweep/4121nm_T70C_P225mWi_RFoff_r5.csv,line,temperature,4121,70,225,,5,yes,,2fd5bd62d6bc170a94c17773ed97646d
+t_sweep/4121nm_T90C_P225mWi_RFoff_r1.csv,line,temperature,4121,90,225,,1,yes,,c7163a18afb114f28e8cec38eb27de57
+t_sweep/4121nm_T90C_P225mWi_RFoff_r2.csv,line,temperature,4121,90,225,,2,yes,,7e835b1d220fc83931d65121e556a94e
+t_sweep/4121nm_T90C_P225mWi_RFoff_r3.csv,line,temperature,4121,90,225,,3,yes,,bc403d84e3762af1eabfdb410b124502
+t_sweep/4121nm_T90C_P225mWi_RFoff_r4.csv,line,temperature,4121,90,225,,4,yes,,c6ca9884dad09c77899aab64237b903e
+t_sweep/4121nm_T90C_P225mWi_RFoff_r5.csv,line,temperature,4121,90,225,,5,yes,,cd2dfe1ad213c423b7de542e44162bb0
+t_sweep/4154nm_T110C_P225mWi_RFoff_r1.csv,line,temperature,4154,110,225,,1,yes,,51f3b3ce513c5ff8c41bd98daf3bb681
+t_sweep/4154nm_T110C_P225mWi_RFoff_r2.csv,line,temperature,4154,110,225,,2,yes,,0a4de92523f6e36e74798067b58448bd
+t_sweep/4154nm_T110C_P225mWi_RFoff_r3.csv,line,temperature,4154,110,225,,3,yes,,e54200bbe28583533a863a3216dca8ae
+t_sweep/4154nm_T110C_P225mWi_RFoff_r4.csv,line,temperature,4154,110,225,,4,yes,,1f49b625390646f46bfe2e22a0c600d2
+t_sweep/4154nm_T110C_P225mWi_RFoff_r5.csv,line,temperature,4154,110,225,,5,yes,,43fe760d31bc474dcfec7abbbb3bc7ad
+t_sweep/4154nm_T70C_P225mWi_RFoff_r1.csv,line,temperature,4154,70,225,,1,yes,,cfe739fa808f1234c9a5e504b6b2e4de
+t_sweep/4154nm_T70C_P225mWi_RFoff_r3.csv,line,temperature,4154,70,225,,3,yes,,b6090e3112c0b80e06f6a3082bc72636
+t_sweep/4154nm_T70C_P225mWi_RFoff_r4.csv,line,temperature,4154,70,225,,4,yes,,5cde82d0a00534177407b55909aa2ea4
+discarded/4154nm_T70C_P225mWi_RFoff_r4.csv,line,temperature,4154,70,225,,4,no,peak 27 percent lower than in the other repeats,d772fbb4ceb847f1d43ca4140a86a19b
+t_sweep/4154nm_T70C_P225mWi_RFoff_r5.csv,line,temperature,4154,70,225,,5,yes,,b213f15e7fe229840786c1a8eb0431f3
+t_sweep/4154nm_T90C_P225mWi_RFoff_r1.csv,line,temperature,4154,90,225,,1,yes,,b4d746fbb465ed613fb21e7c86e6dfee
+t_sweep/4154nm_T90C_P225mWi_RFoff_r2.csv,line,temperature,4154,90,225,,2,yes,,cf1de53d9705ce0569231c8e58aebc66
+t_sweep/4154nm_T90C_P225mWi_RFoff_r3.csv,line,temperature,4154,90,225,,3,yes,,56a62ce818627bf52cb13df17a57021f
+t_sweep/4154nm_T90C_P225mWi_RFoff_r4.csv,line,temperature,4154,90,225,,4,yes,,cc7786b65fe1708fda2050ec870e2d03
+t_sweep/4154nm_T90C_P225mWi_RFoff_r5.csv,line,temperature,4154,90,225,,5,yes,,024e75894c62c044624bb94a6d7856ba
+t_sweep/4192nm_T110C_P225mWi_RFoff_r1.csv,line,temperature,4192,110,225,,1,yes,,deb39ba2f38a5f3bc31c3c36f7ff99b4
+t_sweep/4192nm_T110C_P225mWi_RFoff_r2.csv,line,temperature,4192,110,225,,2,yes,,a26a5a8db66ebff4452e3bb77f917fc9
+t_sweep/4192nm_T110C_P225mWi_RFoff_r3.csv,line,temperature,4192,110,225,,3,yes,,245441f005423380e66635f8eeffc871
+t_sweep/4192nm_T110C_P225mWi_RFoff_r4.csv,line,temperature,4192,110,225,,4,yes,,4ce3ca00f421ff4ed1cd572fb5dc4722
+t_sweep/4192nm_T110C_P225mWi_RFoff_r5.csv,line,temperature,4192,110,225,,5,yes,,a13d767259a0c8edf2eefc558d1a6054
+t_sweep/4192nm_T70C_P225mWi_RFoff_r1.csv,line,temperature,4192,70,225,,1,yes,,aeb4a01bd95c46e1e9615a00c2fe3c23
+t_sweep/4192nm_T70C_P225mWi_RFoff_r2.csv,line,temperature,4192,70,225,,2,yes,,438b81e82ee3639b772383c893713575
+t_sweep/4192nm_T70C_P225mWi_RFoff_r3.csv,line,temperature,4192,70,225,,3,yes,,8cb2bed48da102b5d3c27d9bb42b5ecf
+t_sweep/4192nm_T70C_P225mWi_RFoff_r4.csv,line,temperature,4192,70,225,,4,yes,,afecc05bb688e934ba73bf69d0853414
+t_sweep/4192nm_T70C_P225mWi_RFoff_r5.csv,line,temperature,4192,70,225,,5,yes,,12a6c617e1f8875d8f266c572d518ac3
+t_sweep/4192nm_T90C_P225mWi_RFoff_r1.csv,line,temperature,4192,90,225,,1,yes,,f3a45bc8e370fadd7c58793edeac34c0
+t_sweep/4192nm_T90C_P225mWi_RFoff_r2.csv,line,temperature,4192,90,225,,2,yes,,57d5ba15e372ee68dc606068cbcee6cf
+t_sweep/4192nm_T90C_P225mWi_RFoff_r3.csv,line,temperature,4192,90,225,,3,yes,,a6cb11a15680331e83fad281e5a12c3e
+discarded/4192nm_T90C_P225mWi_RFoff_r3.csv,line,temperature,4192,90,225,,3,no,sixth repeat of a condition recorded five times,b93b04371c68e887637a672709235736
+t_sweep/4192nm_T90C_P225mWi_RFoff_r4.csv,line,temperature,4192,90,225,,4,yes,,c4ec77cc1f252d7a202252fb4c1faf25
+t_sweep/4192nm_T90C_P225mWi_RFoff_r5.csv,line,temperature,4192,90,225,,5,yes,,4f78acbf2e809dbd8706a4e7280f8762
+t_sweep/4207nm_T110C_P225mWi_RFoff_r1.csv,line,temperature,4207,110,225,,1,yes,,324da5c8073f0c1523ddde8d1ea43f56
+t_sweep/4207nm_T110C_P225mWi_RFoff_r2.csv,line,temperature,4207,110,225,,2,yes,,5e43bfe907ca01cf55482c9f05cb1cc9
+t_sweep/4207nm_T110C_P225mWi_RFoff_r3.csv,line,temperature,4207,110,225,,3,yes,,a915918240313fcb16f5cff6a62dc9d9
+t_sweep/4207nm_T110C_P225mWi_RFoff_r4.csv,line,temperature,4207,110,225,,4,yes,,ca1f98e65af7862877e0d56f10b8851f
+t_sweep/4207nm_T110C_P225mWi_RFoff_r5.csv,line,temperature,4207,110,225,,5,yes,,244538f4b49cd3bb2e9f4b4768aca58e
+t_sweep/4207nm_T70C_P225mWi_RFoff_r1.csv,line,temperature,4207,70,225,,1,yes,,83f1cb61ac084807499867603671a8b2
+t_sweep/4207nm_T70C_P225mWi_RFoff_r2.csv,line,temperature,4207,70,225,,2,yes,,94382e1bd6c2a43509fcada8a66cef47
+discarded/4207nm_T70C_P225mWi_RFoff_r2.csv,line,temperature,4207,70,225,,2,no,"set aside in 2025, reason not recorded",996767ec8291ca09d5209371f78f268b
+t_sweep/4207nm_T70C_P225mWi_RFoff_r3.csv,line,temperature,4207,70,225,,3,yes,,fe488973b5c78b0994ec81299055c3bb
+t_sweep/4207nm_T70C_P225mWi_RFoff_r4.csv,line,temperature,4207,70,225,,4,yes,,315d3e5cf3e4065eb988749532f1daea
+t_sweep/4207nm_T70C_P225mWi_RFoff_r5.csv,line,temperature,4207,70,225,,5,yes,,7116c3fc79e4d023d92e838a9da9f636
+t_sweep/4207nm_T90C_P225mWi_RFoff_r1.csv,line,temperature,4207,90,225,,1,yes,,9d990f39ce9ef4a0440e76d1d5b0afb7
+t_sweep/4207nm_T90C_P225mWi_RFoff_r2.csv,line,temperature,4207,90,225,,2,yes,,2df138a63b4752bf8b114ca484da9b4d
+t_sweep/4207nm_T90C_P225mWi_RFoff_r3.csv,line,temperature,4207,90,225,,3,yes,,f0d809c2829e059bfd7ef21d3a93b34a
+t_sweep/4207nm_T90C_P225mWi_RFoff_r4.csv,line,temperature,4207,90,225,,4,yes,,3ac267107ab468d8134b9a6eb6fb3f0c
+t_sweep/4207nm_T90C_P225mWi_RFoff_r5.csv,line,temperature,4207,90,225,,5,yes,,85602f8a25990c32324fa25afa47e7a0

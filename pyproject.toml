@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rb5s6s"
+version = "6.0.0"
+description = "Doppler-free 5S-6S two-photon spectroscopy of rubidium: line model, data analysis and digital twin"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Michelangelo Dondi" }]
+dependencies = ["numpy>=2.0", "scipy>=1.14", "matplotlib>=3.9", "mpmath>=1.3"]
+keywords = ["atomic physics", "two-photon spectroscopy", "rubidium", "line shape", "light shift", "digital twin"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/MichelangeloDondi/Rb-5S-6S-analysis"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools]
+packages = ["rb5s6s"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E731", "E741"]       # short lambdas and the quantum number l
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true

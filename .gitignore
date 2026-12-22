@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+figures/*.pdf
+# the raw traces are never committed
+/data/*
+!/data/acquisition_log.csv

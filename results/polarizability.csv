@@ -1,0 +1,10 @@
+quantity,value,error,unit,literature
+"alpha(5S), static",318.283,,a.u.,"318.79 +- 1.42, measured, Holmgren et al. 2010"
+tune-out wavelength of 5S,790.034,,nm,"790.032326 +- 0.000032, measured, Leonard et al. 2015 and erratum 2017"
+alpha(5S) at 993 nm,832.42,,a.u.,
+alpha(6S) at 993 nm,-299.47,,a.u.,
+alpha(6S) - alpha(5S) at 993 nm,-1131.89,5.71818,a.u.,"+1093, calculated, Orson et al. 2021"
+magic wavelength 1,1203.57,1.01472,nm,
+magic wavelength 2,1287.88,0.194688,nm,
+magic wavelength 3,1339.57,0.0627923,nm,
+light shift at 0.8 W and 63 um,0.680767,0.00343916,MHz,"-0.66, calculated, Orson et al. 2021"
