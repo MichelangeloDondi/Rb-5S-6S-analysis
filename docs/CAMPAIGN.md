@@ -6,7 +6,7 @@ The campaign of 2025 determines the self-broadening coefficient to 1.1 kHz per 1
   <img src="../figures/campaign.png" width="100%" alt="Proposed layout, one simulated record of the frequency scan, and the schedule of eight days">
 </p>
 
-**Fig. C1. Proposal.** *(a) Layout, with the changes in blue. (b) Simulated fast sweep across the four components in both directions, without the Doppler-broadened background. The inset shows a slow sweep of one component with its sidebands. (c) Schedule in days in the laboratory.*
+**Fig. C1. Proposal.** *(a) Layout, with the changes in blue. (b) Simulated fast sweep across the four components in both directions, without the Doppler-broadened background. The inset shows a slow sweep of one component with its [sidebands](wiki/modulation-sidebands.md). (c) Schedule in days in the laboratory.*
 
 ## Changes
 
@@ -14,11 +14,13 @@ The campaign of 2025 determines the self-broadening coefficient to 1.1 kHz per 1
 
 **A clean and measured beam.** A single-mode fiber after the modulator removes the clipped edge of the beam. A mirror on a flip mount sends the beam to a camera at the position of the focus. The waist is then known to one percent, and a second pair of lenses gives a second waist. The transit broadening changes with the waist and the collisional broadening does not, which tests the separation of the two.
 
-**A measured vapor density.** The transmission of a weak probe beam at 780 nm gives the density of the vapor independently of the thermocouples. At 130 °C the vapor is opaque at the center of the D lines, so the density follows from their wings. The absorption of rubidium on the D lines agrees with the calculation within 0.2 percent at room temperature ([Siddons et al. 2008](https://doi.org/10.1088/0953-4075/41/15/155004)) and within 0.1 percent at the densities used here ([Weller et al. 2011](https://doi.org/10.1088/0953-4075/44/19/195006)). The 795 nm filter of the detector blocks the probe light. The forecast assumes 2 percent for the density.
+**A measured vapor density.** The density now follows from the temperature of the cell and has an uncertainty of 13 percent, the largest contribution to the error of the coefficient. The thermocouples touch the copper block, while the coldest point of the glass sets the density. The absorption of light measures the density directly, in the same way as absorption imaging counts cold atoms. A weak beam at 780 nm, resonant with rubidium, passes through the cell beside the drive beam. A photodiode records how much of it the vapor absorbs, and this fraction gives the number of atoms along the path.
+
+At 130 °C the vapor absorbs all light at the center of the line. The 780 nm laser is therefore swept over several gigahertz, and the density follows from the wings of the line. Measured and calculated absorption agree within 0.2 percent for this line at room temperature ([Siddons et al. 2008](https://doi.org/10.1088/0953-4075/41/15/155004)). At the densities used here the calculation also needs the self-broadening of the line. With it the agreement is 0.1 percent for the neighboring line at 795 nm up to 170 °C ([Weller et al. 2011](https://doi.org/10.1088/0953-4075/44/19/195006)). The forecast assumes 2 percent. The 795 nm filter of the detector blocks the 780 nm light.
 
 ## Forecast
 
-Figure 6c of the [README](../README.md#digital-twin-and-next-measurement) shows the uncertainty that the twin predicts. With the calibrations of 2025 it falls only from 1.0 to 0.8 kHz per 10¹² cm⁻³ when the number of sweeps grows a hundredfold. With the three changes it falls below the uncertainty of the theory of 0.37 before 20 sweeps per condition, and reaches 0.18 after 100. The [forecast](../analysis/5_campaign_forecast.py) uses the noise of 2025 and the frequency scale that the sidebands of each sweep give.
+Figure 6c of the [README](../README.md#what-does-the-next-measurement-need) shows the uncertainty that the twin predicts. With the calibrations of 2025 it falls only from 1.0 to 0.8 kHz per 10¹² cm⁻³ when the number of sweeps grows a hundredfold. With the three changes it falls below the uncertainty of the theory of 0.37 before 20 sweeps per condition, and reaches 0.18 after 100. A thermometer calibrated to 0.5 °C in place of the absorption measurement would give 0.36 after 100 sweeps, limited by the vapor-pressure law. The [forecast](../analysis/5_campaign_forecast.py) uses the noise of 2025 and the frequency scale that the sidebands of each sweep give.
 
 A hundred slow sweeps of one second in each of the 32 conditions take one hour of recording. The time of the campaign goes into the temperature of the cell, which needs hours to settle, and into the calibrations.
 
@@ -30,4 +32,4 @@ The power series can also measure the light shift, if sweeps at low and at high 
 
 ## Before the campaign
 
-The twin can simulate the slow sweeps of any list of conditions and send them through the [analysis](../analysis/4_twin_recovery.py). The proposed conditions replace the [settings](../rb5s6s/twin.py) of 2025 for this purpose. The sidebands are part of the forecast but not yet of the simulated sweeps. The ramp and the probe beam are still to be added.
+The twin can simulate the slow sweeps of any list of conditions and send them through the [analysis](../analysis/4_twin_recovery.py). The proposed conditions replace the [settings](../rb5s6s/twin.py) of 2025 for this purpose. The sidebands are part of the forecast but not yet of the simulated sweeps. The ramp and the absorption measurement are still to be added.

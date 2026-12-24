@@ -39,6 +39,13 @@ SIDEBAND_SCALE = 2e-3  # error of the frequency scale of one sweep, the median o
 DESIGNS = {
     "as in 2025": (None, None, relative_error(), 1.0, 1.0),
     "frequency scale in every sweep and measured waist": (SIDEBAND_SCALE, 2e-4, relative_error(), 0.4, SIDEBAND_COST),
+    "and thermometer calibrated to 0.5 C": (
+        SIDEBAND_SCALE,
+        2e-4,
+        relative_error(thermometer_C=0.5),
+        0.4,
+        SIDEBAND_COST,
+    ),
     "and vapor density from absorption": (SIDEBAND_SCALE, 2e-4, 0.02, 0.4, SIDEBAND_COST),
 }
 

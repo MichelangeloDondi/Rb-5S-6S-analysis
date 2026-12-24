@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.1.0, 24 December 2026
+
+The way into the repository. The analysis and its results are those of 6.0.0.
+
+- **README.** It begins with why, what and how, and every section answers one question.
+- **Start page.** [START_HERE](START_HERE.md) leads a new student through a first simulation, the code and the open questions.
+- **Wiki.** Fourteen pages, one for each idea, each with a figure. The examples in the text run as part of the tests.
+- **Two frequency axes.** The copies of the line are labeled with both distances, 6.25 MHz for the laser and 12.5 MHz for the sum of the two photons.
+- **Next campaign.** The forecast also covers a calibrated thermometer in place of the absorption measurement.
+
 ## 6.0.0, 22 December 2026
 
 A new analysis of the 2025 data in a shorter repository.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rb5s6s"
-version = "6.0.0"
+version = "6.1.0"
 description = "Doppler-free 5S-6S two-photon spectroscopy of rubidium: line model, data analysis and digital twin"
 readme = "README.md"
 license = { text = "MIT" }

@@ -8,6 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0006-9050-2881"
     affiliation: "University of Bologna"
 repository-code: "https://github.com/MichelangeloDondi/Rb-5S-6S-analysis"
-version: 6.0.0
-date-released: '2026-12-22'
+version: 6.1.0
+date-released: '2026-12-24'
 license: MIT

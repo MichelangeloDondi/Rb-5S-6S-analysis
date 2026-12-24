@@ -5,6 +5,7 @@ import numpy as np
 from style import BLUE, COLOR, INK, MARKER, MUTED, ORDER, WIDTH, letter, peak_label, save
 
 from rb5s6s.calibration import comb, fit_comb
+from rb5s6s.constants import MODULATION_MHZ
 from rb5s6s.noise import noise_model
 from rb5s6s.tables import read_table
 from rb5s6s.traces import groups, load_trace
@@ -37,8 +38,15 @@ def main():
             "shrinkB": 0,
         },
     )
-    a.text(0.5 * (first + second), 1.09 * v.max(), "12.5 MHz", ha="center", va="bottom")
-    a.set(xlim=(t[0], t[-1]), ylim=(-0.03 * v.max(), 1.25 * v.max()), xlabel="time (ms)", ylabel="signal (V)")
+    a.text(
+        0.5 * (first + second),
+        1.09 * v.max(),
+        f"laser {0.5 * MODULATION_MHZ:g} MHz\ntwo photons {MODULATION_MHZ:g} MHz",
+        ha="center",
+        va="bottom",
+        linespacing=1.15,
+    )
+    a.set(xlim=(t[0], t[-1]), ylim=(-0.03 * v.max(), 1.36 * v.max()), xlabel="time (ms)", ylabel="signal (V)")
 
     line = read_table("sweep_linearity")
     x, d, e = (np.array([r[k] for r in line]) for k in ("time_ms", "deviation_mhz", "error_mhz"))
@@ -74,7 +82,7 @@ def main():
         xticks=range(4),
         xticklabels=("130", "110", "90", "70"),
         xlabel="temperature (°C)",
-        ylabel="sweep rate (MHz per s)",
+        ylabel="sweep rate of the\ntwo photons (MHz per s)",
     )
     c.legend(loc="upper center", ncols=2, columnspacing=0.8, handletextpad=0.2, borderaxespad=0.1, fontsize=7)
     for ax, name in zip((a, b, c), "abc"):

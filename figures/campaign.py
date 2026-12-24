@@ -25,8 +25,9 @@ from style import BLUE, COLOR, INK, MUTED, WIDTH, peak_label, save
 from rb5s6s.constants import MODULATION_MHZ, PEAKS
 from rb5s6s.line import GRID, Line, Lines, interpolate
 
-#: Magnetic dipole constants in MHz of 5S and 6S, the nuclear spin, and the isotope shift on the transition axis
-HYPERFINE = {85: (1011.911, 239.18, 2.5, 0.0), 87: (3417.341, 807.66, 1.5, 99.19)}
+#: Magnetic dipole constants in MHz of 5S and 6S, the nuclear spin, and the isotope shift on the transition axis.
+#: The values of 6S and the isotope shift are those of Ayachitula et al. (2024)
+HYPERFINE = {85: (1011.911, 239.065, 2.5, 0.0), 87: (3417.341, 807.355, 1.5, 99.189)}
 HEIGHTS = {"4192": 4.2, "4154": 2.7, "4207": 1.95, "4121": 1.0}  # V, measured in 2025 at 130 C and 225 mW
 SPAN = (-3000.0, 4000.0)  # MHz, range of the scan on the transition axis
 INDEX = 1.0  # modulation index of the two photons together
@@ -62,11 +63,14 @@ def layout(ax):
     lens(ax, second)
     mirror(ax, end)
     collection(ax, focus)
-    # probe beam for the vapor density
-    ax.plot([focus - 0.75, focus - 0.75], [-2.35, 0.6], color=GLOW, lw=1.6, zorder=2)
-    arrow(ax, (focus - 0.75, 0.5), (focus - 0.75, 0.95), GLOW, 1.4, zorder=2)
-    box(ax, focus - 1.65, -2.65, 1.8, 0.55, "780 nm probe", ec=BLUE)
-    box(ax, focus - 1.92, 1.17, 1.4, 0.42, "photodiode", ec=BLUE)
+    # weak beam along the cell, beside the drive beam. The vapor absorbs a part of it that depends on the density.
+    enter, leave, side = focus - 1.35, focus + 1.35, -0.34
+    ax.plot([enter, enter, leave, leave], [-1.9, side, side, -1.72], color=GLOW, lw=1.6, zorder=2)
+    arrow(ax, (leave, -1.5), (leave, -1.95), GLOW, 1.4, zorder=2)
+    for x, tilt in ((enter, 1), (leave, -1)):
+        ax.plot([x - 0.13, x + 0.13], [side - 0.13 * tilt, side + 0.13 * tilt], color=BLUE, lw=2.0, zorder=5)
+    box(ax, enter - 0.95, -2.2, 1.9, 0.6, "780 nm laser,\nweak beam", ec=BLUE)
+    box(ax, leave - 0.72, -2.2, 1.44, 0.48, "photodiode", ec=BLUE)
     for x, words, color in (
         (8.08, "single-mode fiber", BLUE),
         (10.2, "beam profile", BLUE),
@@ -76,8 +80,8 @@ def layout(ax):
         (end + 0.08, "mirror", INK),
     ):
         text(ax, x, -0.85, words, va="top", color=color)
-    text(ax, focus + 0.05, -0.85, "vapor\ndensity", va="top", color=BLUE)
-    ax.set(xlim=(-0.05, 16.8), ylim=(-3.0, 2.35), aspect="equal")
+    text(ax, focus, -0.8, "vapor density\nfrom the\nabsorption", va="top", color=BLUE)
+    ax.set(xlim=(-0.05, 16.8), ylim=(-2.62, 2.35), aspect="equal")
     ax.axis("off")
 
 
@@ -139,10 +143,10 @@ def record(ax, inset):
             "shrinkB": 0,
         },
     )
-    inset.text(0.5 * MODULATION_MHZ, top + 0.08, "12.5 MHz", ha="left", va="bottom", size=6.5)
+    inset.text(0.5 * MODULATION_MHZ, top + 0.08, f"{MODULATION_MHZ:g} MHz", ha="left", va="bottom", size=6.5)
     inset.set(xlim=(-45, 45), ylim=(0, 2.45), yticks=[], xticks=(-25, 0, 25))
     inset.tick_params(labelsize=6.5, length=2)
-    inset.set_xlabel("detuning (MHz)", size=6.5, labelpad=1)
+    inset.set_xlabel("two-photon detuning (MHz)", size=6, labelpad=1)
 
 
 def schedule(ax):

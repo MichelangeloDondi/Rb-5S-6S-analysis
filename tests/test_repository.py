@@ -12,9 +12,15 @@ from rb5s6s.tables import read_table
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     ROOT / "README.md",
+    ROOT / "START_HERE.md",
     ROOT / "CHANGELOG.md",
     ROOT / "analysis" / "README.md",
-    *sorted((ROOT / "docs").glob("*.md")),
+    *sorted((ROOT / "docs").glob("**/*.md")),
+]
+EXAMPLES = [
+    (page, i, code)
+    for page in PAGES
+    for i, code in enumerate(re.findall(r"```python\n(.*?)```", page.read_text(encoding="utf-8"), re.S))
 ]
 
 
@@ -25,6 +31,12 @@ def test_links_and_images_point_to_files(page):
     local = [t.split("#")[0] for t in targets if not t.startswith(("http", "mailto:", "#"))]
     missing = [t for t in local if t and not (page.parent / t).exists()]
     assert not missing
+
+
+@pytest.mark.parametrize("page, i, code", EXAMPLES, ids=[f"{p.stem}-{i}" for p, i, _ in EXAMPLES])
+def test_the_examples_of_the_pages_run(page, i, code, capsys):
+    exec(compile(code, f"{page.name}, example {i}", "exec"), {})
+    assert capsys.readouterr().out.strip()
 
 
 def test_every_figure_has_its_script_and_is_shown():

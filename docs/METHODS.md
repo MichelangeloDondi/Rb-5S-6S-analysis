@@ -4,13 +4,13 @@ The analysis goes from the oscilloscope traces to the self-broadening coefficien
 
 ## Frequency axis
 
-The modulator adds sidebands at 12.5 MHz to the light. Two photons can come from different sidebands, so a sweep with the modulator on shows copies of the line that are 12.5 MHz apart (Fig. M1a). The time between two copies gives the sweep rate. The 105 calibration sweeps were recorded before and after the power series of each component, and at each temperature of the temperature series.
+The modulator adds sidebands to the light at multiples of 12.5 MHz from the carrier. The two photons can come from different sidebands, so a sweep with the modulator on shows copies of the line (Fig. M1a). From one copy to the next the laser moves by 6.25 MHz, half the modulation frequency, and the sum of the two photons by 12.5 MHz ([explanation](wiki/modulation-sidebands.md)). The time between two copies gives the sweep rate. The 105 calibration sweeps were recorded before and after the power series of each component, and at each temperature of the temperature series.
 
 <p align="center">
   <img src="../figures/calibration.png" width="100%" alt="A sweep with the modulator on, the deviation from a linear sweep, and the sweep rates">
 </p>
 
-**Fig. M1. Frequency calibration.** *(a) One calibration sweep with the fit of seven lines at equal distances. (b) Position of the lines after a linear fit, averaged over the sweeps above 70 °C with at least four lines. (c) Sweep rate of each calibration block.*
+**Fig. M1. Frequency calibration.** *(a) One calibration sweep with the fit of seven lines at equal distances. The arrow gives this distance for the laser and for the sum of the two photons. (b) Position of the lines after a linear fit, averaged over the sweeps above 70 °C with at least four lines. (c) Sweep rate of each calibration block on the transition axis.*
 
 The sweep is linear within 25 kHz over the recorded second. Its rate scatters by 0.34 percent from sweep to sweep and changes by 0.8 percent (rms) during a power series. Both changes exceed the statistical error. The rate of a calibration block is therefore known to 0.5 to 0.8 percent, and this error enters the fits as described below.
 
@@ -101,7 +101,7 @@ The published sign is the one that Equation (2) of Martin et al. (2019) gives, w
 - The excitation is treated as weak. Saturation and the depletion of the ground state are left out, in line with the square law of Fig. M2b.
 - The returning beam is assumed to overlap the forward beam with the same focus.
 - The collisional width is taken as the same for all speeds and all temperatures at a given density. The impact theory expects it to grow with the 0.3 power of the temperature, by 5 percent between 70 and 130 °C.
-- The temperature of the vapor is that of the thermocouples on the copper block.
+- The temperature of the vapor is that of the thermocouples on the copper block. A colder point in the cell would lower the density and raise the coefficient.
 
 ## References
 

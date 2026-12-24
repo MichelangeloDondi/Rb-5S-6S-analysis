@@ -5,10 +5,11 @@ import os
 import sys
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pytest
 
 FIGURES = Path(__file__).resolve().parents[1] / "figures"
-NEED_TRACES = {"fig2_spectra", "calibration", "noise_and_signal"}
+NEED_TRACES = {"fig2_spectra", "calibration", "noise_and_signal", "wiki_twin"}
 SCRIPTS = sorted(p.stem for p in FIGURES.glob("*.py") if p.stem not in ("style", "optics"))
 
 
@@ -20,7 +21,7 @@ def test_the_script_draws_its_figure(name, monkeypatch):
         if name in NEED_TRACES and not os.environ.get("RB5S6S_TRACES"):
             pytest.skip("the raw traces are not public")
         drawn = []
-        monkeypatch.setattr(script, "save", lambda fig, file: (fig.canvas.draw(), drawn.append(file)))
+        monkeypatch.setattr(script, "save", lambda fig, file: (fig.canvas.draw(), plt.close(fig), drawn.append(file)))
         script.main()
         assert drawn == [name]
     finally:

@@ -13,6 +13,13 @@ frequency scale in every sweep and measured waist,50,0.160043,0.0376221,0.727924
 frequency scale in every sweep and measured waist,100,0.113167,0.0321135,0.727924,0.0729189,0.740964
 frequency scale in every sweep and measured waist,200,0.0800214,0.0288449,0.727924,0.0729189,0.736495
 frequency scale in every sweep and measured waist,500,0.05061,0.0263651,0.727924,0.0729189,0.733789
+and thermometer calibrated to 0.5 C,5,0.5061,0.0907406,0.331585,0.0729189,0.616147
+and thermometer calibrated to 0.5 C,10,0.357867,0.0666954,0.331585,0.0729189,0.497778
+and thermometer calibrated to 0.5 C,20,0.25305,0.0505425,0.331585,0.0729189,0.426444
+and thermometer calibrated to 0.5 C,50,0.160043,0.0376221,0.331585,0.0729189,0.37722
+and thermometer calibrated to 0.5 C,100,0.113167,0.0321135,0.331585,0.0729189,0.359311
+and thermometer calibrated to 0.5 C,200,0.0800214,0.0288449,0.331585,0.0729189,0.350002
+and thermometer calibrated to 0.5 C,500,0.05061,0.0263651,0.331585,0.0729189,0.344271
 and vapor density from absorption,5,0.5061,0.0907406,0.116,0.0729189,0.532113
 and vapor density from absorption,10,0.357867,0.0666954,0.116,0.0729189,0.38896
 and vapor density from absorption,20,0.25305,0.0505425,0.116,0.0729189,0.292168

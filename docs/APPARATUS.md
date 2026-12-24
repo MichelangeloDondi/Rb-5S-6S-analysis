@@ -32,13 +32,13 @@ The laser is locked to its reference cavity. After a new lock its frequency fall
 
 A half-wave plate and a polarizing beam splitter set the power. The electro-optic modulator is resonant at 12.5 MHz and has a clear aperture of 3 mm. It clips the edge of the beam, which was visible on an infrared card. This matters for the analysis, because the focus of a clipped beam differs from a Gaussian focus ([methods](METHODS.md#line-model)).
 
-The modulator was off for the line profiles and on for the frequency calibration, which shows the line several times at known distances (Fig. A4).
+The modulator was off for the line profiles and on for the frequency calibration, which shows the line several times at known distances (Fig. A4, [explanation](wiki/modulation-sidebands.md)).
 
 <p align="center">
   <img src="photographs/2025-07-15_sidebands_on_oscilloscope.jpg" width="60%" alt="Oscilloscope trace of the line with the sidebands of the modulator">
 </p>
 
-**Fig. A4. Calibration sweep, 15 July 2025.** *The line and its copies at multiples of 12.5 MHz on the transition axis.*
+**Fig. A4. Calibration sweep, 15 July 2025.** *The line and its copies. From one copy to the next the laser moves by 6.25 MHz and the sum of the two photons by 12.5 MHz.*
 
 ## Vapor cell
 
