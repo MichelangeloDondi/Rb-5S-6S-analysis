@@ -1,0 +1,27 @@
+number,text
+coefficient,3.5 ± 0.4 kHz
+density at 130 °C,36 × 10¹² cm⁻³
+width at 130 °C,0.12 MHz
+width at 70 °C,2 kHz
+shift at 130 °C,45 kHz
+path of a photon,24 µm
+height lost at 130 °C,1.1%
+height lost at 100 °C,0.4%
+"gain, 43 µm",13
+"gain, 25 µm",22
+"stimulated, 43 µm",0.22%
+"stimulated, 25 µm",3
+"error of the coefficient, 130 °C",2.1%
+"error of the coefficient, four temperatures",1.6%
+"collisions, usual",+0.0%
+"collisions, shape",+10.4%
+"collisions, joint",+5.3%
+"laser, usual",+0.0%
+"laser, shape",+74.0%
+"laser, joint",+43.2%
+"trapped, usual",−0.0%
+"trapped, shape",+15.8%
+"trapped, joint",+8.0%
+"error, usual",3.1%
+"error, shape",2.9%
+"error, joint",2.1%

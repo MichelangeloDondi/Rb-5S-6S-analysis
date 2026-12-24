@@ -1,0 +1,23 @@
+kind,moments,polarizability,intensity,set
+every sample,,0.03402,0.02355,
+the four,4,0.03565,0.02433,cos 0.05 in 12 MHz; cos 0.1 in 12 MHz; cos 0.2 in 12 MHz; sin 0.1 in 12 MHz
+whole orders,2,0.06145,0.56002,even 8 in 3 MHz; odd 7 in 8 MHz
+whole orders,3,0.05212,0.04497,odd 3 in 3 MHz; even 2 in 3 MHz; even 2 in 8 MHz
+whole orders,4,0.03731,0.02519,odd 3 in 3 MHz; even 2 in 3 MHz; even 4 in 12 MHz; even 2 in 12 MHz
+whole orders,5,0.03662,0.02504,odd 3 in 3 MHz; even 2 in 3 MHz; even 4 in 12 MHz; even 2 in 12 MHz; odd 5 in 3 MHz
+whole orders,6,0.03603,0.02498,odd 3 in 3 MHz; even 2 in 3 MHz; even 4 in 12 MHz; even 2 in 12 MHz; odd 5 in 3 MHz; odd 7 in 3 MHz
+real orders,2,0.04343,0.02695,even 1 in 8 MHz; even 6 in 5 MHz
+real orders,3,0.03700,0.02596,even 1 in 8 MHz; even 6 in 5 MHz; odd 2 in 3 MHz
+real orders,4,0.03528,0.02433,even 4 in 12 MHz; even -0.5 in 3 MHz; odd 0.5 in 3 MHz; even 0.5 in 12 MHz
+real orders,5,0.03478,0.02404,even 2 in 12 MHz; even -0.5 in 3 MHz; odd 0.5 in 3 MHz; even 0.5 in 12 MHz; odd 2.5 in 12 MHz
+real orders,6,0.03468,0.02401,even 2 in 12 MHz; even -0.5 in 3 MHz; odd 2 in 5 MHz; even 0.5 in 12 MHz; odd 2.5 in 12 MHz; odd 0.5 in 5 MHz
+"exponentials, logarithm",2,0.04533,0.04888,decay 0.5 in 12 MHz; decay 4 in 5 MHz
+"exponentials, logarithm",3,0.04210,0.02925,decay 0.5 in 12 MHz; decay 4 in 5 MHz; odd 0 in 5 MHz
+"exponentials, logarithm",4,0.03540,0.02423,decay 0.5 in 12 MHz; decay 2 in 8 MHz; odd 0 in 3 MHz; decay 4 in 12 MHz
+"exponentials, logarithm",5,0.03494,0.02406,decay 1 in 3 MHz; decay 2 in 8 MHz; odd 0 in 3 MHz; decay 4 in 12 MHz; odd 0 in 8 MHz
+"exponentials, logarithm",6,0.03481,0.02407,decay 1 in 3 MHz; decay 2 in 8 MHz; odd 0 in 3 MHz; decay 4 in 12 MHz; odd 0 in 12 MHz; odd 0 in 5 MHz
+cosines and sines,2,0.05112,0.04997,cos 0.1 in 3 MHz; cos 0.15 in 8 MHz
+cosines and sines,3,0.04273,0.02470,cos 0.05 in 12 MHz; cos 0.15 in 8 MHz; cos 0.1 in 12 MHz
+cosines and sines,4,0.03522,0.02421,cos 0.05 in 12 MHz; cos 0.2 in 3 MHz; cos 0.1 in 12 MHz; sin 0.1 in 3 MHz
+cosines and sines,5,0.03478,0.02410,cos 0.05 in 12 MHz; cos 0.2 in 3 MHz; cos 0.1 in 12 MHz; sin 0.1 in 5 MHz; sin 0.05 in 12 MHz
+cosines and sines,6,0.03463,0.02401,cos 0.05 in 12 MHz; cos 0.2 in 3 MHz; cos 0.1 in 12 MHz; sin 0.1 in 5 MHz; sin 0.05 in 12 MHz; sin 0.2 in 5 MHz

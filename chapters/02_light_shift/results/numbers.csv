@@ -1,0 +1,10 @@
+number,text
+light shift at 225 mW,0.80 MHz
+mean,0.53 MHz
+third moment,0.38 MHz³
+change of sign,8.1 MHz
+rest,3.2‰
+power of the change of sign,2.3 W
+"error, usual",2.8%
+"error, shape",2.8%
+"error, joint",2.0%

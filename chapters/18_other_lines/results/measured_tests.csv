@@ -1,0 +1,4 @@
+test,scans,light_force,light_force_error,interference,interference_error
+"simulated, light_force",2860,0.9569,0.07817,0.8158,1.292
+"simulated, interference",2860,-0.08319,0.07932,1.167,1.24
+56.5 degrees with the interference of 146.5 degrees,1255,1.282,0.3697,0.2668,0.09034

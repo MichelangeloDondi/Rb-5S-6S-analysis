@@ -24,7 +24,7 @@ Three properties follow for the 3 mm aperture and the 150 mm lens of the experim
 
 ## In this repository
 
-The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern. The profile at the focus was not measured in 2025. The fits assume 43 ± 1 µm, and the line shape itself prefers 43.4 ± 0.3 µm ([README](../../README.md#which-effects-can-the-spectra-separate)). In the [next campaign](../CAMPAIGN.md) a single-mode fiber gives a clean beam, and a camera measures its focus.
+The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern. The profile at the focus was not measured in 2025. The fits assume 43 ± 1 µm, and the line shape itself prefers 43.4 ± 0.3 µm ([table](../../results/waist_from_the_line.csv)). In the [next campaign](../CAMPAIGN.md) a single-mode fiber gives a clean beam, and a camera measures its focus.
 
 ## Example
 

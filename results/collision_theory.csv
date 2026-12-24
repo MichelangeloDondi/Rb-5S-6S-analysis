@@ -1,11 +1,11 @@
 quantity,value,error,unit
-self-broadening coefficient at 130 C,3.49802,0.372189,kHz per 1e12 cm^-3
-error from: measured rate of 5S-7S,0.352514,,kHz per 1e12 cm^-3
-error from: temperature of that measurement,0.0879345,,kHz per 1e12 cm^-3
-error from: dipole elements,0.0598915,,kHz per 1e12 cm^-3
-error from: exchange,0.0533121,,kHz per 1e12 cm^-3
-error from: C6 of the ground state,0.0098542,,kHz per 1e12 cm^-3
-the same from the impact formula alone,3.49132,,kHz per 1e12 cm^-3
+self-broadening coefficient at 130 C,3.49814,0.372184,kHz per 1e12 cm^-3
+error from: measured rate of 5S-7S,0.352526,,kHz per 1e12 cm^-3
+error from: temperature of that measurement,0.0879375,,kHz per 1e12 cm^-3
+error from: dipole elements,0.0598936,,kHz per 1e12 cm^-3
+error from: exchange,0.0531911,,kHz per 1e12 cm^-3
+error from: C6 of the ground state,0.00985454,,kHz per 1e12 cm^-3
+the same from the impact formula alone,3.49163,,kHz per 1e12 cm^-3
 C6 of 5S+5S,4180.01,,a.u.
 C6 of 5S+6S,54014.9,,a.u.
 C6 of 5S+7S,161474,,a.u.

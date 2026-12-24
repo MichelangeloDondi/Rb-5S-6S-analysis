@@ -1,0 +1,17 @@
+quantity,unit,whole day,power series,modulator,gray filter,temperatures,wide sweep
+intensity,%,0.417,0.395,0.568,0.446,0.564,0.417
+waist,%,0.243,0.248,0.259,0.242,0.244,3.79
+detected length,%,0.547,0.621,0.595,0.542,0.578,7.61
+temperature of the atoms,K,1.79,1.79,1.83,1.79,1.79,29.1
+self-broadening,%,1.39,1.35,2.84,1.41,inf,1.36
+width by foreign gas,kHz,1.43,1.4,5.01,1.31,inf,1.38
+shift by collisions,kHz,8.37,8.37,5.89,8.38,inf,8.37
+slow laser noise,kHz,2.72,4.23,2.28,2.64,2.73,2.65
+frequency without light,kHz,4.1,5.75,3.23,4,inf,4.05
+frequency scale,%,0.00937,0.00979,0.124,0.00915,0.00925,0.00897
+bend of the sweep,kHz,0.0343,0.0307,0.234,0.0305,0.0329,0.0334
+modulation depth,%,0.0894,0.0785,inf,0.076,0.0689,0.0814
+loss of the detector,%,0.139,0.118,0.104,0.408,0.112,0.127
+mismatch of the beams,%,0.238,0.238,0.251,0.24,0.237,inf
+light held in the vapor,%,11.5,10.6,15.6,25.5,16,10.9
+polarizability,%,0.483,0.534,0.517,0.482,0.542,inf

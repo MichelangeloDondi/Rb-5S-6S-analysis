@@ -1,0 +1,5 @@
+check,value,limit,pass
+window to zero,8.11e-05,0.001,True
+twinfit against the core,-6.66e-16,1e-06,True
+bias of the noise,-0.0253,0.1,True
+planted: window of 5 MHz,0.141,0.001,True

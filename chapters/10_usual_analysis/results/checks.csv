@@ -1,0 +1,5 @@
+check,value,limit,pass
+off: center of a line without light shift,-1.48e-08,1e-06,True
+correction at low power,-0.00164,0.002,True
+factor with another symmetric profile,0.000264,0.01,True
+planted: length ignored,-0.0865,0.01,True

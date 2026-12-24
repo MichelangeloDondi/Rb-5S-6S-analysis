@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.0.0, 24 December 2026
+
+The repository now answers one question: what can the shape of a two-photon line tell about the polarizability, and about the experiment itself? The self-broadening from the data of 2025 is that of 6.0.0.
+
+- **Eighteen chapters.** They lead from one atom to the plan of a new measurement. Each page asks one question, checks its answer by hand and ends with the commands that repeat it.
+- **Strong drive.** The optical Bloch equations are solved on every path. A table of one atom gives any line and its derivatives in a few milliseconds. The light of the decay that stays in a dense vapor is followed photon by photon.
+- **Generalized moments.** The center and four moments of each line give nearly the same as a fit to its thousand samples, also in experiments for which they were not chosen. The shape of one sweep shows the sign of the light shift.
+- **Joint fit.** Centers and shapes of all lines give the polarizability and the intensity at the atoms together. 400 simulated experiments test the errors.
+- **Self-calibration.** A series of modulation depths makes the atoms a light meter. One day of sweeps fixes the waist, the temperature, the frequency axis and the detector.
+- **Tests from outside.** A second program, written separately from the equations alone, gives the same lines within 5 × 10⁻⁶ of their height. Calculated lines of hydrogen by other authors return their light shift, intensity and waist within 1%. For 2609 published scans of hydrogen from the Max Planck Institute of Quantum Optics three odd moments of each line give the known asymmetry by the light force, with 1.04 ± 0.17 of its calculated size.
+- **The data of 2025 with the complete model.** The lines agree with the calculated waist and show less saturation than calculated, for a reason not yet known. If the detector is the reason, the self-broadening coefficient rises to 7.7 ± 0.7. The laser also wandered by 55 kHz on average while a sweep crossed the line.
+- **New campaign.** The plan runs on simulated records with hidden values, with the imperfections of a careful laboratory. It gives the polarizability to 0.8%, or to 1.5% if the laser drifts freely between the settings. 17 simulated campaigns test it.
+- **For new readers.** [START_HERE](START_HERE.md), a wiki of eighteen pages, and a README in which every section answers one question.
+
 ## 6.1.0, 24 December 2026
 
 The way into the repository. The analysis and its results are those of 6.0.0.

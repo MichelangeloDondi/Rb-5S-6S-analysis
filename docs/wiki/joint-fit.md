@@ -16,7 +16,7 @@ The statement can be tested. With one laser linewidth for all conditions χ² gr
 
 ## Comparison with separate fits
 
-One could fit each sweep alone and average the results. In a weak sweep the height, the center and the width are then uncertain together, and the average gives a poor estimate. In the joint fit a weak sweep adds what it knows about the shared parameters, with the weight that its noise allows.
+One could fit each sweep alone and average the results. In a weak sweep the height, the center and the width are then uncertain together, and the average gives a poor estimate. In the joint fit a weak sweep adds its information on the shared parameters, with the weight that its noise allows.
 
 ## Known errors as parameters
 

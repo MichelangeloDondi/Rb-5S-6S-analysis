@@ -1,0 +1,23 @@
+number,text
+scatter of the conditions,4%
+largest deviation,15%
+conditions within 10%,31
+noise at the top,63 mV
+noise at the background,18 mV
+scatter of repeated widths,1.7
+rate from sweep to sweep,0.75 ± 0.12%
+wander,55 kHz
+wander at 225 mW,34 kHz
+wander at 125 mW,71 kHz
+"compression, usual",+0.0%
+"compression, shape",+2.3%
+"compression, joint",+1.0%
+"bend, usual",−0.0%
+"bend, shape",−2.9%
+"bend, joint",−1.3%
+"ripple, usual",+0.0%
+"ripple, shape",+2.0%
+"ripple, joint",+0.9%
+"error, usual",3.2%
+"error, shape",3.5%
+"error, joint",2.3%

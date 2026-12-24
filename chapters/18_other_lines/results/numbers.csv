@@ -1,0 +1,17 @@
+number,text
+"hydrogen, alpha",−0.9%
+"hydrogen, gain",+0.5%
+"hydrogen, waist",−0.0%
+"usual, 10 mK",0.92
+"usual, 50 mK",0.95
+smallest ratio,0.8
+largest ratio,2.3
+"measured, 1204 nm",0.4 nm
+"measured, 1288 nm",0.007 nm
+"measured, 1340 nm",0.006 nm
+scans,2609
+light force,1.03 ± 0.16
+"light force, three moments",1.04 ± 0.17
+"light force, simulated scans",0.96 ± 0.08
+interference,0.72 ± 0.15
+"interference, wrong angle",0.27 ± 0.09

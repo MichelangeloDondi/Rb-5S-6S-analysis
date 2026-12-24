@@ -1,0 +1,7 @@
+check,value,limit,pass
+off: line of chapter 2 at 1 mW,1.3e-06,0.0001,True
+light shift over coupling,-2.22e-16,0.001,True
+hydrogen lines,0.00597,0.006,True
+table of the core,1.2e-06,2e-06,True
+"one atom, direct integration",5.66e-05,0.002,True
+planted: coupling wrong by a factor of two,2.42,0.002,True

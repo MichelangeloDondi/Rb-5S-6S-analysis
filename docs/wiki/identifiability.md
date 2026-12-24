@@ -3,7 +3,7 @@
 A fit always returns a number for each parameter. Identifiability asks whether the data determine this number. A parameter is identifiable if no combination of the others can imitate its effect on the line.
 
 <p align="center">
-  <img src="../../figures/fig4_identifiability.png" width="100%" alt="Change of the line with four parameters, and chi-squared of the joint fit against the beam waist">
+  <img src="../../figures/identifiability.png" width="100%" alt="Change of the line with four parameters, and chi-squared of the joint fit against the beam waist">
 </p>
 
 **Fig. 1. What the spectra constrain.** *(a) Change of the line with four parameters, after the height, the center and the background have been fitted again. (b) χ² of the joint fit against the waist of the beam.*
@@ -23,7 +23,7 @@ More sweeps reduce the errors of both parameters and leave their correlation as 
 
 ## In this repository
 
-The beam waist was not measured. A wrong waist gives a wrong transit width at every density, which a free width at zero density absorbs (Fig. 5b of the [README](../../README.md#how-much-do-collisions-broaden-the-line)). The self-broadening coefficient then depends little on the assumed waist. The price is a larger statistical error.
+The beam waist was not measured. A wrong waist gives a wrong transit width at every density, which a free width at zero density absorbs (Fig. 7b of the [README](../../README.md#how-much-do-collisions-broaden-the-line)). The self-broadening coefficient then depends little on the assumed waist. The price is a larger statistical error.
 
 ## Example
 

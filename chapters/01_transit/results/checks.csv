@@ -1,0 +1,4 @@
+check,value,limit,pass
+closed transit line,8.64e-07,0.0001,True
+area,-2.99e-07,0.0001,True
+planted: speed wrong by the square root of two,0.0782,0.0001,True

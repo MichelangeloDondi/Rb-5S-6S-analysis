@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import pytest
 
 FIGURES = Path(__file__).resolve().parents[1] / "figures"
-NEED_TRACES = {"fig2_spectra", "calibration", "noise_and_signal", "wiki_twin"}
+NEED_TRACES = {"spectra", "calibration", "noise_and_signal", "wiki_twin"}
 SCRIPTS = sorted(p.stem for p in FIGURES.glob("*.py") if p.stem not in ("style", "optics"))
 
 

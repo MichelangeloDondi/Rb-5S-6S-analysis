@@ -1,0 +1,8 @@
+check,value,limit,pass
+light 10% weaker,0.00146,0.2,True
+polarizability is found at the same time,0.000253,0.005,True
+error bars of the intensity,0.000633,0.15,True
+drive of the central copy stays,3.89e-15,1e-06,True
+depth series needs no power meter,0,0.001,True
+error of the calculated coupling,0.00174,0.003,True
+planted: intensity taken as believed,-0.1,0.02,True

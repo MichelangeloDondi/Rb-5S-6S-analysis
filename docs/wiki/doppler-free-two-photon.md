@@ -16,7 +16,7 @@ $$ f\left(1 - \frac{v}{c}\right) + f\left(1 + \frac{v}{c}\right) = 2f $$
 
 for every speed. All atoms of the vapor therefore contribute to the same narrow line. What remains is the second-order shift, 0.4 kHz at 130 °C, which is negligible here.
 
-An atom can also absorb both photons from the same beam. These pairs keep twice the Doppler shift and form a broad pedestal. The pedestal holds a third of the signal, but it is so wide that its height is only 0.4 percent of that of the narrow line. A fit over a few linewidths sees it as a constant background.
+An atom can also absorb both photons from the same beam. These pairs keep twice the Doppler shift and form a broad pedestal. The pedestal holds a third of the signal, but it is so wide that its height is only 0.4 percent of that of the narrow line. A fit over a few linewidths treats it as a constant background.
 
 ## Two frequency axes
 

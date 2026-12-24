@@ -1,0 +1,6 @@
+check,value,limit,pass
+lines of the two programs,4.52e-06,2e-05,True
+the same with the standing wave,3.69e-05,5e-05,True
+hidden values without noise,-0.000526,0.01,True
+"error bars, second program",0.0173,0.05,True
+planted faults,0.136,0.2,True

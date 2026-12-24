@@ -1,0 +1,6 @@
+check,value,limit,pass
+hidden values of a day without noise,4.38e-06,0.001,True
+quantity lost without its series,0,0,True
+largest factor of the other quantities,16.2,20.0,True
+quadratic Zeeman shift by hand,3.15e-07,0.001,True
+"planted: a day without the wide sweep, error of the polarizability",inf,0.1,True

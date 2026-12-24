@@ -1,0 +1,7 @@
+check,value,limit,pass
+off: no modulation,6.53e-10,1e-06,True
+heights of the copies,1.29e-16,1e-06,True
+sum of the heights,2.22e-16,1e-12,True
+shift between copies,0.011,0.05,True
+line with the modulated drive,1.35e-05,2e-05,True
+planted: index of one photon in place of two,-0.625,1e-06,True

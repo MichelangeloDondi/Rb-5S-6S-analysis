@@ -3,7 +3,7 @@
 Light shifts the energy levels of an atom even when it is far from every resonance. A transition moves when its two states shift by different amounts. It stays in place when they shift equally.
 
 <p align="center">
-  <img src="../../figures/fig7_polarizability.png" width="100%" alt="Polarizabilities of 5S and 6S against wavelength, and the terms of their difference at 993 nm">
+  <img src="../../figures/polarizability.png" width="100%" alt="Polarizabilities of 5S and 6S against wavelength, and the terms of their difference at 993 nm">
 </p>
 
 **Fig. 1. Calculated polarizabilities of 5S and 6S.** *(a) Dependence on the wavelength of the light. Circles mark the magic wavelengths. (b) Contributions to the difference at 993 nm.*

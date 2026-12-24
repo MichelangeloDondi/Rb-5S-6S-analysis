@@ -1,0 +1,11 @@
+series,waist_um,polarizability,intensity
+power,43,0.01078,0.01253
+power,25,0.004967,0.002886
+depth,43,0.02898,0.02571
+depth,25,0.008484,0.003823
+constant carrier,43,0.0315,0.03393
+constant carrier,25,0.01021,0.007147
+power and depth,43,0.01235,0.01345
+power and depth,25,0.004818,0.002674
+one spectrum,43,0.04544,0.04289
+one spectrum,25,0.01238,0.007137

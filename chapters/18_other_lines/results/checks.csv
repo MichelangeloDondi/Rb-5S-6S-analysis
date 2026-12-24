@@ -1,0 +1,10 @@
+check,value,limit,pass
+hydrogen 1S-2S asymmetry,-0.00266,0.05,True
+"published lines, largest deviation",-0.0086,0.015,True
+ratio of 5S-6S from the setting,0,1e-06,True
+"778 nm, measured shift against the ground state alone",0.042,0.1,True
+"measured lines, light force against the calculation, in errors",0.2,2.0,True
+"simulated scans without light force, in errors",-1.05,2.0,True
+random signs with a light force as large,0,0.001,True
+"planted: published lines, usual analysis",-0.0817,0.015,True
+"planted: measured lines without light force, in errors",6.27,3.0,True

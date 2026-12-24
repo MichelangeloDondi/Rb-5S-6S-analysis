@@ -1,0 +1,8 @@
+family,light_force,light_force_error,interference,interference_error
+every sample,1.033,0.1647,0.717,0.1541
+third moment,1.08,0.2867,0.6431,0.2498
+"moments 3, 5 and 7",1.043,0.1679,0.6546,0.2149
+"moments 0.5, 1.5 and 2.5",1.041,0.1688,0.6878,0.1994
+four windows,1.117,0.1707,0.7688,0.232
+three sine functions,1.06,0.1664,0.6576,0.1825
+"Hermite 3, 5 and 7",1.063,0.1652,0.6791,0.2176

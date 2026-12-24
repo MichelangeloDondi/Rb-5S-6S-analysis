@@ -1,0 +1,6 @@
+check,value,limit,pass
+hidden values without noise,1.89e-09,0.001,True
+error bars,-0.0377,0.05,True
+"error bars, shape alone",-0.0077,0.1,True
+scatter against the forecast,0.037,0.1,True
+planted: error bars half as large,-0.33,0.05,True

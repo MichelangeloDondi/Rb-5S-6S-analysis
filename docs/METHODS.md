@@ -16,7 +16,7 @@ The sweep is linear within 25 kHz over the recorded second. Its rate scatters by
 
 ## Noise
 
-The second differences of neighboring samples contain the noise and not the line. Their variance grows in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This is the shot noise of the detected light. Every sample is weighted with the noise that this law gives, σ² = a² + bV, where a² is the variance at the baseline.
+The second differences of neighboring samples contain the noise and not the line. Their variance grows in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This is the shot noise of the detected light. Every sample is weighted with the noise that this law gives, σ² = a² + bV, where a² is the variance at the baseline. The strongest lines have more noise on their slopes, which comes from fast noise of the laser frequency. This third term, shown in [chapter 8](../chapters/08_recording/README.md), changes the coefficient below by less than 0.1.
 
 <p align="center">
   <img src="../figures/noise_and_signal.png" width="100%" alt="Variance of the noise against the signal, height of the line against the power, and the mean residual of all fits">
@@ -24,7 +24,7 @@ The second differences of neighboring samples contain the noise and not the line
 
 **Fig. M2. Noise, signal and residuals.** *(a) Variance of the noise above that of the baseline, for the 32 conditions. (b) Height of the lines at 130 °C against the drive power. The lines are square laws through the last point. (c) Mean residual of the 159 fitted profiles in bins of 0.5 MHz, in units of its standard error.*
 
-The height of the lines follows the square of the drive power within 30 percent, while it grows by two orders of magnitude. This is the law of a two-photon transition far from saturation. The mean residual of all fits is consistent with zero (χ² = 82 for 72 bins), which tests the line model beyond the noise of a single sweep.
+The height of the lines grows by two orders of magnitude with the drive power. It deviates by up to 30 percent from the square law of a weak two-photon transition, for a reason not yet known ([chapter 16](../chapters/16_data_2025/README.md)). The mean residual of all fits is consistent with zero (χ² = 82 for 72 bins), which tests the line model beyond the noise of a single sweep.
 
 ## Line model
 
@@ -74,7 +74,7 @@ The vapor density follows from the temperature of the cell and the vapor pressur
 
 **Fig. M4. Robustness and uncertainty of the coefficient.** *(a) Result for other choices of the analysis, with the error of the fit. (b) Contributions to the uncertainty.*
 
-The result does not depend on the part of the data that is used, within the errors, nor on the shape assumed for the beam. The two isotopes differ by two standard errors. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference. The uncertainty of the density comes from the 2 °C tolerance of the thermocouples and from the 5 percent accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) gives a density 17 percent lower and a coefficient of 7.0.
+The result does not depend on the part of the data that is used, within the errors, nor on the shape assumed for the beam. The two isotopes differ by two standard errors. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference. The uncertainty of the density comes from the 2 °C tolerance of the thermocouples and from the 5 percent accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) gives a density 17 percent lower and a coefficient of 7.0. A detector that is not linear could explain the missing saturation of the lines, and with it the coefficient would be 7.7 ([chapter 16](../chapters/16_data_2025/README.md)).
 
 The [theory](../rb5s6s/collisions.py) starts from the measured self-broadening of the 5S → 7S line (Zameroski et al. 2014). The van der Waals interaction broadens a line in proportion to the 2/5 power of the difference of the C₆ coefficients of the two states. The coefficients are calculated from sums over dipole matrix elements, for 7S with those of Safronova et al. (2004). Their ratio scales the measured rate to 5S → 6S. The result is 3.50 ± 0.37 kHz per 10¹² cm⁻³ at 130 °C. Most of the uncertainty is that of the measured rate, 10 percent. The impact formula alone, without the measured rate, gives 3.49.
 
@@ -98,7 +98,7 @@ The published sign is the one that Equation (2) of Martin et al. (2019) gives, w
 
 ## Limits of the model
 
-- The excitation is treated as weak. Saturation and the depletion of the ground state are left out, in line with the square law of Fig. M2b.
+- The excitation is treated as weak. Saturation and the depletion of the ground state are left out, in line with the square law of Fig. M2b. The complete model of [chapter 16](../chapters/16_data_2025/README.md) contains both and gives nearly the same coefficient.
 - The returning beam is assumed to overlap the forward beam with the same focus.
 - The collisional width is taken as the same for all speeds and all temperatures at a given density. The impact theory expects it to grow with the 0.3 power of the temperature, by 5 percent between 70 and 130 °C.
 - The temperature of the vapor is that of the thermocouples on the copper block. A colder point in the cell would lower the density and raise the coefficient.

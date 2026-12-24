@@ -1,0 +1,68 @@
+CONVERGENCE OF second_program.py
+Stress parameters (not a hidden set): P=0.225 W, a=1.4, g=1.15, q=0.92, h=1.15, y=0.05, s2=0.05.
+Detunings -25..24.8 MHz, step 0.2. Each knob changed alone; numbers are max |change|.
+
+1. Narrow line (standing_wave=False). Differences divided by the height of the line. Target 1e-5.
+z nodes                                16 -> 10: 1.70e-15
+z nodes                                16 -> 24: 1.88e-16
+r nodes                                40 -> 28: 1.08e-12
+r nodes                                40 -> 60: 1.49e-14
+p nodes                                9 -> 7: 2.08e-07
+p nodes                                9 -> 12: 4.74e-10
+v nodes                                48 -> 36: 3.08e-09
+v nodes                                48 -> 64: 2.12e-10
+v nodes                                48 -> 96: 2.02e-10
+v reach (units of U)                   5.0 -> 6.0: 2.06e-10
+time steps (nt and 2nt, Richardson)    320 -> 240: 2.46e-09
+time steps (nt and 2nt, Richardson)    320 -> 480: 9.15e-10
+time steps (nt and 2nt, Richardson)    320 -> 960: 1.13e-09
+reach of path R (w/v)                  3.0 -> 3.6: 6.16e-11
+detuning step, MHz                     0.5 -> 0.4: 3.25e-06
+detuning step, MHz                     0.5 -> 0.7: 4.65e-05
+interpolation points                   10 -> 8: 6.76e-06
+interpolation points                   10 -> 12: 2.06e-06
+
+Independent check: the same line as a plain (z, r, v) sum, equations stepped with RK4 (no p reduction,
+no implicit midpoint); that sum is itself coarse (6 z, 16 r, 40 v nodes):
+narrow line at nu=-10.0: reduced 7.2127050e-07  plain z,r,v + RK4 7.2127000e-07 diff/height 2.8e-08
+narrow line at nu=  0.8: reduced 1.8094157e-05  plain z,r,v + RK4 1.8094290e-05 diff/height 7.3e-06
+narrow line at nu=  3.0: reduced 1.1157398e-05  plain z,r,v + RK4 1.1157396e-05 diff/height 1.1e-07
+
+2. Slow-atom part (standing wave). Differences divided by the largest |part|. Target 2e-2.
+largest |correction| / height of line: 1.934e-03; at the line maximum region |x|<3: 1.934e-03
+differences below are divided by the largest |correction| (target 2e-2)
+z and r nodes                2.88e-07   (52 s)
+p nodes 5 -> 7               1.98e-04   (57 s)
+v nodes 16 -> 28             1.46e-04   (92 s)
+v reach 4.5 -> 5.5 U         8.40e-05   (63 s)
+time steps 96 -> 240         3.64e-06   (152 s)
+reach R 2.6 -> 3.2           2.15e-08   (78 s)
+detuning step 1.0 -> 0.7     9.05e-04   (85 s)
+harmonics 3 -> 6             1.37e-05   (99 s)
+sweeps per step 2 -> 5       3.93e-06   (107 s)
+f nodes per panel 3 -> 5     1.38e-03   (88 s)
+f panel 4 -> 2.7 MHz         1.41e-03   (67 s)
+cut fc 100 -> 60 MHz         3.84e-03   (46 s)
+cut fc 100 -> 230 MHz        3.09e-03   (69 s)
+The cut fc: the tail falls slowly (about 1/f^2 per MHz), so fc=100 leaves out about 5e-3 of the part.
+
+3. Single atoms: harmonic expansion against the equations stepped in time with explicit phases (RK4).
+STANDING-WAVE atom (p = 0.9): |harmonic - explicit| / explicit N at resonance
+f=  0.0 MHz v=   30 m/s: production knobs 1.6e-05, fine knobs 2.0e-10
+f=  0.0 MHz v=  150 m/s: production knobs 2.6e-06, fine knobs 1.1e-09
+f=  0.0 MHz v=  400 m/s: production knobs 3.1e-07, fine knobs 3.4e-08
+f=  1.0 MHz v=   30 m/s: production knobs 1.4e-04, fine knobs 2.1e-11
+f=  1.0 MHz v=  150 m/s: production knobs 3.2e-05, fine knobs 6.1e-10
+f=  1.0 MHz v=  400 m/s: production knobs 3.6e-07, fine knobs 2.5e-08
+f=  5.0 MHz v=   30 m/s: production knobs 3.5e-06, fine knobs 3.5e-09
+f=  5.0 MHz v=  150 m/s: production knobs 8.4e-07, fine knobs 1.1e-09
+f=  5.0 MHz v=  400 m/s: production knobs 3.5e-07, fine knobs 3.3e-08
+f= 20.0 MHz v=   30 m/s: production knobs 5.4e-06, fine knobs 5.1e-06
+f= 20.0 MHz v=  150 m/s: production knobs 2.7e-07, fine knobs 2.6e-07
+f= 20.0 MHz v=  400 m/s: production knobs 2.2e-07, fine knobs 3.5e-08
+f= 60.0 MHz v=   30 m/s: production knobs 1.5e-08, fine knobs 6.0e-09
+f= 60.0 MHz v=  150 m/s: production knobs 1.2e-07, fine knobs 5.1e-09
+f= 60.0 MHz v=  400 m/s: production knobs 2.3e-07, fine knobs 3.5e-08
+
+4. set4 itself, 0.225 W, all knobs of the slow-atom part refined at once:
+set4, 0.225 W, slow-atom part: |production - refined| / |part| = 3.29e-03 (target 2e-2)

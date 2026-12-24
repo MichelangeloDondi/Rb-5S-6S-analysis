@@ -1,0 +1,5 @@
+check,value,limit,pass
+exponents,2.28e-07,0.02,True
+sum of two widths,5.55e-17,1e-10,True
+error against the number of sweeps,3.33e-15,1e-06,True
+planted: sum of two widths at two temperatures,0.0154,1e-10,True

@@ -19,7 +19,14 @@ def test_the_log_counts_the_campaign():
 
 
 def test_the_data_folder_holds_no_traces():
-    assert [p.name for p in LOG.parent.iterdir()] == [LOG.name]
+    """Only the acquisition log and published lines of other groups."""
+    files = {str(p.relative_to(LOG.parent)) for p in LOG.parent.rglob("*") if p.is_file()}
+    published = {
+        "published/README.md",
+        "published/hydrogen_1s2s/gustafson_robicheaux_2021_fig2.csv",
+        "published/hydrogen_2s6p/example_line.csv",
+    }
+    assert files == {LOG.name} | published
 
 
 def test_missing_traces_give_a_clear_message(monkeypatch):

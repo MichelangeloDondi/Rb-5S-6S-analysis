@@ -1,0 +1,16 @@
+number,text
+push at the center,17 kHz
+shift at 12.5 MHz,8.0 kHz
+shift at 40 MHz,2.5 kHz
+height of three copies,30%
+"index with delay, 12.5 MHz",0.3%
+"index with delay, 40 MHz",3.1%
+"push, usual",−0.0%
+"bessel, usual",−0.0%
+"error, usual",7.1%
+"push, shape",−0.0%
+"bessel, shape",−0.2%
+"error, shape",6.4%
+"push, joint",−0.0%
+"bessel, joint",−0.1%
+"error, joint",4.8%

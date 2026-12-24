@@ -1,0 +1,12 @@
+number,text
+"power, 43, polarizability",1.1%
+"power, 25, polarizability",0.5%
+"power and depth, 25, polarizability",0.48%
+"one spectrum, 25, polarizability",1.2%
+"power and depth, 25, intensity",0.27%
+"no meter, polarizability",0.63%
+"no meter, intensity",0.3%
+found intensity,0.8999
+scatter of the intensity,0.0031
+"transit, polarizability",1.2%
+"transit, matrix element",1.2%

@@ -1,0 +1,6 @@
+case,beta,beta_error,gas_MHz,gas_error_MHz,chi2,dof
+"complete model, 225 mW",5.466,0.741,-0.0782,0.0180,66464.7,66396
+"complete model, all powers",6.556,0.671,-0.0855,0.0179,133785.9,133363
+"weak drive, 225 mW",5.662,0.752,0.0261,0.0182,66461.0,66395
+"weak drive, all powers",5.532,0.680,0.0269,0.0181,133754.5,133360
+"free detector, all powers",7.718,0.719,-0.0742,0.0182,133760.3,133360

@@ -8,13 +8,12 @@ rates, in which the absolute scale of the impact formula cancels.
 
 from __future__ import annotations
 
-import itertools
 import math
 
 import numpy as np
 
 from .constants import A0, CM_PER_HARTREE, E_6S_CM, HARTREE, HBAR, KB, MASS, TORR
-from .density import ALCOCK
+from .density import ALCOCK, density
 from .polarizability import ELEMENTS, P_LEVELS
 
 E_7S_CM = 26_311.437
@@ -40,24 +39,20 @@ def c6(state: str) -> float:
     return sum((da * db) ** 2 / (ea + eb - LEVEL[state]) for ea, da in _lines("5S") for eb, db in _lines(state)) / 6.0
 
 
+#: Highest n for which the product of the dipole elements from nP to 5S and to the excited level has the sign of that of
+#: 5P. It follows from the radial functions in the model potential of Marinescu et al. (1994).
+LAST_LIKE_5P = {"6S": 5, "7S": 6}
+
+
 def c6_exchange(state: str) -> float:
-    """The part of C6 in which the two atoms exchange the excitation.
-
-    The products of dipole elements enter with their signs. The signs are those for which the sum rule
-    sum_n (2 E_n - E_state) d_n(5S) d_n(state) = 0 holds best.
-    """
+    """The part of C6 in which the two atoms exchange the excitation. The dipole elements enter with their signs."""
     ground, excited = dict(_lines("5S")), dict(_lines(state))
-    pairs = [
-        [e / CM_PER_HARTREE for e in P_LEVELS[n]] for n in sorted(ELEMENTS_7S if state == "7S" else ELEMENTS[state])
+    levels = {n: P_LEVELS[n] for n in (ELEMENTS_7S if state == "7S" else ELEMENTS[state])}
+    products = [
+        (e / CM_PER_HARTREE, sign * ground[e / CM_PER_HARTREE] * excited[e / CM_PER_HARTREE])
+        for n, pair in levels.items()
+        for sign, e in ((1.0 if n <= LAST_LIKE_5P[state] else -1.0, e) for e in pair)
     ]
-
-    def rule(signs):
-        return abs(
-            sum(s * (2.0 * e - LEVEL[state]) * ground[e] * excited[e] for s, pair in zip(signs, pairs) for e in pair)
-        )
-
-    signs = min(((1, *rest) for rest in itertools.product((1, -1), repeat=len(pairs) - 1)), key=rule)
-    products = [(e, s * ground[e] * excited[e]) for s, pair in zip(signs, pairs) for e in pair]
     return sum(pa * pb / (ea + eb - LEVEL[state]) for ea, pa in products for eb, pb in products) / 6.0
 
 
@@ -73,6 +68,19 @@ def impact_width(delta_c6: float, temperature_K: float) -> float:
     speed = math.sqrt(8.0 * KB * temperature_K / (math.pi * 0.5 * MASS[87]))
     average = 2.0 * math.gamma(1.8) / math.sqrt(math.pi) / (4.0 / math.pi) ** 0.3  # <v^(3/5)> / <v>^(3/5)
     return prefactor * (delta_c6 * HARTREE * A0**6 / HBAR) ** 0.4 * average * speed**0.6 * 1e18 / (2.0 * math.pi) * 1e-3
+
+
+#: Shift over full width of a line that is broadened by impacts with the interaction -C6 / R^6 (Lindholm, Foley)
+SHIFT_OVER_WIDTH = -0.5 * math.tan(math.pi / 5.0)
+
+
+def collision_width(temperature_C: float) -> float:
+    """Width in MHz that the collisions between the atoms add in a saturated vapor.
+
+    The coefficient is the calculated one. It grows as T^(3/10), the density much faster.
+    """
+    grown = ((temperature_C + 273.15) / 403.15) ** 0.3
+    return 1e-3 * self_broadening(130.0)["value"] * grown * density(temperature_C)
 
 
 def _measurement_temperature(weighting: int) -> float:

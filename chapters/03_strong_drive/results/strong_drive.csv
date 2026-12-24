@@ -1,0 +1,4 @@
+power_mW,highest_point_MHz,highest_point_weak_MHz,width_MHz,width_weak_MHz,height_over_weak
+75,0.168,0.1684,5.1048,5.0878,0.9923
+225,0.4982,0.506,5.2545,5.1149,0.9369
+500,1.0653,1.132,5.7896,5.2321,0.7633

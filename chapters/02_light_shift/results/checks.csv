@@ -1,0 +1,9 @@
+check,value,limit,pass
+off: line of chapter 1 without shift,7.91e-07,1e-05,True
+mean,8.64e-08,0.002,True
+variance,-3.33e-05,0.002,True
+third moment,0.000161,0.002,True
+change of sign,2.36e-05,0.005,True
+phase with collisions,4.26e-08,0.0001,True
+modulus with collisions,1.04e-06,0.0001,True
+planted: shift independent of the path,-1,0.002,True

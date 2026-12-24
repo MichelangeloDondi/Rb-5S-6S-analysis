@@ -1,0 +1,246 @@
+"""Joint fit of many sweeps with one model of the line.
+
+Some parameters are shared by all sweeps, some by a group of them, and some belong to a single sweep. The shared ones
+are named by the user, and each condition says how its line depends on them. The parameters of single sweeps are the
+height, the background, the center and, if the frequency axis is uncertain, its stretch. They are eliminated from the
+normal equations sweep by sweep (Schur complement), so the cost grows only linearly with the number of sweeps.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+#: Quantities of a sweep that do not belong to the line of the atoms: the center in MHz, the relative stretch of the
+#: frequency axis, and the compression of the detector, which reads V (1 - compression V / full scale)
+OF_THE_SWEEP = ("center", "stretch", "compression")
+RATIOS = ("gain", "waist", "length", "speed", "copy")  # quantities over their nominal values, which change by factors
+
+
+@dataclass
+class Condition:
+    """Sweeps taken under the same settings.
+
+    `line` is a line of model.py. `sweeps` holds the frequency in MHz, the signal and its noise for each sweep.
+    `depends` says how the quantities of the line depend on the shared parameters, as {quantity: {parameter: factor}},
+    and `fixed` gives constants to add. The center of a sweep is the shared center plus an offset of its own, with the
+    standard deviation `reference` of the laser frequency. An infinite value leaves the center free. `scatter` is the
+    same for the stretch of the axis. `axis` holds deviations of the frequency axis from a straight line, as {quantity:
+    function of the frequency that gives MHz for the value 1}.
+    """
+
+    line: object
+    sweeps: list
+    depends: dict
+    fixed: dict = field(default_factory=dict)
+    reference: float = np.inf
+    scatter: float = 0.0
+    background: int = 2  # number of terms, 1 for a constant and 2 for a straight line
+    full_scale: float = 1.0  # signal in V at which the compression is given
+    axis: dict = field(default_factory=dict)
+
+    def quantities(self, parameters: dict) -> dict:
+        """Values of all quantities that depend on a parameter or have a constant."""
+        out = dict(self.fixed)
+        for quantity, terms in self.depends.items():
+            out[quantity] = out.get(quantity, 0.0) + sum(f * parameters[name] for name, f in terms.items())
+        return out
+
+
+@dataclass
+class Result:
+    names: list
+    values: np.ndarray
+    covariance: np.ndarray
+    chi2: float
+    dof: int
+    centers: np.ndarray = None  # center of every sweep, MHz
+    center_errors: np.ndarray = None  # for fixed shared parameters
+    residuals: list = field(default_factory=list)
+
+    def __getitem__(self, name) -> float:
+        return float(self.values[self.names.index(name)])
+
+    def error(self, name) -> float:
+        i = self.names.index(name)
+        return float(np.sqrt(self.covariance[i, i]))
+
+    def correlation(self, a, b) -> float:
+        i, j = self.names.index(a), self.names.index(b)
+        return float(self.covariance[i, j] / np.sqrt(self.covariance[i, i] * self.covariance[j, j]))
+
+
+class JointFit:
+    """`start` gives the shared parameters with their first values, `priors` the calibrations {name: (value, error)}.
+
+    The parameters in `positive` cannot become negative.
+    """
+
+    def __init__(self, conditions, start: dict, priors: dict | None = None, positive=("sigma2",)):
+        self.conditions, self.names = list(conditions), list(start)
+        self.start = np.array([float(start[n]) for n in self.names])
+        self.priors = priors or {}
+        self.bounded = np.array([n in positive for n in self.names])
+        self.ratio = np.array([n.split()[0] in RATIOS for n in self.names]) & (self.start > 0.0)
+
+    def quantities(self, condition, p):
+        """Quantities of the line, and those of the sweep."""
+        every = condition.quantities(dict(zip(self.names, p)))
+        of_sweep = {name: every.pop(name, 0.0) for name in (*OF_THE_SWEEP, *condition.axis)}
+        return every, of_sweep
+
+    def first_offsets(self, p):
+        """Center of every sweep from its highest smoothed point, relative to the shared center."""
+        out = []
+        for c in self.conditions:
+            line, sweep = self.quantities(c, p)
+            nu = np.linspace(-5.0, 10.0, 301)
+            top = nu[np.argmax(c.line.evaluate(nu, ["line"], **line)["line"])]
+            for x, v, _ in c.sweeps:
+                n = max(1, int(0.6 / abs(x[1] - x[0])))
+                smooth = np.convolve(v, np.ones(n) / n, mode="same")
+                offset = x[np.argmax(smooth)] - top - sweep["center"] if not np.isfinite(c.reference) else 0.0
+                out.append([offset, 0.0])
+        return np.array(out)
+
+    def _normal(self, p, local, keep=False):
+        n = len(self.names)
+        chi2, matrix, gradient, steps, kept = 0.0, np.zeros((n, n)), np.zeros(n), [], []
+        s = 0
+        for c in self.conditions:
+            of_line, of_sweep = self.quantities(c, p)
+            links = [(self.names.index(q), k, f) for k, d in c.depends.items() for q, f in d.items()]
+            ids = np.array([i for i, _, _ in links], int)
+            compressed = "compression" in c.depends or "compression" in c.fixed
+            needed = ["line", "detuning", *sorted({q for _, q, _ in links} - set(of_sweep))]
+            for x, v, noise in c.sweeps:
+                offset, stretch = local[s]
+                nu = x * (1.0 + of_sweep["stretch"] + stretch) - of_sweep["center"] - offset
+                shapes = {name: shape(x) for name, shape in c.axis.items()}
+                nu = nu + sum(of_sweep[name] * shape for name, shape in shapes.items())
+                weight = 1.0 / noise
+                rows = {k: r * weight for k, r in c.line.evaluate(nu, needed, **of_line).items()}
+                linear = [rows["line"]] + [weight * (x - x.mean()) ** k for k in range(c.background)]
+                linear = np.column_stack(linear)
+                target, square = v * weight, 0.0
+                height = np.linalg.lstsq(linear, target, rcond=None)[0]
+                if compressed:  # the loss follows from the signal of the model, not from the noisy data
+                    for _ in range(3):
+                        square = (linear @ height) ** 2 / (weight * c.full_scale)
+                        height = np.linalg.lstsq(linear, target + of_sweep["compression"] * square, rcond=None)[0]
+                    target = target + of_sweep["compression"] * square
+                rest = target - linear @ height
+                by = {k: height[0] * r for k, r in rows.items()}
+                by["center"], by["stretch"], by["compression"] = -by["detuning"], by["detuning"] * x, -square
+                by |= {name: by["detuning"] * shape for name, shape in shapes.items()}
+                common = np.column_stack([f * by[k] for _, k, f in links]) if links else np.zeros((x.size, 0))
+                own = np.column_stack([linear, by["center"]] + ([by["stretch"]] if c.scatter > 0.0 else []))
+                extra_own, extra_rest = [], []
+                if np.isfinite(c.reference):
+                    row = np.zeros(own.shape[1])
+                    row[linear.shape[1]] = 1.0 / c.reference
+                    extra_own.append(row)
+                    extra_rest.append(-offset / c.reference)
+                if c.scatter > 0.0:
+                    row = np.zeros(own.shape[1])
+                    row[-1] = 1.0 / c.scatter
+                    extra_own.append(row)
+                    extra_rest.append(-stretch / c.scatter)
+                if extra_own:
+                    own = np.vstack([own, extra_own])
+                    common = np.vstack([common, np.zeros((len(extra_own), common.shape[1]))])
+                    rest = np.append(rest, extra_rest)
+                chi2 += float(rest @ rest)
+                q, r = np.linalg.qr(own)
+                qc, qr = q.T @ common, q.T @ rest
+                projected = common - q @ qc
+                np.add.at(matrix, (ids[:, None], ids[None, :]), projected.T @ projected)
+                np.add.at(gradient, ids, projected.T @ (rest - q @ qr))
+                steps.append((ids, r, qc, qr, linear.shape[1]))
+                if keep:
+                    kept.append((nu, rest[: x.size], linear @ height * noise, height))
+                s += 1
+        for name, (value, error) in self.priors.items():
+            i = self.names.index(name)
+            chi2 += ((p[i] - value) / error) ** 2
+            matrix[i, i] += error**-2
+            gradient[i] -= (p[i] - value) / error**2
+        return chi2, matrix, gradient, steps, kept
+
+    def information(self) -> np.ndarray:
+        """What the sweeps know of the shared parameters at their first values (the Fisher matrix), for a design.
+
+        The heights, backgrounds and centers of the sweeps are fitted along. The inverse is the covariance. A parameter
+        that only moves sweeps whose center is free has exactly no information, without a rest of rounding.
+        """
+        matrix = self._normal(self.start, np.zeros((sum(len(c.sweeps) for c in self.conditions), 2)))[1]
+        seen = {
+            name
+            for c in self.conditions
+            for quantity, terms in c.depends.items()
+            for name in terms
+            if quantity != "center" or np.isfinite(c.reference)
+        }
+        for i, name in enumerate(self.names):
+            if name not in seen and name not in self.priors:
+                matrix[i], matrix[:, i] = 0.0, 0.0
+        return matrix
+
+    def _step(self, p, local, state, damping):
+        """Parameters and offsets after one damped step from the state that `_normal` returned for them."""
+        _, matrix, gradient, steps, _ = state
+        free = ~(self.bounded & (p <= 0.0) & (gradient < 0.0))
+        m = matrix[np.ix_(free, free)]
+        step = np.zeros(p.size)
+        step[free] = np.linalg.solve(m + damping * np.diag(np.diag(m)), gradient[free])
+        trial = np.where(self.bounded, np.maximum(p + step, 0.0), p + step)
+        trial[self.ratio] = p[self.ratio] * np.exp(np.clip(step[self.ratio] / p[self.ratio], -1.0, 1.0))
+        moved = local.copy()
+        for k, (ids, r, qc, qr, first) in enumerate(steps):
+            change = np.linalg.solve(r, qr - qc @ (trial - p)[ids])
+            moved[k, 0] += change[first]
+            if change.size > first + 1:
+                moved[k, 1] += change[first + 1]
+        return trial, moved
+
+    def run(self, iterations: int = 40, keep: bool = False) -> Result:
+        """The best parameters, from damped steps with the exact derivatives of the model.
+
+        If a step raises chi squared, a second step is tried from its end. The first one follows the direction of a
+        valley and the second one returns to its ground, which saves many short steps in a narrow and curved valley.
+        """
+        p, local = self.start.copy(), self.first_offsets(self.start)
+        state, damping = self._normal(p, local), 0.0
+        for _ in range(iterations):
+            trial, moved, new = p, local, state
+            for _ in range(2):
+                trial, moved = self._step(trial, moved, new, damping)
+                new = self._normal(trial, moved)
+                better = new[0] < state[0] + 1e-3
+                if better or not np.isfinite(new[0]):
+                    break
+            if not better:
+                damping = max(10.0 * damping, 1e-6)
+                continue
+            done = state[0] - new[0] < 1e-3
+            p, local, state = trial, moved, new
+            damping = 0.0 if damping < 1e-6 else 0.1 * damping
+            if done:
+                break
+        else:
+            raise RuntimeError("the fit did not converge")
+        chi2, matrix, _, steps, _ = state
+        free = ~(self.bounded & (p <= 0.0))
+        covariance = np.zeros_like(matrix)
+        covariance[np.ix_(free, free)] = np.linalg.inv(matrix[np.ix_(free, free)])
+        samples = sum(x.size for c in self.conditions for x, _, _ in c.sweeps)
+        own = sum(len(c.sweeps) * (1 + c.background + (not np.isfinite(c.reference))) for c in self.conditions)
+        dof = samples - own - int(free.sum()) + len(self.priors)
+        shared = np.concatenate([[self.quantities(c, p)[1]["center"]] * len(c.sweeps) for c in self.conditions])
+        errors = []
+        for _, r, _, _, first in steps:
+            inverse = np.linalg.inv(r)
+            errors.append(np.sqrt(inverse[first] @ inverse[first]))
+        kept = self._normal(p, local, keep=True)[4] if keep else []
+        return Result(self.names, p, covariance, chi2, dof, shared + local[:, 0], np.array(errors), kept)

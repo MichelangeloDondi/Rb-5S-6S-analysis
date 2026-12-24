@@ -1,0 +1,6 @@
+check,value,limit,pass
+"planted values, blind",-2.37,3.3,True
+"all parameters, mean square of the deviations",-0.202,0.6,True
+error of the fit against the forecast,-0.165,0.35,True
+samples and passes of a record,0,0.0,True
+"planted: values before the fit, largest deviation in errors",346,3.0,True

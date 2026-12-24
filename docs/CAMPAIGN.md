@@ -1,6 +1,8 @@
-# Design of the next campaign
+# A better self-broadening coefficient
 
-The campaign of 2025 determines the self-broadening coefficient to 1.1 kHz per 10¹² cm⁻³. The digital twin shows what limits this result and what would improve it. The proposal below keeps the apparatus and the conditions of 2025 and changes the calibrations.
+This page is about one result of a new campaign, the broadening of the line by collisions. The plan of the whole campaign, with the polarizability as its main result, is in [chapter 17](../chapters/17_new_campaign/README.md).
+
+The campaign of 2025 determines the self-broadening coefficient to 1.1 kHz per 10¹² cm⁻³. The digital twin shows what limits this result and what would improve it. The proposal below is a campaign of its own for this coefficient. It keeps the apparatus and the conditions of 2025 and changes the calibrations.
 
 <p align="center">
   <img src="../figures/campaign.png" width="100%" alt="Proposed layout, one simulated record of the frequency scan, and the schedule of eight days">
@@ -20,7 +22,13 @@ At 130 °C the vapor absorbs all light at the center of the line. The 780 nm las
 
 ## Forecast
 
-Figure 6c of the [README](../README.md#what-does-the-next-measurement-need) shows the uncertainty that the twin predicts. With the calibrations of 2025 it falls only from 1.0 to 0.8 kHz per 10¹² cm⁻³ when the number of sweeps grows a hundredfold. With the three changes it falls below the uncertainty of the theory of 0.37 before 20 sweeps per condition, and reaches 0.18 after 100. A thermometer calibrated to 0.5 °C in place of the absorption measurement would give 0.36 after 100 sweeps, limited by the vapor-pressure law. The [forecast](../analysis/5_campaign_forecast.py) uses the noise of 2025 and the frequency scale that the sidebands of each sweep give.
+<p align="center">
+  <img src="../figures/twin.png" width="100%" alt="Recovery of injected coefficients, effect of a wrong waist, and forecast of the uncertainty of a new campaign">
+</p>
+
+**Fig. C2. The digital twin tests the analysis and forecasts the next campaign.** *(a) Coefficients recovered from 60 simulated campaigns for each injected value, with their mean and standard deviation. The means lie 0.2 standard errors too high. (b) The same for a focus of 43 µm and fits that assume different waists. (c) Forecast of the uncertainty for more sweeps and better calibrations.*
+
+Figure C2c shows the uncertainty that the twin predicts. With the calibrations of 2025 it falls only from 1.0 to 0.8 kHz per 10¹² cm⁻³ when the number of sweeps grows a hundredfold. With the three changes it falls below the uncertainty of the theory of 0.37 before 20 sweeps per condition, and reaches 0.18 after 100. A thermometer calibrated to 0.5 °C in place of the absorption measurement would give 0.36 after 100 sweeps, limited by the vapor-pressure law. The [forecast](../analysis/5_campaign_forecast.py) uses the noise of 2025 and the frequency scale that the sidebands of each sweep give.
 
 A hundred slow sweeps of one second in each of the 32 conditions take one hour of recording. The time of the campaign goes into the temperature of the cell, which needs hours to settle, and into the calibrations.
 

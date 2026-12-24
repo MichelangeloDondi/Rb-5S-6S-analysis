@@ -1,0 +1,8 @@
+check,value,limit,pass
+sum of Lorentzian widths,6.31e-07,1e-06,True
+third moment unchanged,3.54e-07,1e-06,True
+transform with laser noise,7.24e-09,1e-06,True
+third moment with collisions,-1.02e-05,0.001,True
+"trapped light, second program",-0.0177,0.05,True
+trapped light against a direct sum,0.00203,0.02,True
+planted: collisions wrong by 1%,0.000859,1e-06,True

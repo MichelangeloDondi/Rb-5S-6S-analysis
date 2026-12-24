@@ -19,7 +19,7 @@ The digital twin is a simulation of the complete measurement, from the atoms to 
 
 1. **Test of the analysis.** The value that was put in must come out, within the reported error. This is the [injection-recovery test](injection-recovery.md).
 2. **Effect of an assumption.** The twin can have one beam waist and the fit another. The change of the result shows what the assumption is worth.
-3. **Design.** The uncertainty of a new campaign can be calculated before it is run. The twin shows that more sweeps alone would hardly improve the self-broadening coefficient, and which calibrations would (Fig. 6c of the [README](../../README.md#what-does-the-next-measurement-need)).
+3. **Design.** The uncertainty of a new campaign can be calculated before it is run. The twin shows that more sweeps alone would hardly improve the self-broadening coefficient, and which calibrations would (Fig. C2c of the [campaign page](../CAMPAIGN.md#forecast)).
 
 ## Limits
 

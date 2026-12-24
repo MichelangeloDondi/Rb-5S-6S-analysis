@@ -16,6 +16,7 @@ PAGES = [
     ROOT / "CHANGELOG.md",
     ROOT / "analysis" / "README.md",
     *sorted((ROOT / "docs").glob("**/*.md")),
+    *sorted((ROOT / "chapters").glob("**/*.md")),
 ]
 EXAMPLES = [
     (page, i, code)
@@ -31,6 +32,20 @@ def test_links_and_images_point_to_files(page):
     local = [t.split("#")[0] for t in targets if not t.startswith(("http", "mailto:", "#"))]
     missing = [t for t in local if t and not (page.parent / t).exists()]
     assert not missing
+
+
+def anchors(page) -> set:
+    """The anchors that GitHub gives to the headings of a page."""
+    text = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.S)
+    heads = [re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h) for h in re.findall(r"(?m)^#+ (.+)$", text)]
+    return {re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-") for h in heads}
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(ROOT)))
+def test_links_to_sections_find_their_heading(page):
+    found = re.findall(r"\]\(([^)\s]*)#([^)\s]+)\)", page.read_text(encoding="utf-8"))
+    local = [(page.parent / name if name else page, anchor) for name, anchor in found if not name.startswith("http")]
+    assert not [(target.name, anchor) for target, anchor in local if anchor not in anchors(target)]
 
 
 @pytest.mark.parametrize("page, i, code", EXAMPLES, ids=[f"{p.stem}-{i}" for p, i, _ in EXAMPLES])
@@ -76,10 +91,11 @@ def test_the_readme_quotes_the_tables():
         f"{line['collisional_mhz']:.2f} ± {line['collisional_err_mhz']:.2f} MHz",
         f"{fit['beta_khz']:.1f} ± {errors['total']:.1f} kHz",
         f"{theory['value']:.1f} ± {theory['error']:.1f} kHz",
-        f"{waist['waist_um']:.1f} ± {waist['waist_err_um']:.1f} µm",
         f"−{abs(difference['value']):.0f} ± {difference['error']:.0f}",
     ):
         assert quote in text, quote
+    page = (ROOT / "docs" / "wiki" / "beam-waist-and-clipping.md").read_text(encoding="utf-8")
+    assert f"{waist['waist_um']:.1f} ± {waist['waist_err_um']:.1f} µm" in page
 
 
 def test_the_tutorial_runs(monkeypatch):

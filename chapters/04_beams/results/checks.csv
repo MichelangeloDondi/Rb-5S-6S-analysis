@@ -1,0 +1,8 @@
+check,value,limit,pass
+off: line of chapter 3 for a short length,1.33e-08,1e-06,True
+offset of the return,0.0151,0.05,True
+width of the return,-0.00114,0.05,True
+angle of the polarizations,0.00318,0.05,True
+clipped focus,2.21e-07,0.01,True
+mean shift over the length,1.37e-07,0.0001,True
+planted: offset wrong by a factor of two,3.25,0.05,True

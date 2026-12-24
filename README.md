@@ -6,24 +6,30 @@
 
 **What.** At the Okinawa Institute of Science and Technology (OIST), I built a rubidium vapor cell [spectrometer](docs/APPARATUS.md) as a frequency reference for a 993 nm optical nanofiber experiment. Two photons from opposite directions excite the 5S → 6S transition. Their Doppler shifts cancel, and lines only 5 MHz wide appear in a vapor at 130 °C. I recorded 159 sweeps over these lines, at drive powers from 25 to 225 mW and cell temperatures from 70 to 130 °C.
 
-**How.** I calculate the line as the sum over the paths of all atoms through the beam. With the same model I simulate the complete measurement, from the atoms to the detector noise. This [digital twin](docs/wiki/the-digital-twin.md) tests the analysis on sweeps with a known answer before it reads the measured ones.
+**How.** I calculate the line as the sum over the paths of all atoms through the beam. With the same model I simulate the complete measurement, from the atoms to the detector noise. This [digital twin](docs/wiki/the-digital-twin.md) tests the analysis on sweeps with a known answer before it reads the measured ones. Eighteen [chapters](chapters/README.md) lead from one atom to the plan of a new measurement, one step in each.
 
-**Results.** The model describes all lines within the noise (Fig. 2). The broadening by collisions is two standard errors above the theory (Fig. 5). My calculation of the light shift gives the size of a published value and the opposite sign (Fig. 7). The twin shows which calibrations the [next measurement](docs/CAMPAIGN.md) needs (Fig. 6).
+**Results.**
 
-**Where to start.** [START_HERE](START_HERE.md) leads a new reader through the repository, with a first simulation in five minutes. The [wiki](docs/wiki/README.md) explains each idea on one page.
+- **The atoms can measure the light.** The light shift is the intensity times the difference of the polarizabilities of 6S and 5S, here called *the polarizability*. The usual analysis needs the intensity from outside. In simulated experiments a joint fit of the centers and the shapes of all lines finds [the polarizability and the intensity together](chapters/12_joint_fit/README.md), since the lines also show how strongly the light saturates the atoms.
+- **What a set of spectra can tell.** One spectrum separates almost nothing, because many effects change the line in similar ways. The repository calculates which settings of the experiment separate [which quantities](chapters/09_identifiability/README.md). Five numbers for each line hold nearly all the information: its center and four [generalized moments](chapters/11_shape/README.md), which are means of simple functions over the line. In a simulated day of recording the same spectra also [calibrate](chapters/15_self_calibration/README.md) the beam waist, the temperature of the atoms, the frequency axis and the detector.
+- **A plan for a new measurement.** On simulated records the joint fit finds the polarizability to <!--n:17:polarizability-->0.8%<!--/n-->, with the [imperfections](chapters/13_total_error/README.md) of a careful laboratory, and to <!--n:17:free laser-->1.5%<!--/n--> if the laser drifts freely between the settings. The usual analysis needs a stable laser and reaches <!--n:17:usual, very good-->3.7%<!--/n--> to <!--n:17:usual, average-->4.9%<!--/n--> ([chapter 17](chapters/17_new_campaign/README.md)). No experiment has tested this forecast yet.
+- **A test on measured lines.** The hydrogen group of the Max Planck Institute of Quantum Optics published the scans of its 2S-6P line and showed that the force of the light makes it slightly asymmetric. Three odd moments of each line are enough to measure this asymmetry of one thousandth of the height. They give <!--n:18:light force, three moments-->1.04 ± 0.17<!--/n--> of the size that the authors calculated ([chapter 18](chapters/18_other_lines/README.md)).
+- **The sweeps of 2025.** The model describes all lines within the noise, and they agree with the calculated beam waist. The broadening by collisions is two standard errors above the theory. The lines show [less saturation](chapters/16_data_2025/README.md) than calculated, for a reason not yet known. The saturation is the light meter of the method, so these data cannot give the polarizability. The [first day](chapters/17_new_campaign/README.md#the-first-day) of the proposed measurement is designed to find the reason.
+
+**Where to start.** [START_HERE](START_HERE.md) leads a new reader through the repository, with a first simulation in five minutes. The [chapters](chapters/README.md) explain the method, and the [wiki](docs/wiki/README.md) explains each idea on one page.
 
 <p align="center">
-  <img src="figures/fig1_experiment.png" width="100%" alt="Energy levels of the 5S-6S transition, optical layout and photograph of the apparatus">
+  <img src="figures/experiment.png" width="100%" alt="Energy levels of the 5S-6S transition, optical layout and photograph of the apparatus">
 </p>
 
 **Fig. 1. Experiment.** *(a) Two photons of 993 nm excite 6S, and the 795 nm fluorescence of the decay through 5P<sub>1/2</sub> is detected. (b) A mirror sends the focused beam back through the vapor cell. An atom absorbs one photon from each direction, and the Doppler shift cancels. The modulator adds sidebands for the frequency calibration. (c) The apparatus at OIST on 18 July 2025.*
 
 ## What do the spectra look like?
 
-**Four narrow lines, one for each hyperfine component of the two isotopes.** The laser is swept over one line in about a second, and a detector records the light that the atoms emit. Each line was recorded at 130 °C with five powers, and at three lower temperatures with 225 mW. This makes 32 conditions with five sweeps each.
+**Four narrow lines, one for each hyperfine component of the two isotopes.** The laser is swept over one line in about a second, and a detector records the light that the atoms emit. Each line was recorded at 130 °C with five powers, and at three lower temperatures with 225 mW. This makes 32 conditions with five sweeps each, except one with four.
 
 <p align="center">
-  <img src="figures/fig2_spectra.png" width="100%" alt="Measured profiles of the four hyperfine components with the fitted lines and the residuals">
+  <img src="figures/spectra.png" width="100%" alt="Measured profiles of the four hyperfine components with the fitted lines and the residuals">
 </p>
 
 **Fig. 2. The four hyperfine components at 130 °C and 225 mW.** *Points: one of five sweeps. Lines: joint fit of the five sweeps, with its full width at half maximum (FWHM). Below: residuals divided by the measured noise. All detunings and widths are those of the two-photon transition, twice those of the laser.*
@@ -35,58 +41,70 @@ The model describes the line in all conditions within the noise, with a reduced 
 **Mostly from the short life of the 6S level and from the short time that an atom spends in the beam.** Collisions and the noise of the laser add the rest.
 
 <p align="center">
-  <img src="figures/fig3_line_model.png" width="100%" alt="Paths of three atoms through the beam, the intensity that they see, their spectra, and the contributions to the width">
+  <img src="figures/line_model.png" width="100%" alt="Paths of three atoms through the beam, the intensity that they see, their spectra, and the contributions to the width">
 </p>
 
 **Fig. 3. From the atoms to the line.** *(a) Three atoms cross the focus at different distances from the axis and with different speeds. The dashed circle marks the 1/e² radius of 43 µm. (b) Intensity seen by each atom. (c) Their spectra without the natural width, and the sum over the thermal vapor. The light shift of 3 MHz at the center of the focus is chosen large for clarity. (d) Width of the line of Fig. 2a after each step of the model. A step adds less than the width of the effect alone.*
 
 The light excites an atom most strongly where it also shifts it most, since both follow the intensity along the path. The [model](docs/METHODS.md#line-model) keeps this connection. It gives the line an [asymmetry](docs/METHODS.md#light-shift-distribution) of the opposite sign to that of a model that treats transit and light shift as independent.
 
-## Which effects can the spectra separate?
+## What does each effect do to the polarizability?
 
-**One spectrum separates none of them, because they change the line in nearly the same way. A series of spectra does, because each reacts to another setting of the experiment.**
+**The center of the line depends mainly on the beam, and the shape on everything.** The figure shows how wrong the polarizability becomes if an analysis leaves one effect out.
 
 <p align="center">
-  <img src="figures/fig4_identifiability.png" width="100%" alt="Change of the line with four parameters, and chi-squared of the joint fit against the beam waist">
+  <img src="figures/effects.png" width="100%" alt="Error of the polarizability for three analyses if one of twelve effects is ignored">
 </p>
 
-**Fig. 4. What the spectra constrain.** *(a) Change of the line for a smaller beam waist, more collisions, a broader laser and a light shift of 1 MHz. The height, center and background are fitted again, since they are free in every sweep. (b) Joint fit of all 159 sweeps for different waists. The offset is a width that does not depend on the density. It is free or held at zero.*
+**Fig. 4. Why the model must be complete.** *Error of the polarizability from 500 simulated sweeps for three analyses: center of the line against the power (gray), shape alone (orange), and joint fit of both (blue). Triangles: below 0.05%. The effects have the sizes of the simulations, and the collisional width is that of the theory at 130 °C. The [chapters](chapters/README.md) explain them.*
 
-Only the collisions grow with the vapor density, and only the light shift grows with the power. The direction of the frequency sweep was not recorded in 2025, so the fits leave the light shift out. The measured lines become slightly narrower with the power, which is still [unexplained](START_HERE.md#what-is-still-open). All profiles together prefer a waist of 43.4 ± 0.3 µm for the calculated beam shape, in agreement with the assumed 43 ± 1 µm.
+The shape of a line holds the distribution of the light shifts, but also the traces of everything else that happens to the atoms. An analysis of the shape that ignores the saturation finds more than twice the true value. This is why the model follows every atom through the [strong light](chapters/03_strong_drive/README.md), and why the twin contains the [detector](chapters/08_recording/README.md) as well.
+
+## How well can the polarizability be found?
+
+**To <!--n:12:one hour, joint-->1.0%<!--/n--> after one hour if only the noise counts, and to <!--n:13:fitted-->3.1%<!--/n--> with an imperfect apparatus.** The usual analysis follows the center of the line against the power. It gives only the product of polarizability and intensity. The joint fit gives both without a measurement of the intensity. It needs a laser that is stable to 0.1 MHz from sweep to sweep.
+
+<p align="center">
+  <img src="chapters/12_joint_fit/images/joint_fit.png" width="100%" alt="Results of simulated experiments for four analyses, polarizability against intensity, and errors against the known intensity and the recording time">
+</p>
+
+**Fig. 5. Four analyses of the same simulated sweeps.** *(a) Polarizability from <!--n:12:experiments-->400<!--/n--> experiments with 500 sweeps each, with mean and scatter. Five numbers are the center and four moments of each line. (b) Polarizability and intensity from the joint fit. (c) Error against that of an intensity known from outside, for 500 sweeps (solid) and one hour (dashed). Blue: joint fit. Gray: usual analysis. (d) Error against the recording time, for an intensity known to 3.6% (solid) or 1.7% (dashed). The apparatus is perfect in this figure.*
+
+The joint fit works because theory gives the strength of the two-photon excitation for a known intensity. The saturation of the line then tells the intensity, and the light shift tells the polarizability. A [second program](chapters/13_total_error/README.md), written separately from the equations alone, made lines with hidden values, and the fit found them. In a real apparatus the detector limits the result, unless the experiment [calibrates it itself](chapters/15_self_calibration/README.md).
+
+## What should the next measurement record?
+
+**All four lines in every record, up and down, with the modulator on.** This is a [proposal](chapters/17_new_campaign/README.md), tested on simulated records with the noise of 2025.
+
+<p align="center">
+  <img src="chapters/17_new_campaign/images/new_campaign.png" width="100%" alt="A simulated record of five seconds with six passes over the four components, one component with its copies, deviations of the values found from the hidden ones, and forecast of the error against the recording time">
+</p>
+
+**Fig. 6. A simulated campaign.** *(a) One record: signal (blue) and detuning (red). (b) The strongest component with its copies after half an hour, and the model (line). (c) Values found by the joint fit minus the hidden ones, over their errors. (d) Error of the polarizability against the recording time.*
+
+The modulator adds copies of each line at exact distances. The copies have different drives at the same light shift, which makes the atoms a [light meter](chapters/14_intensity/README.md) and gives every sweep its own frequency scale. A focus of 25 µm in place of 43 µm triples the light shift. In <!--n:17:hours-->5.5<!--/n--> hours of simulated recording the fit then finds the polarizability to <!--n:17:polarizability-->0.8%<!--/n--> and the intensity to <!--n:17:intensity-->0.7%<!--/n-->.
 
 ## How much do collisions broaden the line?
 
 **By 5.8 ± 1.1 kHz for a density of 10¹² atoms per cm³. The theory gives 3.5 ± 0.4 kHz.**
 
 <p align="center">
-  <img src="figures/fig5_self_broadening.png" width="100%" alt="Collisional width against vapor density, and the self-broadening coefficient against the assumed beam waist">
+  <img src="figures/self_broadening.png" width="100%" alt="Collisional width against vapor density, and the self-broadening coefficient against the assumed beam waist">
 </p>
 
-**Fig. 5. Collisions between rubidium atoms broaden the line in proportion to the density.** *(a) Collisional widths, averaged over the drive powers, and the joint fit of all profiles. Points of the same temperature are drawn side by side. (b) Self-broadening coefficient for different waists. Gray: theory.*
+**Fig. 7. Collisions between rubidium atoms broaden the line in proportion to the density.** *(a) Collisional widths, averaged over the drive powers, and the joint fit of all profiles. Points of the same temperature are drawn side by side. (b) Self-broadening coefficient for different waists. Gray: theory.*
 
-The beam waist was not measured, and a wrong waist changes the fitted width at every density. A free offset absorbs this change. The [uncertainty](docs/METHODS.md#self-broadening) of the result is three times that of the theory. It comes in equal parts from the fit and from the vapor density.
-
-## What does the next measurement need?
-
-**Better calibrations first, then more data.** The twin repeats the campaign many times with known values and shows what limits the result.
-
-<p align="center">
-  <img src="figures/fig6_twin.png" width="100%" alt="Recovery of injected coefficients, effect of a wrong waist, and forecast of the uncertainty of a new campaign">
-</p>
-
-**Fig. 6. The digital twin tests the analysis and forecasts the next campaign.** *(a) Coefficients recovered from 60 simulated campaigns for each injected value, with their mean and standard deviation. The means lie 0.2 standard errors too high. (b) The same for a focus of 43 µm and fits that assume different waists. (c) Forecast of the uncertainty for more sweeps and better calibrations.*
-
-The frequency axis and the vapor density limit the result. A frequency scale in every sweep, a measured waist and an absorption measurement of the density would bring the uncertainty below that of the theory. The [next campaign](docs/CAMPAIGN.md) is designed around these three changes.
+The beam waist was not measured, and a wrong waist changes the fitted width at every density. A free offset absorbs this change. The [uncertainty](docs/METHODS.md#self-broadening) of the result is three times that of the theory. It comes in equal parts from the fit and from the vapor density. The complete model with [saturation](chapters/16_data_2025/README.md) gives nearly the same coefficient. Why the lines show so little saturation is one of the [open questions](START_HERE.md#what-is-still-open). If the detector is the reason, the coefficient rises to <!--n:16:beta, detector-->7.7 ± 0.7<!--/n-->.
 
 ## In which direction does the light shift the line?
 
-**To higher frequency, according to the calculation.** No measurement exists yet.
+**To higher frequency, according to the calculation.** No measurement exists yet. A single sweep could show it, because the light shift makes the line asymmetric. In simulated sweeps at 225 mW the shape names the right sign in <!--n:11:right sign, one sweep-->99%<!--/n--> of the cases, if the sweep is straight and its direction known. A laser that wanders during the sweep, as in 2025, lowers this to <!--n:11:right sign, laser wanders-->88%<!--/n--> ([chapter 11](chapters/11_shape/README.md)).
 
 <p align="center">
-  <img src="figures/fig7_polarizability.png" width="100%" alt="Polarizabilities of 5S and 6S against wavelength with the magic wavelengths, and the terms of their difference at 993 nm">
+  <img src="figures/polarizability.png" width="100%" alt="Polarizabilities of 5S and 6S against wavelength with the magic wavelengths, and the terms of their difference at 993 nm">
 </p>
 
-**Fig. 7. Calculated polarizabilities.** *(a) Scalar polarizabilities of 5S and 6S. Circles mark the magic wavelengths, where the light shifts both states equally. Crossings closer than 2 nm to a resonance are not marked. (b) Terms of the difference at the wavelength of the drive.*
+**Fig. 8. Calculated polarizabilities.** *(a) Scalar polarizabilities of 5S and 6S. Circles mark the magic wavelengths, where the light shifts both states equally. Crossings closer than 2 nm to a resonance are not marked. (b) Terms of the difference at the wavelength of the drive.*
 
 The sum over states gives α(6S) − α(5S) = −1132 ± 6 atomic units at 993 nm, so the drive shifts the line to higher frequency. Orson et al. (2021) calculate the same magnitude within 4 percent and the opposite sign. The [methods](docs/METHODS.md#sign-of-the-light-shift) compare the sign conventions and test the one used here on the measured light shift of the 5S → 5D line. The magic wavelengths are 1203.6 ± 1.0, 1287.9 ± 0.2 and 1339.57 ± 0.06 nm.
 
@@ -101,12 +119,13 @@ pip install -e ".[dev]"
 pytest
 ```
 
+- [`chapters/`](chapters/README.md): from one atom to a new measurement, one step in each chapter, with the checks that repeat it
 - [`analysis/`](analysis): seven numbered steps, from the frequency calibration to the collision theory
 - [`rb5s6s/`](rb5s6s): the library: line model, fit, digital twin and atomic data
 - [`results/`](results): the tables that the steps write
 - [`figures/`](figures): the figures, each beside its script
 - [`docs/`](docs): the [methods](docs/METHODS.md), the [apparatus](docs/APPARATUS.md), the [next campaign](docs/CAMPAIGN.md) and the [wiki](docs/wiki/README.md)
-- [`data/`](data): the acquisition log of 2025
+- [`data/`](data): the acquisition log of 2025, and [published lines](data/published/README.md) used as tests
 - [`examples/`](examples) and [`tests/`](tests)
 
 The raw oscilloscope traces are not public. They are available from me on request. Steps 1 to 3 need them, and steps 4 to 7 run without them.
@@ -118,7 +137,7 @@ The raw oscilloscope traces are not public. They are available from me on reques
 
 ## Citation
 
-M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 6.1.0 (2026),
+M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 7.0.0 (2026),
 https://github.com/MichelangeloDondi/Rb-5S-6S-analysis.
 
 ## Author

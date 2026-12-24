@@ -1,0 +1,15 @@
+number,text
+coupling at 225 mW,1.00 MHz
+light shift over coupling,0.80
+share that returns,75%
+height at 225 mW,6%
+width at 225 mW,0.14 MHz
+center at 225 mW,2%
+"mean speed, weak drive",249 m/s
+"mean speed, 500 mW",258 m/s
+"without, usual",−0.8%
+"without, shape",+118.5%
+"without, joint",+55.1%
+"error, usual",2.8%
+"error, shape",2.7%
+"error, joint",1.9%

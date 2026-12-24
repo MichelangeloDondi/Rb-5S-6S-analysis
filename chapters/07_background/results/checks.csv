@@ -1,0 +1,9 @@
+check,value,limit,pass
+off: slow atoms without light shift,1.52e-09,2e-05,True
+"slow atoms, table against direct sum",0.038,0.1,True
+area of the background,-0.000238,0.01,True
+width of the background,-1.91e-08,0.0001,True
+rule of a quarter,-0.00561,0.05,True
+rule of a half,-0.00765,0.05,True
+both from the closed formulas,-2.22e-16,1e-06,True
+planted: slow atoms with light shift,0.000817,2e-05,True

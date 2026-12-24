@@ -1,0 +1,21 @@
+number,text
+waist,43.0 ± 0.4 µm
+"less light, better by",192
+"laser noise of each line, better by",311
+"less light, free laser noise",31
+most light,60%
+"detector, better by",184
+"detector, growth",15%
+"beta, detector",7.7 ± 0.7
+narrowest line,3.6
+signal at 75 mW,74%
+drift of the heights,17 to 28%
+beta,5.5 ± 0.7
+"beta, all powers",6.6 ± 0.7
+"beta, weak drive",5.5 ± 0.7
+width at no density,−0.08 ± 0.02 MHz
+chi2,1.001
+width at 75 mW,0.28 ± 0.04 MHz
+width at 225 mW,0.08 ± 0.02 MHz
+copies,120
+"copies, inside",60%

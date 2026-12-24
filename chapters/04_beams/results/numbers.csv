@@ -1,0 +1,28 @@
+number,text
+offset 0.2,+1.0%
+width 10%,+0.23%
+angle 5°,+0.38%
+power 0.94,+0.05%
+clipped peak,91%
+"length, usual",−8.7%
+"length, shape",−16.2%
+"length, joint",−12.6%
+"shorter, usual",−1.5%
+"shorter, shape",−2.0%
+"shorter, joint",−1.7%
+"clipped, usual",−6.0%
+"clipped, shape",−47.3%
+"clipped, joint",−25.9%
+"offset, usual",−1.3%
+"offset, shape",−4.8%
+"offset, joint",−3.1%
+"wider, usual",−8.5%
+"wider, shape",−21.3%
+"wider, joint",−15.3%
+"clipped, usual, whole",6%
+"clipped, shape, whole",47%
+"length, usual, whole",9%
+"length, shape, whole",16%
+"error, usual",3.1%
+"error, shape",2.9%
+"error, joint",2.1%

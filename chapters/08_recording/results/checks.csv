@@ -1,0 +1,7 @@
+check,value,limit,pass
+noise law of 2025,0.154,0.16,True
+"noise law of 2025, second largest deviation",0.103,0.11,True
+noise of the simulated samples,0.00645,0.02,True
+"scatter of the repeats, each component",-0.169,0.25,True
+planted: noise of the background independent of the signal,2.77,0.16,True
+planted: scatter of the repeats by noise alone,1.26,0.25,True

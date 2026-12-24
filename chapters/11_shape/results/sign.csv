@@ -1,0 +1,13 @@
+chi2_between_the_signs,expected_right,power_mW,bend_free,laser_wanders,counted_right,sine_right
+19.6,0.9865,225,False,False,0.9875,0.9600
+3.35,0.8198,225,True,False,,
+,,225,False,True,0.8775,0.8575
+7.48,0.9143,175,False,False,0.9025,0.8675
+1.26,0.7127,175,True,False,,
+,,175,False,True,0.7850,0.7950
+2.01,0.7606,125,False,False,0.7425,0.7275
+0.332,0.6134,125,True,False,,
+,,125,False,True,0.7125,0.6975
+0.255,0.5997,75,False,False,0.5925,0.5900
+0.0412,0.5404,75,True,False,,
+,,75,False,True,0.6125,0.5975

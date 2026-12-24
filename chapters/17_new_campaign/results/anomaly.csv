@@ -1,0 +1,6 @@
+cause,own quantities for every setting,polarizability,error,chi2_of_the_misfit,dof
+laser,False,0.0755,0.0089,1918,109102
+laser,True,0.0002,0.0186,1,109102
+focus,False,-0.0095,0.0088,4735,109102
+focus,True,-0.0112,0.0182,20,109102
+detector,False,-0.0000,0.0076,0,109102

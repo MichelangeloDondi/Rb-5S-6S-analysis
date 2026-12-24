@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from rb5s6s.beam import ClippedBeam, GaussianBeam
+from rb5s6s.beams import oval_line
 from rb5s6s.constants import LENS_F, WAVELENGTH
 
 
@@ -42,3 +43,14 @@ def test_clipped_beam_spreads_less_than_a_gaussian_beam_of_the_same_waist():
 def test_waist_below_the_diffraction_limit_is_refused():
     with pytest.raises(ValueError, match="below the focus"):
         ClippedBeam.with_waist(35e-6)
+
+
+def test_an_oval_focus_keeps_the_area_and_widens_the_line():
+    """Without decay and with a weak drive the line of a round focus is exp(-|nu| / b), with the area of the focus."""
+    nu = np.linspace(-80.0, 80.0, 64001)
+    round_ = oval_line(lambda b: np.exp(-np.abs(nu) / b) / b**2, 1.0, 1.0)
+    oval = oval_line(lambda b: np.exp(-np.abs(nu) / b) / b**2, 1.0, 1.5)
+    assert oval.sum() == pytest.approx(round_.sum(), rel=1e-4)
+    # the variance follows the mean of 1 / width^2 over the two axes
+    grown = (oval @ nu**2) / (round_ @ nu**2)
+    assert grown == pytest.approx(0.5 * (1.5 + 1 / 1.5), rel=1e-3)

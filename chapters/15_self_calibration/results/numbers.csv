@@ -1,0 +1,14 @@
+number,text
+intensity,0.4%
+waist,0.2%
+temperature of the atoms,1.8 K
+loss of the detector,0.1%
+light held in the vapor,12%
+polarizability,0.5%
+"intensity, no modulator",0.6%
+"loss of the detector, no gray filter",0.4%
+"light held in the vapor, no gray filter",26%
+distance in 0.5 G,0.7 kHz
+"slope, 1",83%
+"slope, 3",16%
+"time constant, 10",29%

@@ -1,0 +1,11 @@
+number,text
+low power,0.973
+factor at 225 mW,0.90
+factor at 500 mW,0.88
+thin slice at 225 mW,0.99
+zero at 225 mW,1 kHz
+zero at 500 mW,9 kHz
+statistical error,3.2%
+length,1.5%
+"error, average laboratory",5.0%
+"error, good laboratory",3.9%

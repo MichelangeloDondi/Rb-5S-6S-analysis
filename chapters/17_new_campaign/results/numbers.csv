@@ -1,0 +1,22 @@
+number,text
+hours,5.5
+settings,11
+polarizability,0.8%
+noise,0.5%
+intensity,0.7%
+unsteady,1.9%
+free laser,1.5%
+noisier laser,7.5%
+smaller focus,0.9%
+"share, trapped light",0.1%
+"share, laser",0.4%
+"share, meter",0.2%
+"share, ripples",0.2%
+"usual, average",4.9%
+"usual, very good",3.7%
+hidden,0.825
+found,0.826 ± 0.007
+largest deviation,2.5
+quantities,85
+campaigns,16
+inside,65%
