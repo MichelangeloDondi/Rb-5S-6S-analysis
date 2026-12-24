@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.2, 25 December 2026
+
+[Chapter 17](chapters/17_new_campaign/README.md) tests the errors of its forecast with 200 simulated campaigns in place of 16. The values found scatter around the hidden ones as the fit predicts. For the polarizability the standard deviation is 1.01 ± 0.05 of the reported error, and the mean is −0.01 ± 0.07 of it. The figure of the chapter shows all campaigns.
+
 ## 7.0.1, 24 December 2026
 
 A correction in [chapter 15](chapters/15_self_calibration/README.md). The page took neon as a gas that fills a glass cell within years. Measured permeation constants of borosilicate glass give centuries for neon, and 0.6 to 5 years at 130 °C for helium. The figure and the text now treat helium. The page also says that the day of recording needs no stable laser, and which errors its statistics do not contain.

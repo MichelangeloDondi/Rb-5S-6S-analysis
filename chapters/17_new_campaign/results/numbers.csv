@@ -16,7 +16,8 @@ smaller focus,0.9%
 "usual, very good",3.7%
 hidden,0.825
 found,0.826 ± 0.007
-largest deviation,2.5
 quantities,85
-campaigns,16
-inside,65%
+campaigns,200
+inside,69%
+mean deviation,−0.01 ± 0.07
+scatter,1.01 ± 0.05

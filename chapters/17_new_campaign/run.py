@@ -1,7 +1,7 @@
 """Chapter 17. A proposal for a new campaign, shown on simulated records.
 
-python run.py blind    results/blind.csv and blind_deviations.csv, 17 simulated campaigns with hidden values and their
-                       joint fits, eight minutes on four processors
+python run.py blind    results/blind.csv and blind_deviations.csv, the campaign of the figure and 200 further ones with
+                       hidden values and their joint fits, 80 minutes on four processors ("blind 16" makes the first 16)
 python run.py anomaly  results/anomaly.csv, the campaign if the lines change with the power as in 2025, five minutes
 python run.py          images/new_campaign.png and the numbers of the page, two minutes
 """
@@ -43,7 +43,7 @@ STEP = 0.2  # MHz of the averaged sweeps
 DRIFT = SIZES["laser"]  # MHz, drift of the laser between two settings
 WANDER = 0.1  # MHz, scatter of the laser frequency from pass to pass
 SETTINGS_HOURS = 0.5  # hours at each setting
-SHOWN, MORE = 2026, 16  # seed of the hidden values of the figure, and number of further campaigns
+SHOWN, MORE = 2026, 200  # seed of the hidden values of the figure, and number of further campaigns
 RIPPLES = [name for name in AXIS if name != "bend"]
 SHAPES = {name: AXIS[name] for name in RIPPLES} | {"bend": lambda x: (x / 100.0) ** 2}  # MHz for the value 1
 OF_SWEEP = ("center", "stretch", "compression", *SHAPES)
@@ -259,22 +259,22 @@ def blind_campaign(seed):
     return seed, fit.chi2 / fit.dof, [(n, truth[n], fit[n], fit.error(n)) for n in fit.names]
 
 
-def calculate_blind():
-    """The campaign of the figure, and MORE further ones that test the error bars."""
+def calculate_blind(more=MORE):
+    """The campaign of the figure, and `more` further ones that test the error bars."""
     with ProcessPoolExecutor(4) as pool:
-        found = list(pool.map(blind_campaign, (SHOWN, *range(1, MORE + 1))))
+        found = list(pool.map(blind_campaign, (SHOWN, *range(1, more + 1))))
     rows = [
         {"quantity": n, "hidden": f"{true:.6g}", "found": f"{value:.6g}", "error": f"{error:.3g}"}
         for n, true, value, error in found[0][2]
     ]
     write_rows(HERE / "results" / "blind.csv", rows)
-    more = [
+    rows = [
         {"campaign": seed, "chi2_per_dof": f"{chi2:.4f}"}
-        | {n: f"{(value - true) / error:.2f}" for n, true, value, error in values if n in NAMES}
+        | {n: f"{(value - true) / error:.3f}" for n, true, value, error in values if n in NAMES}
         for seed, chi2, values in found[1:]
     ]
-    write_rows(HERE / "results" / "blind_deviations.csv", more)
-    for row in more:
+    write_rows(HERE / "results" / "blind_deviations.csv", rows)
+    for row in rows:
         print(row)
 
 
@@ -343,11 +343,9 @@ def read_blind():
 
 
 def deviations():
-    """Share of the main quantities within one error bar in the further campaigns, and scatter of the polarizability."""
+    """(found - hidden) / error in the further campaigns, one row for each campaign and one column for each of NAMES."""
     with open(HERE / "results" / "blind_deviations.csv", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    pulls = np.array([[float(row[n]) for n in NAMES] for row in rows])
-    return {"campaigns": str(len(rows)), "inside": f"{100 * np.mean(np.abs(pulls) < 1):.0f}%"}
+        return np.array([[float(row[n]) for n in NAMES] for row in csv.DictReader(f)])
 
 
 def usual(intensity):
@@ -414,7 +412,7 @@ NAMES = {
 }
 
 
-def draw(hours, total, noise, blind):
+def draw(hours, total, noise, pulls):
     fig = plt.figure(figsize=(WIDTH, 4.3), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.04, h_pad=0.03, wspace=0.05, hspace=0.05)
     axes = fig.subplot_mosaic("aaa;bcd", height_ratios=(1, 1.35), width_ratios=(1.15, 1.2, 1))
@@ -434,9 +432,11 @@ def draw(hours, total, noise, blind):
     q.semilogy(x, np.maximum(y, 1e-3), ".", color=BLUE, ms=1.2)
     model = averaged((POWER, BASE, 1.43), (85, 3), 1, 0, SETTINGS_HOURS)
     q.semilogy(x, model.sweeps[0][1], color=INK, lw=0.6)
-    for i, name in enumerate(NAMES):
-        found = blind[name]
-        r.plot((found["found"] - found["hidden"]) / found["error"], -i, "o", color=BLUE, ms=4)
+    height = np.random.default_rng(0).uniform(-0.3, 0.3, pulls.shape) - np.arange(len(NAMES))  # dots do not cover dots
+    r.plot(pulls, height, ".", color=BLUE, ms=1.6, alpha=0.6, mew=0)
+    low, middle, high = np.percentile(pulls, (15.9, 50, 84.1), axis=0)
+    r.hlines(-np.arange(len(NAMES)), low, high, color=INK, lw=1.4)
+    r.plot(middle, -np.arange(len(NAMES)), "o", color=INK, ms=3)
     r.axvspan(-1, 1, color=BLUE, alpha=0.12, lw=0)
     r.axvspan(-2, 2, color=BLUE, alpha=0.08, lw=0)
     r.set_yticks([-i for i in range(len(NAMES))], list(NAMES.values()), size=7)
@@ -454,7 +454,7 @@ def draw(hours, total, noise, blind):
     s.xaxis.set_major_locator(FixedLocator((1, 10)))
     s.xaxis.set_major_formatter("{x:g}")
     q.set(xlim=(-145, 145), ylim=(3e-3, 10), xlabel="detuning (MHz)", ylabel="signal (V)")
-    r.set(xlim=(-3.2, 3.2), xlabel="(found − hidden) / error")
+    r.set(xlim=(-3.6, 3.6), xlabel="(found − hidden) / error")
     s.set(xlabel="recording time (hours)", ylabel="error of the polarizability (%)", ylim=(0.1, 7))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
@@ -464,15 +464,15 @@ def draw(hours, total, noise, blind):
 def main():
     hours = np.geomspace(0.5, 60, 25)
     total, noise = forecast(hours)
-    blind = read_blind()
-    draw(hours, total, noise, blind)
+    blind, further = read_blind(), deviations()
+    draw(hours, total, noise, further)
     day = SETTINGS_HOURS * len(every_setting())
     (here,), (alone,) = forecast([day])
     percent = lambda v: f"{100 * v:.1f}%"  # noqa: E731
     alpha = blind["alpha"]
     with open(HERE / "results" / "anomaly.csv", encoding="utf-8") as f:
         fixed = {r["cause"]: r for r in csv.DictReader(f) if r["own quantities for every setting"] == "False"}
-    pulls = [abs(b["found"] - b["hidden"]) / b["error"] for b in blind.values()]
+    pulls, chance = further[:, 0], len(further) ** -0.5  # of the polarizability, and the error of their mean
     write_numbers(
         HERE,
         {
@@ -490,9 +490,11 @@ def main():
             "usual, very good": percent(usual(LABORATORIES["very good"])),
             "hidden": f"{alpha['hidden']:.3f}",
             "found": f"{alpha['found']:.3f} ± {alpha['error']:.3f}",
-            "largest deviation": f"{max(pulls):.1f}",
             "quantities": str(len(blind)),
-            **deviations(),
+            "campaigns": str(len(further)),
+            "inside": f"{100 * np.mean(np.abs(further) < 1):.0f}%",
+            "mean deviation": f"{pulls.mean():.2f} ± {chance:.2f}".replace("-", "−"),
+            "scatter": f"{pulls.std(ddof=1):.2f} ± {chance / 2**0.5:.2f}",
         },
     )
     rows = [
@@ -503,4 +505,7 @@ def main():
 
 
 if __name__ == "__main__":
-    calculate_blind() if "blind" in sys.argv else calculate_anomaly() if "anomaly" in sys.argv else main()
+    if "blind" in sys.argv:
+        calculate_blind(*map(int, sys.argv[2:]))
+    else:
+        calculate_anomaly() if "anomaly" in sys.argv else main()

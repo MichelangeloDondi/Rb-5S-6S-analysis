@@ -77,12 +77,12 @@ The joint fit works because theory gives the strength of the two-photon excitati
 **All four lines in every record, up and down, with the modulator on.** This is a [proposal](chapters/17_new_campaign/README.md), tested on simulated records with the noise of 2025.
 
 <p align="center">
-  <img src="chapters/17_new_campaign/images/new_campaign.png" width="100%" alt="A simulated record of five seconds with six passes over the four components, one component with its copies, deviations of the values found from the hidden ones, and forecast of the error against the recording time">
+  <img src="chapters/17_new_campaign/images/new_campaign.png" width="100%" alt="A simulated record of five seconds with six passes over the four components, one component with its copies, deviations of the values found from the hidden ones in 200 simulated campaigns, and forecast of the error against the recording time">
 </p>
 
-**Fig. 6. A simulated campaign.** *(a) One record: signal (blue) and detuning (red). (b) The strongest component with its copies after half an hour, and the model (line). (c) Values found by the joint fit minus the hidden ones, over their errors. (d) Error of the polarizability against the recording time.*
+**Fig. 6. A simulated campaign.** *(a) One record: signal (blue) and detuning (red). (b) The strongest component with its copies after half an hour, and the model (line). (c) Found minus hidden values over their errors, in <!--n:17:campaigns-->200<!--/n--> campaigns. Black: median and middle 68%. (d) Error of the polarizability against the recording time.*
 
-The modulator adds copies of each line at exact distances. The copies have different drives at the same light shift, which makes the atoms a [light meter](chapters/14_intensity/README.md) and gives every sweep its own frequency scale. A focus of 25 µm in place of 43 µm triples the light shift. In <!--n:17:hours-->5.5<!--/n--> hours of simulated recording the fit then finds the polarizability to <!--n:17:polarizability-->0.8%<!--/n--> and the intensity to <!--n:17:intensity-->0.7%<!--/n-->.
+The modulator adds copies of each line at exact distances. The copies have different drives at the same light shift, which makes the atoms a [light meter](chapters/14_intensity/README.md) and gives every sweep its own frequency scale. A focus of 25 µm in place of 43 µm triples the light shift. In <!--n:17:hours-->5.5<!--/n--> hours of simulated recording the fit then finds the polarizability to <!--n:17:polarizability-->0.8%<!--/n--> and the intensity to <!--n:17:intensity-->0.7%<!--/n-->. The deviations in <!--n:17:campaigns-->200<!--/n--> such campaigns with other hidden values confirm both errors.
 
 ## How much do collisions broaden the line?
 
@@ -137,7 +137,7 @@ The raw oscilloscope traces are not public. They are available from me on reques
 
 ## Citation
 
-M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 7.0.1 (2026),
+M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 7.0.2 (2026),
 https://github.com/MichelangeloDondi/Rb-5S-6S-analysis.
 
 ## Author

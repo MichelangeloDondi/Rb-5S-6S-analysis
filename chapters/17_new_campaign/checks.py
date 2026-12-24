@@ -26,12 +26,15 @@ def main():
     near = min(rows, key=lambda r: abs(np.log(r["hours"] / day)))
     t, nu, _ = chapter.record((chapter.POWER, 130.0, 1.43), np.random.default_rng(1))
     turns = np.count_nonzero(np.diff(np.sign(np.diff(nu[::100]))))
+    further = chapter.deviations()[:, 0]  # polarizability, limits of three standard errors
     start = {n: abs(chapter.first()[n] - b["hidden"]) / b["error"] for n, b in blind.items() if n in chapter.NAMES}
     return write_checks(
         HERE,
         {
             "planted values, blind": (max(own.values(), key=abs), 3.3),  # exceeded by chance in one of 100
             "all parameters, mean square of the deviations": (np.mean(np.square(list(pulls.values()))) - 1, 0.6),
+            "further campaigns, bias of the polarizability": (further.mean(), 0.2),
+            "further campaigns, error of the polarizability": (further.std(ddof=1) - 1, 0.15),
             "error of the fit against the forecast": (blind["alpha"]["error"] / near["total"] - 1, 0.35),
             "samples and passes of a record": (abs(t.size - 500_000) + abs(turns - 5), 0.0),
         },
