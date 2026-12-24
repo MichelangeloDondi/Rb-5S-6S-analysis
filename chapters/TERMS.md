@@ -16,7 +16,7 @@ This page lists every effect that is known to change the line at 130 °C, 225 mW
 | tilt of the returning beam | 0.47 MHz for 1 mrad, symmetric | [4](04_beams/README.md) |
 | collisions between rubidium atoms | 0.12 MHz, and a shift of 45 kHz | [5](05_collisions_laser/README.md) |
 | light of the decay that stays in the vapor (radiation trapping) | line 1.1% lower | [5](05_collisions_laser/README.md) |
-| foreign gas | a few 0.1 MHz, not known for this line | [5](05_collisions_laser/README.md) |
+| foreign gas, mainly helium from the air | up to about 0.2 MHz, not known for this line | [5](05_collisions_laser/README.md) |
 | noise of the laser frequency | 0.37 MHz (rms) | [5](05_collisions_laser/README.md) |
 | copies behind the modulator, and their pull on each other | 8 kHz at 12.5 MHz | [6](06_modulator/README.md) |
 | background of pairs from one beam | 0.4% of the height, 942 MHz wide | [7](07_background/README.md) |

@@ -24,7 +24,7 @@ The [theory](../../rb5s6s/collisions.py) gives β = <!--v:coefficient-->3.5 ± 0
 
 The collisions also move the line to lower frequency, by <!--v:shift at 130 °C-->45 kHz<!--/v--> at 130 °C. This shift does not depend on the power, so it leaves the polarizability alone.
 
-Helium and neon from the air pass slowly through the glass of the cell. They add a width that does not follow the density of rubidium. For the similar line 5S → 5D the pressures of the air would give 0.2 and 0.3 MHz ([Zameroski et al. 2014](https://doi.org/10.1088/0953-4075/47/22/225205)).
+Helium from the air passes slowly through the glass of the cell ([chapter 15](../15_self_calibration/README.md)). It adds a width that does not follow the density of rubidium. For the similar line 5S → 5D its pressure in the air would give 0.2 MHz ([Zameroski et al. 2014](https://doi.org/10.1088/0953-4075/47/22/225205)).
 
 ## Radiation trapping
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.1, 24 December 2026
+
+A correction in [chapter 15](chapters/15_self_calibration/README.md). The page took neon as a gas that fills a glass cell within years. Measured permeation constants of borosilicate glass give centuries for neon, and 0.6 to 5 years at 130 °C for helium. The figure and the text now treat helium. The page also says that the day of recording needs no stable laser, and which errors its statistics do not contain.
+
 ## 7.0.0, 24 December 2026
 
 The repository now answers one question: what can the shape of a two-photon line tell about the polarizability, and about the experiment itself? The self-broadening from the data of 2025 is that of 6.0.0.

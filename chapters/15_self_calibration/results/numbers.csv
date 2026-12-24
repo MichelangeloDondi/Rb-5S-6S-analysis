@@ -9,6 +9,7 @@ polarizability,0.5%
 "loss of the detector, no gray filter",0.4%
 "light held in the vapor, no gray filter",26%
 distance in 0.5 G,0.7 kHz
-"slope, 1",83%
-"slope, 3",16%
-"time constant, 10",29%
+free laser,0.5%
+"filling, 130 °C",0.6 to 5 years
+"filling, 25 °C",12 to 90 years
+"time constant, 2 years",25%

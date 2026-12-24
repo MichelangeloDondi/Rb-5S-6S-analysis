@@ -137,7 +137,7 @@ The raw oscilloscope traces are not public. They are available from me on reques
 
 ## Citation
 
-M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 7.0.0 (2026),
+M. Dondi, *Rb 5S→6S two-photon spectroscopy and its digital twin*, version 7.0.1 (2026),
 https://github.com/MichelangeloDondi/Rb-5S-6S-analysis.
 
 ## Author

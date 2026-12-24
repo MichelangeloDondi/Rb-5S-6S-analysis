@@ -15,7 +15,7 @@ from rb5s6s.joint import JointFit  # noqa: E402
 from rb5s6s.model import COMPLETE  # noqa: E402
 from rb5s6s.reference import SAMPLES, STABILITY, STEP  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, INK, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.wide import Wide, without_others  # noqa: E402
 
@@ -26,6 +26,11 @@ RATE_SCATTER = 0.0075  # relative change of the rate from sweep to sweep (chapte
 DRIFT = 0.003  # MHz, drift of the laser between two settings (chapter 13)
 BOHR = 1.399624  # MHz/G, Bohr magneton over the Planck constant
 OTHERS = (70.0, 90.0, 125.0)  # °C, the other temperatures of the day
+#: Helium in borosilicate glass: two measured permeation constants in m^2/s with their temperatures in °C, for pressures
+#: in units of 1 atm (Carlé et al. 2023, Dellis et al. 2016), and the activation energy in eV that Carlé et al. quote
+PERMEATION, BARRIER = ((5.9e-19 * 101325.0, 70.0), (3e-14, 96.0)), 0.29
+WALLS = (1e-3, 2e-3)  # m, thickness of the wall. That of the cell of 2025 is not known
+HELIUM = 0.20  # MHz, width at the pressure in the air, 4 mTorr, as 5S-5D has it (Zameroski et al. 2014)
 
 #: The series of one day: settings as (power, temperature, index of the modulator), the hours for all of them, and the
 #: share of the light that a gray filter lets through to the detector
@@ -57,7 +62,7 @@ ROWS = {
     "length": ("detected length", 1.0, "%"),
     "speed": ("temperature of the atoms", 1.0, "K"),
     "beta": ("self-broadening", QUANTITIES["beta"], "%"),
-    "gas": ("width by foreign gas", QUANTITIES["gas"], "kHz"),
+    "gas": ("constant width", QUANTITIES["gas"], "kHz"),
     "pressure": ("shift by collisions", 0.0, "kHz"),
     "sigma2": ("slow laser noise", QUANTITIES["sigma2"], "kHz"),
     "zero": ("frequency without light", 0.0, "kHz"),
@@ -150,19 +155,41 @@ def table(names, parts):
     }
 
 
-def clock(years, scatter=0.03, tau=3.0, level=0.138, age=3.0, free=True):
-    """Error of the time constant in years, and relative error of the slope, from weekly widths of a sealed cell.
+def filling(temperature):
+    """Shortest and longest time constant in years with which helium of the air fills a cell of 25 mm by 100 mm.
 
-    The width in MHz is a constant plus level (1 - exp(-(age + t) / tau)), and each week gives one value of it with the
-    error `scatter`.
+    It is V d / (K A), with the volume V, the wall of thickness d and area A, and the permeation constant K.
+    """
+    out = []
+    for constant, measured in PERMEATION:
+        grown = np.exp(-BARRIER / 8.617333e-5 * (1.0 / (temperature + 273.15) - 1.0 / (measured + 273.15)))
+        for wall in WALLS:
+            radius, length = 12.5e-3 - wall, 100e-3 - 2.0 * wall
+            out.append(radius * length / (2.0 * (radius + length)) * wall / (constant * grown) / 3.156e7)
+    return min(out), max(out)
+
+
+def clock(years, tau=1.0, scatter=0.03):
+    """Relative error of the time constant `tau` in years, from weekly widths of a new cell with the error `scatter`.
+
+    The width in MHz is a constant plus HELIUM (1 - exp(-t / tau)).
     """
     t = np.arange(0.0, years, 7.0 / 365.25)
-    decay = np.exp(-(age + t) / tau)
-    rows = [1.0 - decay, -level * decay * (age + t) / tau**2] + ([np.ones(t.size)] if free else [])
-    matrix = np.array(rows) @ np.array(rows).T / scatter**2
-    slope = level / tau * np.exp(-age / tau)
-    straight = scatter / np.sqrt(((t - t.mean()) ** 2).sum()) / slope
-    return float(np.linalg.inv(matrix)[1, 1] ** 0.5), float(straight)
+    decay = np.exp(-t / tau)
+    rows = np.array([1.0 - decay, -HELIUM * decay * t / tau**2, np.ones(t.size)])
+    return float(np.linalg.inv(rows @ rows.T / scatter**2)[1, 1] ** 0.5 / tau)
+
+
+def free_laser():
+    """Error of the polarizability after the whole day if every sweep has its own center and the laser may drift."""
+    total = 0.0
+    for name, factor in PLANS["whole day"].items():
+        sweeps = conditions(name)
+        for c in sweeps:
+            c.reference = np.inf
+        fit = JointFit(sweeps, first())
+        total = total + factor * fit.information()
+    return errors(total, fit.names)["alpha"]
 
 
 def written(name, error) -> str:
@@ -208,13 +235,14 @@ def draw(found):
     p.tick_params(length=0)
     for side in p.spines.values():
         side.set_visible(False)
-    t = np.linspace(0, 12, 200)
-    for level, color, name in ((0.138, BLUE, "neon"), (0.04, LIGHT, "helium")):
-        tau = 3.0 if name == "neon" else 0.1
-        q.plot(t, 1e3 * level * (1 - np.exp(-t / tau)), color=color)
-        q.text(12, 1e3 * level + 3, name, color=color, ha="right")
-    q.axvline(3.0, color=MUTED, lw=0.7, ls=(0, (4, 2)))
-    q.set(xlim=(0, 12), ylim=(0, 160), xlabel="age of the cell (years)", ylabel="width by the gas (kHz)")
+    t = np.linspace(0, 6, 200)
+    for temperature, color, place in ((130.0, BLUE, (5.9, 172)), (25.0, MUTED, (5.9, 40))):
+        fast, slow = (1e3 * HELIUM * (1 - np.exp(-t / tau)) for tau in filling(temperature))
+        q.fill_between(t, slow, fast, color=color, alpha=0.45, lw=0)
+        q.text(*place, f"{temperature:.0f} °C", color=INK, ha="right")
+    q.axhline(1e3 * HELIUM, color=INK, lw=0.7, ls=(0, (4, 2)))
+    q.text(0.1, 1e3 * HELIUM + 4, "pressure of the air", color=INK, size=7)
+    q.set(xlim=(0, 6), ylim=(0, 225), xlabel="time (years)", ylabel="width by helium (kHz)")
     letter(p, "a")
     letter(q, "b")
     save(fig, HERE / "images" / "self_calibration.png")
@@ -235,8 +263,11 @@ def main():
     for name, plan in {"gain": "modulator", "loss": "gray filter", "trapped": "gray filter"}.items():
         texts[f"{ROWS[name][0]}, no {plan}"] = written(name, found[plan][name])
     texts |= {"distance in 0.5 G": f"{0.25 * zeeman():.1f} kHz"}
-    texts |= {f"slope, {years}": f"{100 * clock(years)[1]:.0f}%" for years in (1, 3)}
-    texts["time constant, 10"] = f"{100 * clock(10)[0] / 3:.0f}%"
+    texts["free laser"] = f"{100 * free_laser():.1f}%"
+    for temperature, digits in ((130.0, 1), (25.0, 0)):
+        few, more = filling(temperature)
+        texts[f"filling, {temperature:.0f} °C"] = f"{few:.{digits}f} to {float(f'{more:.1g}'):.0f} years"
+    texts["time constant, 2 years"] = f"{100 * clock(2):.0f}%"
     write_numbers(HERE, texts)
 
 
