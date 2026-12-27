@@ -24,7 +24,9 @@ The cell contains solid or liquid rubidium in equilibrium with its vapor. The va
 
 ## In this repository
 
-At 130 °C the collisions add about 0.2 MHz to a line of 5.3 MHz. The coefficient comes from the change of the width with the density, in a [joint fit](joint-fit.md) of all profiles. It is 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([README](../../README.md#how-much-do-collisions-broaden-the-line)). The [theory](../../rb5s6s/collisions.py) gives 3.5 ± 0.4. It starts from the measured broadening of the 5S → 7S line and scales it with the C₆ coefficients.
+At 130 °C the collisions add about 0.2 MHz to a line of 5.3 MHz. The coefficient comes from the change of the width with the density, in a [joint fit](joint-fit.md) of all profiles. It is 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([README](../../README.md#collisional-broadening)). The [theory](../../rb5s6s/collisions.py) gives 3.5 ± 0.4. It starts from the measured broadening of the 5S → 7S line and scales it with the C₆ coefficients.
+
+A dense vapor also [traps its own light](../../chapters/05_collisions_laser/README.md#trapped-light), which broadens the line as collisions do. The complete model of [chapter 16](../../chapters/16_data_2025/README.md) separates the two and finds <!--n:16:beta-->3.7 ± 0.7<!--/n-->.
 
 ## Example
 

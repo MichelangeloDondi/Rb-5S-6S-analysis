@@ -10,7 +10,7 @@ import pytest
 
 FIGURES = Path(__file__).resolve().parents[1] / "figures"
 NEED_TRACES = {"spectra", "calibration", "noise_and_signal", "wiki_twin"}
-SCRIPTS = sorted(p.stem for p in FIGURES.glob("*.py") if p.stem not in ("style", "optics"))
+SCRIPTS = sorted(p.stem for p in FIGURES.glob("*.py") if p.stem not in ("style", "optics", "layout"))
 
 
 @pytest.mark.parametrize("name", SCRIPTS)

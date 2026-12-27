@@ -1,7 +1,7 @@
 """Chapter 7. Background of the line and standing wave. Writes images/background.png and the numbers of the page.
 
 The effect of the atoms that hardly move along the beam is tabulated in rb5s6s/standing_wave.npz. The program
-rb5s6s/background.py calculates this table in ten minutes on six processors.
+rb5s6s/background.py calculates this table in a quarter of an hour on five processors.
 """
 
 import sys
@@ -9,6 +9,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.special import jv
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
@@ -24,6 +25,7 @@ from rb5s6s.beams import shift_over_coupling  # noqa: E402
 from rb5s6s.constants import COLLECTION_HALF_LENGTH, WAVELENGTH  # noqa: E402
 from rb5s6s.experiment import speed  # noqa: E402
 from rb5s6s.model import Line, Setting, curves  # noqa: E402
+from rb5s6s.modulator import meeting  # noqa: E402
 from rb5s6s.reference import WIDTHS, three_ways  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import area, at  # noqa: E402
@@ -49,6 +51,14 @@ def slow_atoms(nu):
     """Change of the line at 225 mW by the atoms that hardly move along the beam."""
     whole, without = (Line(SETTING.with_(wave=wave)).evaluate(nu, ["line"], **WIDTHS)["line"] for wave in (True, False))
     return whole - without
+
+
+def two_copies(waist):
+    """Share of its height that the central of three equal copies at 40 MHz loses by atoms that meet two copies."""
+    setting, index = SETTING.with_(waist=waist, wave=True), 1.43
+    met = meeting(0, index, 40.0, doppler_sigma(setting.temperature))
+    with_it, without = (curves(setting, share=jv(0, index), met=v, **WIDTHS)["line"].max() for v in (met, None))
+    return 1.0 - with_it / without
 
 
 def draw(found):
@@ -120,6 +130,8 @@ def main():
         "slow speed": f"{slowest:.1f} m/s",
         "share of slow atoms": f"{100 * 2 * slowest / (np.sqrt(np.pi) * speed(130)):.1f}%",
         "excess for 0.2 waists": f"{100 * (2 * area_ratio(offset=0.2) - 1):.1f}%",
+        "two copies, 43 µm": f"{100 * two_copies(43e-6):.2f}%",
+        "two copies, 25 µm": f"{100 * two_copies(25e-6):.2f}%",
     }
     for case, v in found.items():
         texts |= {f"{case}, {k}": percent(v[k][0]) for k in names}

@@ -222,7 +222,7 @@ def draw_choices(two):
                 safe = float(v["gain_exponent"]) <= LIMIT
                 s.plot(a, b, "o", color=color, mfc=color if safe else "white", ms=4)
     s.text(107, 3.35, "faults of the apparatus", color=BLUE, size=7)
-    s.text(93, 2.12, "detector calibrated", color=GREEN, size=7)
+    s.text(96, 2.48, "detector calibrated", color=GREEN, size=7)
     s.text(107, 0.75, "noise", color=BLUE, size=7)
     s.set(xlabel="temperature of the vapor (°C)", ylabel="error of the polarizability (%)", ylim=(0, 4), xlim=(77, 133))
     p.set(xlabel="highest power (mW)", ylabel="error of the polarizability (%)", xlim=(90, 600), ylim=(0.15, 20))

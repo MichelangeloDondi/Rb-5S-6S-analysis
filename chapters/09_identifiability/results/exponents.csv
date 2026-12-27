@@ -3,8 +3,8 @@ light shift,1.0,0.0,-2.0,0.485
 coupling,1.0,0.0,-2.0,0.5
 transit,0.0,0.5,-1.0,0.0
 asymmetry,1.0,1.0,-4.0,0.485
-saturation,2.0,0.0,-4.0,1.0
+saturation,1.987,-0.423,-3.128,0.993
 collisions,0.0,22.374,0.0,0.0
 foreign gas,0.0,0.0,0.0,0.0
 laser noise,0.0,0.0,0.0,0.0
-trapped light,1.986,10.128,-2.345,0.993
+trapped light,1.98,19.086,-2.122,0.99

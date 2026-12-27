@@ -6,7 +6,7 @@ The program then drew four sets of hidden values, wrote the lines to [`lines.csv
 
 ## The equations that it received
 
-**Light.** Two equal beams of the wavelength λ = 993.4 nm run along z in opposite directions, with the waist $w_0 = 43$ µm · q. An atom with the transverse speed v and the distance r from the axis sees
+Two equal beams of the wavelength λ = 993.4 nm run along z in opposite directions, with the waist $w_0 = 43$ µm · q. An atom with the transverse speed v and the distance r from the axis sees
 
 $$ u(t) = \frac{1}{1 + (z/z_R)^2} \exp\left( - \frac{2 (r^2 + v^2 t^2)}{w(z)^2} \right) , \qquad w(z)^2 = w_0^2 \left( 1 + (z/z_R)^2 \right) , \qquad z_R = \pi w_0^2 / \lambda . $$
 
@@ -14,7 +14,7 @@ With the velocity $v_z$ along the beams it moves through a standing wave, $m(t) 
 
 $$ S_0 = 3.5437 P a g / q^2 , \qquad \Omega_0 = 4.4287 P g / q^2 \qquad \text{(MHz, power P in W)} . $$
 
-**Atom.** The populations are $\rho_1$ (5S, one at the start), $\rho_2$ (6S) and $\rho_3$ (5P), and c is the coherence. With $R = 2 \pi \Omega \mathrm{Im}(c)$
+The populations of the atom are $\rho_1$ (5S, one at the start), $\rho_2$ (6S) and $\rho_3$ (5P), and c is the coherence. With $R = 2 \pi \Omega \mathrm{Im}(c)$
 
 $$ \dot\rho_1 = - R + B \rho_3 / \tau , \qquad \dot\rho_2 = R - \Gamma \rho_2 , \qquad \dot\rho_3 = \Gamma \rho_2 - \rho_3 / \tau , $$
 
@@ -22,6 +22,6 @@ $$ \dot c = \left[ 2 \pi i (\nu - S) - \Gamma / 2 - \pi y \right] c + \frac{i}{2
 
 with Γ/2π = 3.4925 MHz, τ = 26.74 ns and B = 0.7517. The atom contributes the integral of R over its path.
 
-**Vapor.** The most probable speed is U = 280.98 m/s. The line is the sum over z from −H to H with H = 3.375 mm · h, over all r, over v with the weight $v f(v)$ and $f(v) = 2 v / U^2 \exp(-v^2/U^2)$, over $v_z$ and over the phase. It is averaged over a Gaussian of the variance s2 and shifted by nu0.
+The most probable speed of the vapor is U = 280.98 m/s. The line is the sum over z from −H to H with H = 3.375 mm · h, over all r, over v with the weight $v f(v)$ and $f(v) = 2 v / U^2 \exp(-v^2/U^2)$, over $v_z$ and over the phase. It is averaged over a Gaussian of the variance s2 and shifted by nu0.
 
 The hidden values are the relative polarizability a, power g, waist q and length h, the width y by collisions, s2 and nu0.

@@ -68,6 +68,17 @@ class ClippedBeam:
         phase = np.exp(-0.5j * self.k * (z / self.focal) * self._rho**2 / b)
         return (self.k / b) ** 2 * np.abs(j0(self.k * np.outer(r, self._rho) / b) @ (self._weight * phase)) ** 2
 
+    def field(self, r, z: float) -> np.ndarray:
+        """Complex field at the distances r from the axis and at the place z, over that at the center of the focus."""
+
+        def at(r, z):
+            b = self.focal + z
+            phase = np.exp(-0.5j * self.k * (z / self.focal) * self._rho**2 / b)
+            lens = j0(self.k * np.outer(r, self._rho) / b) @ (self._weight * phase)
+            return self.k / b * lens * np.exp(0.5j * self.k * np.asarray(r, float) ** 2 / b)
+
+        return at(np.atleast_1d(r), float(z)) / abs(at(np.zeros(1), 0.0)[0])
+
     def _radius_at(self, z: float) -> float:
         center = self._field_squared(np.zeros(1), z)[0]
         r = np.linspace(0.0, 4.0 * self.focal / (self.k * min(self.bore, self.input_radius)) * 4.0, 400)

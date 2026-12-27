@@ -1,0 +1,5 @@
+beams,fit,polarizability,error,intensity,chi2_of_the_misfit,dof,ring
+fiber,equal Gaussian beams,-0.0009,0.0099,0.0507,31,98019,
+fiber,real beams,-0.0025,0.0109,-0.0059,8,98020,0.0577
+different,equal Gaussian beams,-0.0133,0.0102,0.0351,30,98019,
+different,real beams,-0.0042,0.0113,-0.0074,6,98020,0.0574

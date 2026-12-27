@@ -8,13 +8,15 @@ An analysis can be tested on data with a known answer. A value is put into a sim
 
 **Fig. 1. Test of the campaign fit.** *(a) Deviation of the self-broadening coefficient from the injected value, in units of the reported error. Line: normal distribution. (b) Fraction of the intervals that contain the injected value. (c) The same as (a) for a focus of 43 µm and fits that assume 41 or 45 µm, without the width at zero density.*
 
-## What to look at
+## Results of the test
 
-- **Bias.** The mean deviation shows whether the analysis misses the value systematically. For the 240 campaigns of Fig. 1a it is 0.19 ± 0.07 of the reported error.
-- **Errors.** The deviations should scatter by one reported error. Here they scatter by 1.06. The interval of one standard error contains the injected value in 67.5 percent of the campaigns and that of two in 92.9 percent. The normal distribution gives 68.3 and 95.4 percent.
-- **Assumptions.** A fit with a wrong waist and no width at zero density misses the value by 5 to 7 reported errors (Fig. 1c). Its error does not show this. The test reveals on which assumptions a result depends.
+The mean deviation shows whether the analysis misses the value systematically. For the 240 campaigns of Fig. 1a it is 0.19 ± 0.07 of the reported error.
 
-## What the test cannot show
+The deviations should scatter by one reported error. Here they scatter by 1.06. The interval of one standard error contains the injected value in 67.5 percent of the campaigns and that of two in 92.9 percent. The normal distribution gives 68.3 and 95.4 percent.
+
+A fit with a wrong waist and no width at zero density misses the value by 5 to 7 reported errors (Fig. 1c). Its error does not show this. The test reveals on which assumptions a result depends.
+
+## Limits of the test
 
 The simulation and the fit share the same line model. If an effect is missing in both, the test succeeds and the measurement is still wrong. The residuals of the measured profiles are the test of the model. They show no structure beyond the noise ([methods](../METHODS.md#noise)).
 

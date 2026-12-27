@@ -23,7 +23,7 @@ More sweeps reduce the errors of both parameters and leave their correlation as 
 
 ## In this repository
 
-The beam waist was not measured. A wrong waist gives a wrong transit width at every density, which a free width at zero density absorbs (Fig. 7b of the [README](../../README.md#how-much-do-collisions-broaden-the-line)). The self-broadening coefficient then depends little on the assumed waist. The price is a larger statistical error.
+The beam waist was not measured. A wrong waist gives a wrong transit width at every density, which a free width at zero density absorbs (Fig. 7b of the [README](../../README.md#collisional-broadening)). The self-broadening coefficient then depends little on the assumed waist, but its statistical error is larger.
 
 ## Example
 

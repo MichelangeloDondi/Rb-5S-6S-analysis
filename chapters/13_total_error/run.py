@@ -1,6 +1,6 @@
 """Chapter 13. The total error.
 
-python run.py beams    results/beams.csv, the lines of four other beams at five powers, five minutes
+python run.py cut      results/cut_beam.csv, the lines of the beam of 2025 at five powers, two minutes
 python run.py blind    results/blind.csv, analysis of the hidden lines of the second program
 python run.py          images/total_error.png and the numbers of the page
 """
@@ -10,7 +10,6 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
-from functools import lru_cache
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -20,10 +19,10 @@ from scipy.interpolate import CubicSpline
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from rb5s6s.beams import Clipped, Halo, Pair, oval_line  # noqa: E402
+from rb5s6s.beams import Clipped, Pair  # noqa: E402
 from rb5s6s.design import QUANTITIES, Run  # noqa: E402
 from rb5s6s.experiment import component, speed  # noqa: E402
-from rb5s6s.imperfections import GROUPS, SIZES, OtherBeams, add_imperfections, budget  # noqa: E402
+from rb5s6s.imperfections import GROUPS, SIZES, add_imperfections, budget  # noqa: E402
 from rb5s6s.joint import JointFit  # noqa: E402
 from rb5s6s.model import COMPLETE, Setting  # noqa: E402
 from rb5s6s.paths import path_line  # noqa: E402
@@ -46,69 +45,47 @@ from rb5s6s.spectrum import at, jitter, nodes, refine  # noqa: E402
 from rb5s6s.style import BLUE, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.three_ways import by_center, information_of_moments  # noqa: E402
-from rb5s6s.vapor import table  # noqa: E402
+from rb5s6s.two_beams import RealLine, changes, ring_of_fiber  # noqa: E402
 
 HOUR = 6000  # sweeps of 50 MHz in one hour, at 85 MHz per second
-SHARE = 0.01  # power in a halo that is twice as wide as the beam
-APART, WIDER, OVAL = 0.2, 0.1, 0.2  # distance and difference of the two beams, difference between the axes of the focus
-OLD = COMPLETE.with_(temperature=130.0, trapped=False)  # what the lines of the second program contain
+OLD = COMPLETE.with_(temperature=130.0, trapped=False, soft=False)  # what the lines of the second program contain
 
 
-def calculate_beams():
-    """Changes of the line by four other beams, from two lines with the same paths, so that errors cancel."""
+def calculate_cut():
+    """Change of the line by the bore that cut the beam of 2025, from two lines with the same paths."""
     t, rows = COMPLETE.temperature, []
     atom = replace(component(85, 3), extra=widths(t)["lorentz"])
     for power in POWERS:
         setting = Setting(power=power, temperature=t)
-
-        def line(light, directions=1, edge=4.0):
-            options = {"directions": directions, "n_x": 28, "n_r": 14, "edge": edge}
-            return path_line(atom, light, setting.waist, speed(t), nodes(64), **options)
-
-        plain, q = line(Pair(setting)), 1.0 + WIDER
-        # with a wider returning beam the power grows, so that the mean intensity at the center stays
-        more = setting.with_(power=power * (1.0 + setting.retro) / (1.0 + setting.retro / q**2))
-        changes = {
-            "halo": line(Halo(setting, SHARE)) - plain,
-            "apart": line(Pair(setting, offset=APART), 4, 2.9) - line(Pair(setting), 4, 2.9),
-            "wider": line(Pair(more, width=q)) - plain,
-            "cut": line(Clipped(setting)) - plain,
-        }
-        for name, change in changes.items():
-            rows += [
-                {"beam": name, "power_W": power, "detuning_MHz": f"{x:.5f}", "change": f"{y:.6e}"}
-                for x, y in zip(nodes(64), change)
-            ]
+        cut, plain = (
+            path_line(atom, light, setting.waist, speed(t), nodes(64), n_x=28, n_r=14, edge=4.0)
+            for light in (Clipped(setting), Pair(setting))
+        )
+        rows += [
+            {"power_W": power, "detuning_MHz": f"{x:.5f}", "change": f"{y:.6e}"} for x, y in zip(nodes(64), cut - plain)
+        ]
         print(power, flush=True)
-    write_rows(HERE / "results" / "beams.csv", rows)
+    write_rows(HERE / "results" / "cut_beam.csv", rows)
 
 
-@lru_cache(None)
-def changes(power):
-    """Changes of the line at one power by other beams, for the value 1 of their sizes in imperfections.BEAMS.
-
-    "cut" is the change by the bore that cut the beam of 2025.
-    """
-    unit = {"halo": SHARE, "apart": APART**2, "wider": WIDER, "cut": 1.0}
-    rows = [r for r in read("beams") if float(r["power_W"]) == power]
-    out = {k: refine(np.array([float(r["change"]) for r in rows if r["beam"] == k])) / v for k, v in unit.items()}
-    s = COMPLETE.with_(power=power)
-    extra, vapor = widths(s.temperature)["lorentz"], table(component(s.isotope, s.F))
-
-    def line(transit):
-        return vapor.line(s.shift, s.coupling, transit, extra, s.slices())["line"]
-
-    out["oval"] = (oval_line(line, s.transit, 1.0 + OVAL) - line(s.transit)) / OVAL**2
-    return {k: jitter(v, QUANTITIES["sigma2"] ** 0.5) for k, v in out.items()}
+def change_by_cut(power):
+    change = [float(r["change"]) for r in read("cut_beam") if float(r["power_W"]) == power]
+    return jitter(refine(np.array(change)), QUANTITIES["sigma2"] ** 0.5)
 
 
-def cut_beam():
-    """Result of the joint fit, which knows only Gaussian beams, for sweeps of the beam that the bore cut in 2025."""
+def change_by_ring(power):
+    """The same for the ring mode in the beam of a fiber (chapter 4)."""
+    change = changes(COMPLETE.with_(power=power))["ring"]
+    return jitter(ring_of_fiber(2.2) * change, QUANTITIES["sigma2"] ** 0.5)
+
+
+def taken_as_gaussian(change):
+    """Result of the joint fit, which knows only Gaussian beams, for sweeps of a beam that changes the line."""
     conditions = []
     for power in POWERS:
         c = Run(COMPLETE.with_(power=power), HOUR / len(POWERS)).condition(stable=True)
         x, v, noise = c.sweeps[0]
-        c.sweeps = [(x, v + volts(c.line.setting) * at(changes(power)["cut"], x), noise)]
+        c.sweeps = [(x, v + volts(c.line.setting) * at(change(power), x), noise)]
         c.depends["lorentz"] = {"lorentz": 1.0}
         conditions.append(c)
     start = {n: QUANTITIES.get(n, 0.1) for n in ("alpha", "gain", "waist", "length", "lorentz", "sigma2", "zero")}
@@ -120,7 +97,7 @@ def experiment(count, stable=True):
     conditions = []
     for power in POWERS:
         c = Run(COMPLETE.with_(power=power), count / len(POWERS)).condition(stable)
-        c.line = OtherBeams(COMPLETE.with_(power=power), {k: v for k, v in changes(power).items() if k in SIZES})
+        c.line = RealLine(COMPLETE.with_(power=power))
         conditions.append(c)
     top = max(c.sweeps[0][1].max() for c in conditions)
     for c in conditions:
@@ -151,10 +128,11 @@ SHOWN = {
     "ripple of the sweep": "ripples, 1 kHz",
     "drift of the laser": "laser drift, 3 kHz",
     "bend of the sweep": "bend, 20 kHz",
-    "halo of the beam": "halo, 1%",
-    "distance of the two beams": "beams apart, 0.1 waists",
-    "widths of the two beams": "beam widths, 3%",
-    "oval focus": "oval focus, 10%",
+    "returning beam": "returning beam, 1% each",
+    "oval focus": "oval focus",
+    "halo": "halo, 1%",
+    "ring": "ring of the beam, 1%",
+    "place of the focus": "place of the focus, 0.5 mm",
     "ratios of the powers": "power ratios, 0.3%",
 }
 
@@ -194,7 +172,7 @@ def draw(parts, times, curves, bars, blind):
     p.set(xlabel="error of the polarizability (%)")
     q.set(xlabel="recording time (min)", ylabel="error of the polarizability (%)")
     r.set(ylabel="total error after one hour (%)")
-    s.set(xlabel="hidden value", ylabel="value found", xlim=(0.6, 1.5), ylim=(0.6, 1.5))
+    s.set(xlabel="value in the lines", ylabel="value of the fit", xlim=(0.6, 1.5), ylim=(0.6, 1.5))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "total_error.png")
@@ -310,11 +288,13 @@ def main():
     texts = {k: percent(parts[k]) for k in ("noise", "ignored", "fitted")}
     better = budget(names, matrix, known=("beta",), sizes={"compression": 0.0005})
     texts["with a calibrated detector"] = percent(better["fitted"])
-    filtered = budget(names, matrix, known=("beta",), sizes={"compression": 0.0014})  # the gray filter of chapter 15
+    filtered = budget(names, matrix, known=("beta",), sizes={"compression": 0.0016})  # the gray filter of chapter 15
     texts["with the loss from one day"] = percent(filtered["fitted"])
     nothing = budget(names, matrix, known=("beta",), sizes={"trapped": 1.0})  # the model lacks this light
     texts["trapped light, left out"] = percent(nothing["trapped light"][0])
-    texts["cut beam"] = f"{100 * abs(cut_beam()['alpha'] - 1.0):.0f}%"
+    texts["returning beam"] = percent(parts["returning beam"][0])
+    texts["ring of a fiber"] = percent(abs(taken_as_gaussian(change_by_ring)["alpha"] - 1.0))
+    texts["cut beam"] = f"{100 * abs(taken_as_gaussian(change_by_cut)['alpha'] - 1.0):.0f}%"
     five = information_of_moments(*experiment(HOUR)) + known  # the center and four moments of each line
     texts["five numbers"] = percent(budget(names, five, known=("beta",))["fitted"])
     passed = [c for c, a, b in zip(counts, curves["fitted"], curves["usual, very good"]) if a < b]
@@ -330,5 +310,5 @@ def main():
 
 
 if __name__ == "__main__":
-    modes = {"beams": calculate_beams, "blind": calculate_blind}
+    modes = {"cut": calculate_cut, "blind": calculate_blind}
     next((run for name, run in modes.items() if name in sys.argv), main)()

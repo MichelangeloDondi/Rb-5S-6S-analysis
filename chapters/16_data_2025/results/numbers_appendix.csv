@@ -1,0 +1,12 @@
+number,text
+narrowest line,3.6
+"beta, no limit",4.1 ± 0.8
+"no limit, better by",85
+"beta, simple model",3.7 ± 0.8
+"beta, both limits",1.5 ± 0.4
+"beta, simple model, both limits",3.8 ± 0.8
+"simple model, better by",18
+"trapped light, limit",2.1
+"trapped light, no limit",0.8
+"trapped light, simulated",0.7
+light shift,0.4

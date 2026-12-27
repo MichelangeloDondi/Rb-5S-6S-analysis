@@ -1,13 +1,20 @@
 """The light of the decay that stays in the vapor, and what it does to the line.
 
-An atom that decays from 6S through 5P emits a photon at 795 or 780 nm. At 130 °C another atom absorbs it after some
-ten micrometers, and it is emitted and absorbed again many times. Every absorption can move an atom from the driven
-ground level to the other one, or back. Around the beam the first case is more frequent, so the driven level loses
-atoms in proportion to the signal itself. This looks like a stronger saturation.
+An atom that decays from 6S through 5P emits an infrared photon at 1324 or 1367 nm and then one at 795 or 780 nm. Both
+act on the other atoms around the beam.
 
-`follow` sends photons through the vapor and counts the atoms that the driven level loses at every distance from the
-axis. `TrappedLight` holds the result as a sum of Gaussians, together with the answer of one atom to such a loss, and
-gives the change of a line. `python -m rb5s6s.trapped` repeats both tables in half an hour.
+The second photon does not get far. At 130 °C another atom absorbs it after some ten micrometers, and it is emitted
+and absorbed again many times. Every absorption takes an atom out of its ground level. It stays in 5P for 27 ns and
+then falls into one of the two ground levels. Around the beam the driven level therefore holds fewer atoms.
+
+The infrared photon meets the excited atoms of the beam. More of them stand in 6S than in every level of 5P, so it is
+copied more often than it is absorbed, and 6S decays faster.
+
+Both effects grow with the density and with the signal itself, so they look like a stronger saturation.
+
+`follow` sends photons through the vapor and counts the atoms that they excite at every distance from the axis.
+`infrared_light` gives the infrared light. `TrappedLight` combines both with the answer of one atom to such light and
+gives the change of a line. `python -m rb5s6s.trapped` repeats its tables in an hour.
 """
 
 from __future__ import annotations
@@ -21,9 +28,9 @@ from pathlib import Path
 
 import numpy as np
 from numpy.polynomial.chebyshev import chebvander
-from scipy.special import wofz
+from scipy.special import erfcx, ive, wofz
 
-from .atom import MHZ, PATH, chebyshev, cross
+from .atom import MHZ, PATH, chebyshev, cross, gauss
 from .background import COMPONENTS, HALF, _chebyshev, population
 from .constants import KB, MASS, TAU_6S
 from .density import density
@@ -44,9 +51,13 @@ LEVELS = {
         {0.5: {1: -510.410, 2: 306.246}, 1.5: {0: -302.074, 1: -229.852, 2: -72.911, 3: 193.741}},
     ),
 }
+INFRARED = {0.5: 1323.9e-9, 1.5: 1366.9e-9}  # wavelengths in m of the decays from 6S to the two levels 5P
 FAR = 1.5e-3  # m from the axis, where gains and losses are equal and a photon is given up
 RINGS = np.concatenate([[0.0], np.geomspace(4e-6, FAR, 44)])  # m, edges of the rings in which atoms are counted
-#: Radii of the Gaussians exp(-2 r^2 / (s w)^2) that describe the loss, over the radius w of the beam
+#: What the light of the other atoms does. An atom of the driven level that it excites is "lost" or only "stored" in 5P
+#: until it returns, an atom of the other ground level may be "gained", and "infrared" light shortens the life of 6S
+KINDS = ("lost", "stored", "gained", "infrared")
+#: Radii of the Gaussians exp(-2 r^2 / (s w)^2) that describe these profiles, over the radius w of the beam
 RADII = np.array([0.9, 1.6, 3.0, 6.0, 14.0])
 TEMPERATURES, WAISTS = (60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0), (20.0, 32.0, 50.0, 80.0)  # °C, µm
 
@@ -88,10 +99,12 @@ def absorption_length(temperature_C: float) -> float:
 
 
 def follow(isotope: int, F: int, temperature_C: float, waist: float, photons: int, seed: int = 0, moving=True):
-    """Atoms that leave the driven level by trapped light, in the rings RINGS.
+    """Atoms that the trapped light excites, in the rings RINGS, for each excitation of 6S and each area waist^2.
 
-    The result is their number for each excitation of 6S and each area waist^2, and its standard error. Atoms that come
-    back into the driven level count as negative. `moving` is False for atoms that stay where they are while they decay.
+    The first row counts atoms of the driven level that will decay into the other one, the second row those that will
+    return, and the third row atoms of the other ground level that will decay into the driven one. Every atom counts
+    where it absorbs the photon. The standard errors follow. `moving` is False for photons whose atoms stay where they
+    are while they decay.
     """
     rng, t = np.random.default_rng(seed), _transitions()
     n = density(temperature_C) * 1e18
@@ -132,19 +145,16 @@ def follow(isotope: int, F: int, temperature_C: float, waist: float, photons: in
     v = rng.normal(size=(photons, 3)) * thermal[isotope]
     time = rng.exponential(TAU_6S, photons)
     batch = np.arange(photons) % 20  # for the errors
-    counts = np.zeros((20, RINGS.size - 1))
+    counts = np.zeros((3, 20, RINGS.size - 1))
     home = (t["isotope"] == isotope) & (t["f"] == F)  # transitions of the driven level
     back = np.zeros(peak.size)  # share of the decays that return to it, by the transition that excited the atom
     for k in np.flatnonzero(t["isotope"] == isotope):
         back[k] = t["share"][home & (t["j"] == t["j"][k]) & (t["f_up"] == t["f_up"][k])].sum()
-    absorbed = np.zeros(photons, bool)  # the first decay belongs to the atom of the beam, which the line contains
     while x.size:
         lives = np.where(t["j"][excited] == 0.5, LIFETIME_5P[0], LIFETIME_5P[1]) * 1e-9
         time = time + rng.exponential(1.0, x.size) * lives
         if moving:
             x, y = x + v[:, 0] * time, y + v[:, 1] * time
-        gained = np.where(absorbed, back[excited], 0.0)  # atoms that return into the driven level here
-        np.add.at(counts, (batch, _ring(x, y)), -gained)
         k = emission(excited)
         cos, phi = rng.uniform(-1.0, 1.0, x.size), rng.uniform(0.0, 2.0 * math.pi, x.size)
         sin = np.sqrt(1.0 - cos**2)
@@ -158,8 +168,9 @@ def follow(isotope: int, F: int, temperature_C: float, waist: float, photons: in
         near = np.hypot(x, y) < FAR
         x, y, way, nu, batch, all_k, total = (a[near] for a in (x, y, way, nu, batch, all_k, total))
         excited = (rng.random(x.size)[:, None] * total[:, None] > np.cumsum(all_k, 1)).sum(1).clip(0, peak.size - 1)
-        lost = (t["isotope"][excited] == isotope) & (t["f"][excited] == F)
-        np.add.at(counts, (batch, _ring(x, y)), lost.astype(float))
+        here, returns = home[excited], back[excited]
+        for row, number in zip(counts, (here * (1.0 - returns), here * returns, ~here * returns)):
+            np.add.at(row, (batch, _ring(x, y)), number)
         # the speed of the absorbing atom along the light follows from the detuning, that across it is thermal
         center = (nu - t["place"][excited]) * t["wavelength"][excited] * 1e6
         spread = 0.5 * t["width"][excited] * t["wavelength"][excited] * 1e6
@@ -168,10 +179,10 @@ def follow(isotope: int, F: int, temperature_C: float, waist: float, photons: in
         pick = (rng.random(x.size)[:, None] * weight[:, -1:] > weight).sum(1).clip(0, 23)
         v = rng.normal(size=(x.size, 3)) * sigma[excited][:, None]
         v += (tries[np.arange(x.size), pick] - (v * way).sum(1))[:, None] * way
-        time, absorbed = np.zeros(x.size), np.ones(x.size, bool)
+        time = np.zeros(x.size)
     area = math.pi * np.diff(RINGS**2) / waist**2
     each = counts / (photons / 20) / area
-    return each.mean(0), each.std(0, ddof=1) / math.sqrt(20)
+    return each.mean(1), each.std(1, ddof=1) / math.sqrt(20)
 
 
 def _down(isotope, F, j, f_up) -> float:
@@ -185,7 +196,59 @@ def _ring(x, y):
     return np.minimum(np.searchsorted(RINGS, np.hypot(x, y), side="right") - 1, RINGS.size - 2)
 
 
-# --- the answer of one atom to a loss that has the profile of a Gaussian around the beam ---
+# --- the infrared light ---
+
+
+@lru_cache(None)
+def _infrared_rates(own, temperature_C):
+    """Rate in 1/s of stimulated emission of an atom in 6S for one photon per m^2, and that of absorption in 5P over it.
+
+    The photons come from other atoms of the same thermal gas, so their spectrum is that of the absorbing atoms.
+    """
+    isotope, F = own
+    emitted = absorbed = 0.0
+    for (j, wavelength), part in zip(INFRARED.items(), decay_to_5p()):
+        doppler = speed(temperature_C, isotope) / wavelength  # Hz
+        levels = [(f, 1e6 * place, _down(isotope, F, j, f)) for f, place in LEVELS[isotope][1][j].items()]
+        for f, place, here in levels:
+            overlap = sum(v * math.exp(-0.5 * ((place - other) / doppler) ** 2) for _, other, v in levels)
+            rate = here * overlap / (math.sqrt(2.0 * math.pi) * doppler) * wavelength**2 / (8.0 * math.pi)
+            emitted += (part / TAU_6S) ** 2 * rate
+            absorbed += (part / TAU_6S) ** 2 * rate * part * here * (2 * F + 1) / (2 * f + 1)
+    return emitted, absorbed / emitted
+
+
+def pencil(distance, flight):
+    """Sum of w^2 / (4 pi d^2) over a long pencil of atoms in 6S at the distances d, one atom on every waist of length.
+
+    `distance` is that of the point from the axis over the waist w. The atoms are excited with the profile
+    exp(-4 r^2 / w^2) and fly on while they live in 6S, on average by `flight` = u tau / w. The excitation also follows
+    the light with a delay. A flight that is 1.4 times longer stands for this. It agrees with a sum over the paths of
+    the atoms within 3% between 25 and 60 µm.
+    """
+    age, weights = np.polynomial.laguerre.laggauss(24)
+    size = np.sqrt(0.125 + 0.5 * (1.4 * flight * age) ** 2)
+    square = (np.asarray(distance)[..., None] / size) ** 2
+    return 0.25 * math.sqrt(0.5 * math.pi) * (ive(0, 0.25 * square) / size) @ weights
+
+
+@lru_cache(200)
+def infrared_light(own, temperature_C, waist, transit):
+    """Coefficients of the Gaussians for the rate of stimulated emission, in the unit of `profile`, and their slopes.
+
+    The slopes are the derivatives by the logarithm of the transit rate. The rate grows in proportion to the waist.
+    """
+    r = np.linspace(0.0, 3.2, 65)
+    basis = np.exp(-2.0 * (r[:, None] / RADII) ** 2)
+    flight, step = MHZ * transit * TAU_6S, 1e-3
+    here, up, down = (
+        np.linalg.lstsq(basis, pencil(r, flight * f), rcond=None)[0] for f in (1.0, 1.0 + step, 1.0 - step)
+    )
+    size = density(temperature_C) * 1e18 * population(*own) * TAU_6S * waist * _infrared_rates(own, temperature_C)[0]
+    return size * here, size * (up - down) / (2.0 * step)
+
+
+# --- the answer of one atom to rates that have the profile of a Gaussian around the beam ---
 
 SHIFTS, COUPLINGS, RATES = (10, 6.0), 7, (16, 6.0e5, 5.0e7)  # nodes in MHz, in q of background.py, and in 1/s
 MOST = 49.0 / (49.0 + HALF**2)  # q of the largest coupling, 7 MHz
@@ -199,38 +262,56 @@ def _rates():
     return 5.0e6 * y / (1.0 - y), w * 5.0e6 / (1.0 - y) ** 2
 
 
+def waiting(place, radius, way):
+    """Sum of exp(-2 s^2 / radius^2) exp(-(place - s) / way) over all s before `place`, for atoms that wait in 5P."""
+    slope = radius / math.sqrt(8.0) * (1.0 / way - 4.0 * place / radius**2)
+    return np.exp(-2.0 * (place / radius) ** 2) * radius * math.sqrt(math.pi / 8.0) * erfcx(slope)
+
+
 def _one_answer(arguments):
-    """Excitations that an atom on the axis loses for a loss rate of 1/s, for all radii, couplings and detunings."""
-    atom, x, i = arguments
+    """Excitations that an atom on the axis loses for a rate of 1/s, by kind and radius, coupling and detuning."""
+    atom, ratio, x, i = arguments
     shift, q = chebyshev(*SHIFTS)[i], chebyshev(COUPLINGS, MOST)[:, None]
     coupling, nu, small = HALF * np.sqrt(q / (1.0 - q)), nodes(64)[None], 5e-4 * x
 
-    def with_steps(n, radius):
+    def with_steps(n, kind, radius):
         t = np.linspace(-PATH, PATH, 2 * n + 1)
-        u, h = np.exp(-2.0 * t**2), 2.0 * PATH / x / n
-        loss = np.exp(-2.0 * (t[1::2] / radius) ** 2)
+        u, h, middle = np.exp(-2.0 * t**2), 2.0 * PATH / x / n, t[1::2]
+        wait, changes = atom.storage * x, np.zeros((5, n))
+        own = np.exp(-2.0 * (middle / radius) ** 2)
         before = radius * math.sqrt(math.pi / 8.0) * math.erfc(math.sqrt(2.0) * PATH / radius) / x
-        shifts, couplings = u[1::2] * shift, u[::2, None, None] * coupling
-        less, more = (
-            cross(atom, shifts, couplings, nu, h, loss=e * loss, start=math.exp(-e * before)) for e in (small, -small)
+        held = float(waiting(-PATH, radius, wait)) / x  # atoms in 5P at the start of the path
+        if kind == "lost":
+            changes[0], start = own, (-before, 0.0)
+        elif kind == "stored":
+            changes[1], start = own, (-held, held)
+        elif kind == "gained":  # the atoms wait in 5P before they enter the driven level
+            changes[2], start = waiting(middle, radius, wait) / wait, (before - held, 0.0)
+        else:
+            changes[3:], start = (own, ratio * own), (0.0, 0.0)
+        shifts, couplings = u[1::2, None, None] * shift, u[::2, None, None] * coupling
+        more, less = (
+            cross(atom, shifts, couplings, nu, h, vapor=e * changes, start=(1.0 + e * start[0], e * start[1]))
+            for e in (small, -small)
         )
-        return (more - less) / (2.0 * small)
+        return (less - more) / (2.0 * small)
 
     n = int(max(150, 2.0 * PATH / x * MHZ * 7.0 / 0.5))
-    answer = [(4.0 * with_steps(2 * n, r) - with_steps(n, r)) / 3.0 for r in RADII]
+    answer = [(4.0 * with_steps(2 * n, k, r) - with_steps(n, k, r)) / 3.0 for k in KINDS for r in RADII]
     return np.array(answer) * (x / coupling) ** 2
 
 
-def answers(atom, workers=4):
-    """The table of `_one_answer` by rate, radius of the Gaussian, light shift, coupling and detuning."""
-    jobs = [(atom, x, i) for x in _rates()[0] for i in range(SHIFTS[0])]
+def answers(own, workers=4):
+    """The table of `_one_answer` by rate, kind and radius of the Gaussian, light shift, coupling and detuning."""
+    atom, ratio = component(*own), _infrared_rates(own, 110.0)[1]
+    jobs = [(atom, ratio, x, i) for x in _rates()[0] for i in range(SHIFTS[0])]
     with ProcessPoolExecutor(workers) as pool:
         found = np.array(list(pool.map(_one_answer, jobs)))
-    found = found.reshape(RATES[0], SHIFTS[0], RADII.size, COUPLINGS, -1)
-    return refine(np.moveaxis(found, 2, 1)).astype(np.float32)
+    found = found.reshape(RATES[0], SHIFTS[0], len(KINDS) * RADII.size, COUPLINGS, -1)
+    return np.moveaxis(found, 2, 1).astype(np.float32)
 
 
-# --- the loss as a sum of Gaussians, smooth in the density and in the radius of the beam ---
+# --- the trapped light as a sum of Gaussians, smooth in the density and in the radius of the beam ---
 
 DEGREES = (4, 3)  # powers of the logarithms of density and radius
 
@@ -251,67 +332,78 @@ def _in_rings(waist):
 
 
 def describe(found: dict) -> np.ndarray:
-    """Coefficients of the Gaussians for the losses {(temperature, waist): (mean, error)} of one component."""
-    rows, values = [], []
-    for (temperature_C, waist), (mean, error) in found.items():
-        error = np.hypot(error, 0.01 * np.abs(mean) + 1e-5)
-        both = np.einsum("rj,p->rjp", _in_rings(waist), _powers(temperature_C, waist)[0])
-        rows.append(both.reshape(error.size, -1) / error[:, None])
-        values.append(mean / error)
-    solution = np.linalg.lstsq(np.concatenate(rows), np.concatenate(values), rcond=1e-10)[0]
-    return solution.reshape(RADII.size, -1)
+    """Coefficients of the Gaussians for the counts {(temperature, waist): (means, errors)} of one component."""
+    out = []
+    for row in range(len(KINDS) - 1):
+        rows, values = [], []
+        for (temperature_C, waist), (mean, error) in found.items():
+            size = np.hypot(error[row], 0.01 * np.abs(mean[row]) + 1e-5)
+            both = np.einsum("rj,p->rjp", _in_rings(waist), _powers(temperature_C, waist)[0])
+            rows.append(both.reshape(size.size, -1) / size[:, None])
+            values.append(mean[row] / size)
+        solution = np.linalg.lstsq(np.concatenate(rows), np.concatenate(values), rcond=1e-10)[0]
+        out.append(solution.reshape(RADII.size, -1))
+    return np.array(out)
 
 
 class TrappedLight:
-    """What the trapped light changes in a line, from the table trapped_light.npz."""
+    """What the light of the other atoms changes in a line, from the table trapped_light.npz."""
 
     def __init__(self):
         with np.load(TABLE) as data:
-            self.loss = {(int(i), int(f)): c for (i, f), c in zip(data["components"], data["loss"])}
-            values = data["answers"].astype(float)
+            self.counts = {(int(i), int(f)): c for (i, f), c in zip(data["components"], data["counts"])}
+            values = refine(data["answers"].astype(float))
         self.x, self.x_weights = _rates()
         for axis, n in ((2, SHIFTS[0]), (3, COUPLINGS)):
             inverse = np.linalg.inv(chebvander(-np.cos(math.pi * (np.arange(n) + 0.5) / n), n - 1))
             values = np.moveaxis(np.tensordot(inverse, values, (1, axis)), 0, axis)
-        self.values = values
+        self.values = np.ascontiguousarray(values)  # in one piece, so that tensordot does not copy it
 
-    def profile(self, own, temperature_C, waist, r):
-        """Atoms that the driven level of the component `own` loses at the distance r, for an excitation and waist^2."""
-        size = self.loss[own] @ _powers(temperature_C, waist)[0]
+    def profile(self, own, temperature_C, waist, r, kind="lost"):
+        """Atoms of a `kind` at the distance r from the axis, for an excitation and waist^2."""
+        size = self.counts[own][KINDS.index(kind)] @ _powers(temperature_C, waist)[0]
         return np.exp(-2.0 * (np.asarray(r)[..., None] / waist / RADII) ** 2) @ size
 
-    def weakening(self, own, temperature_C, waist, shift, coupling, transit) -> dict:
-        """Relative loss of the line of a thin slice at the detunings spectrum.NU.
-
-        `shift`, `coupling` and `transit` in MHz belong to the slice, and `waist` is its radius in m. Beside the loss
-        "line" the result holds its derivatives by the logarithms of light shift, coupling, transit rate and radius.
-        """
+    @lru_cache(32)  # the copies of a line behind a modulator share their slices
+    def _over_the_speeds(self, transit):
+        """The answers and their derivative by the logarithm of the transit rate, summed over the speeds of atoms."""
         most = MHZ * transit
-        r, r_weights = np.polynomial.legendre.leggauss(16)
-        r, r_weights = 1.15 * (r + 1.0), 1.15 * r_weights
-        a = np.exp(-2.0 * r**2)
         y2 = (self.x / most) ** 2
         speeds = 4.0 * self.x_weights * np.exp(-y2) / most**2  # contains the rate u / w of the excitations
         slowest = 2.0 * RATES[1] / most**2  # half of the still slower atoms, since these lose more than the first order
         by_transit = speeds * (2.0 * y2 - 2.0)
         speeds[0], by_transit[0] = speeds[0] + slowest, by_transit[0] - 2.0 * slowest
+        found = np.tensordot(np.stack([speeds, by_transit]), self.values, 1)
+        return found.reshape(2, -1, self.values.shape[-1])
+
+    def weakening(self, own, temperature_C, waist, shift, coupling, transit) -> dict:
+        """Relative loss of the line of a thin slice at the detunings spectrum.NU, for the light that this line emits.
+
+        `shift`, `coupling` and `transit` in MHz belong to the slice, and `waist` is its radius in m. Beside the loss
+        "line" the result holds its derivatives by the logarithms of light shift, coupling, transit rate and radius.
+        """
+        r, r_weights = gauss(16)
+        r, r_weights = 1.15 * (r + 1.0), 1.15 * r_weights
+        a = np.exp(-2.0 * r**2)
         q = (a * coupling) ** 2 / ((a * coupling) ** 2 + HALF**2)
         in_s, by_s = _chebyshev(a * shift / SHIFTS[1], SHIFTS[0])
         in_w, by_w = _chebyshev(q / MOST, COUPLINGS)
         by_w = 2.0 * in_w + 2.0 * (1.0 - q)[:, None] * by_w
         size = r_weights * (a * coupling) ** 2 * a ** (1.0 / RADII[:, None] ** 2)  # by Gaussian and place
-        here, moved = np.tensordot(np.stack([speeds, by_transit]), self.values, 1).reshape(2, -1, self.values.shape[-1])
-        powers, by_radius = _powers(temperature_C, waist)
-        loss, slope = self.loss[own] @ powers, self.loss[own] @ by_radius
+        size = np.tile(size, (len(KINDS), 1))
+        here, moved = self._over_the_speeds(transit)
+        infrared, turned = infrared_light(own, temperature_C, waist, transit)
+        light, slope = (np.append(self.counts[own] @ v, infrared) for v in _powers(temperature_C, waist))
 
         def total(left, right, table, c):
             return np.stack([(left.T * v) @ right for v in c[:, None] * size]).ravel() @ table
 
         return {
-            "line": total(in_s, in_w, here, loss),
-            "shift": total(by_s, in_w, here, loss),
-            "coupling": total(in_s, by_w, here, loss),
-            "transit": total(in_s, in_w, moved, loss),
+            "line": total(in_s, in_w, here, light),
+            "shift": total(by_s, in_w, here, light),
+            "coupling": total(in_s, by_w, here, light),
+            "transit": total(in_s, in_w, moved, light)
+            + total(in_s, in_w, here, np.append(0.0 * light[: -RADII.size], turned)),
             "radius": total(in_s, in_w, here, slope),
         }
 
@@ -321,7 +413,7 @@ def trapped_light() -> TrappedLight:
     return TrappedLight()
 
 
-def _one_loss(arguments):
+def _one_count(arguments):
     (isotope, F), temperature_C, waist = arguments
     seed = int(1000 * isotope + 100 * F + temperature_C + waist)
     return follow(isotope, F, temperature_C, 1e-6 * waist, 120_000, seed)
@@ -329,13 +421,13 @@ def _one_loss(arguments):
 
 def main():
     grid = [(t, w) for t in TEMPERATURES for w in WAISTS]
-    with ProcessPoolExecutor(4) as pool:
-        found = list(pool.map(_one_loss, [(c, *point) for c in COMPONENTS for point in grid]))
-    loss = [
+    with ProcessPoolExecutor(5) as pool:
+        found = list(pool.map(_one_count, [(c, *point) for c in COMPONENTS for point in grid]))
+    counts = [
         describe({(t, 1e-6 * w): found[k * len(grid) + i] for i, (t, w) in enumerate(grid)})
         for k in range(len(COMPONENTS))
     ]
-    np.savez_compressed(TABLE, components=np.array(COMPONENTS), loss=np.array(loss), answers=answers(component(85, 3)))
+    np.savez_compressed(TABLE, components=np.array(COMPONENTS), counts=np.array(counts), answers=answers((85, 3)))
 
 
 if __name__ == "__main__":

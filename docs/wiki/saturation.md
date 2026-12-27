@@ -18,15 +18,15 @@ of its time in 6S. The saturation parameter s grows with the square of the inten
 
 ## An atom that crosses the beam
 
-A real atom is in the light for 0.3 µs, about seven lifetimes of 6S. It may be excited several times. After each excitation it decays through 5P, and one quarter of these decays ends in the other hyperfine level of the ground state. The light is not resonant with that level, so the atom is lost for the line. This loss is called optical pumping. Slow atoms suffer most, since they stay longest.
+A real atom is in the light for 0.3 µs, about seven lifetimes of 6S. It may be excited several times. After each excitation it decays through 5P, and one quarter of these decays ends in the other hyperfine level of the ground state. The light is not resonant with that level, so the atom is lost for the line. This loss is called optical pumping. It is strongest for slow atoms, which stay in the light for the longest time.
 
-The light of the decay hardly leaves a dense vapor, which is called radiation trapping. Other atoms around the beam absorb it and are pumped as well. At 130 °C this adds a fifth to the loss ([chapter 5](../../chapters/05_collisions_laser/README.md#radiation-trapping)).
+The light of the decay hardly leaves a dense vapor, which is called radiation trapping. Other atoms around the beam absorb it, and they are then excited or pumped as well. The infrared light of the first decay meets the excited atoms and lets them decay earlier. At 130 °C both together lower the line by 4.5%, nearly as much as the saturation ([chapter 5](../../chapters/05_collisions_laser/README.md#trapped-light)).
 
 ## Consequences for the measurement
 
 - At 225 mW the line is 6% lower than the square law predicts, and 0.14 MHz wider than without saturation.
-- The light shift also widens the line with the power. A model without saturation takes one effect for the other ([chapter 3](../../chapters/03_strong_drive/README.md#the-polarizability)).
-- Light shift and coupling come from the same light. Their ratio is a property of the atom, 0.80 for this transition. The saturation therefore tells the intensity at the atoms.
+- The light shift also widens the line with the power. A model without saturation takes one effect for the other ([chapter 3](../../chapters/03_strong_drive/README.md#effect-on-the-polarizability)).
+- Light shift and coupling come from the same light. Their ratio is a property of the atom, 0.80 for this transition. The saturation therefore gives the intensity at the atoms.
 
 ## Example
 

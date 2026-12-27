@@ -12,7 +12,7 @@ from functools import partial
 
 import numpy as np
 
-from .atom import MHZ, SLOW, Atom, cross, rates
+from .atom import MHZ, Atom, cross, rates
 from .vapor import WORKERS
 
 
@@ -20,7 +20,7 @@ def _one_rate(atom: Atom, light, waist, most, nu, directions, n_r, reach, edge, 
     """Part of the sum that belongs to one rate x = v / w."""
     x, weight = arguments
     y = x / most
-    if y < 0.02 and x > SLOW * MHZ * atom.width:
+    if y < 0.02:  # six atoms in a million are so slow, and they need very many steps
         return np.zeros(nu.size)
     r, r_weights = np.polynomial.legendre.leggauss(n_r)
     if directions == 1:  # round beams, one side is enough
@@ -39,7 +39,7 @@ def _one_rate(atom: Atom, light, waist, most, nu, directions, n_r, reach, edge, 
         return cross(atom, shift[1::2, :, None], coupling[::2, :, None], nu[None], 2.0 * edge / x / n)
 
     shift, coupling = light(np.zeros(1), np.zeros(1))
-    top = MHZ * max(abs(float(shift[0])), float(coupling[0]), atom.width)
+    top = MHZ * max(float(np.abs(shift[0])), float(np.abs(coupling[0])), atom.width)
     n = int(max(150, 2.0 * edge / x * top / min(0.5, 0.1 * max(1.0, 0.6 / y) ** 0.7)))
     signal = (4.0 * with_steps(2 * n) - with_steps(n)) / 3.0
     return 4.0 * weight / most * y**2 * math.exp(-(y**2)) * (r_weights @ signal)
@@ -48,9 +48,9 @@ def _one_rate(atom: Atom, light, waist, most, nu, directions, n_r, reach, edge, 
 def path_line(atom, light, waist, speed, nu, directions=1, n_x=44, n_r=22, reach=2.3, edge=2.9, workers=WORKERS):
     """The line in the unit of Table.line.
 
-    `light(x, y)` returns light shift and coupling in MHz at the points x, y in m. `speed` is the most probable speed in
-    m/s. Beams that are not round need several `directions` of the paths. Paths reach out to `reach` waists from the
-    axis, and begin and end at `edge` waists.
+    `light(x, y)` returns light shift and coupling in MHz at the points x, y in m. A complex coupling stands for a phase
+    that changes across the beam. `speed` is the most probable speed in m/s. Beams that are not round need several
+    `directions` of the paths. Paths reach out to `reach` waists from the axis, and begin and end at `edge` waists.
     """
     most = speed / waist
     one = partial(_one_rate, atom, light, waist, most, np.asarray(nu, float), directions, n_r, reach, edge)

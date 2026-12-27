@@ -1,7 +1,7 @@
 """Chapter 5. What the density of the vapor and the laser do to the line.
 
-python run.py photons    results/photons.csv, atoms that trapped light takes from the driven level, a minute
-python run.py            images/common_broadening.png, images/trapped_light.png and the tables of the page, a minute
+python run.py photons    results/photons.csv, atoms that the trapped light excites, a minute
+python run.py            the images common_broadening, trapped_light and detected, and the tables of the page, a minute
 """
 
 import csv
@@ -16,7 +16,7 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from rb5s6s.collisions import SHIFT_OVER_WIDTH, collision_width, self_broadening  # noqa: E402
-from rb5s6s.constants import COLLECTION_HALF_LENGTH, GAMMA_NAT  # noqa: E402
+from rb5s6s.constants import COLLECTION_HALF_LENGTH, GAMMA_NAT, TAU_6S  # noqa: E402
 from rb5s6s.density import density  # noqa: E402
 from rb5s6s.infrared import LIMIT, gain_exponent, stimulated  # noqa: E402
 from rb5s6s.joint import Condition, JointFit  # noqa: E402
@@ -26,7 +26,9 @@ from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import at  # noqa: E402
 from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise, sweeps  # noqa: E402
-from rb5s6s.trapped import RINGS, absorption_length, follow, trapped_light  # noqa: E402
+from rb5s6s.trapped import RINGS, absorption_length, follow, infrared_light, trapped_light  # noqa: E402
+from rb5s6s.window import SHARES, seen  # noqa: E402
+from rb5s6s.window import _distances as distances  # noqa: E402
 
 SETTING = Setting(length=COLLECTION_HALF_LENGTH)
 SIGMA2 = WIDTHS["sigma2"]
@@ -75,62 +77,102 @@ def one_temperature(temperature):
 
 
 def count_photons():
-    """Atoms of F = 3 that the trapped light takes away, in rings around the beam, for three temperatures."""
+    """Atoms that the trapped light excites, in rings around the beam, for three temperatures."""
     area, rows = np.diff(RINGS**2), []
     with ProcessPoolExecutor(3) as pool:
-        for temperature, loss, error in pool.map(one_temperature, SHOWN):
+        for temperature, counts, errors_ in pool.map(one_temperature, SHOWN):
             for ring in np.split(np.arange(area.size), WIDER):
                 w = area[ring] / area[ring].sum()
                 radius = 1e6 * np.sqrt(0.5 * (RINGS[ring[0]] ** 2 + RINGS[ring[-1] + 1] ** 2))
-                row = {"temperature_C": temperature, "radius_um": f"{radius:.2f}", "loss": f"{w @ loss[ring]:.5g}"}
-                rows.append(row | {"error": f"{np.hypot.reduce(w * error[ring]):.2g}"})
+                row = {"temperature_C": temperature, "radius_um": f"{radius:.2f}"}
+                for name, count, error in zip(("lost", "stored", "gained"), counts, errors_):
+                    row |= {name: f"{w @ count[ring]:.5g}", f"{name}_error": f"{np.hypot.reduce(w * error[ring]):.2g}"}
+                rows.append(row)
     write_rows(HERE / "results" / "photons.csv", rows)
 
 
 def height_lost(setting):
-    """Share of the height that a line loses by the trapped light."""
+    """Share of the height that a line loses by the light that stays in the vapor."""
     with_it, without = (curves(setting.with_(trapped=v), **WIDTHS)["line"].max() for v in (True, False))
     return 1.0 - with_it / without
 
 
+def width_added(setting):
+    """Full width at half maximum in MHz that the light in the vapor adds to a line."""
+    with_it, without = (fwhm(curves(setting.with_(trapped=v), **WIDTHS)["line"]) for v in (True, False))
+    return with_it - without
+
+
+def infrared_share(setting):
+    """Stimulated over spontaneous decays of 6S on the axis, at the top of the line of a slice at the focus."""
+    size, _ = infrared_light((setting.isotope, setting.F), setting.temperature, setting.waist, setting.transit)
+    excitations = 2.0e6 * np.pi * setting.transit * curves(setting.with_(length=0.0))["line"].max()  # rate over n w^2
+    return size.sum() * excitations * TAU_6S
+
+
 def draw_trapped_light():
-    """The figure of the appendix. Returns the share of the height lost at 130 °C and the gain exponents there."""
-    fig, (p, q, r, s) = plt.subplots(1, 4, figsize=(WIDTH, 2.35), layout="constrained")
+    """The first figure of the appendix: what the photons do to the atoms, and the atoms to the line."""
+    fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.35), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     with open(HERE / "results" / "photons.csv", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    shades, middle = ("#0f4c94", BLUE, "#8dbdf0"), 4 / np.pi  # excitations at the center, per area of the square waist
+        rows = [v for v in csv.DictReader(f) if float(v["temperature_C"]) == 130.0 and 3 < float(v["radius_um"]) < 120]
+    middle = 4 / np.pi  # excitations at the center, per area of the square waist
     x, nu = np.linspace(0, 120, 200), np.linspace(-15, 15, 401)
-    for t, color in zip(SHOWN, shades):
-        here = [v for v in rows if float(v["temperature_C"]) == t and 3 < float(v["radius_um"]) < 120]
-        at_r, loss, error = (np.array([float(v[k]) for v in here]) for k in ("radius_um", "loss", "error"))
-        p.errorbar(at_r, 100 * loss / middle, 100 * error / middle, fmt="o", color=color, mfc="white", ms=2.5, lw=0.8)
-        p.plot(x, 100 * trapped_light().profile((85, 3), t, 43e-6, 1e-6 * x) / middle, color=color, label=f"{t:.0f} °C")
+    at_r = [float(v["radius_um"]) for v in rows]
+    for kind, color in KIND_COLORS.items():
+        count, error = (np.array([float(v[k]) for v in rows]) / middle for k in (kind, f"{kind}_error"))
+        p.errorbar(at_r, 100 * count, 100 * error, fmt="o", color=color, mfc="white", ms=2.5, lw=0.8)
+        curve = trapped_light().profile((85, 3), 130.0, 43e-6, 1e-6 * x, kind) / middle
+        p.plot(x, 100 * curve, color=color)
+    for x_, y, text, color in ((50, 26, "stored in 5P", BLUE), (52, 7.6, "lost", ORANGE), (3, 2.8, "gained", GREEN)):
+        p.text(x_, y, text, color=color, va="center")
+    p.plot(x, 50 * np.exp(-4 * (x / 43) ** 2), color=LIGHT, lw=0.9, ls=(0, (4, 2)))
+    for t, color in zip(SHOWN, ("#0f4c94", BLUE, "#8dbdf0")):
         lines = [curves(SETTING.with_(temperature=t, trapped=v), **WIDTHS)["line"] for v in (True, False)]
-        q.plot(nu, 100 * at(lines[0] - lines[1], nu) / lines[1].max(), color=color)
-    p.plot(x, 8 * np.exp(-4 * (x / 43) ** 2), color=LIGHT, lw=0.9, ls=(0, (4, 2)))
-    p.legend(loc="upper right", handlelength=0.9, borderpad=0, labelspacing=0.25)
+        q.plot(nu, 100 * at(lines[0] - lines[1], nu) / lines[1].max(), color=color, label=f"{t:.0f} °C")
+    q.legend(loc="lower right", handlelength=0.9, borderpad=0, labelspacing=0.25)
     temperatures = np.linspace(70, 135, 14)
     for waist, color in ((43e-6, INK), (25e-6, GREEN)):
         settings = [SETTING.with_(temperature=t, waist=waist) for t in temperatures]
         r.plot(temperatures, [100 * height_lost(v) for v in settings], color=color, label=f"{1e6 * waist:.0f} µm")
-        # the shares of the excited atoms hardly depend on the temperature, so one calculation gives all of them
-        one = gain_exponent(SETTING.with_(waist=waist, temperature=110.0)) / density(110.0)
-        s.plot(temperatures, [one * density(t) for t in temperatures], color=color)
-    s.axhline(LIMIT, color=MUTED, lw=0.9, ls=(0, (4, 2)))
     r.legend(loc="upper left", handlelength=0.9, borderpad=0, labelspacing=0.25)
-    p.set(xlim=(0, 120), ylim=(-0.3, 8.5), xlabel="distance from the axis (µm)", ylabel="loss (% of the excitations)")
+    p.set(xlim=(0, 120), ylim=(0, 60), xlabel="distance from the axis (µm)", ylabel="atoms (% of the excitations)")
     q.set(xlim=(-15, 15), xlabel="detuning (MHz)", ylabel="change of the line (% of the height)")
     r.set(xlabel="temperature (°C)", ylabel="height lost (%)", xlim=(70, 135), ylim=(0, None))
-    s.set(xlabel="temperature (°C)", ylabel="exponent of the infrared gain", xlim=(70, 135), ylim=(0, 20))
-    s.set_yticks((0, 5, 10, 15, 20))
-    for ax, name in zip((p, q, r, s), "abcd"):
+    for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "trapped_light.png")
 
 
+def draw_detected():
+    """The second figure of the appendix: gain along the beam, and the part of the beam that the detector sees."""
+    fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.35), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
+    temperatures = np.linspace(70, 135, 14)
+    for waist, color in ((43e-6, INK), (25e-6, GREEN)):
+        # the shares of the excited atoms hardly depend on the temperature, so one calculation gives all of them
+        one = gain_exponent(SETTING.with_(waist=waist, temperature=110.0)) / density(110.0)
+        p.plot(temperatures, [one * density(t) for t in temperatures], color=color, label=f"{1e6 * waist:.0f} µm")
+    p.axhline(LIMIT, color=MUTED, lw=0.9, ls=(0, (4, 2)))
+    p.legend(loc="upper left", handlelength=0.9, borderpad=0, labelspacing=0.25)
+    z = np.linspace(0, 10, 400)
+    for t, color in zip((60.0, 80.0, 110.0), ("#8dbdf0", BLUE, "#0f4c94")):
+        q.plot(z, np.interp(1e-3 * z, distances(t), SHARES, left=0.0), color=color, label=f"{t:.0f} °C")
+        r.plot(z, seen(1e-3 * z, COLLECTION_HALF_LENGTH, t), color=color)
+    r.plot((0, 1e3 * COLLECTION_HALF_LENGTH, 1e3 * COLLECTION_HALF_LENGTH, 10), (1, 1, 0, 0), color=MUTED, lw=0.8)
+    q.legend(loc="lower right", handlelength=0.9, borderpad=0, labelspacing=0.25)
+    p.set(xlabel="temperature (°C)", ylabel="exponent of the infrared gain", xlim=(70, 135), ylim=(0, 20))
+    p.set_yticks((0, 5, 10, 15, 20))
+    q.set(xlabel="distance along the beam (mm)", ylabel="photons from closer (share)", xlim=(0, 10), ylim=(0, 1.02))
+    r.set(xlabel="distance from the focus (mm)", ylabel="share that the detector sees", xlim=(0, 10), ylim=(0, 1.05))
+    for ax, name in zip((p, q, r), "abc"):
+        letter(ax, name)
+    save(fig, HERE / "images" / "detected.png")
+
+
 SHOWN = (130.0, 110.0, 90.0)  # °C, in the figure of the trapped light
 WIDER = (8, 11, 13, *range(15, 44, 2))  # first ones of the rings that are taken together in the figure
+KIND_COLORS = {"stored": BLUE, "lost": ORANGE, "gained": GREEN}
 
 
 def main():
@@ -207,7 +249,13 @@ def main():
         "shift at 130 °C": f"{abs(1e3 * width * SHIFT_OVER_WIDTH):.0f} kHz",
         "path of a photon": f"{1e6 * absorption_length(130.0):.0f} µm",
         "height lost at 130 °C": f"{100 * height_lost(SETTING):.1f}%",
+        "width added at 130 °C": f"{width_added(SETTING.with_(soft=True)):.2f} MHz",
         "height lost at 100 °C": f"{100 * height_lost(SETTING.with_(temperature=100.0)):.1f}%",
+        "height lost, 25 µm": f"{100 * height_lost(focus.with_(temperature=110.0)):.1f}%",
+        "height lost, 25 µm, 95 °C": f"{100 * height_lost(focus.with_(temperature=95.0)):.1f}%",
+        "infrared, 43 µm": f"{100 * infrared_share(SETTING):.1f}%",
+        "infrared, 25 µm": f"{100 * infrared_share(focus.with_(temperature=110.0)):.1f}%",
+        "seen from closer": f"{1e3 * np.interp(0.5, SHARES, distances(110.0)):.1f} mm",
         "gain, 43 µm": f"{gain_exponent(SETTING):.0f}",
         "gain, 25 µm": f"{gain_exponent(focus):.0f}",
         "stimulated, 43 µm": f"{100 * stimulated(SETTING):.2f}%",
@@ -217,8 +265,11 @@ def main():
     }
     for case, v in wrong.items():
         texts |= {f"{case}, {k}": f"{100 * v[k][0]:+.1f}%".replace("-", "−") for k in names}
-    write_numbers(HERE, texts | {f"error, {k}": f"{100 * right[k][1]:.1f}%" for k in names})
+    texts |= {f"error, {k}": f"{100 * right[k][1]:.1f}%" for k in names}
+    write_numbers(HERE, texts)
+    write_numbers(HERE, texts, "APPENDIX.md")
     draw_trapped_light()
+    draw_detected()
 
 
 if __name__ == "__main__":

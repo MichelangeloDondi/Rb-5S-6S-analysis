@@ -188,14 +188,18 @@ class JointFit:
         return matrix
 
     def _step(self, p, local, state, damping):
-        """Parameters and offsets after one damped step from the state that `_normal` returned for them."""
+        """Parameters and offsets after one damped step from the state that `_normal` returned for them.
+
+        A ratio such as that of the waist changes by a fifth at most. A longer step can end in a false minimum, in which
+        the detected length is twice as large.
+        """
         _, matrix, gradient, steps, _ = state
         free = ~(self.bounded & (p <= 0.0) & (gradient < 0.0))
         m = matrix[np.ix_(free, free)]
         step = np.zeros(p.size)
         step[free] = np.linalg.solve(m + damping * np.diag(np.diag(m)), gradient[free])
         trial = np.where(self.bounded, np.maximum(p + step, 0.0), p + step)
-        trial[self.ratio] = p[self.ratio] * np.exp(np.clip(step[self.ratio] / p[self.ratio], -1.0, 1.0))
+        trial[self.ratio] = p[self.ratio] * np.exp(np.clip(step[self.ratio] / p[self.ratio], -0.2, 0.2))
         moved = local.copy()
         for k, (ids, r, qc, qr, first) in enumerate(steps):
             change = np.linalg.solve(r, qr - qc @ (trial - p)[ids])
@@ -204,30 +208,31 @@ class JointFit:
                 moved[k, 1] += change[first + 1]
         return trial, moved
 
-    def run(self, iterations: int = 40, keep: bool = False) -> Result:
+    def run(self, iterations: int = 40, keep: bool = False, tolerance: float = 1e-3) -> Result:
         """The best parameters, from damped steps with the exact derivatives of the model.
 
         If a step raises chi squared, a second step is tried from its end. The first one follows the direction of a
         valley and the second one returns to its ground, which saves many short steps in a narrow and curved valley.
+        From very far away it would not return. Only a model that misses the sweeps needs the damping. The fit ends when
+        a step changes chi squared by less than `tolerance`, or five steps in a row if they are damped and thus short.
+        At the minimum such a step can also raise it a little, by rounding. Then the lower point counts.
         """
         p, local = self.start.copy(), self.first_offsets(self.start)
-        state, damping = self._normal(p, local), 0.0
+        state, damping, calm = self._normal(p, local), 0.0, 0
         for _ in range(iterations):
             trial, moved, new = p, local, state
             for _ in range(2):
                 trial, moved = self._step(trial, moved, new, damping)
                 new = self._normal(trial, moved)
                 better = new[0] < state[0] + 1e-3
-                if better or not np.isfinite(new[0]):
+                if better or not new[0] < 10.0 * state[0]:
                     break
-            if not better:
-                damping = max(10.0 * damping, 1e-6)
-                continue
-            done = state[0] - new[0] < 1e-3
-            p, local, state = trial, moved, new
-            damping = 0.0 if damping < 1e-6 else 0.1 * damping
-            if done:
+            calm = calm + 1 if abs(state[0] - new[0]) < tolerance else 0
+            if better:
+                p, local, state = trial, moved, new
+            if calm == 5 or (calm and not damping):
                 break
+            damping = max(10.0 * damping, 1e-3) if not better else 0.0 if damping < 1e-5 else 0.3 * damping
         else:
             raise RuntimeError("the fit did not converge")
         chi2, matrix, _, steps, _ = state
@@ -244,3 +249,30 @@ class JointFit:
             errors.append(np.sqrt(inverse[first] @ inverse[first]))
         kept = self._normal(p, local, keep=True)[4] if keep else []
         return Result(self.names, p, covariance, chi2, dof, shared + local[:, 0], np.array(errors), kept)
+
+
+def lowest(conditions, starts, priors=None, positive=("sigma2",), **options) -> Result:
+    """The fit with the lowest chi squared from several first values, for a model that lacks an effect.
+
+    Such a fit has more than one minimum, and it can stop in a narrow valley before the lowest point. It therefore
+    starts again from its end until chi squared changes by less than 0.5, or by 0.2% of a large misfit. First values
+    from which it does not come to rest are left out, also if a new start ends higher, since the centers of the sweeps
+    are then not at rest.
+    """
+    ends = []
+    for start in starts:
+        fit, calm = None, False
+        try:
+            for _ in range(8):
+                further = JointFit(conditions, start, priors, positive).run(**options)
+                calm = fit is not None and abs(fit.chi2 - further.chi2) < max(0.5, 2e-3 * fit.chi2)
+                fit = further if fit is None or further.chi2 < fit.chi2 else fit
+                start = dict(zip(fit.names, fit.values))
+                if calm:
+                    break
+        except RuntimeError:  # no end within the iterations
+            calm = False
+        ends += [fit] if calm else []
+    if not ends:
+        raise RuntimeError("no fit came to rest")
+    return min(ends, key=lambda f: f.chi2)

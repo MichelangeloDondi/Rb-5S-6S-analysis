@@ -1,7 +1,7 @@
 """Chapter 4. Real beams.
 
-python run.py lines     results/lines.csv, the lines of three imperfect beams at five powers, ten minutes
-python run.py           images/beams.png and the numbers of the page, from these lines
+python run.py lines     results/lines.csv, the lines of imperfect beams path by path, five minutes
+python run.py           images/beams.png, images/returning_beam.png and the numbers of the page
 """
 
 import csv
@@ -15,45 +15,56 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from rb5s6s.beam import ClippedBeam  # noqa: E402
-from rb5s6s.beams import Clipped, Pair, shift_over_coupling  # noqa: E402
+from rb5s6s.beams import Clipped, Fields, Pair, shift_over_coupling  # noqa: E402
 from rb5s6s.constants import COLLECTION_HALF_LENGTH, WAVELENGTH  # noqa: E402
 from rb5s6s.experiment import component, speed  # noqa: E402
 from rb5s6s.model import Line, Setting, curves  # noqa: E402
 from rb5s6s.paths import path_line  # noqa: E402
 from rb5s6s.reference import POWERS, WIDTHS, three_ways  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.spectrum import jitter, nodes, refine, slope  # noqa: E402
+from rb5s6s.spectrum import at, jitter, nodes, refine, slope  # noqa: E402
 from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.two_beams import RealLine, changes, ring_of_fiber  # noqa: E402
 
 COARSE = nodes(64)
-OFFSET, WIDER = 0.2, 1.1
+SMALL = 0.1  # size of each of the four differences between the two beams: 1% of the light does not return
+DIFFERENCES = {"distance": "distance", "angle": "angle", "width": "width", "focus": "place of the focus"}
 ANALYSES = (("usual", MUTED), ("shape", ORANGE), ("joint", BLUE))
 
 
-def calculate():
+def calculate(names=(*DIFFERENCES, "clipped")):
     """Differences of the lines from those of equal Gaussian beams, with the same paths, so that errors cancel."""
-    rows = []
-    for power in POWERS:
-        setting = Setting(power=power)
-        atom = replace(component(85, 3), extra=WIDTHS["lorentz"])
+    kept, atom = [], component(85, 3)
+    if (HERE / "results" / "lines.csv").exists():
+        with open(HERE / "results" / "lines.csv", encoding="utf-8") as f:
+            kept = [r for r in csv.DictReader(f) if r["beam"] not in names]
 
-        def line(light, directions, edge):
-            options = {"directions": directions, "n_x": 28, "n_r": 14, "edge": edge}
-            return path_line(atom, light, setting.waist, speed(setting.temperature), COARSE, **options)
+    def line(light, setting, atom=atom, **options):
+        return path_line(atom, light, setting.waist, speed(setting.temperature), COARSE, n_x=28, **options)
 
-        flat, round_ = line(Pair(setting), 4, 2.9), line(Pair(setting), 1, 4.0)
-        beams = {
-            "offset": line(Pair(setting, offset=OFFSET), 4, 2.9) - flat,
-            "wider": line(Pair(setting, width=WIDER), 1, 4.0) - round_,
-            "clipped": line(Clipped(setting), 1, 4.0) - round_,
-        }
-        for name, change in beams.items():
-            rows += [
-                {"beam": name, "power_W": power, "detuning_MHz": f"{x:.5f}", "change": f"{y:.6e}"}
-                for x, y in zip(COARSE, change)
-            ]
-        print(power, flush=True)
-    write_rows(HERE / "results" / "lines.csv", rows)
+    def rows(name, power, change):
+        print(name, power, flush=True)
+        head = {"beam": name, "power_W": power}
+        return [head | {"detuning_MHz": f"{x:.5f}", "change": f"{y:.6e}"} for x, y in zip(COARSE, change)]
+
+    full, out = Setting(), []
+    for name in DIFFERENCES:
+        if name in names:
+            options = {"directions": 1, "n_r": 16} if name in ("width", "focus") else {"directions": 2, "n_r": 24}
+            real = [line(Fields(full, **{name: v}), full, **options) for v in (SMALL, -SMALL)]
+            out += rows(name, full.power, 0.5 * (real[0] + real[1]) - line(Fields(full), full, **options))
+    for power in POWERS if "clipped" in names else ():
+        here, broader = Setting(power=power), replace(atom, extra=WIDTHS["lorentz"])
+        cut, whole = (line(light(here), here, broader, n_r=14, edge=4.0) for light in (Clipped, Pair))
+        out += rows("clipped", power, cut - whole)
+    write_rows(HERE / "results" / "lines.csv", kept + out)
+
+
+def path_by_path(name, power):
+    """The change of one beam at the detunings COARSE, from results/lines.csv."""
+    with open(HERE / "results" / "lines.csv", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["beam"] == name and float(r["power_W"]) == power]
+    return np.array([float(r["change"]) for r in rows])
 
 
 class Imperfect(Line):
@@ -61,9 +72,7 @@ class Imperfect(Line):
 
     def __init__(self, name, power):
         super().__init__(Setting(power=power))
-        with open(HERE / "results" / "lines.csv", encoding="utf-8") as f:
-            rows = [r for r in csv.DictReader(f) if r["beam"] == name and float(r["power_W"]) == power]
-        self.change = refine(np.array([float(r["change"]) for r in rows]))
+        self.change = refine(path_by_path(name, power))
 
     def curves(self, lorentz, sigma2):
         line = jitter(curves(self.setting, lorentz=lorentz)["line"] + self.change, sigma2**0.5)
@@ -75,14 +84,14 @@ def draw(found):
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     x = np.linspace(0, 0.4, 100)
     for name, ratio, color in (
-        ("offset", shift_over_coupling(offset=x), LIGHT),
+        ("distance", shift_over_coupling(offset=x), LIGHT),
         ("width", shift_over_coupling(width=1 + x), GREEN),
         ("power", shift_over_coupling(power=1 + x), ORANGE),
-        ("angle", shift_over_coupling(angle=x), VIOLET),
+        ("polarization", shift_over_coupling(angle=x), VIOLET),
     ):
         p.plot(x, 100 * (ratio - 1), color=color)
-        if name == "angle":
-            p.text(0.24, 4.3, name, color=color, ha="right")
+        if name == "polarization":
+            p.text(0.27, 4.6, name, color=color, ha="right")
         else:
             p.text(0.407, 100 * (ratio[-1] - 1), name, color=color, va="center")
     clipped = ClippedBeam.with_waist(43e-6)
@@ -95,49 +104,88 @@ def draw(found):
     r.plot(1e3 * z, 1 / (1 + (z / rayleigh) ** 2), color=MUTED, label="Gaussian")
     r.plot(1e3 * z, clipped.intensity(np.zeros(301), z), color=BLUE, label="clipped")
     r.legend(loc="lower center", handlelength=1.2, borderpad=0)
-    cases = ("length", "clipped", "offset", "wider")
+    cases = ("length", "clipped")
     for i, case in enumerate(cases):
         for k, (analysis, color) in enumerate(ANALYSES):
             value = 100 * found[case][analysis][0]
             y = -i - 0.26 * (k - 1)
             s.barh(y, value, height=0.22, color=color, lw=0, label=analysis if i == 0 else None)
     s.axvline(0, color=INK, lw=0.6)
-    s.legend(loc="lower left", handlelength=0.8, borderpad=0, labelspacing=0.25)
+    s.legend(loc="center left", bbox_to_anchor=(0.0, 0.62), handlelength=0.8, borderpad=0, labelspacing=0.25)
 
     p.set(xlim=(0, 0.4), ylim=(0, 5), xlabel="difference between the beams", ylabel="shift / coupling (+%)")
     q.set(xlim=(0, 160), ylim=(1e-5, 1.3), xlabel="distance from the axis (µm)", ylabel="intensity in the focus")
     r.set(xlim=(-7.5, 7.5), ylim=(0, 1.05), xlabel="distance from the focus (mm)", ylabel="intensity on the axis")
-    s.set(xlabel="error of the polarizability (%)", yticks=[0, -1, -2, -3], ylim=(-3.9, 0.55))
-    s.set_yticklabels(("length", "clipping", "offset", "width"))
+    s.set(xlabel="error of the polarizability (%)", yticks=[0, -1], ylim=(-1.6, 0.55))
+    s.set_yticklabels(("length", "clipping"))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "beams.png")
 
 
+def draw_returning():
+    """The four ways in which the returning beam can miss the forward one, and what each does to the line."""
+    fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 3.0), height_ratios=(0.8, 1), layout="constrained", sharey="row")
+    fig.get_layout_engine().set(w_pad=0.03, h_pad=0.03, wspace=0.04, hspace=0.06)
+    z = np.linspace(-2.6, 2.6, 201)
+    shown = {"distance": (1.2, 0, 0, 0), "angle": (0, 1.1, 0, 0), "width": (0, 0, 0.7, 0), "focus": (0, 0, 0, 0.9)}
+    height = curves(Setting(), **WIDTHS)["line"].max()
+    for i, (name, label) in enumerate(DIFFERENCES.items()):
+        top, below = axes[:, i]
+        distance, angle, width, focus = shown[name]
+        for half, color in ((0.5, BLUE), (-0.5, ORANGE)):
+            waist = 1 + half * width
+            axis = half * (distance + angle * z)
+            radius = waist * np.sqrt(1 + ((z + 2 * half * focus) / waist**2) ** 2)
+            top.fill_between(z, axis - radius, axis + radius, color=color, alpha=0.18, lw=0)
+            top.plot(z, axis + radius, color=color, lw=0.9)
+            top.plot(z, axis - radius, color=color, lw=0.9)
+            top.plot(z, axis, color=color, lw=0.6, ls=(0, (4, 3)))
+        top.set(xlim=(-2.6, 2.6), ylim=(-5.2, 4.1), xticks=[], yticks=[])
+        top.set_title(label)
+        for side in ("left", "bottom"):
+            top.spines[side].set_visible(False)
+        nu = np.linspace(-12, 12, 241)
+        below.plot(nu, 1e3 * at(SMALL**2 * changes(Setting(length=0.0))[name], nu) / height, color=BLUE)
+        below.plot(COARSE, 1e3 * path_by_path(name, 0.225) / height, "o", color=INK, ms=2.2, mew=0)
+        below.axhline(0, color=MUTED, lw=0.5)
+        below.set(xlim=(-12, 12), xticks=(-10, 0, 10), xlabel="detuning (MHz)")
+        letter(top, "abcd"[i])
+    axes[0, 0].text(-2.5, -5.0, "forward →", color=BLUE, size=7)
+    axes[0, 0].text(2.5, -5.0, "← returning", color=ORANGE, size=7, ha="right")
+    axes[1, 0].set_ylabel("change (0.1% of the height)")
+    save(fig, HERE / "images" / "returning_beam.png")
+
+
 def main():
     thin, long = Setting(), Setting(length=COLLECTION_HALF_LENGTH)
     found = {"length": three_ways(long, thin), "shorter": three_ways(long, long.with_(length=0.9 * long.length))}
-    for name in ("clipped", "offset", "wider"):
-        found[name] = three_ways(lambda power, name=name: Imperfect(name, power), thin)
+    found["clipped"] = three_ways(lambda power: Imperfect("clipped", power), thin)
+    for name in DIFFERENCES:
+        found[name] = three_ways(lambda power: RealLine(thin.with_(power=power)), thin, true={name: SMALL**2})
     right = three_ways(long)
     draw(found)
+    draw_returning()
     names = [k for k, _ in ANALYSES]
     rows = [{"ignored": case} | {k: round(found[case][k][0], 4) for k in names} for case in found]
     rows.append({"ignored": "nothing, statistical error"} | {k: round(right[k][1], 4) for k in names})
     write_rows(HERE / "results" / "polarizability.csv", rows)
     percent = lambda v, digits=1: f"{100 * v:+.{digits}f}%".replace("-", "−")
+    rayleigh, divergence = np.pi * thin.waist**2 / WAVELENGTH, WAVELENGTH / np.pi / thin.waist
     texts = {
-        "offset 0.2": percent(shift_over_coupling(offset=0.2) - 1),
-        "width 10%": percent(shift_over_coupling(width=1.1) - 1, 2),
+        "ratio, 1% lost": percent(shift_over_coupling(offset=SMALL) - 1, 2),
         "angle 5°": percent(shift_over_coupling(angle=np.radians(5)) - 1, 2),
         "power 0.94": percent(shift_over_coupling(power=0.94) - 1, 2),
+        "distance": f"{1e6 * SMALL * thin.waist:.1f} µm",
+        "angle": f"{1e3 * SMALL * divergence:.1f} mrad",
+        "focus": f"{2e3 * SMALL * rayleigh:.1f} mm",
         "clipped peak": f"{100 * Clipped(thin).peak:.0f}%",
+        "ring of a fiber": f"{100 * ring_of_fiber(2.2):.0f}%",
     }
-    for case in ("length", "shorter", "clipped", "offset", "wider"):
+    found["returning"] = {k: max((found[name][k] for name in DIFFERENCES), key=lambda v: abs(v[0])) for k in names}
+    for case in ("length", "shorter", "clipped", "returning"):
         texts |= {f"{case}, {k}": percent(found[case][k][0]) for k in names}
-    whole = lambda v: f"{100 * abs(v):.0f}%"  # noqa: E731
-    for case in ("clipped", "length"):
-        texts |= {f"{case}, {k}, whole": whole(found[case][k][0]) for k in ("usual", "shape")}
+    texts |= {f"clipped, {k}, whole": f"{100 * abs(found['clipped'][k][0]):.0f}%" for k in ("usual", "shape")}
     write_numbers(HERE, texts | {f"error, {k}": f"{100 * right[k][1]:.1f}%" for k in names})
 
 

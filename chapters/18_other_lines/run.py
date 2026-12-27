@@ -2,11 +2,15 @@
 
 python run.py hydrogen    results/hydrogen.csv, joint fit of the published lines of 1S-2S, five minutes
 python measured.py        results/measured_*.csv, the measured lines of 2S-6P, see there
-python run.py             images/other_lines.png, images/measured_lines.png and the numbers of the page
+python positronium.py     results/positronium_*.csv, the line of positronium, see there
+python ytterbium.py       results/ytterbium*.csv, the measured lines of ytterbium, see there
+python nanofiber.py       results/nanofiber*.csv, the measured lines of rubidium near a nanofiber, see there
+python run.py             the images and the numbers of the page
 """
 
 import csv
 import importlib.util
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -25,7 +29,7 @@ from rb5s6s.other_lines import ratios  # noqa: E402
 from rb5s6s.model import Setting  # noqa: E402
 from rb5s6s.polarizability import DELTA_ALPHA, delta_alpha  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 from rb5s6s.vapor import direct_line  # noqa: E402
 
 PUBLISHED = HERE.parents[1] / "data" / "published" / "hydrogen_1s2s" / "gustafson_robicheaux_2021_fig2.csv"
@@ -242,6 +246,156 @@ def draw_measured():
     save(fig, HERE / "images" / "measured_lines.png")
 
 
+def draw_nanofiber():
+    """Four measured lines of rubidium near a nanofiber, and the joint fits for different light shifts."""
+    data = script("nanofiber").read()
+    curves = read("nanofiber_lines")
+    nu = np.array([float(row["detuning_MHz"]) for row in curves])
+    fig = plt.figure(figsize=(WIDTH, 2.3))
+    left = fig.add_gridspec(1, 4, left=0.05, right=0.74, bottom=0.2, top=0.9, wspace=0.08)
+    axes = [fig.add_subplot(left[i]) for i in range(4)] + [fig.add_axes((0.815, 0.2, 0.18, 0.7))]
+    looks = {"1": (BLUE, "-"), "-0.9656": (ORANGE, (0, (4, 2)))}
+    for i, (ax, (power, (x, y, error))) in enumerate(zip(axes, data.items())):
+        ax.errorbar(x, y, error, fmt="o", color=MUTED, ecolor=FAINT, elinewidth=0.6, ms=2.2, mew=0, zorder=1)
+        for size, (color, style) in looks.items():
+            ax.plot(nu, [float(row[f"{power:g} mW, {size}"]) for row in curves], color=color, lw=1.2, ls=style)
+        ax.set(xlim=(-125, 125), ylim=(-0.45, 3.7), xticks=(-100, 0, 100), yticks=(0, 1, 2, 3))
+        ax.set_xlabel("detuning (MHz)")
+        ax.text(0.97, 0.95, f"{power:g} mW", transform=ax.transAxes, ha="right", va="top")
+        if i:
+            ax.set_yticklabels([])
+    axes[0].set_ylabel("counts in 0.1 ms")
+    p = axes[4]
+    keys = {"polarization": "linear", "axis_reversed": "False", "errors": "assumed", "dips": "1"}
+    plain = [r for r in read("nanofiber") if all(r[k] == v for k, v in keys.items())]
+    for limit, style in (("1.8", "-"), ("6.0", (0, (4, 2)))):
+        rows = {r["light_shift"]: 1e-3 * float(r["Q"]) for r in plain if r["highest_power"] == limit}
+        sizes = sorted(rows, key=float)
+        p.plot([float(s) for s in sizes], [rows[s] for s in sizes], color=INK, lw=1.1, ls=style)
+        for size, (color, _) in looks.items():
+            p.plot(float(size), rows[size], "o", color=color, ms=4.5)
+    p.text(1.0, 0.62, "this work", ha="center", size=7)
+    p.text(-1.5, 1.3, "Orson" + chr(10) + "et al.", va="top", size=7)
+    p.set(xlim=(-1.6, 1.6), ylim=(0, 2.1), xticks=(-1, 0, 1), xlabel="light shift / calculated")
+    p.set_ylabel("$Q$ (thousands)")
+    for ax, name in zip(axes, "abcde"):
+        letter(ax, name)
+    save(fig, HERE / "images" / "nanofiber.png")
+
+
+def draw_published():
+    """Ytterbium and positronium. The samples of ytterbium are not in the repository, see ytterbium.py."""
+    folder = os.environ.get("RB5S6S_YTTERBIUM")
+    if not folder:
+        print("images/published_lines.png is not drawn again without RB5S6S_YTTERBIUM")
+        return
+    data, theory = (script(name) for name in ("ytterbium", "positronium"))
+    fig = plt.figure(figsize=(WIDTH, 4.9))
+    top = fig.add_gridspec(
+        2, 3, left=0.07, right=0.99, top=0.95, bottom=0.555, height_ratios=(3, 1), hspace=0, wspace=0.09
+    )
+    low = fig.add_gridspec(1, 2, left=0.07, right=0.99, top=0.42, bottom=0.09, wspace=0.2)
+    shifts = read("ytterbium_shifts")
+    nu, *lines = np.array([[float(v) for v in row.values()] for row in read("ytterbium_lines")]).T
+    for i, (row, line, (x, y)) in enumerate(zip(shifts, lines, data.samples(folder).values())):
+        p, q = (fig.add_subplot(top[k, i]) for k in (0, 1))
+        x, y = x - float(row["center_MHz"]), (y - float(row["ground"])) / float(row["height"])
+        near = np.abs(x) < 32
+        p.plot(x[near], y[near], ".", color=MUTED, ms=1.6, mew=0)
+        p.plot(nu, line, color=BLUE, lw=1.1)
+        q.plot(x[near], 100 * (y - np.interp(x, nu, line))[near], ".", color=MUTED, ms=1.6, mew=0)
+        q.axhline(0, color=BLUE, lw=0.8)
+        p.set(xlim=(-32, 32), ylim=(-0.05, 1.42), xticks=(), yticks=(0, 0.5, 1))
+        q.set(xlim=(-32, 32), ylim=(-14, 14), yticks=(-10, 0, 10), xlabel="detuning (MHz)")
+        if i:
+            p.set_yticklabels([])
+            q.set_yticklabels([])
+        p.text(
+            0.98,
+            0.9,
+            f"{row['field_from_the_power']}, {row['static_field'][:-2]} kV/cm",
+            transform=p.transAxes,
+            ha="right",
+            size=7,
+        )
+        letter(p, "abc"[i])
+        if i == 0:
+            p.set_ylabel("signal")
+            q.set_ylabel("res. (%)")
+    p = fig.add_subplot(low[0])
+    field = np.linspace(0, 80, 9)
+    size, error = data.ALPHA, data.ALPHA_ERROR
+    p.fill_between(field, 0.5 * (size - error) * field, 0.5 * (size + error) * field, color=FAINT, lw=0)
+    p.plot(field, 0.5 * size * field, color=INK, lw=0.9)
+    keys = ("field_from_the_power", "field_from_the_saturation", "field_error", "shift_MHz", "shift_error")
+    power, light, light_error, shift, shift_error = np.array([[float(row[k]) for k in keys] for row in shifts]).T
+    p.errorbar(power**2, shift, shift_error, 0.05 * power**2, "o", color=BLUE, ms=4, lw=1)
+    p.errorbar(light**2, shift, shift_error, 2 * light * light_error, "o", color=ORANGE, mfc="white", ms=4, lw=1)
+    p.set(xlim=(0, 80), ylim=(0, 12), xlabel="square of the light field (kV²/cm²)", ylabel="light shift (MHz)")
+    letter(p, "d")
+    q = fig.add_subplot(low[1])
+    x, counts, error = theory.read("spectrum").T
+    ours, _ = read("positronium_spectrum")
+    nu, line, theirs = np.array([[float(v) for v in row.values()] for row in read("positronium_line")]).T
+    place, height, ground = (float(ours[k]) for k in ("position_MHz", "height", "ground"))
+    q.errorbar(x - theory.ps.FREQUENCY, 1e4 * counts, 1e4 * error, fmt="o", color=MUTED, ms=3.2, lw=1)
+    q.plot(nu + place, 1e4 * (height * line + ground), color=BLUE, lw=1.1)
+    q.plot((nu + place)[::3], 1e4 * (height * theirs + ground)[::3], "o", color=ORANGE, mfc="none", ms=3, mew=0.8)
+    q.set(xlim=(-480, 300), ylim=(-0.4, 9), xlabel="detuning (MHz)", ylabel="counts for 10,000 pulses")
+    q.set_xticks(range(-400, 300, 100))
+    letter(q, "e")
+    save(fig, HERE / "images" / "published_lines.png")
+
+
+def script(name):
+    """A script of this folder as a module."""
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def nanofiber_texts():
+    """Numbers of the page for the lines near a nanofiber, from the table of nanofiber.py."""
+    keys = ("polarization", "axis_reversed", "errors", "dips", "highest_power", "light_shift")
+    fits = {tuple(r[k] for k in keys): r for r in read("nanofiber")}
+
+    def q(size, limit="1.8", dips="1", polarization="linear", errors="assumed", axis="False"):
+        return f"{float(fits[polarization, axis, errors, dips, limit, size]['Q']):.0f}"
+
+    out = {}
+    for size, name in (("1", "ours"), ("0", "none"), ("-0.9656", "opposite")):
+        out[f"nanofiber, {name}"] = q(size)
+        out[f"nanofiber, {name}, free power"] = q(size, "6.0")
+        others = [q(size, polarization=p) for p in ("crossed", "circular")]
+        out[f"nanofiber, {name}, others"] = " and ".join(others)
+        out[f"nanofiber, {name}, second dip"] = q(size, dips="2")
+        out[f"nanofiber, {name}, second dip, free power"] = q(size, "6.0", "2")
+        out[f"nanofiber, {name}, bars"] = q(size, errors="bars")
+    reversed_ = [q(size, "6.0", axis="True") for size in ("1", "-0.9656")]
+    return out | {"nanofiber, axis reversed": " and ".join(reversed_)}
+
+
+def published_texts():
+    """Numbers of the page for ytterbium and positronium, from the tables of their scripts."""
+    found = {row["quantity"]: (float(row["value"]), float(row["error"])) for row in read("ytterbium")}
+    pair = lambda name: "−{:.2f} ± {:.2f}".format(*found[f"polarizability {name} the measured power"])  # noqa: E731
+    speeds = read("positronium_one_speed")
+    worst = {k: max(float(row[f"{k}_largest_difference"]) for row in speeds) for k in ("excited", "ionized")}
+    _, ours, theirs = np.array([[float(v) for v in row.values()] for row in read("positronium_line")]).T
+    line, _ = read("positronium_spectrum")
+    return {
+        "ytterbium": pair("with"),
+        "ytterbium, without the power": pair("without"),
+        "positronium, excited": f"{100 * worst['excited']:.1f}%",
+        "positronium, ionized": f"{100 * worst['ionized']:.2f}%",
+        "positronium, line": f"{100 * np.abs(ours - theirs).max() / theirs.max():.1f}%",
+        "positronium, position": f"{float(line['position_MHz']):.1f} ± {float(line['error_MHz']):.1f} MHz".replace(
+            "-", "−"
+        ),
+    }
+
+
 def measured_texts():
     """Numbers of the page for the measured lines, from the tables of measured.py."""
     pair = lambda row, name="light_force": f"{float(row[name]):.2f} ± {float(row[f'{name}_error']):.2f}"  # noqa: E731
@@ -261,6 +415,8 @@ def main():
     magic = magic_errors()
     draw(magic)
     draw_measured()
+    draw_nanofiber()
+    draw_published()
     last = read("hydrogen")[-1]
     slopes = usual(published())
     off = lambda name: f"{100 * (float(last[name]) - 1):+.1f}%".replace("-", "−")  # noqa: E731
@@ -269,8 +425,10 @@ def main():
     lines = ratios()
     texts |= {"smallest ratio": f"{min(lines.values()):.1f}", "largest ratio": f"{max(lines.values()):.1f}"}
     texts |= {f"measured, {w:.0f} nm": f"{m:.1g} nm" for w, (_, m) in magic.items()}
-    texts |= measured_texts()
+    texts |= measured_texts() | nanofiber_texts() | published_texts()
     write_numbers(HERE, texts)
+    appendix = {k: v for k, v in texts.items() if k.startswith("nanofiber")}
+    write_numbers(HERE, appendix, "APPENDIX.md")
 
 
 if __name__ == "__main__":

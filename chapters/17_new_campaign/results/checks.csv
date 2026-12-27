@@ -1,8 +1,9 @@
 check,value,limit,pass
-"planted values, blind",-2.37,3.3,True
-"all parameters, mean square of the deviations",-0.202,0.6,True
-"further campaigns, bias of the polarizability",-0.00786,0.2,True
-"further campaigns, error of the polarizability",0.00805,0.15,True
-error of the fit against the forecast,-0.165,0.35,True
+"planted values, blind",2.7,3.3,True
+"further campaigns, mean square of the deviations of all quantities but the copies",-0.0318,0.1,True
+"further campaigns, bias of the polarizability",-0.0136,0.2,True
+"further campaigns, error of the polarizability",-0.0366,0.15,True
+error of the fit against the forecast,-0.0674,0.35,True
+"time at the lines, by the noise of the averages over the hours",1.35e-05,0.02,True
 samples and passes of a record,0,0.0,True
-"planted: values before the fit, largest deviation in errors",346,3.0,True
+"planted: values before the fit, largest deviation in errors",276,3.0,True

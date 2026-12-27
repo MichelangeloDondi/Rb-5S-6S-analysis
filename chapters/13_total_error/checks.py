@@ -17,8 +17,8 @@ SPEC = importlib.util.spec_from_file_location("chapter", HERE / "run.py")
 chapter = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(chapter)
 
-#: The difference of the widths of the two beams is left out, since it moves the result by only 0.1%
-PLANTED = ("compression", "trapped", "bend", "ripple sine 9", "halo", "apart", "oval")
+#: Of the beams those that move the result by more than 0.3%. The effect of the ring mode is not linear
+PLANTED = ("compression", "trapped", "bend", "ripple sine 9", "halo", "angle", "focus")
 
 
 def difference_of_the_programs():
@@ -52,7 +52,10 @@ def difference_of_the_programs():
 
 
 def planted_faults():
-    """Shift of the polarizability by a fault that the fit does not know, over the shift that the budget calculates."""
+    """Shift of the polarizability by a fault that the fit does not know, against the shift that the budget calculates.
+
+    The difference is taken over the calculated shift, or over 0.1% of the polarizability if the shift is smaller.
+    """
     conditions, start = chapter.experiment(chapter.HOUR)
     fit, length = JointFit(conditions, start), {"length": (1.0, chapter.LENGTH)}
     matrix, k = fit.information(), fit.names.index("length")
@@ -81,7 +84,7 @@ def planted_faults():
         first = {k: v for k, v in start.items() if not size_of(k) and k not in ("beta", "gas")} | {"lorentz": 0.09}
         found = JointFit(data, first, length).run(iterations=60)["alpha"] - 1
         print(f"{name}: {found:+.4f}, calculated {expected:+.4f}")
-        out.append(found / expected - 1)
+        out.append((found - expected) / max(abs(expected), 1e-3))
     return out
 
 

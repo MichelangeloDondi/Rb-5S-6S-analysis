@@ -34,14 +34,17 @@ def write_checks(folder, checks: dict, breaks: dict | None = None) -> bool:
 
 
 def write_numbers(folder, texts: dict, name: str = "README.md") -> None:
-    """Write results/numbers.csv and bring the page of the chapter up to date.
+    """Write results/numbers.csv with the numbers of the page `name` of the chapter, and bring the page up to date.
 
-    The page holds a number as <!--v:name-->text<!--/v-->, and the text between the marks is replaced.
+    The page holds a number as <!--v:name-->text<!--/v-->, and the text between the marks is replaced. An appendix has
+    a table of its own, results/numbers_appendix.csv, with all numbers of `texts`.
     """
-    folder = Path(folder)
-    write_rows(folder / "results" / "numbers.csv", [{"number": k, "text": v} for k, v in texts.items()])
+    folder, main = Path(folder), name == "README.md"
+    file = "numbers.csv" if main else f"numbers_{Path(name).stem.lower()}.csv"
     page = folder / name
     before = page.read_text(encoding="utf-8") if page.exists() else ""
+    rows = [{"number": k, "text": v} for k, v in texts.items() if not main or f"<!--v:{k}-->" in before]
+    write_rows(folder / "results" / file, rows)
     after = re.sub(r"<!--v:(.*?)-->.*?<!--/v-->", lambda m: f"<!--v:{m[1]}-->{texts.get(m[1], '?')}<!--/v-->", before)
     if after != before:
         page.write_text(after, encoding="utf-8")

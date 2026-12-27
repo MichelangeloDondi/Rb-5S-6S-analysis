@@ -5,7 +5,7 @@ import pytest
 from scipy.special import voigt_profile
 
 from rb5s6s.experiment import component, coupling, light_shift
-from rb5s6s.model import COMPLETE, Line, Setting, curves
+from rb5s6s.model import COMPLETE, Copies, Line, Setting, Sized, curves
 from rb5s6s.reference import three_ways
 from rb5s6s.spectrum import NU, area, at, jitter, nodes, refine, slope, transform
 
@@ -35,6 +35,33 @@ def test_the_derivatives_are_those_of_the_line():
     line, nu = Line(COMPLETE), np.linspace(-30, 30, 121)
     point = {"alpha": 1.2, "gain": 0.95, "waist": 1.05, "length": 1.1, "lorentz": 0.2, "sigma2": 0.14}
     point |= {"back": 0.0, "speed": 1.02}
+    found = line.evaluate(nu, ["line", *point], **point)
+    for name in point:
+        up, down = (line.evaluate(nu, ["line"], **(point | {name: point[name] + h}))["line"] for h in (1e-3, -1e-3))
+        assert (up - down) / 2e-3 == pytest.approx(found[name], abs=1e-4 * np.abs(found[name]).max()), name
+
+
+def test_the_derivatives_are_those_of_the_copies():
+    """Also at a small focus, where every copy shifts its neighbors by up to 60 kHz."""
+    line, nu = Copies(COMPLETE.with_(waist=25e-6), 40.0), np.linspace(-90, 90, 361)
+    point = {"alpha": 1.1, "gain": 0.8, "waist": 1.05, "length": 1.1, "lorentz": 0.2, "sigma2": 0.14}
+    point |= {"share:1": 1.02, "index": 1.43}
+    found = line.evaluate(nu, ["line", *point], **point)
+    for name in point:
+        up, down = (line.evaluate(nu, ["line"], **(point | {name: point[name] + h}))["line"] for h in (1e-3, -1e-3))
+        assert (up - down) / 2e-3 == pytest.approx(found[name], abs=3e-4 * np.abs(found[name]).max()), name
+
+
+def test_the_size_of_the_strong_drive_goes_from_a_weak_to_the_calculated_line():
+    calculated, weak = Line(COMPLETE), Line(COMPLETE.with_(strong=False))
+    line, nu = Sized(calculated, weak), np.linspace(-30, 30, 121)
+    point = {"alpha": 1.2, "gain": 0.95, "lorentz": 0.2, "sigma2": 0.14}
+    for size, same in ((1.0, calculated), (0.0, weak)):
+        expected = same.evaluate(nu, ["line", "gain"], **point)
+        found = line.evaluate(nu, ["line", "gain"], size=size, **point)
+        assert found["line"] == pytest.approx(expected["line"], abs=1e-15)
+        assert found["gain"] == pytest.approx(expected["gain"], abs=1e-15)
+    point |= {"size": 0.7}
     found = line.evaluate(nu, ["line", *point], **point)
     for name in point:
         up, down = (line.evaluate(nu, ["line"], **(point | {name: point[name] + h}))["line"] for h in (1e-3, -1e-3))

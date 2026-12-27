@@ -25,9 +25,11 @@ The light has no component at 6.25 MHz from the carrier. The factor of two comes
 
 The amplitude of the sideband m is the Bessel function $J_m(\beta)$, where β is the modulation index. All pairs of one copy interfere, and their sum is $J_k(2\beta)$. The height of the copy k therefore follows $J_k(2\beta)^2$. These heights add up to one for every β. The modulation distributes the signal over the copies and loses none of it.
 
+The heights of 2025 differ from this law, because the half-wave plate before the modulator was turned on purpose. Only a part of the light was then modulated. The two parts interfere in the excitation, and the first sidebands stand high at a weak modulation. The distances stay exact.
+
 ## In this repository
 
-The modulator was on in the 105 calibration sweeps of 2025. The time between neighboring copies gives the rate of the sweep, about 85 MHz per second on the transition axis and half of this for the laser. The heights of the copies are free in the [fit](../../rb5s6s/calibration.py), because a small amplitude modulation changes them. The [methods](../METHODS.md#frequency-axis) give the rates and their errors.
+The modulator was on in the 105 calibration sweeps of 2025. The time between neighboring copies gives the rate of the sweep, about 85 MHz per second on the transition axis and half of this for the laser. The heights of the copies are free in the [fit](../../rb5s6s/calibration.py), because the light was also modulated in amplitude. The [methods](../METHODS.md#frequency-axis) give the rates and their errors.
 
 ## Example
 

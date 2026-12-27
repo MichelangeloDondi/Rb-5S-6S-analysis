@@ -25,6 +25,10 @@ def test_the_data_folder_holds_no_traces():
         "published/README.md",
         "published/hydrogen_1s2s/gustafson_robicheaux_2021_fig2.csv",
         "published/hydrogen_2s6p/example_line.csv",
+        "published/positronium_1s2s/one_speed.csv",
+        "published/positronium_1s2s/simulation.csv",
+        "published/positronium_1s2s/spectrum.csv",
+        "published/rubidium_nanofiber/gokhroo_2022_fig6.csv",
     }
     assert files == {LOG.name} | published
 

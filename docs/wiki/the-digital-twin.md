@@ -8,18 +8,20 @@ The digital twin is a simulation of the complete measurement, from the atoms to 
 
 **Fig. 1. Experiment and digital twin.** *Above, a measured sweep of the ⁸⁵Rb F = 3 → 3 line at 130 °C and 225 mW. Below, a simulated one for the same condition.*
 
-## What it simulates
+## Contents of the simulation
 
-- **Atoms.** The line is the sum over the thermal paths through the calculated beam, with the natural width, the collisions and the laser linewidth.
-- **Detector.** The noise follows the measured law, with a constant part and the shot noise of the light.
-- **Frequency axis.** The sweep rate has the measured scatter from sweep to sweep and the error of the calibration.
-- **Campaign.** The conditions, the heights of the lines and the number of sweeps are those of 2025, or those of a new plan.
+- The line is the sum over the thermal paths through the calculated beam, with the natural width, the collisions and the laser linewidth.
+- The noise of the detector follows the measured law, with a constant part and the shot noise of the light.
+- The sweep rate has the measured scatter from sweep to sweep and the error of the calibration.
+- The conditions, the heights of the lines and the number of sweeps are those of 2025, or those of a new plan.
 
-## Three uses
+## Use
 
-1. **Test of the analysis.** The value that was put in must come out, within the reported error. This is the [injection-recovery test](injection-recovery.md).
-2. **Effect of an assumption.** The twin can have one beam waist and the fit another. The change of the result shows what the assumption is worth.
-3. **Design.** The uncertainty of a new campaign can be calculated before it is run. The twin shows that more sweeps alone would hardly improve the self-broadening coefficient, and which calibrations would (Fig. C2c of the [campaign page](../CAMPAIGN.md#forecast)).
+The twin tests the analysis. The value that was put in must come out, within the reported error. This is the [injection-recovery test](injection-recovery.md).
+
+The twin also shows the effect of an assumption, for example if it has one beam waist and the fit another.
+
+The uncertainty of a new campaign can be calculated before it is run. The twin shows that more sweeps alone would hardly improve the self-broadening coefficient, and which calibrations would (Fig. C2c of the [campaign page](../CAMPAIGN.md#forecast)).
 
 ## Limits
 

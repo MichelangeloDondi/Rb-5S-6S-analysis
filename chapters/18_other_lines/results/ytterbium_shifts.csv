@@ -1,0 +1,4 @@
+line,static_field,field_from_the_power,shift_MHz,shift_error,field_from_the_saturation,field_error,center_MHz,height,ground
+a,5.0,7.1,7.312,0.351,7.51,0.943,-0.1633,0.13615,0.000498
+b,15.0,2.2,0.6943,0.215,1.761,0.493,-0.007581,1.0095,0.002489
+c,15.0,6.8,7.446,0.377,7.393,0.226,0.056,0.47778,0.001494

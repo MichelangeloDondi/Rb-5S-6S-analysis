@@ -10,9 +10,9 @@ No laser has a constant frequency. How its noise changes the line depends on how
 
 ## Slow, fast and very slow
 
-- **Slow noise.** The frequency hardly moves during the life of an excited atom, which is 46 ns. Each atom then sees a laser with a constant but slightly wrong frequency. The recorded line is the average over these frequencies, a sum of shifted copies of the line. For a Gaussian distribution this adds a Gaussian width.
-- **Fast noise.** The frequency changes many times during the life of the atom. The atom feels only the average of the phase, and the line gets an additional Lorentzian width. This looks exactly like a broadening by [collisions](self-broadening-and-vapor-density.md).
-- **Drift.** Over seconds the whole line moves. A steady drift during one sweep stretches or compresses the line. A random one makes the line lean to one side, as in the sweeps of 2025 ([chapter 8](../../chapters/08_recording/README.md)). A drift between two sweeps moves its center.
+- Slow noise hardly moves the frequency during the life of an excited atom, which is 46 ns. Each atom then sees a laser with a constant but slightly wrong frequency. The recorded line is the average over these frequencies, a sum of shifted copies of the line. For a Gaussian distribution this adds a Gaussian width.
+- Fast noise changes the frequency many times during the life of the atom. The atom feels only the average of the phase, and the line gets an additional Lorentzian width. This looks exactly like a broadening by [collisions](self-broadening-and-vapor-density.md).
+- A drift over seconds moves the whole line. A steady drift during one sweep stretches or compresses the line. A random one makes the line lean to one side, as in the sweeps of 2025 ([chapter 8](../../chapters/08_recording/README.md)). A drift between two sweeps moves its center.
 
 The slow noise of the 2025 measurement is about 0.37 MHz (rms) on the axis of the transition. It has little effect on the width of the line, 5.3 MHz, but a large one on what its shape seems to say ([chapter 5](../../chapters/05_collisions_laser/README.md)).
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 
 from .joint import Condition
-from .model import Line
+from .two_beams import SIZES as BEAMS
 
 RIPPLES = (5.0, 9.0, 16.0)  # MHz, periods of a ripple of the sweep, close to the width of the line
 
@@ -26,9 +26,6 @@ AXIS |= {f"ripple {k} {p:g}": _wave(f, p) for p in RIPPLES for k, f in (("sine",
 #: of the sweep and its ripples in MHz, error of the ratio of two powers, drift of the laser between two powers in MHz
 SIZES = {"compression": 0.003, "trapped": 0.2, "bend": 0.02, "meter": 0.003, "laser": 0.003}
 SIZES |= {name: 0.001 for name in AXIS if name != "bend"}
-#: Beams that are not those of the model: share of the power in a halo, square of the distance between the two beams in
-#: waists, relative difference of their widths, and square of the relative difference between the two axes of the focus
-BEAMS = {"halo": 0.01, "apart": 0.1**2, "wider": 0.03, "oval": 0.1**2}
 SIZES |= BEAMS
 
 GROUPS = {
@@ -36,27 +33,14 @@ GROUPS = {
     "bend of the sweep": ("bend",),
     "ripple of the sweep": tuple(n for n in AXIS if n != "bend"),
     "trapped light": ("trapped",),
-    "halo of the beam": ("halo",),
-    "distance of the two beams": ("apart",),
-    "widths of the two beams": ("wider",),
-    "oval focus": ("oval",),
+    "returning beam": ("distance", "angle", "width", "focus", "twisted width", "twisted focus", "polarization"),
+    "oval focus": ("oval", "oval focus"),
+    "halo": ("halo",),
+    "ring": ("ring",),
+    "place of the focus": ("moved",),
     "ratios of the powers": ("meter",),
     "drift of the laser": ("laser",),
 }
-
-
-class OtherBeams(Line):
-    """A line and its changes by other beams, `changes` as {name: change for the value 1 of its size in BEAMS}."""
-
-    def __init__(self, setting, changes):
-        super().__init__(setting)
-        self.changes = changes
-
-    def curves(self, **quantities):
-        sizes = {name: quantities.pop(name, 0.0) for name in self.changes}
-        found = dict(super().curves(**quantities))
-        found["line"] = found["line"] + sum(sizes[name] * change for name, change in self.changes.items())
-        return found | self.changes
 
 
 def add_imperfections(condition: Condition, full_scale: float, own: str, names=tuple(SIZES)) -> Condition:

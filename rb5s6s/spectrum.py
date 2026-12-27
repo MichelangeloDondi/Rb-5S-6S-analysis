@@ -10,6 +10,7 @@ Every function takes the values of one line, or of many lines in rows, at the de
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
 
@@ -35,10 +36,15 @@ def coefficients(values):
 
 def refine(values):
     """Values at NU of a line that is known at the detunings nodes(n) with a smaller n."""
-    n = np.shape(values)[-1]
+    return np.asarray(values) @ _finer(np.shape(values)[-1])
+
+
+@lru_cache(None)
+def _finer(n):
+    """Matrix that turns the values at nodes(n) into those at NU."""
     known, m = nodes(n), np.arange(n // 2)
     basis = np.exp(-2j * np.outer(m, np.arctan(known / SCALE))) * (np.where(m == 0, 1.0, 2.0) / n)[:, None]
-    c = (np.asarray(values) * (1.0 + (known / SCALE) ** 2)) @ basis.T
+    c = np.diag(1.0 + (known / SCALE) ** 2) @ basis.T
     return (c @ np.exp(2j * np.outer(m, np.arctan(NU / SCALE)))).real / FACTOR
 
 
@@ -81,12 +87,16 @@ def jitter(values, sigma):
 
     The laser moves slowly compared with the flight of an atom, so at every moment all atoms see the same detuning.
     """
-    if sigma == 0.0:
-        return np.asarray(values)
+    return np.asarray(values) if sigma == 0.0 else np.asarray(values) @ _wander(float(sigma))
+
+
+@lru_cache(20)
+def _wander(sigma):
+    """Matrix of this average for the values at NU."""
     step = min(0.5 * sigma, 0.4)
     offset = step * np.arange(-math.ceil(8.0 * sigma / step), math.ceil(8.0 * sigma / step) + 1)
     weight = np.exp(-0.5 * (offset / sigma) ** 2)
-    return sum(w * at(values, NU - x) for x, w in zip(offset, weight / weight.sum()))
+    return sum(w * at(np.eye(N), NU - x) for x, w in zip(offset, weight / weight.sum()))
 
 
 def transform(values, t):

@@ -1,0 +1,68 @@
+number,text
+error,3.5%
+"without strong drive, measured intensity",+34%
+"strong drive, samples, detected",100%
+"strong drive, moments, detected",100%
+"strong drive, samples, one size",100%
+"strong drive, one size, measured intensity",100%
+"without collisions, measured intensity",−11%
+without collisions,−21%
+intensity without collisions,+19%
+"collisions, samples, detected",99%
+"collisions, moments, detected",100%
+"collisions, samples, one size",100%
+"collisions, one size, measured intensity",100%
+"without trapped light, measured intensity",−5%
+without trapped light,−16%
+intensity without trapped light,+20%
+"trapped light, samples, detected",7%
+"trapped light, moments, detected",25%
+"trapped light, samples, one size",82%
+"trapped light, one size, measured intensity",100%
+"without loss into the other F, measured intensity",−3%
+without loss into the other F,−11%
+intensity without loss into the other F,+12%
+"loss into the other F, samples, detected",5%
+"loss into the other F, moments, detected",6%
+"loss into the other F, samples, one size",9%
+"loss into the other F, one size, measured intensity",99%
+"without slow atoms, measured intensity",+9%
+without slow atoms,+6%
+intensity without slow atoms,+4%
+"slow atoms, samples, detected",23%
+"slow atoms, moments, detected",80%
+"slow atoms, samples, one size",100%
+"slow atoms, one size, measured intensity",100%
+"without detected length, measured intensity",−1%
+without detected length,+6%
+intensity without detected length,−12%
+"detected length, samples, detected",9%
+"detected length, moments, detected",32%
+"detected length, samples, one size",97%
+"detected length, one size, measured intensity",100%
+"without soft ends, measured intensity",+3%
+without soft ends,+4%
+intensity without soft ends,−2%
+"soft ends, samples, detected",7%
+"soft ends, moments, detected",16%
+"soft ends, samples, one size",75%
+"soft ends, one size, measured intensity",77%
+"without laser noise, measured intensity",−1%
+without laser noise,−1%
+intensity without laser noise,−1%
+"laser noise, samples, detected",100%
+"laser noise, moments, detected",100%
+"laser noise, samples, one size",100%
+"laser noise, one size, measured intensity",100%
+weaker drive,+6%
+"weaker drive, chi2",0.03
+free size,29%
+"free size, measured intensity",3.0%
+error of the size,5%
+"counted false alarms, samples",6%
+"counted slow atoms, samples",26 ± 5%
+"counted detected length, samples",10 ± 2%
+"counted false alarms, moments",4%
+"counted slow atoms, moments",82 ± 6%
+"counted detected length, moments",36 ± 7%
+experiments,200

@@ -14,7 +14,7 @@ The detector counts photons, and counts fluctuate. The variance of this shot noi
 
 ## Weights
 
-A fit asks for the line that is closest to all samples. A distance of 50 mV means little at the peak and much in the wings. Each distance is therefore divided by the noise of its sample, and the sum of the squares is
+A fit finds the line that is closest to all samples. A distance of 50 mV means little at the peak and much in the wings. Each distance is therefore divided by the noise of its sample, and the sum of the squares is
 
 $$ \chi^2 = \sum_i \frac{(V_i - L_i)^2}{\sigma_i^2} . $$
 

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .joint import Condition, JointFit
+from .joint import Condition, JointFit, Result
 from .moments import FOUR, read
 
 
@@ -91,19 +91,22 @@ def by_fit(series, reference=np.inf, known=None, start=None, fixed=None) -> Esti
     return Estimate(*result("alpha"), *result("waist"), *result("zero"), fit.chi2, fit.dof)
 
 
-def by_moments(series, moments=FOUR, reference=np.inf, known=None, start=None, iterations=20) -> dict:
-    """Least squares of the center and the moments of each line against those of the model, as {name: (value, error)}.
+def fit_moments(series, moments=FOUR, reference=np.inf, known=None, start=None, iterations=60) -> Result:
+    """Least squares of the center and the moments of each line against those of the model.
 
     Every line stands for the mean of its sweeps, and `reference` is the scatter of the laser frequency of this mean.
-    If it is infinite the centers are not used. `known` and `start` are those of `by_fit`.
+    If it is infinite the centers are not used. `known` and `start` are those of `by_fit`. The fit is at rest when a
+    full step no longer changes chi squared, or five steps in a row if they are damped and thus short. It raises an
+    error if this does not happen.
     """
     stable = np.isfinite(reference)
     start = dict(start or {"alpha": 1.0, "lorentz": 0.1, "sigma2": 0.14}) | ({"zero": 0.0} if stable else {})
-    names, p, known = list(start), np.array(list(start.values())), known or {}
-    of_line = [n for n in names if n != "zero"]
+    names, known = list(start), known or {}
+    of_line, positive = [n for n in names if n != "zero"], np.array([n == "sigma2" for n in names])
     data = [(s.line, *s.sweeps[0], read(*s.sweeps[0][:2], moments)) for s in series]
-    for _ in range(iterations):
-        matrix, gradient = np.zeros((p.size, p.size)), np.zeros(p.size)
+
+    def state(p):
+        chi2, matrix, gradient = 0.0, np.zeros((p.size, p.size)), np.zeros(p.size)
         for line, x, v, sigma, found in data:
             rows = line.evaluate(x, ["line", *of_line], **{n: p[names.index(n)] for n in of_line})
             scale = np.max(v) / rows["line"].max()
@@ -120,19 +123,40 @@ def by_moments(series, moments=FOUR, reference=np.inf, known=None, start=None, i
             weighted = slopes @ np.linalg.inv(covariance)
             matrix += weighted @ slopes.T
             gradient += weighted @ rest
+            chi2 += rest @ np.linalg.solve(covariance, rest)
         for name, (value, error) in known.items():
             i = names.index(name)
             matrix[i, i] += error**-2
             gradient[i] += (value - p[i]) / error**2
-        size = np.sqrt(np.diag(matrix))
-        step = np.linalg.solve(matrix / np.outer(size, size), gradient / size) / size
-        step = step * min(1.0, 0.3 / max(abs(step[: len(of_line)]).max(), 1e-9))
-        p = p + step
-        p = np.where([n == "sigma2" for n in names], np.maximum(p, 0.0), p)
-        if np.all(np.abs(step) * size < 1e-3):
+            chi2 += ((value - p[i]) / error) ** 2
+        return float(chi2), matrix, gradient
+
+    p, damping, calm = np.array(list(start.values()), float), 0.0, 0
+    now = state(p)
+    for _ in range(iterations):
+        size = np.sqrt(np.diag(now[1]))
+        step = np.linalg.solve(now[1] / np.outer(size, size) + damping * np.eye(p.size), now[2] / size) / size
+        trial = p + step * min(1.0, 0.3 / max(abs(step[: len(of_line)]).max(), 1e-9))
+        trial = np.where(positive, np.maximum(trial, 0.0), trial)
+        new = state(trial)
+        change = now[0] - new[0]
+        calm = calm + 1 if abs(change) < 1e-6 else 0
+        if change >= 0.0:
+            p, now = trial, new
+        if calm == 5 or (calm and damping < 1e-5):
             break
-    errors = np.sqrt(np.diag(np.linalg.inv(matrix / np.outer(size, size)))) / size
-    return {n: (float(v), float(e)) for n, v, e in zip(names, p, errors)}
+        damping = max(10.0 * damping, 1e-3) if change < 0.0 else (0.0 if damping < 1e-4 else 0.2 * damping)
+    else:
+        raise RuntimeError("the fit of the moments did not come to rest")
+    size = np.sqrt(np.diag(now[1]))
+    covariance = np.linalg.inv(now[1] / np.outer(size, size)) / np.outer(size, size)
+    return Result(names, p, covariance, now[0], len(data) * (len(moments) + stable) + len(known) - p.size)
+
+
+def by_moments(series, moments=FOUR, reference=np.inf, known=None, start=None, iterations=60) -> dict:
+    """The values and errors of `fit_moments`, as {name: (value, error)}."""
+    fit = fit_moments(series, moments, reference, known, start, iterations)
+    return {name: (fit[name], fit.error(name)) for name in fit.names}
 
 
 def slopes_of_moments(condition, names, of_line, moments=FOUR):

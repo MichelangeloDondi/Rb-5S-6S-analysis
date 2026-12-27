@@ -39,9 +39,22 @@ def main():
     measured, _ = other_lines.rubidium_5d()
     slopes = chapter.usual(chapter.published())
     every = chapter.read("measured_families")[0]
-    _, without, _ = chapter.read("measured_tests")
+    _, no_force, _ = chapter.read("measured_tests")
     size = lambda row: (float(row["light_force"]), float(row["light_force_error"]))  # noqa: E731
-    (value, error), (nothing, spread) = size(every), size(without)
+    speeds = chapter.read("positronium_one_speed")
+    ours, theirs = (
+        np.array([float(r[k]) for r in chapter.read("positronium_line")]) for k in ("this_program", "published")
+    )
+    here, there = chapter.read("positronium_spectrum")
+    keys = ("polarization", "axis_reversed", "errors", "dips", "highest_power", "light_shift")
+    near = {tuple(r[k] for k in keys): float(r["Q"]) for r in chapter.read("nanofiber")}
+    signs = [v / near[*key[:5], "-0.9656"] for key, v in near.items() if key[5] == "1" and key[1] == "False"]
+    # a fit with a wider limit of the power or with one more dip cannot be worse
+    nested = [v / near[*key[:4], "1.8", key[5]] - 1 for key, v in near.items() if key[4] == "6.0"]
+    nested += [v / near[*key[:3], "1", *key[4:]] - 1 for key, v in near.items() if key[3] == "2"]
+    ytterbium = {r["quantity"]: (float(r["value"]), float(r["error"])) for r in chapter.read("ytterbium")}
+    with_power, without = (ytterbium[f"polarizability {k} the measured power"] for k in ("with", "without"))
+    (value, error), (nothing, spread) = size(every), size(no_force)
     return write_checks(
         HERE,
         {
@@ -60,11 +73,22 @@ def main():
             ),
             "measured lines, light force against the calculation, in errors": ((value - 1) / error, 2.0),
             "simulated scans without light force, in errors": (nothing / spread, 2.0),
+            "nanofiber, Q of the calculated over the opposite sign": (max(signs), 0.5),
+            "nanofiber, a wider fit is worse": (max(0.0, *nested), 1e-3),
+            "positronium of one speed, ionized": (max(float(r["ionized_largest_difference"]) for r in speeds), 2e-4),
+            "positronium of one speed, excited": (max(float(r["excited_largest_difference"]) for r in speeds), 4e-3),
+            "positronium, line of the experiment": (np.abs(ours - theirs).max() / theirs.max(), 0.01),
+            "positronium, chi squared against the published line": (float(here["chi2"]) - float(there["chi2"]), 1.0),
+            "ytterbium against the published value, in errors": ((with_power[0] - 0.312) / 0.034, 1.0),
+            "ytterbium without the power, in errors": ((without[0] - 0.312) / np.hypot(without[1], 0.034), 1.0),
             "random signs with a light force as large": (float(chapter.read("measured_signs")[0]["share"]), 1e-3),
         },
         {
             "published lines, usual analysis": (min(slopes.values()) - 1, 0.015),
-            "measured lines without light force, in errors": (value / error, 3.0),
+            "nanofiber, Q per point with a reversed axis": (
+                near["linear", "True", "assumed", "1", "6.0", "1"] / 144,
+                5.0,
+            ),
         },
     )
 

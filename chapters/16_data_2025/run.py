@@ -1,9 +1,12 @@
 """Chapter 16. The sweeps of 2025, read with the complete model.
 
 python run.py beam      results/beam.csv, change of the line by the aperture that cut the beam, a quarter of an hour
-python run.py fit       results/widths.csv and results/joint.csv from the raw traces, two minutes
+python run.py optics    results/optics.csv, the same by a returning beam out of place and by other beams, ten minutes
+python run.py fit       results/widths.csv, explanations.csv and joint.csv from the raw traces, three minutes
+python run.py joint     results/joint.csv alone, the joint fits of all sweeps, from the raw traces, half a minute
 python run.py copies    results/copies.csv, the same analysis of simulated copies of the data, five minutes
-python run.py           images/data_2025.png and the numbers of the page
+python run.py effects   results/effects.csv, the coefficient without one effect, from the raw traces, five minutes
+python run.py           images/data_2025.png, images/effects.png and the numbers of the page
 """
 
 import csv
@@ -12,26 +15,29 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from rb5s6s.beam import ClippedBeam  # noqa: E402
 from rb5s6s.beams import Clipped  # noqa: E402
 from rb5s6s.collisions import self_broadening  # noqa: E402
 from rb5s6s.constants import COLLECTION_HALF_LENGTH, PEAKS, WAVELENGTH  # noqa: E402
 from rb5s6s.density import density  # noqa: E402
-from rb5s6s.experiment import component, speed  # noqa: E402
+from rb5s6s.experiment import back_to_same, component, speed  # noqa: E402
 from rb5s6s.joint import Condition, JointFit  # noqa: E402
-from rb5s6s.model import Line, Setting, evaluate  # noqa: E402
+from rb5s6s.model import Line, Setting, curves, evaluate  # noqa: E402
 from rb5s6s.noise import signal_level  # noqa: E402
 from rb5s6s.paths import path_line  # noqa: E402
 from rb5s6s.reference import WIDTHS  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.spectrum import jitter, nodes, refine, slope  # noqa: E402
+from rb5s6s.spectrum import at, jitter, nodes, refine, slope  # noqa: E402
 from rb5s6s.style import BLUE, COLOR, INK, MARKER, MUTED, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
+from rb5s6s.window import slices  # noqa: E402
 
 WINDOW = 18.0  # MHz on each side of the line
 SIGMA2 = 0.37**2  # MHz^2, slow laser noise
@@ -41,6 +47,12 @@ NAMES = {"4192": "$^{85}$Rb F = 3", "4154": "$^{85}$Rb F = 2", "4207": "$^{87}$R
 
 
 POWERS = (0.025, 0.075, 0.125, 0.175, 0.225)  # W
+
+
+def places():
+    """Distances from the focus in m, and weights, of the slices that the detector sees through the vapor at 130 °C."""
+    rayleigh = np.pi * Setting().waist ** 2 / WAVELENGTH
+    return [(z * rayleigh, w) for z, w in slices(COLLECTION_HALF_LENGTH, rayleigh, 130.0, 4)]
 
 
 class Symmetric:
@@ -64,17 +76,118 @@ def calculate_beam():
     here and is symmetric, so one side is enough.
     """
     atom, half = replace(component(85, 3), extra=WIDTHS["lorentz"]), nodes(64)[nodes(64) > 0.0]
-    x, weight = np.polynomial.legendre.leggauss(6)
     options = {"n_x": 28, "n_r": 16, "reach": 2.6, "edge": 4.4}
     rows = []
     for power in POWERS:
         setting, change = Setting(power=power), np.zeros(half.size)
         line = lambda z, cut, s=setting: path_line(atom, Symmetric(s, z, cut), s.waist, speed(130.0), half, **options)
-        for z, w in zip(COLLECTION_HALF_LENGTH * x[3:], weight[3:]):
+        for z, w in places():
             change += w * (0.5 * (line(z, True) + line(-z, True)) - line(z, False))  # the focus is not quite symmetric
         rows += [{"power_W": power, "detuning_MHz": f"{d:.5f}", "change": f"{c:.6e}"} for d, c in zip(half, change)]
         print(power, flush=True)
     write_rows(HERE / "results" / "beam.csv", rows)
+
+
+class Optics(NamedTuple):
+    """What was not measured in 2025. The radius of the beam before the bore is zero for the one that gives 43 µm."""
+
+    before_mm: float = 0.0
+    lens_mm: float = 0.0  # displacement of the lens behind the cell along the beam
+    apart_waists: float = 0.0  # distance between the two beams
+
+
+BEFORE = (0.0, 1.2, 1.5, 1.75, 3.0)
+LENS = [Optics(lens_mm=moved) for moved in (3.0, 6.0, 9.0, 12.0, 15.0)]
+APART = [Optics(apart_waists=apart) for apart in (0.3, 0.6, 0.9, 1.2)]
+OTHER = [o._replace(before_mm=before) for before in BEFORE[1:] for o in (Optics(), *LENS[:3], *APART[1:])]
+
+
+@lru_cache(None)
+def beam_before(radius_mm):
+    return ClippedBeam(1e-3 * radius_mm) if radius_mm else ClippedBeam.with_waist(Setting().waist)
+
+
+class Returning:
+    """The coupling of a cut beam and a returning beam that may miss it, without a light shift.
+
+    The lens behind the cell and the mirror image the plane in front of the lens onto itself. With the lens out of place
+    by d the returning field at z is therefore the forward one at 2 d - z. The place z is counted from the middle
+    between the two foci.
+    """
+
+    def __init__(self, setting, z, optics=Optics()):
+        beam, self.r = beam_before(optics.before_mm), np.linspace(0.0, 5e-4, 1500)
+        self.there, self.back = (beam.field(self.r, 1e-3 * optics.lens_mm + v) for v in (z, -z))
+        self.half = 0.5 * optics.apart_waists * setting.waist
+        # the intensity over that of a Gaussian beam of 43 µm
+        self.strength = setting.coupling * beam.peak_per_watt * 0.5 * np.pi * setting.waist**2
+
+    def __call__(self, x, y):
+        one = np.interp(np.hypot(x - self.half, y), self.r, self.there, right=0.0)
+        two = np.interp(np.hypot(x + self.half, y), self.r, self.back, right=0.0)
+        return 0.0 * x, self.strength * one * two
+
+    def width(self):
+        """Radius at which the coupling has fallen to exp(-2) of that in the middle."""
+        size = np.abs(self(0.0 * self.r, self.r)[1])
+        return float(self.r[np.argmax(size < np.exp(-2.0) * size[0])])
+
+
+def line_with(arguments):
+    """The line at one power and one place along the beam, for one set of optics."""
+    power, optics, z = arguments
+    setting, half = Setting(power=power), nodes(64)[nodes(64) > 0.0]
+    atom, light = replace(component(85, 3), extra=WIDTHS["lorentz"]), Returning(setting, z, optics)
+    options = {"n_x": 24, "n_r": 16, "reach": 2.6, "edge": 4.4, "workers": 1}
+    if optics.apart_waists:  # not round, so paths in several directions
+        options |= {"directions": 4, "n_r": 20}
+    radius = light.width()
+    return radius / setting.waist * path_line(atom, light, radius, speed(130.0), half, **options)
+
+
+def calculate_optics(workers=5):
+    """The line for other optics over that for a beam of 43 µm and equal beams, at 130 °C.
+
+    The lines are summed over the detected length. Without a light shift they are symmetric.
+    """
+    jobs = [(power, optics, z) for power in POWERS for optics in (Optics(), *LENS, *APART, *OTHER) for z, _ in places()]
+    with ProcessPoolExecutor(workers) as pool:
+        lines = dict(zip(jobs, pool.map(line_with, jobs)))
+    whole = lambda power, optics: sum(w * lines[power, optics, z] for z, w in places())  # noqa: E731
+    half, rows = nodes(64)[nodes(64) > 0.0], []
+    for power in POWERS:
+        for optics in (*LENS, *APART, *OTHER):
+            head, ratio = optics._asdict() | {"power_W": power}, whole(power, optics) / whole(power, Optics())
+            rows += [head | {"detuning_MHz": f"{d:.5f}", "ratio": f"{c:.6f}"} for d, c in zip(half, ratio)]
+    write_rows(HERE / "results" / "optics.csv", rows)
+
+
+def optics_of(row):
+    return Optics(*(float(row[name]) for name in Optics._fields))
+
+
+@lru_cache(None)
+def light_left(optics):
+    """Coupling in the middle between the two foci and the two axes, over that of equal beams."""
+    there, here = (abs(Returning(Setting(), 0.0, o)(0.0, 0.0)[1]) for o in (optics, Optics()))
+    return float(there / here)
+
+
+def of_equal_beams(optics):
+    """The two quantities of a line of equal beams that has the light and the focus of these optics."""
+    return {"gain": light_left(optics), "waist": beam_before(optics.before_mm).waist / Setting().waist}
+
+
+@lru_cache(None)
+def by_the_optics(optics, power_mW):
+    """The line for these optics, over that of equal beams with the same light and the same focus."""
+    rows = [r for r in read("optics") if optics_of(r) == optics and round(1e3 * float(r["power_W"])) == power_mW]
+    half = np.array([float(r["ratio"]) for r in rows])
+    line = Cut(Setting(power=1e-3 * power_mW, length=COLLECTION_HALF_LENGTH, soft=True))
+    there, other = (
+        line.curves(alpha=0.0, lorentz=WIDTHS["lorentz"], **more)["line"] for more in ({}, of_equal_beams(optics))
+    )
+    return refine(np.concatenate([half[::-1], half]) * at(there, nodes(64))) / other
 
 
 @lru_cache(None)
@@ -102,6 +215,27 @@ class Cut(Line):
         return found | {"sigma2": 0.5 * slope(found["detuning"])}
 
 
+class OtherOptics(Cut):
+    """The same for other optics.
+
+    A line of equal beams has the same light in the middle between the foci and the same focus. A factor close to one
+    holds what else changes the line.
+    """
+
+    def __init__(self, setting, optics):
+        super().__init__(setting)
+        self.optics = optics
+
+    def curves(self, gain=1.0, waist=1.0, **quantities):
+        equal = of_equal_beams(self.optics)
+        found = dict(super().curves(gain=gain * equal["gain"], waist=waist * equal["waist"], **quantities))
+        factor = by_the_optics(self.optics, round(1e3 * self.setting.power))
+        for name in ("line", "lorentz", "waist"):
+            found[name] = factor * found[name]
+        found["detuning"] = slope(found["line"])
+        return found | {"sigma2": 0.5 * slope(found["detuning"])}
+
+
 def grown(temperature):
     """Density in 1e12 cm^-3, times the slow growth of the collision rate with the temperature."""
     return density(float(temperature)) * ((temperature + 273.15) / 403.15) ** 0.3
@@ -123,7 +257,7 @@ def measured():
 
 def line_of(key, strong=True) -> Line:
     peak = PEAKS[key[0]]
-    here = {"isotope": peak["isotope"], "F": peak["F"], "length": COLLECTION_HALF_LENGTH}
+    here = {"isotope": peak["isotope"], "F": peak["F"], "length": COLLECTION_HALF_LENGTH, "soft": True}
     return Cut(
         Setting(power=1e-3 * key[2], temperature=float(key[1]), strong=strong, wave=strong, trapped=strong, **here)
     )
@@ -153,9 +287,14 @@ def fit(data, widths, strong=True, own_laser=True, detector=False):
     return JointFit(conditions, start, priors, positive).run(iterations=100)
 
 
-def self_broadened(powers):
-    """Widths that follow the density, with a width at no density, for the conditions with these powers."""
-    return lambda key: {"beta": 1e-3 * grown(key[1]), "gas": 1.0} if key[2] in powers else None
+def widths_of(key, each=True) -> dict:
+    """Width that follows the density, and a constant one for each power, or the same for all powers."""
+    return {"beta": 1e-3 * grown(key[1]), f"gas {key[2]}" if each else "gas": 1.0}
+
+
+def self_broadened(powers, each=False):
+    """The widths of the conditions with these powers."""
+    return lambda key: widths_of(key, each) if key[2] in powers else None
 
 
 class FixedPower(Cut):
@@ -181,14 +320,16 @@ LIGHT = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0)  # intensity at the atoms over 
 def explanation(arguments):
     """Joint fit of the lines at 130 °C with one free quantity for each power, at a given intensity at the atoms.
 
+    A fourth argument stands for other optics.
+
     The last columns give the measured height over that of the model at 25 and 75 mW, relative to 225 mW. It should be
     one.
     """
-    here, name, light = arguments
+    here, name, light, optics = (*arguments, Optics())[:4]
     conditions, start = [], {}
     for key, (_, _, sweeps) in here.items():
         depends, fixed = {"lorentz": {"width": 1.0}, "sigma2": {"noise": 1.0}}, {"alpha": 0.0, "gain": light}
-        line = line_of(key)
+        line = line_of(key) if optics == Optics() else OtherOptics(line_of(key).setting, optics)
         if CHANGING[name]:
             depends[CHANGING[name][0]] = {f"{key[2]} mW" + (f" {key[0]}" if "each line" in name else ""): 1.0}
         if name == "focus":  # the same power in another focus, so that the intensity follows from its size
@@ -205,7 +346,8 @@ def explanation(arguments):
     found = JointFit(conditions, start, positive=positive).run(iterations=120, keep=True)
     sizes = iter(found.residuals)
     height = {key: np.mean([next(sizes)[3][0] for _ in v[2]]) for key, v in here.items()}
-    row = {"changes": name, "light": light, "chi2": f"{found.chi2:.1f}", "dof": found.dof}
+    row = {"changes": name, "light": light} | optics._asdict()
+    row |= {"chi2": f"{found.chi2:.1f}", "dof": found.dof}
     at = lambda p: f"{found[f'{p} mW']:.4f}" if f"{p} mW" in found.names else ""  # noqa: E731
     row |= {f"at {p} mW": at(p) for p in (25, 75, 125, 175, 225)}
     for one in ("waist", "loss"):
@@ -220,6 +362,9 @@ def explanations(data, pool):
     each = "laser noise of each line"
     jobs = [(here, name, light) for name in ("nothing", each, f"{each}, free waist") for light in LIGHT]
     jobs += [(here, name, 1.0) for name in ("width", "laser noise", "focus", "detector")]
+    jobs += [(here, name, 1.0, o) for name in ("nothing", each) for o in (*LENS, *APART)]
+    jobs += [(here, f"{each}, free waist", 1.0, o) for o in (*LENS[:3], *APART)]
+    jobs += [(here, each, 1.0, optics) for optics in OTHER]
     write_rows(HERE / "results" / "explanations.csv", list(pool.map(explanation, jobs)))
 
 
@@ -234,40 +379,175 @@ def calculate():
         for k in data
     ]
     write_rows(HERE / "results" / "widths.csv", rows)
-    high, every = (225,), (25, 75, 125, 175, 225)
-    cases = {
-        "complete model, 225 mW": (high, True, False),
-        "complete model, all powers": (every, True, False),
-        "weak drive, 225 mW": (high, False, False),
-        "weak drive, all powers": (every, False, False),
-        "free detector, all powers": (every, True, True),
-    }
-    rows = []
-    for name, (powers, strong, detector) in cases.items():
-        found = fit(data, self_broadened(powers), strong, detector=detector)
-        row = {"case": name, "beta": f"{found['beta']:.3f}", "beta_error": f"{found.error('beta'):.3f}"}
-        row |= {"gas_MHz": f"{found['gas']:.4f}", "gas_error_MHz": f"{found.error('gas'):.4f}"}
-        rows.append(row | {"chi2": f"{found.chi2:.1f}", "dof": found.dof})
-        print(row, flush=True)
-    write_rows(HERE / "results" / "joint.csv", rows)
+    calculate_joint(data)
+
+
+EVERY = (25, 75, 125, 175, 225)  # mW
+#: The joint fits, as {name: (powers, strong drive, free detector, a constant width for each power)}
+JOINT = {
+    "complete model, a width for each power": (EVERY, True, False, True),
+    "complete model, one width": (EVERY, True, False, False),
+    "complete model, 225 mW": ((225,), True, False, False),
+    "weak drive, one width": (EVERY, False, False, False),
+    "free detector, one width": (EVERY, True, True, False),
+}
+
+
+def joint_fit(arguments):
+    """One row of joint.csv."""
+    data, name = arguments
+    powers, strong, detector, each = JOINT[name]
+    found = fit(data, self_broadened(powers, each), strong, detector=detector)
+    row = {"case": name, "beta": f"{found['beta']:.3f}", "beta_error": f"{found.error('beta'):.3f}"}
+    for power in EVERY:
+        here = f"gas {power}" if each else "gas" if power in powers else ""
+        row |= {f"gas {power} mW": f"{found[here]:.4f}" if here else ""}
+        row |= {f"error {power} mW": f"{found.error(here):.4f}" if here else ""}
+    return row | {"chi2": f"{found.chi2:.1f}", "dof": found.dof}
+
+
+def calculate_joint(data=None):
+    """The joint fits of all sweeps, and the conditions of the sweeps."""
+    data = data or measured()
+    with ProcessPoolExecutor(5) as pool:
+        write_rows(HERE / "results" / "joint.csv", list(pool.map(joint_fit, [(data, name) for name in JOINT])))
     rows = []
     for key, (block, error, sweeps) in data.items():
-        if key[2] == 225:
-            heights = [np.quantile(signal_level(v), 0.999) for _, v, _ in sweeps]
-            rows.append(
-                {"component": key[0], "temperature_C": key[1], "block": f"{block[1]} {block[2]}"}
-                | {"height_V": f"{np.mean(heights):.4f}", "axis_error": f"{error:.5f}", "sweeps": len(sweeps)}
-                | {"step_MHz": f"{np.mean([x[1] - x[0] for x, _, _ in sweeps]):.5f}"}
-            )
+        heights = [np.quantile(signal_level(v), 0.999) for _, v, _ in sweeps]
+        rows.append(
+            {"component": key[0], "temperature_C": key[1], "power_mW": key[2], "block": f"{block[1]} {block[2]}"}
+            | {"height_V": f"{np.mean(heights):.4f}", "axis_error": f"{error:.5f}", "sweeps": len(sweeps)}
+            | {"step_MHz": f"{np.mean([x[1] - x[0] for x, _, _ in sweeps]):.5f}"}
+        )
     write_rows(HERE / "results" / "conditions.csv", rows)
 
 
+# --- which effects matter ---
+
+
+class Weak(Cut):
+    """The line without saturation and without the loss into the other level.
+
+    The trapped light changes it as much as the complete line.
+    """
+
+    beam = Cut
+
+    def curves(self, **quantities):
+        found = dict(self.beam(self.setting.with_(strong=False)).curves(**quantities))
+        still = {name: value for name, value in quantities.items() if name != "sigma2"}
+        trapped, clear = (curves(s, **still)["line"] for s in (self.setting, self.setting.with_(trapped=False)))
+        for name in ("line", "lorentz"):
+            found[name] = found[name] * trapped / clear
+        found["detuning"] = slope(found["line"])
+        return found | {"sigma2": 0.5 * slope(found["detuning"])}
+
+
+class Gaussian(Line):
+    """The line of a beam that no aperture cuts."""
+
+
+class Simple(Weak):
+    """Weak light in a Gaussian beam."""
+
+    beam = Line
+
+
+def without_limit(kind):
+    """The same line, for which the variance of the laser noise may be negative.
+
+    This is no physical line. It shows what the limit at zero does to the other quantities of a fit.
+    """
+
+    class Free(kind):
+        def curves(self, sigma2=0.0, **quantities):
+            found = dict(super().curves(sigma2=max(sigma2, 0.0), **quantities))
+            if sigma2 < 0.0:
+                found["line"] = found["line"] + sigma2 * found["sigma2"]
+                found["detuning"] = slope(found["line"])
+            return found
+
+    return Free
+
+
+#: What the fit leaves out, as (kind of line, changes of the setting, constants, quantity that is not fitted)
+EFFECTS = {
+    "nothing": (Cut, {}, {}, ""),
+    "laser noise": (Cut, {}, {"sigma2": 0.0}, "sigma2"),
+    "width at zero density": (Cut, {}, {}, "gas"),
+    "trapped light": (Cut, {"trapped": False}, {}, ""),
+    "light shift, sweeps up": (Cut, {}, {"alpha": 1.0}, ""),  # these two are added, since the fits leave it out
+    "light shift, sweeps down": (Cut, {}, {"alpha": -1.0}, ""),
+    "aperture": (Gaussian, {}, {}, ""),
+    "saturation and loss": (Weak, {}, {}, ""),
+    "loss into the other F": (Cut, {}, {"back": 1.0}, ""),
+    "beam grows along z": (Cut, {"length": 0.0, "soft": False}, {}, ""),
+    "slow atoms": (Cut, {"wave": False}, {}, ""),
+    "soft ends": (Cut, {"soft": False}, {}, ""),
+    "all from the aperture on": (Simple, {"wave": False, "soft": False, "length": 0.0}, {}, ""),
+}
+
+
+#: Quantities that cannot become negative in the fit
+LIMITS = {"none": (), "noise": ("sigma2",), "noise and width": ("sigma2", "gas")}
+
+
+def without_effect(arguments):
+    """Self-broadening from all sweeps with a model that lacks an effect."""
+    data, name, limit = arguments
+    kind, changes, constants, dropped = EFFECTS[name]
+    conditions, start, priors = [], {}, {}
+    for key, (block, error, sweeps) in data.items():
+        setting = line_of(key).setting
+        fixed = {"alpha": 0.0} | constants
+        if "back" in fixed:  # every decay returns
+            fixed["back"] = 1.0 - back_to_same(setting.isotope, setting.F)
+        rate, laser = f"rate {block[1]} {block[2]}", f"sigma2 {key}"
+        widths = {n: v for n, v in widths_of(key).items() if n == "beta" or dropped != "gas"}
+        depends = {"lorentz": widths, "stretch": {rate: 1.0}} | (
+            {} if dropped == "sigma2" else {"sigma2": {laser: 1.0}}
+        )
+        start |= dict.fromkeys(widths, 0.1) | {rate: 0.0} | ({} if dropped == "sigma2" else {laser: SIGMA2})
+        priors[rate] = 0.0, error
+        line = (without_limit(kind) if limit == "none" else kind)(setting.with_(**changes))
+        conditions.append(Condition(line, sweeps, depends, fixed, scatter=RATE, full_scale=TOP))
+    positive = tuple(n for n in start if n.split()[0] in LIMITS[limit])
+    found = JointFit(conditions, start, priors, positive).run(iterations=200)
+    row = {"left out": name, "limit": limit, "beta": f"{found['beta']:.4f}", "beta_error": f"{found.error('beta'):.4f}"}
+    return row | {"chi2": f"{found.chi2:.2f}", "dof": found.dof}
+
+
+def without_noise(beta=3.5, gas=0.03):
+    """The sweeps as the complete model calculates them, without noise but with its size."""
+    data = {}
+    for r in read("conditions"):
+        key = r["component"], int(r["temperature_C"]), int(r["power_mW"])
+        height, line = float(r["height_V"]), line_of(key)
+        found = line.curves(alpha=0.0, lorentz=1e-3 * grown(key[1]) * beta + gas, sigma2=SIGMA2)
+        x = np.arange(-WINDOW, WINDOW, float(r["step_MHz"]))
+        rows = evaluate(found, x, ["line", "detuning"])
+        v = height / found["line"].max() * rows["line"]
+        noise = Noise().sigma(v, height / found["line"].max() * rows["detuning"], height)
+        data[key] = tuple(["", *r["block"].split()]), float(r["axis_error"]), [(x, v, noise)] * int(r["sweeps"])
+    return data
+
+
+def calculate_effects():
+    """The coefficient without each effect, from the sweeps of 2025 and from simulated ones."""
+    made, real = without_noise(), measured()
+    jobs = [("2025", real, name, limit) for limit in LIMITS for name in EFFECTS]
+    jobs += [("simulated", made, name, "noise") for name in EFFECTS]
+    with ProcessPoolExecutor(4) as pool:
+        found = list(pool.map(without_effect, [job[1:] for job in jobs]))
+    write_rows(HERE / "results" / "effects.csv", [{"sweeps": job[0]} | row for job, row in zip(jobs, found)])
+
+
 def copy_of_the_data(arguments):
-    """The sweeps at 225 mW, simulated with a known self-broadening, and what the analysis finds in them."""
+    """All sweeps, simulated with a known self-broadening, and what the joint fit finds in them."""
     seed, beta, gas = arguments
     rng, data, rates = np.random.default_rng(seed), {}, {}
     for r in read("conditions"):
-        key = r["component"], int(r["temperature_C"]), 225
+        key = r["component"], int(r["temperature_C"]), int(r["power_mW"])
         height, step, error = float(r["height_V"]), float(r["step_MHz"]), float(r["axis_error"])
         rate = rates.setdefault(r["block"], error * rng.normal())
         line, sweeps = line_of(key), []
@@ -280,7 +560,7 @@ def copy_of_the_data(arguments):
             noise = Noise().sigma(v, height / found["line"].max() * rows["detuning"], height)
             sweeps.append((x, v + noise * rng.normal(size=x.size), noise))
         data[key] = tuple(["", *r["block"].split()]), error, sweeps
-    result = fit(data, self_broadened((225,)))
+    result = fit(data, widths_of)
     return {"seed": seed, "planted": beta, "found": f"{result['beta']:.4f}", "error": f"{result.error('beta'):.4f}"}
 
 
@@ -312,22 +592,40 @@ def power_series(rows):
     return out
 
 
+def chi2_of(changes, light=None, optics=lambda o: o == Optics()):
+    """The least chi squared of the fits with these changes, for one intensity or for any, and for some optics."""
+    rows = [r for r in read("explanations") if r["changes"] == changes and optics(optics_of(r))]
+    return min(float(r["chi2"]) for r in rows if light in (None, float(r["light"])))
+
+
 def better():
     """How much each explanation lowers chi squared against one width for all powers, and how many numbers it adds."""
-    rows = read("explanations")
-    chi2 = lambda name, *light: min(  # noqa: E731
-        float(r["chi2"]) for r in rows if r["changes"] == name and (not light or float(r["light"]) in light)
-    )
-    least, each = chi2("nothing", 1.0), "laser noise of each line"
+    least, each = chi2_of("nothing", 1.0), "laser noise of each line"
     return {
-        "less light": (least - chi2("nothing"), 1),
-        "detector": (least - chi2("detector"), 1),
-        "width at each power": (least - chi2("width"), 4),
-        "laser noise at each power": (least - chi2("laser noise"), 4),
-        "focus at each power": (least - chi2("focus"), 5),
-        "laser noise of each line": (least - chi2(each, 1.0), 19),
-        "the same with less light": (least - chi2(each), 20),
+        "less light": (least - chi2_of("nothing"), 1),
+        "returning beam out of place": (least - chi2_of("nothing", 1.0, lambda o: o != Optics()), 1),
+        "detector": (least - chi2_of("detector"), 1),
+        "width at each power": (least - chi2_of("width"), 4),
+        "laser noise at each power": (least - chi2_of("laser noise"), 4),
+        "focus at each power": (least - chi2_of("focus"), 5),
+        "laser noise of each line": (least - chi2_of(each, 1.0), 19),
+        "the same with less light": (least - chi2_of(each), 20),
     }
+
+
+def farthest(missed, above=4.0):
+    """How far out of place the returning beam can be, for `missed` as lens or distance in ascending order.
+
+    There chi squared is `above` its minimum, with free laser noise and the calculated waist. The line changes with the
+    square u of the displacement, so chi squared is a parabola in u for small ones.
+    """
+    here = "laser noise of each line"
+    u = np.array([0.0, *(max(optics) for optics in missed[:2])]) ** 2
+    chi2 = [chi2_of(here, 1.0), *(chi2_of(here, 1.0, lambda o, this=this: o == this) for this in missed[:2])]
+    c, b, start = np.polyfit(u, chi2, 2)
+    least = start - max(-b, 0.0) ** 2 / (4.0 * c)
+    found = float(np.sqrt((-b + np.sqrt(b**2 + 4.0 * c * (least + above - start))) / (2.0 * c)))
+    return Optics(*(found * (value > 0.0) for value in missed[0]))
 
 
 def most_light(above=4.0):
@@ -335,17 +633,16 @@ def most_light(above=4.0):
 
     The laser noise is free for every line at every power, since the four lines were recorded one after the other.
     """
-    rows = [r for r in read("explanations") if r["changes"] == "laser noise of each line"]
-    light, chi2 = (np.array([float(r[k]) for r in rows]) for k in ("light", "chi2"))
-    return float(np.interp(chi2.min() + above, chi2, light))
+    chi2 = np.array([chi2_of("laser noise of each line", light) for light in LIGHT])
+    return float(np.interp(chi2.min() + above, chi2, LIGHT))
 
 
 def draw(rows, joint, copies, theory):
     fig, (p, q, s, r) = plt.subplots(1, 4, figsize=(WIDTH, 2.6), width_ratios=(1, 1, 0.8, 0.85), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
-    best = joint["complete model, 225 mW"]
+    best = joint["complete model, a width for each power"]
     x = np.linspace(0, 38, 50)
-    p.plot(x, 1e3 * float(best["gas_MHz"]) + float(best["beta"]) * x, color=INK, lw=1.0)
+    p.plot(x, 1e3 * float(best["gas 225 mW"]) + float(best["beta"]) * x, color=INK, lw=1.0)
     p.fill_between(
         x,
         (theory["value"] - theory["error"]) * x,
@@ -369,9 +666,16 @@ def draw(rows, joint, copies, theory):
     q.legend(loc="upper right", handletextpad=0.1, borderpad=0, labelspacing=0.25, fontsize=7)
     found = better()
     for i, (name, (gain, count)) in enumerate(found.items()):
-        s.barh(-i, gain, height=0.6, color=BLUE if "light" in name else MUTED, lw=0)
+        s.barh(-i, gain, height=0.6, color=BLUE if "light" in name or "beam" in name else MUTED, lw=0)
         s.text(8, -i, f"{count}", color="white", size=6.5, va="center")
-    names = [n.replace(" at", "\nat").replace(" of", "\nof").replace(" with", "\nwith") for n in found]
+    names = [
+        {
+            "less light": "lower intensity",
+            "returning beam out of place": "displaced\nreturning beam",
+            "the same with less light": "the same with\nlower intensity",
+        }.get(n, n.replace(" at", "\nat").replace(" of", "\nof"))
+        for n in found
+    ]
     s.set_yticks([-i for i in range(len(names))], names, size=7)
     for beta in sorted({float(c["planted"]) for c in copies}):
         found = np.array([float(c["found"]) for c in copies if float(c["planted"]) == beta])
@@ -380,17 +684,86 @@ def draw(rows, joint, copies, theory):
     r.plot((0, 8), (0, 8), color=MUTED, lw=0.7)
     p.set(xlim=(-0.8, 38), xlabel="density (10$^{12}$ cm$^{-3}$)", ylabel="collisional width (kHz)")
     q.set(xlim=(0, 250), xlabel="power (mW)", ylabel="Lorentzian width (kHz)", xticks=(25, 75, 125, 175, 225))
-    r.set(xlim=(0, 8), ylim=(0, 8), xlabel="planted coefficient", ylabel="coefficient found")
-    s.set(xlabel="$\\chi^2$ lower by")
+    r.set(xlim=(0, 8), ylim=(0, 8), xlabel="simulated coefficient", ylabel="fitted coefficient")
+    s.set(xlabel="decrease of $\\chi^2$")
     for ax, name in zip((p, q, s, r), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "data_2025.png")
 
 
+SMALL, LEAST = 1 / 3, 0.004  # changes over the uncertainty: negligible, and the smallest one in the figure
+VAPOR = 0.13  # relative error of the vapor density
+LABELS = {
+    "laser noise": "laser noise",
+    "width at zero density": "width at zero density",
+    "trapped light": "trapped light",
+    "light shift": "light shift",
+    "aperture": "aperture",
+    "saturation and loss": "saturation and loss of atoms",
+    "loss into the other F": "loss of atoms alone",
+    "slow atoms": "slow atoms",
+    "beam grows along z": "growth of the beam",
+    "soft ends": "soft ends of the detected length",
+}
+
+
+def of_effects(sweeps, limit):
+    return {r["left out"]: r for r in read("effects") if (r["sweeps"], r["limit"]) == (sweeps, limit)}
+
+
+def change_without(sweeps, limit):
+    """Change of the coefficient without each effect, over its uncertainty with the error of the density."""
+    rows = of_effects(sweeps, limit)
+    beta, error = (float(rows["nothing"][name]) for name in ("beta", "beta_error"))
+    total = np.hypot(error, VAPOR * beta)
+    out = {name: abs(float(r["beta"]) - beta) / total for name, r in rows.items()}
+    return out | {"light shift": max(out.pop("light shift, sweeps up"), out.pop("light shift, sweeps down"))}
+
+
+def draw_effects(theory):
+    fig, (p, q) = plt.subplots(1, 2, figsize=(WIDTH, 2.5), width_ratios=(1.5, 1), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.05, wspace=0.06)
+    p.axvspan(LEAST, SMALL, color=MUTED, alpha=0.18, lw=0)
+    real, made = change_without("2025", "none"), change_without("simulated", "noise")
+    names = sorted(LABELS, key=lambda name: -real[name])
+    for i, name in enumerate(names):
+        color = BLUE if real[name] > SMALL else MUTED
+        p.plot((LEAST, max(real[name], LEAST)), (-i, -i), color=color, lw=1.0, alpha=0.5)
+        for value, face in ((made[name], "white"), (real[name], color)):
+            mark = {"marker": "o", "ms": 4.5} if value > LEAST else {"marker": "<", "ms": 4.0, "clip_on": False}
+            p.plot(max(value, LEAST), -i, color=color, mfc=face, mew=0.9, ls="", **mark)
+    p.set_yticks([-i for i in range(len(names))], [LABELS[name] for name in names])
+    p.set(xscale="log", xlim=(LEAST, 6), ylim=(-9.6, 1.0), xlabel="change of the coefficient / its uncertainty")
+    p.set_xticks((0.01, 0.1, 1), ("0.01", "0.1", "1"))
+    p.text(0.036, 0.55, "negligible", color=MUTED, size=7, ha="center", va="center")
+    q.axvspan(theory["value"] - theory["error"], theory["value"] + theory["error"], color=MUTED, alpha=0.25, lw=0)
+    shown = {
+        "nothing": "complete",
+        "trapped light": "without\ntrapped light",
+        "all from the aperture on": "simple model",
+    }
+    marks = {"none": (0.22, "o", "white"), "noise": (0.0, "o", BLUE), "noise and width": (-0.22, "s", BLUE)}
+    for i, name in enumerate(shown):
+        for limit, (up, mark, face) in marks.items():
+            r = of_effects("2025", limit)[name]
+            value = float(r["beta"]), up - i
+            q.errorbar(*value, xerr=float(r["beta_error"]), fmt=mark, color=BLUE, mfc=face, ms=4.2, lw=1.0, mew=0.9)
+    q.text(theory["value"], 0.62, "theory", color=MUTED, size=7, ha="center", va="center")
+    q.set_yticks([-i for i in range(len(shown))], list(shown.values()))
+    q.set(xlim=(0, 7), ylim=(-2.5, 0.8), xlabel="coefficient (kHz per 10$^{12}$ cm$^{-3}$)")
+    letter(p, "a")
+    letter(q, "b")
+    save(fig, HERE / "images" / "effects.png")
+
+
 def narrowest(rows, best):
-    """The line farthest below the joint fit at 225 mW, in its own errors."""
+    """The line at 225 mW farthest below the joint fit, in its own errors."""
     below = [
-        (1e-3 * float(best["beta"]) * grown(int(r["temperature_C"])) + float(best["gas_MHz"]) - float(r["width_MHz"]))
+        (
+            1e-3 * float(best["beta"]) * grown(int(r["temperature_C"]))
+            + float(best["gas 225 mW"])
+            - float(r["width_MHz"])
+        )
         / float(r["error_MHz"])
         for r in rows
         if r["power_mW"] == "225"
@@ -406,37 +779,72 @@ def expected():
 def main():
     rows, joint, copies = read("widths"), {r["case"]: r for r in read("joint")}, read("copies")
     draw(rows, joint, copies, self_broadening(130.0))
+    draw_effects(self_broadening(130.0))
+    without = {limit: of_effects("2025", limit) for limit in LIMITS}
+    lower = float(without["noise"]["nothing"]["chi2"]) - float(without["none"]["nothing"]["chi2"])
+    both = without["noise and width"]
+    simpler = float(both["nothing"]["chi2"]) - float(both["all from the aperture on"]["chi2"])
+    moved = lambda rows: f"{float(rows['trapped light']['beta']) - float(rows['nothing']['beta']):.1f}"  # noqa: E731
     means, found = power_series(rows), better()
     noisy = found["laser noise of each line"][0]
-    best, other = joint["complete model, 225 mW"], joint["complete model, all powers"]
-    calm = joint["weak drive, all powers"]
-    row = {r["changes"]: r for r in read("explanations") if r["light"] == "1.0"}
+    lens, apart = farthest(LENS), farthest(APART)
+    best, other = joint["complete model, a width for each power"], joint["complete model, one width"]
+    calm = joint["weak drive, one width"]
+    row = {r["changes"]: r for r in read("explanations") if r["light"] == "1.0" and optics_of(r) == Optics()}
     focus, detector = row["focus"], row["detector"]
     drift = [100 * abs(float(row["laser noise of each line"][f"height {c} 25 mW"]) - 1) for c in COLOR]
     size = min((r for r in read("explanations") if r["waist"]), key=lambda r: float(r["chi2"]))
+    free = [r for r in read("explanations") if r["waist"] and optics_of(r) != Optics()]
+    missed = min(free, key=lambda r: float(r["chi2"]))
     inside = [abs(float(c["found"]) - float(c["planted"])) < float(c["error"]) for c in copies]
     of = lambda row, name="beta", digits=1: (  # noqa: E731
         f"{float(row[name]):.{digits}f} ± "
-        f"{float(row[f'{name}_error' if name == 'beta' else 'gas_error_MHz']):.{digits}f}".replace("-", "−")
+        f"{float(row['beta_error' if name == 'beta' else name.replace('gas', 'error')]):.{digits}f}".replace("-", "−")
     )
     write_numbers(
         HERE,
         {
+            "narrowest line": f"{narrowest(rows, best):.1f}",
+            "beta, no limit": of(without["none"]["nothing"]),
+            "no limit, better by": f"{lower:.0f}",
+            "beta, simple model": of(without["none"]["all from the aperture on"]),
+            "beta, both limits": of(both["nothing"]),
+            "beta, simple model, both limits": of(both["all from the aperture on"]),
+            "simple model, better by": f"{simpler:.0f}",
+            "trapped light, limit": moved(without["noise"]),
+            "trapped light, no limit": moved(without["none"]),
+            "trapped light, simulated": moved(of_effects("simulated", "noise")),
+            "light shift": f"{change_without('2025', 'none')['light shift']:.1f}",
+        },
+        "APPENDIX.md",
+    )
+    write_numbers(
+        HERE,
+        {
+            "beta, both limits": of(both["nothing"]),
             "waist": f"{43 * float(size['waist']):.1f} ± {43 * float(size['waist_error']):.1f} µm",
             "less light, better by": f"{found['less light'][0]:.0f}",
             "laser noise of each line, better by": f"{noisy:.0f}",
             "less light, free laser noise": f"{found['the same with less light'][0] - noisy:.0f}",
             "most light": f"{100 * most_light():.0f}%",
+            "returning beam, better by": f"{chi2_of('laser noise of each line', 1.0) - float(missed['chi2']):.0f}",
+            "returning beam, waist": f"{43 * float(missed['waist']):.0f} µm",
+            "lens, at most": f"{lens.lens_mm:.1f} mm",
+            "beams apart, at most": f"{43 * apart.apart_waists:.0f} µm",
+            "light left, at least": f"{100 * min(light_left(lens), light_left(apart)):.0f}%",
             "detector, better by": f"{found['detector'][0]:.0f}",
             "detector, growth": f"{-100 * float(detector['loss']):.0f}%",
-            "beta, detector": of(joint["free detector, all powers"]),
-            "narrowest line": f"{narrowest(rows, best):.1f}",
+            "beta, detector": of(joint["free detector, one width"]),
             "signal at 75 mW": f"{100 * np.median([float(focus[f'height {c} 75 mW']) for c in COLOR]):.0f}%",
             "drift of the heights": f"{min(drift):.0f} to {max(drift):.0f}%",
             "beta": of(best),
-            "beta, all powers": of(other),
+            "beta, one width": of(other),
+            "beta, 225 mW": of(joint["complete model, 225 mW"]),
+            "each power, better by": f"{float(other['chi2']) - float(best['chi2']):.0f}",
+            "weak drive, better by": f"{float(best['chi2']) - float(calm['chi2']):.0f}",
             "beta, weak drive": of(calm),
-            "width at no density": f"{of(best, 'gas_MHz', 2)} MHz",
+            "width at no density": f"{of(best, 'gas 225 mW', 2)} MHz",
+            "width at no density, 75 mW": f"{of(best, 'gas 75 mW', 2)} MHz",
             "chi2": f"{float(best['chi2']) / float(best['dof']):.3f}",
             "width at 75 mW": f"{means[75][0]:.2f} ± {means[75][1]:.2f} MHz",
             "width at 225 mW": f"{means[225][0]:.2f} ± {means[225][1]:.2f} MHz",
@@ -447,5 +855,6 @@ def main():
 
 
 if __name__ == "__main__":
-    modes = {"beam": calculate_beam, "fit": calculate, "copies": calculate_copies}
+    modes = {"beam": calculate_beam, "optics": calculate_optics, "fit": calculate, "joint": calculate_joint}
+    modes |= {"effects": calculate_effects, "copies": calculate_copies}
     next((run for name, run in modes.items() if name in sys.argv), main)()

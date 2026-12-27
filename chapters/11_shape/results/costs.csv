@@ -1,6 +1,6 @@
 cost,scatter,scatter_with_glitches,shift_by_slow_atoms
-square,0.9767,1.3595,5.721
-power 1.5,1.0266,1.0832,5.715
-Huber,0.9996,1.0188,5.728
-Student,1.0107,1.0224,5.728
-logarithm,1.1535,1.1613,5.755
+square,0.9759,1.3572,5.339
+power 1.5,1.0251,1.0816,5.332
+Huber,0.9987,1.0177,5.344
+Student,1.0096,1.0213,5.345
+logarithm,1.1524,1.1604,5.370

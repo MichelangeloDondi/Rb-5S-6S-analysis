@@ -16,4 +16,4 @@ The [acquisition log](../data/acquisition_log.csv) lists the files. A `peak` is 
 
 ## Figures
 
-Each script in [`figures/`](../figures) draws the figure of the same name, and with the option `--pdf` also a version for print. The figures `spectra`, `calibration` and `noise_and_signal` need the raw traces.
+Each script in [`figures/`](../figures) draws the figure of the same name, and with the option `--pdf` also a version for print. The scripts `style.py`, `optics.py` and `layout.py` contain parts that several figures share. The figures `spectra`, `calibration` and `noise_and_signal` need the raw traces.

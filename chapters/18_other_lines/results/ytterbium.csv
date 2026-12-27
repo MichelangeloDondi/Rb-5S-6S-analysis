@@ -1,0 +1,9 @@
+quantity,value,error
+polarizability with the measured power,0.30985,0.0226
+polarizability without the measured power,0.27138,0.0316
+"polarizability with the measured power, fit alone",0.30985,0.0119
+"polarizability, simple distribution of the speeds",0.33251,0.0119
+"strength of the transition, 1e-8 e a0/(V/cm)",2.3294,0.0687
+chi squared,2956.1,2.49e+03
+"chi squared, simple distribution of the speeds",3144.7,2.49e+03
+scatter of the residuals over white noise,1.8117,0

@@ -5,7 +5,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
@@ -13,7 +12,7 @@ from rb5s6s.collisions import collision_width  # noqa: E402
 from rb5s6s.design import QUANTITIES, Run, errors, information  # noqa: E402
 from rb5s6s.model import COMPLETE, Setting, curves  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import INK, MUTED, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 
 POWERS, TEMPERATURES = (0.025, 0.075, 0.125, 0.175, 0.225), (70.0, 85.0, 100.0)
 SWEEPS = 500
@@ -24,11 +23,15 @@ BY_HAND = {
     "coupling": (1, 0, -2, 0.5),
     "transit": (0, 0.5, -1, 0),
     "asymmetry": (1, 1, -4, 0.94 / 1.94),
-    "saturation": (2, 0, -4, 1),
     "collisions": (0, 4040 * np.log(10) / 403.15 - 0.7, 0, 0),  # vapor pressure over temperature, and T^(3/10)
     "foreign gas": (0, 0, 0, 0),
     "laser noise": (0, 0, 0, 0),
 }
+
+
+#: Order of the terms in the figure
+ROWS = ("light shift", "coupling", "transit", "asymmetry", "saturation", "collisions", "foreign gas", "laser noise")
+ROWS += ("trapped light",)
 
 
 def terms(power=0.225, temperature=130.0, waist=43e-6, retro=0.94) -> dict:
@@ -39,7 +42,6 @@ def terms(power=0.225, temperature=130.0, waist=43e-6, retro=0.94) -> dict:
         "coupling": s.coupling,
         "transit": s.transit,
         "asymmetry": 4 / 9 * s.shift * s.transit**2,
-        "saturation": s.coupling**2,
         "collisions": collision_width(temperature),
         "foreign gas": 0.05,
         "laser noise": 0.37,
@@ -47,9 +49,14 @@ def terms(power=0.225, temperature=130.0, waist=43e-6, retro=0.94) -> dict:
 
 
 def held_back(**setting) -> dict:
-    """Share of the height that the line loses by the light that stays in the vapor (chapter 5), for a weak drive."""
+    """Shares of the height that the line loses by the saturation and by the light that stays in the vapor (chapter 5).
+
+    Both are taken for a weak drive. The loss by the saturation grows with the square of the coupling and with the time
+    that an atom needs for the beam, which is longer for a wide beam and for slow atoms.
+    """
     s = Setting(**setting)
-    return {"trapped light": 1.0 - np.divide(*(curves(s.with_(trapped=v))["line"].max() for v in (True, False)))}
+    lost = lambda more, less: 1.0 - curves(s.with_(**more))["line"].max() / curves(s.with_(**less))["line"].max()  # noqa: E731
+    return {"saturation": lost({}, {"strong": False}), "trapped light": lost({"trapped": True}, {"trapped": False})}
 
 
 def exponents(terms=terms, h=1e-4, power=0.225) -> dict:
@@ -75,12 +82,12 @@ def designs() -> dict:
     warm = [run(p, share=1 / 8) for p in POWERS] + [run(0.225, t, share=1 / 8) for t in TEMPERATURES]
     wide = [run(p, share=1 / 9) for p in POWERS] + [run(0.225, t, share=1 / 9) for t in TEMPERATURES]
     return {
-        "one\npower": ([run(0.225)], True),
-        "five\npowers": ([run(p, share=0.2) for p in POWERS], True),
-        "centers\nlost": ([run(p, share=0.2) for p in POWERS], False),
-        "no power\nmeter": ([run(p, share=0.2, metered=False) for p in POWERS], True),
-        "and tem-\nperatures": (warm, True),
-        "and a\nsecond\nwaist": (wide + [run(0.225, waist=30e-6, share=1 / 9)], True),
+        "one power": ([run(0.225)], True),
+        "five powers": ([run(p, share=0.2) for p in POWERS], True),
+        "five powers, laser without reference": ([run(p, share=0.2) for p in POWERS], False),
+        "five powers, no power meter": ([run(p, share=0.2, metered=False) for p in POWERS], True),
+        "with other temperatures": (warm, True),
+        "with a second waist as well": (wide + [run(0.225, waist=30e-6, share=1 / 9)], True),
     }
 
 
@@ -105,42 +112,78 @@ def relative_errors() -> dict:
     return out
 
 
-def draw(grown, found):
-    fig, (p, q) = plt.subplots(1, 2, figsize=(WIDTH, 3.0), width_ratios=(0.8, 1.2), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.04, wspace=0.05)
-    red_blue = LinearSegmentedColormap.from_list("signs", ["#7fb0ea", "#ffffff", "#f0a58a"])
-    table = np.array(list(grown.values()))
-    p.imshow(np.sign(table) * np.minimum(np.abs(table), 4), cmap=red_blue, vmin=-5, vmax=5, aspect="auto")
-    for (i, j), v in np.ndenumerate(table):
-        text = "0" if abs(v) < 1e-9 else f"{v:.0f}" if abs(v - round(v)) < 0.02 else f"{v:.1f}"
-        p.text(j, i, text.replace("-", "−"), ha="center", va="center", color=MUTED if text == "0" else INK)
-    p.set_xticks(range(4), ("power", "temper-\nature", "waist", "return"))
-    p.set_yticks(range(len(grown)), list(grown))
+def sizes(setting, values) -> dict:
+    """Size of the terms for several values of one setting, divided by the size at 225 mW, 130 °C and 43 µm."""
+    start = {"power": 0.225, "temperature": 130.0, "waist": 43e-6, "retro": 0.94}
+    every = lambda s: terms(**s) | held_back(**s)  # noqa: E731
+    first, rows = every(start), [every(start | {setting: v}) for v in values]
+    return {name: np.array([r[name] for r in rows]) / first[name] for name in first}
 
-    good = LinearSegmentedColormap.from_list("errors", ["#4f93e0", "#cfe2f7", "#ffffff"])
-    values = np.array([[found[d][name] for d in found] for name in NAMES])
-    q.imshow(np.log10(np.minimum(values, 1.0)), cmap=good, vmin=-2.6, vmax=0, aspect="auto")
-    for (i, j), v in np.ndenumerate(values):
-        text = "—" if not np.isfinite(v) else ">100%" if v > 1 else f"{100 * v:.1f}%" if v < 0.1 else f"{100 * v:.0f}%"
-        q.text(j, i, text, ha="center", va="center")
-    q.set_xticks(range(len(found)), list(found))
-    q.set_yticks(range(len(NAMES)), list(NAMES.values()))
-    for ax, name in zip((p, q), "ab"):
-        ax.tick_params(length=0, top=False, labeltop=True, labelbottom=False)
-        ax.spines[:].set_visible(False)
-        letter(ax, name, x=-0.42 if name == "a" else -0.25, y=1.06)
+
+#: The terms that are drawn, with their colors and names
+CURVES = {
+    "light shift": (BLUE, "light shift, coupling"),
+    "saturation": (ORANGE, "saturation"),
+    "transit": (GREEN, "transit"),
+    "collisions": (VIOLET, "collisions"),
+    "trapped light": (INK, "trapped light"),
+}
+AXES = {
+    "power": (np.geomspace(0.05, 0.45, 9), 1e3, "power (mW)", (50, 100, 200, 400)),
+    "temperature": (np.linspace(90, 140, 9), 1.0, "temperature (°C)", (90, 110, 130)),
+    "waist": (np.geomspace(20e-6, 60e-6, 9), 1e6, "waist (µm)", (20, 30, 40, 60)),
+}
+MARKS = {
+    "alpha": (BLUE, "o"),
+    "gain": (ORANGE, "s"),
+    "waist": (GREEN, "D"),
+    "length": (MUTED, "^"),
+    "sigma2": (MUTED, "v"),
+    "beta": (VIOLET, "P"),
+    "gas": (VIOLET, "X"),
+}
+
+
+def draw(found):
+    fig, axes = plt.subplot_mosaic("abc;ddd", figsize=(WIDTH, 4.6), height_ratios=(1.0, 1.15), layout="constrained")
+    for name, (setting, (x, unit, label, ticks)) in zip("abc", AXES.items()):
+        ax, size = axes[name], sizes(setting, x)
+        for term, (color, text) in CURVES.items():
+            style = {"trapped light": "--", "collisions": (0, (6, 2))}.get(term, "-")
+            ax.loglog(unit * x, size[term], color=color, ls=style, label=text)
+        ax.set(xlabel=label, ylim=(0.02, 9))
+        ax.set_xticks(ticks, [str(t) for t in ticks])
+        ax.xaxis.set_minor_formatter("")
+        ax.set_yticks((0.1, 1), ("0.1", "1"))
+        letter(ax, name)
+    axes["a"].set_ylabel("size of the term")
+    fig.legend(*axes["a"].get_legend_handles_labels(), loc="outside upper center", ncols=5, columnspacing=1.2)
+    ax = axes["d"]
+    for i, (design, here) in enumerate(found.items()):
+        values = [100 * here[n] for n in NAMES if np.isfinite(here[n])]
+        ax.plot([min(values), max(values)], [-i, -i], color=FAINT, lw=1.0, zorder=1)
+        for n in NAMES:
+            color, marker = MARKS[n]
+            full = {} if n != "sigma2" and n != "gas" else {"mfc": "white"}
+            ax.plot(100 * here[n], -i, marker, color=color, ms=5.5, label=NAMES[n] if i == 0 else None, **full)
+    ax.set_yticks([-i for i in range(len(found))], list(found))
+    ax.set(xscale="log", xlim=(0.3, 60), ylim=(-len(found) + 0.4, 0.6), xlabel="error of the quantity (%)")
+    ax.set_xticks((0.5, 1, 2, 5, 10, 20, 50), ("0.5", "1", "2", "5", "10", "20", "50"))
+    ax.xaxis.set_minor_formatter("")
+    ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))
+    letter(ax, "d")
     save(fig, HERE / "images" / "identifiability.png")
 
 
 def main():
-    grown, found = exponents() | exponents(held_back, h=1e-2, power=0.05), relative_errors()
-    draw(grown, found)
+    every, found = exponents() | exponents(held_back, h=1e-2, power=0.05), relative_errors()
+    grown = {name: every[name] for name in ROWS}
+    draw(found)
     rows = [{"term": name} | dict(zip(CHANGES, np.round(v, 3))) for name, v in grown.items()]
     write_rows(HERE / "results" / "exponents.csv", rows)
-    rows = [{"quantity": NAMES[n]} | {d.replace("\n", " "): f"{found[d][n]:.4g}" for d in found} for n in NAMES]
+    rows = [{"quantity": NAMES[n]} | {d: f"{found[d][n]:.4g}" for d in found} for n in NAMES]
     write_rows(HERE / "results" / "errors.csv", rows)
-    keys = {"one": "one\npower", "five": "five\npowers", "lost": "centers\nlost", "unknown": "no power\nmeter"}
-    keys |= {"waists": "and a\nsecond\nwaist"}
+    keys = dict(zip(("one", "five", "lost", "unknown", "temperatures", "waists"), found))
     digits = lambda v: f"{100 * v:.1f}%" if v < 0.1 else f"{100 * v:.0f}%"  # noqa: E731
     texts = {f"alpha, {short}": digits(found[d]["alpha"]) for short, d in keys.items()}
     texts |= {"gain, five": digits(found[keys["five"]]["gain"])}

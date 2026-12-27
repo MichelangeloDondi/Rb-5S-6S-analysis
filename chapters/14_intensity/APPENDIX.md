@@ -8,13 +8,13 @@
 
 ## Power and waist
 
-The joint fit improves with the light shift and the coupling, so it needs a high power and a small waist (Fig. A14.1a). With a perfect apparatus, at 43 µm and 110 °C, it passes the usual analysis of an average laboratory above 120 mW, and that of a very good one above 150 mW. At 60 µm it needs 175 and 220 mW. The faults of [chapter 13](../13_total_error/README.md) raise its error at 225 mW from 1.0 to 3.1%.
+The joint fit improves with the light shift and the coupling, so it needs a high power and a small waist (Fig. A14.1a). With a perfect apparatus at 43 µm and 110 °C its error is smaller than that of the usual analysis above 110 mW in an average laboratory, and above 140 mW in a very good one. At 60 µm it needs 165 and 210 mW. The faults of [chapter 13](../13_total_error/README.md) raise its error at 225 mW from 1.1 to 3.3%.
 
 Two effects set the limit. The vapor amplifies the infrared light of the decay from 6S to 5P if too many atoms are in 6S. The program does not contain this, and the open points lie above its limit ([chapter 5](../05_collisions_laser/APPENDIX.md)). A small waist also makes the detected length long compared with the focus.
 
 ## The temperature
 
-A hotter vapor gives more signal, but the light that it holds back grows with the density. From 90 to 130 °C the total error falls only from 3.5 to 2.9% (Fig. A14.1d). With a calibrated detector it has a minimum near 100 °C. The simulated experiments have 110 °C, where the infrared gain is still small for a waist of 25 µm.
+A hotter vapor gives more signal, but the light that it traps grows with the density. From 90 to 130 °C the total error falls only from 3.6 to 3.0% (Fig. A14.1d). With a calibrated detector it hardly changes between 90 and 110 °C. The simulated experiments of the chapters 8 to 16 have 110 °C, where the infrared gain is still small for a waist of 25 µm. The campaign of [chapter 17](../17_new_campaign/README.md) has 95 °C.
 
 ## A weak returning beam
 
@@ -22,7 +22,7 @@ The light shift follows the power of both beams, $1 + \rho$, and the coupling fo
 
 $$ \frac{S_0}{\Omega_0} = \frac{|\Delta\alpha|}{2 T} \frac{1 + \rho}{2 \sqrt{\rho}} . $$
 
-For equal beams the ratio is 0.80. At $\rho = 0.05$ it is 1.88. The shape then holds more of the light shift for the same signal, and the error of the polarizability falls by a quarter at 43 µm and by a half for the shape at 25 µm (Fig. A14.1b). The price is more than four times the forward power.
+For equal beams the ratio is 0.80. At $\rho = 0.05$ it is 1.88. The shape then holds more of the light shift for the same signal, and the error of the polarizability falls by a quarter at 43 µm and by a half for the shape at 25 µm (Fig. A14.1b). This requires more than four times the forward power.
 
 The program takes the slow atoms of chapter 7 as for two equal beams. This hardly changes the forecast, but a real fit would need their table for unequal beams.
 

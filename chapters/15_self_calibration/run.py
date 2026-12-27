@@ -15,7 +15,7 @@ from rb5s6s.joint import JointFit  # noqa: E402
 from rb5s6s.model import COMPLETE  # noqa: E402
 from rb5s6s.reference import SAMPLES, STABILITY, STEP  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, INK, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.wide import Wide, without_others  # noqa: E402
 
@@ -213,28 +213,43 @@ def zeeman():
     return 1e3 * each * sum(mean)
 
 
+#: The parts of the day with their colors and markers
+PARTS = {
+    "power series": (BLUE, "o"),
+    "modulator": (ORANGE, "s"),
+    "gray filter": (GREEN, "D"),
+    "temperatures": (VIOLET, "^"),
+    "wide sweep": (INK, "v"),
+}
+
+
 def draw(found):
-    fig, (p, q) = plt.subplots(1, 2, figsize=(WIDTH, 3.9), width_ratios=(3.0, 1.0), layout="constrained")
+    fig, (p, q) = plt.subplots(1, 2, figsize=(WIDTH, 3.9), width_ratios=(2.0, 1.0), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.05, wspace=0.05)
-    full = found["whole day"]
+    full, lost = found["whole day"], 60.0
+    p.axvspan(40.0, 90.0, color=FAINT, lw=0)
+    p.axvline(1.0, color=MUTED, lw=0.7)
     for i, name in enumerate(ROWS):
-        for k, (plan, here) in enumerate(found.items()):
-            worse = here[name] / full[name]
-            lost = not np.isfinite(here[name]) or worse > 100
-            color = "white" if k == 0 else plt.cm.Blues(min(0.75, 0.2 * np.log2(max(worse, 1.0))))
+        p.axhline(-i, color=FAINT, lw=0.5, zorder=0)
+        for plan, (color, marker) in PARTS.items():
             if plan == "modulator" and name == "index":  # there is nothing to measure
-                color, text, lost, worse = "white", "–", False, 1.0
-            else:
-                text = "lost" if lost else written(name, here[name])
-            p.add_patch(plt.Rectangle((k - 0.5, -i - 0.5), 1, 1, color=ORANGE if lost else color, lw=0))
-            p.text(k, -i, text, ha="center", va="center", size=7, color="white" if lost or worse > 6 else INK)
-    p.set(xlim=(-0.5, len(found) - 0.5), ylim=(-len(ROWS) + 0.5, 0.5))
-    p.set_yticks([-i for i in range(len(ROWS))], [text for text, _, _ in ROWS.values()])
-    p.set_xticks(range(len(found)), ("whole\nday", *(f"no {plan}".replace(" ", "\n", 1) for plan in list(found)[1:])))
-    p.xaxis.tick_top()
-    p.tick_params(length=0)
-    for side in p.spines.values():
-        side.set_visible(False)
+                continue
+            worse = min(found[plan][name] / full[name], lost)
+            small = worse < 1.15
+            look = {"color": MUTED, "marker": ".", "ms": 3} if small else {"color": color, "marker": marker, "ms": 5}
+            p.plot(worse, -i, ls="none", clip_on=False, **look)
+    for plan, (color, marker) in PARTS.items():
+        text = {"temperatures": "one temperature", "gray filter": "no density filter"}.get(plan, f"no {plan}")
+        p.plot([], [], ls="none", color=color, marker=marker, ms=5, label=text)
+    fig.legend(
+        *p.get_legend_handles_labels(), loc="outside upper center", ncols=5, columnspacing=1.0, handletextpad=0.2
+    )
+    p.set(xscale="log", xlim=(0.6, 90.0), ylim=(-len(ROWS) + 0.4, 0.6))
+    p.set_xticks((1, 2, 5, 10, 20, lost), ("1", "2", "5", "10", "20", "lost"))
+    p.set_xticks((0.7, 0.8, 0.9, 3, 4, 6, 7, 8, 9, 30), minor=True)
+    p.xaxis.set_minor_formatter("")
+    p.set_yticks([-i for i in range(len(ROWS))], [f"{row[0]}, {written(n, full[n])}" for n, row in ROWS.items()])
+    p.set_xlabel("error without one part / error of the whole day")
     t = np.linspace(0, 6, 200)
     for temperature, color, place in ((130.0, BLUE, (5.9, 172)), (25.0, MUTED, (5.9, 40))):
         fast, slow = (1e3 * HELIUM * (1 - np.exp(-t / tau)) for tau in filling(temperature))

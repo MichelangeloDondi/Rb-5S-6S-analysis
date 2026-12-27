@@ -48,6 +48,8 @@ COLLECTION_F = 18e-3  # focal length of the collection lens, m
 COLLECTION_IMAGE = 50e-3  # distance from this lens to the photocathode, m
 CATHODE_LENGTH = 12e-3  # length of the photocathode along the beam, m
 COLLECTION_HALF_LENGTH = 0.5 * CATHODE_LENGTH * COLLECTION_F / (COLLECTION_IMAGE - COLLECTION_F)  # 3.4 mm
+CATHODE_WIDTH = 3e-3 * COLLECTION_F / (COLLECTION_IMAGE - COLLECTION_F)  # of the photocathode of 3 mm, at the beam, m
+CELL_RADIUS, DEPTH = 12.5e-3, 2e-3  # m, radius of the cell, and distance of the beam from the wall before the lens
 
 # --- frequency calibration ---
 MODULATION_MHZ = 12.5  # drive of the modulator, which is also the spacing of the comb on the transition axis

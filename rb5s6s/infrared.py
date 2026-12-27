@@ -22,9 +22,9 @@ from .constants import TAU_6S, WAVELENGTH
 from .density import density
 from .experiment import NUCLEAR_SPIN, component, decay_to_5p, six_j, speed
 from .model import Setting
+from .trapped import INFRARED as LINES
 from .trapped import LEVELS
 
-LINES = {0.5: 1323.9e-9, 1.5: 1366.9e-9}  # wavelengths in m of the decay to 5P1/2 and 5P3/2
 LIMIT = 8.0  # exponent up to which stimulated emission changes the decay of 6S by a thousandth or two at most
 NU = np.linspace(-500.0, 500.0, 401)  # MHz, frequency of the infrared light
 

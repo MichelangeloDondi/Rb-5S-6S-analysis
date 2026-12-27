@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -31,6 +32,15 @@ class Atom:
     ionization: float = 0.0  # width in MHz at which the light ionizes the upper level, for each MHz of light shift
 
 
+@lru_cache(None)
+def gauss(n):
+    """Nodes between -1 and 1 and their weights, for a sum in place of an integral."""
+    nodes, weights = np.polynomial.legendre.leggauss(n)
+    nodes.setflags(write=False)
+    weights.setflags(write=False)
+    return nodes, weights
+
+
 def chebyshev(n, top):
     """Nodes between 0 and top for interpolation."""
     return 0.5 * top * (1.0 - np.cos(math.pi * (np.arange(n) + 0.5) / n))
@@ -38,34 +48,49 @@ def chebyshev(n, top):
 
 def rates(n=56, middle=5.0e6, top=6.0e7):
     """Nodes x = v / w in 1/s and their quadrature weights, dense at low speed."""
-    y, w = np.polynomial.legendre.leggauss(n)
+    y, w = gauss(n)
     limit = top / (top + middle)
     y, w = 0.5 * limit * (y + 1.0), 0.5 * limit * w
     return middle * y / (1.0 - y), w * middle / (1.0 - y) ** 2
 
 
-def cross(atom: Atom, shift, coupling, nu, h, history: list | None = None, loss=None, start=1.0):
+def cross(atom: Atom, shift, coupling, nu, h, history: list | None = None, vapor=None, start=(1.0, 0.0)):
     """Mean number of excitations of an atom on its way through the light, from the optical Bloch equations.
 
     `coupling` holds the two-photon Rabi frequency at the ends of the time steps, and `shift` the light shift in the
     middle of each step. Their first axis is the time and the others are broadcast against the detunings `nu`, all in
     MHz. The coupling may be complex, for a drive whose phase changes. `h` is the length of a step in seconds. A list
-    `history` receives the populations after every step: driven level, upper level, levels in between. `loss` is a rate
-    in 1/s at which the driven level loses atoms to other causes in the middle of each step, and `start` its population
-    before the light.
+    `history` receives the populations after every step: driven level, upper level, levels in between.
+
+    `vapor` holds five rates in 1/s for the light of the other atoms in the middle of each step (trapped.py). By the
+    first two atoms leave the driven level for good and for the time of the storage, the third counts atoms that enter
+    it, and the last two are the stimulated emission of the upper level and the absorption by the levels in between.
+    `start` holds the atoms in the driven level and those stored by this light before the path begins.
     """
     gamma, leave = MHZ * atom.width, 1.0 / atom.storage
     shape = np.broadcast(shift[0], coupling[0], nu).shape
     c = np.zeros(shape, complex)
-    low, up, between, count = start * np.ones(shape), np.zeros(shape), np.zeros(shape), np.zeros(shape)
-    kept = np.ones(len(shift)) if loss is None else np.exp(-0.5 * h * loss)  # in each half of a step
+    low, held = (v * np.ones(shape) for v in start)
+    up, between, count = np.zeros(shape), np.zeros(shape), np.zeros(shape)
     decay = 1j * MHZ * nu - 0.5 * gamma - 0.5 * MHZ * atom.extra
     turn = 1j * MHZ + 0.5 * MHZ * atom.ionization  # rotation and loss of the coherence for each MHz of light shift
     rate = (lambda w, c: (np.conj(w) * c).imag) if np.iscomplexobj(coupling) else (lambda w, c: w * c.imag)
     keep_up, keep_between = np.exp(-gamma * h), np.exp(-leave * h)
     feed = gamma / (leave - gamma) * (keep_up - keep_between)  # upper -> between within a step
-    for s, w0, w1, keep in zip(shift, coupling[:-1], coupling[1:], kept):
-        w0, w1, low = MHZ * w0, MHZ * w1, low * keep
+
+    def of_the_vapor(i, c, low, up, between, held):
+        """The slow changes by the light of the other atoms in half of a step."""
+        lost, stored, gained, emitted, absorbed = (0.5 * h * v[i] for v in vapor)
+        moved = emitted * up - absorbed * between
+        returned = held * -math.expm1(-0.5 * h * leave)
+        c = c * np.exp(-0.5 * (lost + stored + emitted))
+        low, held = low * np.exp(-lost - stored) + gained + returned, held + stored * low - returned
+        return c, low, up - moved, between + moved, held
+
+    for i, (s, w0, w1) in enumerate(zip(shift, coupling[:-1], coupling[1:])):
+        w0, w1 = MHZ * w0, MHZ * w1
+        if vapor is not None:
+            c, low, up, between, held = of_the_vapor(i, c, low, up, between, held)
         if atom.ionization:
             survive = np.exp(-0.5 * MHZ * atom.ionization * np.abs(s) * h)  # in each half of the step
             up = up * survive
@@ -87,9 +112,11 @@ def cross(atom: Atom, shift, coupling, nu, h, history: list | None = None, loss=
         up = up * keep_up + middle
         returned = between * (1.0 - keep_between) + out * leave * h * 0.5
         between = between + out - returned
-        low = (low - gain + atom.back * returned) * keep
+        low = low - gain + atom.back * returned
         if atom.ionization:
             up = up * survive
+        if vapor is not None:
+            c, low, up, between, held = of_the_vapor(i, c, low, up, between, held)
         count += gain
         if history is not None:
             history.append((low, up, between))

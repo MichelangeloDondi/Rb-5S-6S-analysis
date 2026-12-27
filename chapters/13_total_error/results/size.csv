@@ -1,0 +1,5 @@
+size,free,error of a measured intensity,polarizability,error,intensity,misfit,found size,error of the size
+0.9,False,,0.0622,0.0379,-0.0595,0.03,,
+1.0,True,,0.0000,0.2903,-0.0000,0.00,1.0000,0.5006
+1.0,True,0.017,0.0000,0.0299,0.0000,0.00,1.0000,0.0463
+0.9,True,0.017,-0.0000,0.0299,-0.0000,0.00,0.9000,0.0433

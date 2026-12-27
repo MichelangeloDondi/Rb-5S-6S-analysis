@@ -8,13 +8,15 @@ from dataclasses import dataclass, replace
 import numpy as np
 from scipy.special import jv, jvp
 
+from .atom import gauss
 from .background import WIDE, doppler_sigma, slow_atom_table
 from .constants import COLLECTION_HALF_LENGTH, WAVELENGTH
 from .experiment import component, coupling, light_shift, transit_rate
-from .modulator import push
-from .spectrum import NU, at, jitter, slope
+from .modulator import meeting, push
+from .spectrum import at, jitter, slope
 from .trapped import trapped_light
 from .vapor import table
+from .window import slices as soft_slices
 
 WEAK = 1e-3  # MHz, a coupling that changes nothing
 
@@ -33,6 +35,7 @@ class Setting:
     strong: bool = True  # False for the limit of a weak drive (chapters 1 and 2)
     wave: bool = False  # True with the atoms that hardly move along the beam (chapter 7)
     trapped: bool = False  # True with the light of the decay that stays in the vapor (chapter 5)
+    soft: bool = False  # True with the soft ends of the detected length, since the vapor scatters the light (chapter 5)
 
     @property
     def shift(self) -> float:
@@ -57,8 +60,10 @@ class Setting:
         if self.length == 0.0:
             return ((0.0, 1.0),)
         rayleigh = np.pi * self.waist**2 / WAVELENGTH
+        if self.soft:
+            return tuple((z / waist**2, w) for z, w in soft_slices(self.length, rayleigh, self.temperature, n or 6))
         n = n or 3 + math.ceil(2.5 * max(0.0, self.length / rayleigh - 0.6))
-        x, w = np.polynomial.legendre.leggauss(2 * n)
+        x, w = gauss(2 * n)
         return tuple(zip(self.length * x[n:] / (rayleigh * waist**2), w[n:]))  # both sides of the focus are equal
 
     def with_(self, **changes) -> Setting:
@@ -67,28 +72,29 @@ class Setting:
 
 #: The simulated experiment of the chapters 8 to 17, with all effects of the chapters 1 to 7. Its vapor is cooler than
 #: that of 2025, because a denser one holds back too much of its own light (chapter 5).
-COMPLETE = Setting(temperature=110.0, length=COLLECTION_HALF_LENGTH, wave=True, trapped=True)
+COMPLETE = Setting(temperature=110.0, length=COLLECTION_HALF_LENGTH, wave=True, trapped=True, soft=True)
 
 
-def _with_trapped_light(setting, shift, coupling, transit, waist, lorentz, slices, size) -> dict:
-    """The rows of Table.line with `size` times the loss by the trapped light, slice by slice.
+def _with_trapped_light(setting, shift, coupling, transit, waist, lorentz, slices, size, square) -> dict:
+    """The rows of Table.line with `size` times the effect of the light that stays in the vapor, slice by slice.
 
-    "trapped" is the derivative by `size`, and "radius" that by the logarithm of the waist at the same transit rate.
+    This light is as strong as the line itself, so a loss k at first order leaves the share 1 / (1 + k). "trapped" is
+    the derivative by `size`, and "radius" that by the logarithm of the waist at the same transit rate.
     """
     total, own = {}, (setting.isotope, setting.F)
     for z, weight in slices:
         wide = 1.0 + z**2
-        rows = table(component(*own)).line(shift, coupling, transit, lorentz, ((z, weight),))
+        rows = table(component(*own)).line(shift, coupling, transit, lorentz, ((z, weight),), square=square)
         radius = setting.waist * waist * math.sqrt(wide)
         here = shift / wide, coupling / wide, transit / math.sqrt(wide)
         loss = trapped_light().weakening(own, setting.temperature, radius, *here)
-        line, far = rows["line"], 2.0 * z**2 / wide
+        left, line, far = 1.0 / (1.0 + size * loss["line"]), rows["line"], 2.0 * z**2 / wide
         by_length = 0.5 * far * (loss["radius"] - loss["transit"]) - far * (loss["shift"] + loss["coupling"])
         more = {"shift": loss["shift"] / shift if shift else 0.0 * line, "coupling": loss["coupling"]}
         more |= {"transit": loss["transit"], "length": by_length, "radius": loss["radius"]}
         rows["radius"] = 0.0 * line
-        rows = {name: v - size * (v * loss["line"] + line * more.get(name, 0.0)) for name, v in rows.items()}
-        rows["trapped"] = -line * loss["line"]
+        rows = {name: left * v - size * left**2 * line * more.get(name, 0.0) for name, v in rows.items()}
+        rows["trapped"] = -(left**2) * line * loss["line"]
         total = {name: total.get(name, 0.0) + v for name, v in rows.items()}
     return total
 
@@ -114,6 +120,7 @@ def curves(
     share=1.0,
     square=0.0,
     trapped=0.0,
+    met=None,
 ) -> dict:
     """The line at the detunings spectrum.NU and its derivatives, by name.
 
@@ -122,23 +129,25 @@ def curves(
     `sigma2` the variance of the slow laser noise in MHz^2. `back` is a small change of the share of the decays that
     return, and `speed` the speed of the atoms over that at the temperature of the setting. For a copy of the line
     behind a modulator, `share` is its coupling over that without modulation and `square` its shift in MHz by the other
-    copies (chapter 6). The derivative "share" is that by the logarithm of the coupling. `trapped` is the relative
-    deviation of the effect of the trapped light from the calculated one.
+    copies (chapter 6). The derivative "share" is that by the logarithm of the coupling. `met` holds the weights of the
+    atoms that meet two copies at once (modulator.meeting), and the derivatives "one" and "both" are those by them.
+    `trapped` is the relative deviation of the effect of the light that stays in the vapor from the calculated one.
     """
     if alpha * gain * setting.shift < 0.0:
         return _mirrored(
-            curves(setting, -alpha, gain, waist, length, lorentz, sigma2, back, speed, share, -square, trapped)
+            curves(setting, -alpha, gain, waist, length, lorentz, sigma2, back, speed, share, -square, trapped, met)
         )
     s, w, b = alpha * gain * setting.shift, share * gain * setting.coupling, speed * setting.transit / waist
     slices = [(length * z, weight) for z, weight in setting.slices(waist)]
     strong = setting.strong
     if setting.trapped and strong:
-        by = _with_trapped_light(setting, s, w, b, waist, lorentz, slices, 1.0 + trapped)
+        by = _with_trapped_light(setting, s, w, b, waist, lorentz, slices, 1.0 + trapped, bool(square))
     else:
-        by = table(component(setting.isotope, setting.F)).line(s, w if strong else WEAK, b, lorentz, slices)
+        atom = table(component(setting.isotope, setting.F))
+        by = atom.line(s, w if strong else WEAK, b, lorentz, slices, square=bool(square))
     if not strong:
         by = {name: curve * (w / WEAK) ** 2 for name, curve in by.items()}
-        by["coupling"] = 2.0 * by["line"]
+        by |= {"coupling": 2.0 * by["line"], "square by coupling": 2.0 * by["square"]}
     line, by_intensity = by["line"], s * by["shift"] + by["coupling"]
     rows = {
         "line": waist * line,
@@ -153,25 +162,40 @@ def curves(
         "trapped": waist * by.get("trapped", 0.0 * line),
     }
     rows["line"] = rows["line"] + back * rows["back"]
+    if met is not None:
+        rows |= {"one": 0.0 * line, "both": 0.0 * line}
+    if square:  # so small that the first order is enough
+        names = ("shift", "coupling", "transit", "length")
+        by_shift, by_coupling, by_transit, by_length = (by[f"square by {name}"] for name in names)
+        rows["square"] = waist * by["square"]
+        changed = {
+            "line": rows["square"],
+            "alpha": waist * gain * setting.shift * by_shift,
+            "gain": waist / gain * (s * by_shift + by_coupling),
+            "waist": by["square"] - by_transit - 2.0 * by_length,
+            "length": waist / length * by_length,
+            "share": waist * by_coupling,
+            "speed": waist / speed * by_transit,
+        }
+        rows |= {name: rows[name] + square * change for name, change in changed.items()}
     values = np.array(list(rows.values()))
-    if square:  # half of it moves the line, and the small rest changes its shape
-        rest = waist * by["square"] + 0.5 * slope(values[0])
-        values = at(values, NU - 0.5 * square)
-        values[0] += square * rest
     tilts = {}
     if setting.wave:  # what the slow atoms change, and its derivatives
         sigma = doppler_sigma(setting.temperature, setting.isotope)
-        found = slow_atom_table().change(s, w, b, sigma, slices)
+        behind = {} if met is None else {"light": gain * setting.coupling, "met": met}
+        found = slow_atom_table().change(s, w, b, sigma, slices, **behind)
         by = {name: np.append(*v) for name, v in found.items()}
         added = {
             "line": waist * by["line"],
             "alpha": waist / alpha * by["shift"] if alpha else 0.0 * by["shift"],
-            "gain": waist / gain * (by["shift"] + by["coupling"]),
+            "gain": waist / gain * (by["shift"] + by["coupling"] + by["light"]),
             "waist": by["line"] - by["transit"] - 2.0 * by["length"],
             "length": waist / length * by["length"],
             "share": waist * by["coupling"],
             "speed": waist / speed * by["transit"],
         }
+        if met is not None:
+            added |= {name: waist * by[name] for name in ("one", "both")}
         for name, change in added.items():
             values[list(rows).index(name)] += change[:-1]
             tilts[name] = float(change[-1])
@@ -215,13 +239,14 @@ class Copies(Line):
     """The line behind a phase modulator, with its copies at the distances k x `frequency` in MHz.
 
     The quantity `index` is the modulation index of the pair of photons. "share:1" multiplies the coupling of the copy
-    with k = 1, and so on, since a real modulator does not follow the Bessel functions exactly. The copies are
-    independent of each other but for the shift that each gets from the others.
+    with k = 1, and so on, since a real modulator does not follow the Bessel functions exactly. The copies depend on
+    each other in two ways: every copy shifts the others, and some atoms meet two copies at once.
     """
 
     def __init__(self, setting: Setting, frequency: float = 40.0, reach: int = 3):
         super().__init__(setting)
         self.frequency, self.orders = frequency, range(-reach, reach + 1)
+        self.sigma = doppler_sigma(setting.temperature, setting.isotope)
 
     def curves(self, index=0.0, gain=1.0, waist=1.0, **quantities) -> dict:
         """The curves of each copy, by its order."""
@@ -232,10 +257,19 @@ class Copies(Line):
                 share, moved = jv(k, index), push(k, coupling, index, self.frequency)
                 own = quantities.get(f"share:{k}", 1.0)
                 common = {name: v for name, v in quantities.items() if not name.startswith("share:")} | {"gain": gain}
-                size = max(abs(share * own), 1e-6)
-                out[k] = curves(self.setting, share=size, square=moved, waist=waist, **common)
-                out[k]["index"] = out[k]["share"] * own * jvp(k, index) * math.copysign(1.0, share) / size
-                out[k][f"share:{k}"] = out[k]["share"] / own
+                size, h = max(abs(share * own), 1e-6), 1e-4
+                here, up, down = (meeting(k, index + d, self.frequency, self.sigma) for d in (0.0, h, -h))
+                out[k] = curves(self.setting, share=size, square=moved, waist=waist, met=here, **common)
+                turned = {"share": own * jvp(k, index) * math.copysign(1.0, share) / size}
+                turned |= dict(zip(("one", "both"), (up - down) / (2.0 * h)))
+                for rows in (out[k], out[k]["tilts"]):  # the tilts are empty without the slow atoms
+                    if rows:
+                        rows["index"] = sum(by * rows[name] for name, by in turned.items())
+                        rows[f"share:{k}"] = rows["share"] / own
+                if moved:  # the shift by the other copies goes with the square of the intensity
+                    up, down = (push(k, coupling, index + d, self.frequency) for d in (h, -h))
+                    out[k]["gain"] = out[k]["gain"] + 2.0 * moved / gain * out[k]["square"]
+                    out[k]["index"] = out[k]["index"] + (up - down) / (2.0 * h) * out[k]["square"]
             self._last = key, out
         return self._last[1]
 
@@ -247,3 +281,21 @@ class Copies(Line):
             for name, row in evaluate(found, nu - k * self.frequency, mine).items():
                 total[name] += row
         return total
+
+
+class Sized:
+    """A line whose strong drive has a size of its own, the quantity `size`.
+
+    It multiplies all that saturation, loss of atoms and trapped light do to the line. With 1 the line is the calculated
+    one, and with 0 that of a weak drive. `line` is any line of this package, and `weak` is the same line with the
+    setting `strong=False`.
+    """
+
+    def __init__(self, line, weak):
+        self.line, self.weak, self.setting, self.power = line, weak, line.setting, line.power
+
+    def evaluate(self, nu, names, size=1.0, **quantities) -> dict:
+        own = [name for name in dict.fromkeys(("line", *names)) if name != "size"]
+        full, weak = (line.evaluate(nu, own, **quantities) for line in (self.line, self.weak))
+        out = {name: weak[name] + size * (full[name] - weak[name]) for name in own}
+        return out | {"size": full["line"] - weak["line"]}

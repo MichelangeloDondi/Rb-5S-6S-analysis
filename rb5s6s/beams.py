@@ -1,4 +1,4 @@
-"""Beams of a real experiment: a returning beam that differs from the forward one, and a beam cut by an aperture."""
+"""Beams of a real experiment, point by point: a returning beam that differs, and a beam cut by an aperture."""
 
 from __future__ import annotations
 
@@ -35,6 +35,31 @@ class Pair:
         return shift, s.coupling * np.sqrt(forward * back) * math.cos(self.angle)
 
 
+class Fields:
+    """The same for two Gaussian beams from their complex fields, at the place `z` Rayleigh lengths from the focus.
+
+    `distance`, `angle`, `width` and `focus` are the numbers a, b, e and c of two_beams.py, here of any size. Half of
+    each difference belongs to the forward beam. The coupling is complex, since its phase changes across the beam.
+    """
+
+    def __init__(self, setting, z=0.0, distance=0.0, angle=0.0, width=0.0, focus=0.0):
+        self.setting, self.z, self.numbers = setting, z, np.array([distance, angle, width, focus])
+
+    def _field(self, x, y, half):
+        """Field of a beam that runs along +z and has `half` of the differences, in units of waist and z_R."""
+        place, angle, wider, focus = half * self.numbers
+        radius = 1.0 + wider
+        q = radius**2 + 1j * (self.z + 2.0 * focus)  # c is half of the distance between the foci
+        x = x - place - angle * self.z
+        return radius / q * np.exp(-(x**2 + y**2) / q + 2j * angle * x)
+
+    def __call__(self, x, y):
+        s, x, y = self.setting, x / self.setting.waist, y / self.setting.waist
+        forward, back = self._field(x, y, 0.5), self._field(x, y, -0.5)
+        shift = s.shift * (np.abs(forward) ** 2 + s.retro * np.abs(back) ** 2) / (1.0 + s.retro)
+        return shift, s.coupling * forward * np.conj(back)
+
+
 def oval_line(line, transit, ratio, directions=24):
     """The line of a focus with one axis `ratio` times longer than the other, and with the same area as a round one.
 
@@ -50,21 +75,10 @@ class Clipped:
     """The same for a beam cut by the bore of the modulator, with the same radius at 1/e^2 and the same power."""
 
     def __init__(self, setting, z=0.0):
-        self.setting, self.z, self.beam = setting, z, ClippedBeam.with_waist(setting.waist)
+        self.setting, self.z = setting, z
+        self.beam = ClippedBeam.with_waist(setting.waist, z_max=max(8e-3, 1.1 * abs(z)))
         self.peak = self.beam.peak_per_watt * 0.5 * math.pi * setting.waist**2  # over that of a Gaussian beam
 
     def __call__(self, x, y):
         u = self.peak * self.beam.intensity(np.hypot(x, y), self.z)
-        return self.setting.shift * u, self.setting.coupling * u
-
-
-class Halo:
-    """The same for a beam with a weak halo, `width` times wider than the beam, that holds the share `power` of it."""
-
-    def __init__(self, setting, power=0.01, width=2.0):
-        self.setting, self.power, self.width = setting, power, width
-
-    def __call__(self, x, y):
-        r2 = 2.0 * (x**2 + y**2) / self.setting.waist**2
-        u = (1.0 - self.power) * np.exp(-r2) + self.power / self.width**2 * np.exp(-r2 / self.width**2)
         return self.setting.shift * u, self.setting.coupling * u

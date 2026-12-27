@@ -33,6 +33,18 @@ def push(order: int, coupling: float, both: float, frequency: float, reach: int 
     return sum((coupling * jv(j, both)) ** 2 / (2.0 * (j - order) * frequency) for j in others)
 
 
+def meeting(order: int, both: float, frequency: float, sigma: float, reach: int = 12) -> np.ndarray:
+    """Weights of the functions G and H of background.meetings for the copy `order`, for the coupling 1 of all copies.
+
+    The light of one beam alone drives an atom with 2 v_z / wavelength = m x frequency near this copy, with half of the
+    couplings of the copies `order` - m and `order` + m. `sigma` is the width of the Doppler background in MHz.
+    """
+    m = np.array([m for m in range(-reach, reach + 1) if m])
+    atoms = np.exp(-0.5 * (m * frequency / sigma) ** 2)
+    a, b = 0.5 * jv(order - m, both), 0.5 * jv(order + m, both)
+    return np.array([atoms @ (a**2 + b**2), 2.0 * atoms @ (a * b)])
+
+
 #: Nodes of the direct sums: speeds, distances from the axis, phases of the modulator when the atom arrives
 NODES = (22, 12, 6)
 

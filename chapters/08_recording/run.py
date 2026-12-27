@@ -71,7 +71,7 @@ def draw(found):
         axes[bottom].axhline(0, color=MUTED, lw=0.5)
         axes[top].set(xlim=(-18, 18), ylim=(-0.3, 5), xticks=(-10, 0, 10), xticklabels=(), ylabel="signal (V)")
         axes[bottom].set(
-            xlim=(-18, 18), ylim=(-5, 5), xlabel="detuning (MHz)", ylabel="rest / noise", xticks=(-10, 0, 10)
+            xlim=(-18, 18), ylim=(-5, 5), xlabel="detuning (MHz)", ylabel="residual / noise", xticks=(-10, 0, 10)
         )
     axes["p"].text(-16, 4.5, "2025", color=BLUE)
     axes["r"].text(-16, 4.5, "twin", color=ORANGE)

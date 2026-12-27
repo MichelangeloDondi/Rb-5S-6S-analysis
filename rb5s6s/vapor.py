@@ -17,12 +17,13 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from numpy.polynomial.chebyshev import chebder, chebvander
 
-from .atom import MHZ, SLOW, Atom, chebyshev, excitations, rates
+from .atom import MHZ, SLOW, Atom, chebyshev, excitations, gauss, rates
 from .spectrum import FACTOR, NU
 
 SHIFTS, COUPLINGS = (26, 8.0), (16, 9.0)  # number of nodes and the largest value in MHz
@@ -105,10 +106,16 @@ def compress(tables, square, precision=5e-8) -> dict:
 def _polynomials(value, top, n):
     """Chebyshev polynomials at the values between 0 and top, and their slopes."""
     basis = chebvander(2.0 * value / top - 1.0, n - 1)
+    return basis, basis @ _slopes(n) * 2.0 / top
+
+
+@lru_cache(None)
+def _slopes(n):
+    """Matrix that turns the coefficients of n Chebyshev polynomials into those of the derivative."""
     slopes = np.zeros((n, n))
     for k in range(1, n):
         slopes[:k, k] = chebder(np.eye(n)[k])[:k]
-    return basis, basis @ slopes * 2.0 / top
+    return slopes
 
 
 def _between(nodes, value):
@@ -156,35 +163,37 @@ class Table:
     def _summed(self, extra, most):
         """The table summed over the speeds, and its changes with transit rate, extra width, back and square."""
         if (extra, most) not in self.sums:
-            if len(self.sums) > 500:
+            if len(self.sums) > 60:  # half a megabyte each, and a fit needs about 24 for each atom at a time
                 self.sums.clear()
             y2 = (self.x / most) ** 2
             speeds = 4.0 * self.x_weights / most * y2 * np.exp(-y2) / self.x
             in_x = np.stack([speeds, speeds * (2.0 * y2 - 3.0)]) @ self.of_x
             in_extra = np.array(_between(EXTRAS, extra)) @ self.of_extra
             both = np.stack([np.outer(in_extra[i], in_x[j]).ravel() for i, j in ((0, 0), (0, 1), (1, 0))])
-            rows = np.vstack([both @ self.core, both[:1] @ self.core_back, in_x[:1] @ self.core_square])
-            self.sums[extra, most] = rows.reshape(5, self.shape[3], self.shape[4], -1)
+            rows = np.vstack([both @ self.core, both[:1] @ self.core_back, in_x @ self.core_square])
+            self.sums[extra, most] = rows.reshape(6, self.shape[3], self.shape[4], -1)
         return self.sums[extra, most]
 
-    def line(self, shift, coupling, transit, extra=0.0, slices=((0.0, 1.0),), n=24) -> dict:
+    def line(self, shift, coupling, transit, extra=0.0, slices=((0.0, 1.0),), n=24, square=False) -> dict:
         """The line at the detunings spectrum.NU, and its derivatives, by name.
 
         `shift` and `coupling` are the values at the center of the focus and `transit` is b = u / (2 pi w), all in MHz.
         `extra` is the width that collisions add. `slices` holds distances from the focus in Rayleigh lengths and their
         weights. The derivatives are those by `shift` and `extra` in MHz, by the logarithms of `coupling`, `transit` and
         `length` (the scale of the distances from the focus), by the share `back` of the decays that return, and by a
-        shift in MHz that follows the `square` of the intensity.
+        shift in MHz that follows the `square` of the intensity. If `square` is asked for, this last row has derivatives
+        of its own, such as "square by shift".
 
         The unit of the line is n L u w: a vapor of n atoms per volume makes n L u w times the line excitations per
         second along the length L of the beam.
         """
         if not (0.0 <= shift <= 1.01 * SHIFTS[1] and 0.0 <= coupling <= 1.01 * COUPLINGS[1]):
             raise ValueError(f"light shift {shift:.3g} MHz or coupling {coupling:.3g} MHz outside the table")
-        r, r_weights = np.polynomial.legendre.leggauss(n)
+        r, r_weights = gauss(n)
         r, r_weights = 1.15 * (r + 1.0), 1.15 * r_weights  # in units of the radius
         names = ("line", "shift", "coupling", "transit", "extra", "back", "square")
-        total, by_length = np.zeros((7, self.of_nu.shape[1])), np.zeros(self.of_nu.shape[1])
+        names += tuple(f"square by {name}" for name in ("shift", "coupling", "transit")) if square else ()
+        total, by_length = np.zeros((len(names), self.of_nu.shape[1])), np.zeros((2, self.of_nu.shape[1]))
         for z, weight in slices:
             widening = 1.0 + z**2
             most = 2.0e6 * math.pi * transit / math.sqrt(widening)  # u / w at this place, in 1/s
@@ -195,13 +204,19 @@ class Table:
             size = (weight * math.sqrt(widening) * r_weights * (a * coupling) ** 2)[:, None]
             far = a[:, None]
             by_place = ((in_s, in_w), (slope_s * far, in_w), (in_s, slope_w), (in_s * far**2, in_w))
+            by_place += ((slope_s * far**3, in_w), (in_s * far**2, slope_w)) if square else ()
             place = [(s * size).T @ w for s, w in by_place]
-            still, faster, wider, returned, squared = self._summed(extra, most)
+            still, faster, wider, returned, squared, squared_faster = self._summed(extra, most)
             pairs = ((0, still), (1, still), (2, still), (0, faster), (0, wider), (0, returned), (3, squared))
+            pairs += ((4, squared), (5, squared), (3, squared_faster)) if square else ()
             here = np.array([np.tensordot(place[k], table, ((0, 1), (0, 1))) for k, table in pairs])
             total += here
-            by_length += z**2 / widening * (here[0] - 2.0 * shift * here[1] - 2.0 * here[2] - here[3])
-        return dict(zip(names, total @ self.of_nu.T)) | {"length": self.of_nu @ by_length}
+            far = z**2 / widening
+            by_length[0] += far * (here[0] - 2.0 * shift * here[1] - 2.0 * here[2] - here[3])
+            if square:
+                by_length[1] -= far * (3.0 * here[6] + 2.0 * shift * here[7] + 2.0 * here[8] + here[9])
+        out = dict(zip(names, total @ self.of_nu.T)) | {"length": self.of_nu @ by_length[0]}
+        return out | ({"square by length": self.of_nu @ by_length[1]} if square else {})
 
 
 def direct_line(atom: Atom, shift, coupling, transit, nu, n_x=72, n_r=32, step=None):

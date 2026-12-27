@@ -1,6 +1,6 @@
 # Designing an acquisition
 
-How fast should the laser sweep, over which range, and how many samples does a line need? The answers follow from three rules.
+Three rules set the speed of a sweep, its range and the number of samples.
 
 <p align="center">
   <img src="../../figures/wiki_acquisition.png" width="100%" alt="Laser frequency against time for a slow sweep over one line and fast sweeps over all lines, and the error of the polarizability against the recording time">
@@ -10,7 +10,7 @@ How fast should the laser sweep, over which range, and how many samples does a l
 
 ## Time on the line counts
 
-The noise comes from the photons that the detector counts. What reduces it is the time that the laser spends on the lines. The number of samples does not matter, as long as a line has at least about ten of them across its width. Twice as many samples in the same time have more noise each, and together they tell the same.
+The noise comes from the photons that the detector counts. What reduces it is the time that the laser spends on the lines. The number of samples does not matter, as long as a line has at least about ten of them across its width. Twice as many samples in the same time have more noise each, and together they contain the same information.
 
 A slow sweep over 50 MHz spends its whole time on the line. A fast sweep over all four lines covers 8600 MHz and spends most of its time between them. For the same noise it needs about forty times longer (Fig. 1b).
 
@@ -26,11 +26,17 @@ The modulator helps twice. Its copies fill a part of the empty space between the
 
 ## A vapor that is not too hot
 
-The signal grows with the density of the vapor, so a hot cell seems best. But a dense vapor traps its own light, and it amplifies the infrared light of the first decay. Both look like a stronger saturation. Between 90 and 130 °C the total error of the polarizability falls only from 3.5 to 2.9% ([chapter 14](../../chapters/14_intensity/APPENDIX.md#the-temperature)). The simulated experiments therefore have 110 °C.
+The signal grows with the density of the vapor, so a hot cell seems best. But a dense vapor traps its own light, and it amplifies the infrared light of the first decay. Both look like a stronger saturation. Between 90 and 130 °C the total error of the polarizability falls only from 3.6 to 3.0% ([chapter 14](../../chapters/14_intensity/APPENDIX.md#the-temperature)). The simulated experiments therefore have 110 °C, and the proposed campaign has 95 °C.
+
+## Let the returning beam retrace the forward one
+
+The two photons of an excitation come from two beams. If the returning beam misses the forward one, there is less light at the atoms than the power meter shows, and the shape of the line changes. Four numbers describe a small miss: the distance and the angle of the two axes, the difference of the widths and the distance of the two foci along the beam ([chapter 4](../../chapters/04_beams/APPENDIX.md#four-ways-to-miss-the-forward-beam)).
+
+If the beam comes from a fiber, the light that returns into this fiber tests all four at once. It is largest when the two beams are equal. The mirror sets the distance and the angle, and the lens behind the cell sets the place of the focus. This lens belongs on a translation stage along the beam, because a lens that is out of place by δ moves the returning focus by 2δ.
 
 ## Mix the order
 
-If the power goes from high to low during the day, everything that changes with the time looks like an effect of the power. This happened in 2025 ([chapter 16](../../chapters/16_data_2025/README.md)). A random order of the settings costs nothing and separates the two. Settings that change within a second, such as the power and the modulation, can even alternate from record to record. The drift of the laser then averages out, and the centers of the lines can be compared.
+If the power goes from high to low during the day, everything that changes with the time looks like an effect of the power. This happened in 2025 ([chapter 16](../../chapters/16_data_2025/README.md)). A random order of the settings separates the two. Settings that change within a second, such as the power and the modulation, can even alternate from record to record. The drift of the laser then averages out, and the centers of the lines can be compared.
 
 [Chapter 17](../../chapters/17_new_campaign/README.md) puts these rules into a plan and tests it on simulated records.
 

@@ -22,6 +22,9 @@ NEEDED = {
     "pressure": "temperatures",
     "mismatch": "wide sweep",
     "alpha": "wide sweep",
+    "speed": "wide sweep",
+    "waist": "wide sweep",
+    "length": "wide sweep",
 }
 HIDDEN = {"gain": 0.96, "waist": 1.02, "speed": 1.01, "alpha": 1.08, "loss": 0.002, "rate": 0.004, "mismatch": 0.03}
 HIDDEN["trapped"] = 0.1
@@ -50,7 +53,10 @@ def main():
     whole = found["whole day"]
     known = sum(found[part][name] < 100 * whole[name] for name, part in NEEDED.items())
     kept = max(
-        e[n] / whole[n] for part, e in found.items() for n in ("gain", "waist", "speed", "zero") if np.isfinite(e[n])
+        found[part][name] / whole[name]
+        for part in found
+        for name in ("gain", "waist", "speed", "zero")
+        if NEEDED.get(name) != part and np.isfinite(found[part][name])
     )
     return write_checks(
         HERE,

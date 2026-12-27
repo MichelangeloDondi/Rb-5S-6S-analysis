@@ -130,7 +130,7 @@ def main():
     texts |= {f"inside, {k}": f"{100 * inside[k]:.0f}%" for k in ("shape", "joint", "intensity")}
     texts |= {"scatter, five": percent(found["five"].std(ddof=1)), "inside, five": f"{100 * inside['five']:.0f}%"}
     texts["scatter, five, intensity"] = percent(found["five_intensity"].std(ddof=1))
-    texts |= {"usual, average": percent(laboratory.std(ddof=1)), "one hour, joint": percent(joint(12, 10.0))}
+    texts |= {"usual, average": percent(usual(1, LABORATORIES["average"])), "one hour, joint": percent(joint(12, 10.0))}
     texts |= {f"one hour, {k}": percent(usual(12, v)) for k, v in LABORATORIES.items()}
     write_numbers(HERE, texts | {"experiments": f"{found['joint'].size}"})
 

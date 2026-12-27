@@ -1,12 +1,8 @@
 # 1. Transit
 
-**Question.** How wide is the line of atoms that fly through a focused beam?
+An atom of the vapor at 130 °C crosses a beam with a waist of 43 µm in <!--v:time to cross two radii-->0.3 µs<!--/v-->. This short time alone makes a line <!--v:width without decay-->1.44 MHz<!--/v--> wide with the shape exp(−|ν|/b). Together with the decay of the upper level the line is <!--v:width with decay-->5.08 MHz<!--/v--> wide.
 
-**Answer.** An atom of the vapor at 130 °C crosses a beam with a waist of 43 µm in <!--v:time to cross two radii-->0.3 µs<!--/v-->. This short time alone makes a line <!--v:width without decay-->1.44 MHz<!--/v--> wide with the shape exp(−|ν|/b). Together with the decay of the upper level the line is <!--v:width with decay-->5.08 MHz<!--/v--> wide.
-
-**Adds.** Thermal atoms on straight paths through a Gaussian beam, and the decay of the upper level.
-
-**Leaves out.** The light shift (chapter 2), a strong drive (3), the real beams (4), collisions and laser noise (5).
+This chapter follows thermal atoms on straight paths through a Gaussian beam. The next four chapters add the light shift, the strong drive and the real beams, and then the collisions and the laser noise.
 
 <p align="center">
   <img src="images/transit.png" width="100%" alt="Paths of three atoms through the beam, their spectra, the line of all atoms, and its width against the waist">
@@ -48,12 +44,7 @@ The width of the line depends on the waist and on the temperature only through $
 
 In a Gaussian beam every path is a weaker copy of the path through the center. One table of [one atom on the axis](../../rb5s6s/atom.py) therefore gives the line for every waist, temperature and power. The [line of the vapor](../../rb5s6s/vapor.py) is a sum over this table.
 
-| check | result |
-|:--|--:|
-| largest difference from the closed line, over its height | 9 × 10⁻⁷ |
-| area of the line against its closed value | 3 × 10⁻⁷ |
-
-With a speed that is wrong by √2 the first difference would be 8%.
+The result agrees with the closed line within 9 × 10⁻⁷ of its height, and its area with the closed value within 3 × 10⁻⁷. With a speed that is wrong by √2 the first difference would be 8%.
 
 ## How to repeat
 

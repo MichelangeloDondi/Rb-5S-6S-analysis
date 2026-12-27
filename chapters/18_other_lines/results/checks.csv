@@ -5,6 +5,14 @@ ratio of 5S-6S from the setting,0,1e-06,True
 "778 nm, measured shift against the ground state alone",0.042,0.1,True
 "measured lines, light force against the calculation, in errors",0.2,2.0,True
 "simulated scans without light force, in errors",-1.05,2.0,True
+"nanofiber, Q of the calculated over the opposite sign",0.36,0.5,True
+"nanofiber, a wider fit is worse",0,0.001,True
+"positronium of one speed, ionized",8.4e-05,0.0002,True
+"positronium of one speed, excited",0.0028,0.004,True
+"positronium, line of the experiment",0.00488,0.01,True
+"positronium, chi squared against the published line",0.027,1.0,True
+"ytterbium against the published value, in errors",-0.0632,1.0,True
+"ytterbium without the power, in errors",-0.875,1.0,True
 random signs with a light force as large,0,0.001,True
 "planted: published lines, usual analysis",-0.0817,0.015,True
-"planted: measured lines without light force, in errors",6.27,3.0,True
+"planted: nanofiber, Q per point with a reversed axis",8.72,5.0,True

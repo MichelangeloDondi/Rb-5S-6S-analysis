@@ -11,14 +11,14 @@ EFFECTS = (
     ("noise of the laser, 0.37 MHz", "05_collisions_laser", "laser"),
     ("edge of the beam cut off", "04_beams", "clipped"),
     ("slow atoms in the standing wave", "07_background", "slow"),
-    ("return beam 10% wider", "04_beams", "wider"),
+    ("lens behind the cell off by 0.6 mm", "04_beams", "focus"),
     ("beam seen over 6.8 mm", "04_beams", "length"),
-    ("light held back by the vapor", "05_collisions_laser", "trapped"),
+    ("trapped light of the vapor", "05_collisions_laser", "trapped"),
     ("collisions, 0.12 MHz", "05_collisions_laser", "collisions"),
-    ("return beam off by 0.2 waists", "04_beams", "offset"),
-    ("detector loses 0.3%", "08_recording", "compression"),
-    ("sweep bends by 20 kHz", "08_recording", "bend"),
-    ("sweep ripples by 1 kHz", "08_recording", "ripple"),
+    ("return beam off by 0.1 waists", "04_beams", "distance"),
+    ("loss of the detector, 0.3%", "08_recording", "compression"),
+    ("bend of the sweep, 20 kHz", "08_recording", "bend"),
+    ("ripples of the sweep, 1 kHz", "08_recording", "ripple"),
 )
 ANALYSES = (("usual", MUTED, "center against power"), ("shape", ORANGE, "shape alone"), ("joint", BLUE, "joint fit"))
 LEAST = 0.05  # %, smaller errors are drawn here
@@ -44,8 +44,8 @@ def main():
     noise = [100 * float(r["error"]) for r in table("02_light_shift")]
     ax.axvspan(min(noise), max(noise), color=FAINT, lw=0)
     ax.text(max(noise) * 1.04, -0.62, "noise of 500 sweeps", color=MUTED, va="center", size=7)
-    for i, (label, chapter, name) in enumerate(EFFECTS):
-        found = errors(chapter, name)
+    effects = sorted(((label, errors(*where)) for label, *where in EFFECTS), key=lambda v: -max(v[1].values()))
+    for i, (_, found) in enumerate(effects):
         values = [max(v, LEAST) for v in found.values()]
         ax.plot([min(values), max(values)], [i, i], color=FAINT, lw=1.0, zorder=0)
         for analysis, color, text in ANALYSES:
@@ -53,8 +53,7 @@ def main():
             style = {"marker": "<", "mfc": "white"} if small else {"marker": "o"}
             shown = text if i == 0 else None
             ax.plot(max(found[analysis], LEAST), i, color=color, ls="", ms=5, label=shown, **style)
-        assert label
-    ax.set_yticks(range(len(EFFECTS)), [label for label, _, _ in EFFECTS])
+    ax.set_yticks(range(len(effects)), [label for label, _ in effects])
     ax.set(xscale="log", xlim=(0.8 * LEAST, 200), ylim=(len(EFFECTS) - 0.4, -1.0))
     ax.set_xticks((0.1, 1, 10, 100), ("0.1", "1", "10", "100"))
     ax.set_xlabel("error of the polarizability if the effect is ignored (%)")

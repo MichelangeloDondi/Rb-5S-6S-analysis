@@ -2,25 +2,11 @@
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Rectangle
-from optics import (
-    GLASS,
-    GLOW,
-    HALF,
-    arrow,
-    beam,
-    box,
-    cell,
-    collection,
-    isolator,
-    lens,
-    mirror,
-    modulator,
-    power_control,
-    text,
-)
+from matplotlib.patches import Circle, Ellipse, Polygon, Rectangle
+from optics import GLASS, GLOW, HALF, arrow, box, lens, text
 from scipy.special import jv
-from style import BLUE, COLOR, INK, MUTED, WIDTH, peak_label, save
+from layout import LOW, SPLIT, TOP, beam_at, cell_at, fold, plate, splitter
+from style import BLUE, COLOR, INK, LIGHT, MUTED, WIDTH, peak_label, save
 
 from rb5s6s.constants import MODULATION_MHZ, PEAKS
 from rb5s6s.line import GRID, Line, Lines, interpolate
@@ -41,47 +27,85 @@ def center(peak: str) -> float:
 
 
 def layout(ax):
-    first, focus, second, end = 11.1, 13.0, 14.9, 16.4
-    beam(ax, [(1.6, HALF), (7.05, HALF)])
-    beam(ax, [(9.1, HALF), (first, HALF), (focus, 0.03), (second, HALF), (end, HALF)])
-    box(ax, 0.0, 0, 1.7, 1.24, "Ti:sapphire\nlaser")
-    power_control(ax, 2.2)
-    isolator(ax, 3.95)
-    modulator(ax, 5.4)
+    """The setup of 2025 with the parts to add in blue."""
+    modulator, coupler, flip, first, focus, second, eye, end = 3.35, (5.15, 7.0), 7.85, 8.6, 10.5, 12.4, 13.75, 15.35
+    h, new = HALF, {"color": BLUE}
+    # the light from the laser to the fiber in one piece, and the part for the nanofiber experiment
+    path = [(5.4, LOW - h), (SPLIT + h, LOW - h), (SPLIT - h, LOW + h), (SPLIT - h, TOP - h), (SPLIT + h, TOP + h)]
+    path += [(coupler[0], TOP + h), (coupler[0], TOP - h), (SPLIT + h, TOP - h), (SPLIT + h, LOW + h), (5.4, LOW + h)]
+    ax.add_patch(Polygon(path, fc=LIGHT, ec="none", alpha=0.42, zorder=2))
+    through = [(SPLIT + h, LOW - h), (-0.75, LOW - h), (-0.75, LOW + h), (SPLIT - h, LOW + h)]
+    ax.add_patch(Polygon(through, fc=LIGHT, ec="none", alpha=0.2, zorder=2))
+    box(ax, 5.35, LOW, 2.25, 1.25, "Ti:sapphire\nlaser, 993 nm")
+    box(ax, 3.5, LOW, 1.15, 0.86)
+    arrow(ax, (4.45, LOW), (3.7, LOW), INK, 1.0, zorder=5)
+    text(ax, 4.07, LOW + 0.72, "optical isolator")
+    plate(ax, 2.6, LOW)
+    text(ax, 2.6, LOW + 0.72, "λ/2")
+    splitter(ax, SPLIT, LOW)
+    text(ax, SPLIT + 0.05, LOW - 0.68, "polarizing\nbeam splitter", va="top")
+    arrow(ax, (-0.05, LOW), (-0.95, LOW), LIGHT, 1.0, zorder=5)
+    text(ax, -0.98, LOW - 0.42, "to the nanofiber\nexperiment", va="top")
+    fold(ax, SPLIT, TOP)
+    plate(ax, 2.15, TOP, color="#b9b8b2")
+    plate(ax, 2.8, TOP)
+    text(ax, 2.45, TOP + 0.98, "polarizer,\nλ/2")
+    box(ax, modulator, TOP, 1.4, 1.15)
+    text(ax, modulator + 0.7, TOP, "modulator")
+    text(ax, modulator + 0.7, TOP + 0.85, "always on", **new)
     # the fiber, with a coupler at each end
-    for x in (6.95, 9.0):
-        ax.add_patch(Rectangle((x, -0.35), 0.22, 0.7, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
-    ax.plot([7.17, 9.0], [0, 0], color=BLUE, lw=1.6, zorder=3)
-    for r in (0.42, 0.34, 0.26):
-        ax.add_patch(Circle((8.08, 0.42), r, fc="none", ec=BLUE, lw=1.1, zorder=3))
+    for x in coupler:
+        ax.add_patch(Rectangle((x, TOP - 0.35), 0.2, 0.7, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
+    ax.plot([coupler[0] + 0.2, coupler[1]], [TOP, TOP], color=BLUE, lw=1.6, zorder=3)
+    for r in (0.4, 0.32, 0.24):
+        ax.add_patch(Circle((6.15, TOP + 0.4), r, fc="none", ec=BLUE, lw=1.1, zorder=3))
+    text(ax, 6.15, TOP - 0.6, "single-mode\nfiber", va="top", **new)
+    beam_at(ax, [(coupler[1] + 0.2, h), (first, h), (focus, 0.03), (second, h), (eye, h), (end, 0.03)], TOP)
     # mirror on a flip mount and camera for the profile of the beam
-    ax.plot([10.0, 10.4], [-0.33, 0.33], color=BLUE, lw=2.0, zorder=5, ls=(0, (2, 1)))
-    ax.plot([10.2, 10.2], [0.1, 1.55], color=BLUE, lw=1.0, ls=(0, (3, 2)), zorder=2)
-    box(ax, 9.45, 1.85, 1.5, 0.55, "camera", ec=BLUE)
-    lens(ax, first)
-    cell(ax, focus)
-    lens(ax, second)
-    mirror(ax, end)
-    collection(ax, focus)
-    # weak beam along the cell, beside the drive beam. The vapor absorbs a part of it that depends on the density.
-    enter, leave, side = focus - 1.35, focus + 1.35, -0.34
-    ax.plot([enter, enter, leave, leave], [-1.9, side, side, -1.72], color=GLOW, lw=1.6, zorder=2)
-    arrow(ax, (leave, -1.5), (leave, -1.95), GLOW, 1.4, zorder=2)
-    for x, tilt in ((enter, 1), (leave, -1)):
-        ax.plot([x - 0.13, x + 0.13], [side - 0.13 * tilt, side + 0.13 * tilt], color=BLUE, lw=2.0, zorder=5)
-    box(ax, enter - 0.95, -2.2, 1.9, 0.6, "780 nm laser,\nweak beam", ec=BLUE)
-    box(ax, leave - 0.72, -2.2, 1.44, 0.48, "photodiode", ec=BLUE)
-    for x, words, color in (
-        (8.08, "single-mode fiber", BLUE),
-        (10.2, "beam profile", BLUE),
-        (6.0, "modulator,\nalways on", BLUE),
-        (4.37, "isolator", INK),
-        (2.73, "power\ncontrol", INK),
-        (end + 0.08, "mirror", INK),
+    ax.plot([flip - 0.22, flip + 0.22], [TOP + 0.33, TOP - 0.33], color=BLUE, lw=2.0, zorder=5, ls=(0, (2, 1)))
+    ax.plot([flip, flip], [TOP - 0.1, 3.1], color=BLUE, lw=1.0, ls=(0, (3, 2)), zorder=2)
+    box(ax, flip - 0.75, 2.85, 1.5, 0.5, "camera", ec=BLUE)
+    lens(ax, first, TOP)
+    cell_at(ax, focus, TOP, 2.2, 1.15)
+    lens(ax, second, TOP)
+    # the cat's eye: a lens with the mirror in its focus
+    ax.add_patch(Ellipse((eye, TOP), 0.16, 1.5, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
+    ax.add_patch(Rectangle((end, TOP - 0.6), 0.16, 1.2, fc=BLUE, ec=BLUE, zorder=4))
+    text(ax, 0.5 * (eye + end) + 0.05, TOP + 1.05, "cat's eye", **new)
+    # the detection: two lenses, the filter between them and a slit, in one tube on the photomultiplier
+    glow = [(focus, TOP - 0.05), (focus - 0.36, 3.2), (focus - 0.36, 2.5), (focus - 0.07, 1.98), (focus + 0.07, 1.98)]
+    glow += [(focus + 0.36, 2.5), (focus + 0.36, 3.2)]
+    ax.add_patch(Polygon(glow, fc=GLOW, alpha=0.3, ec="none", zorder=2))
+    ax.add_patch(Rectangle((focus - 0.6, 1.72), 1.2, 1.72, fc="#f1f0ec", ec=BLUE, lw=1.0, zorder=1))
+    lens(ax, focus, 3.2, 1.0, lying=True)
+    ax.add_patch(Rectangle((focus - 0.5, 2.82), 1.0, 0.11, fc=GLOW, ec=INK, lw=0.6, zorder=4))
+    ax.add_patch(Ellipse((focus, 2.48), 1.0, 0.16, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
+    for side in (-1, 1):
+        ax.plot([focus + 0.1 * side, focus + 0.55 * side], [1.95, 1.95], color=BLUE, lw=1.8, zorder=4)
+    for y, words, color in (
+        (3.22, "lens, 18 mm", GLOW),
+        (2.86, "795 nm filter", GLOW),
+        (2.46, "second lens", BLUE),
+        (1.98, "slit", BLUE),
     ):
-        text(ax, x, -0.85, words, va="top", color=color)
-    text(ax, focus, -0.8, "vapor density\nfrom the\nabsorption", va="top", color=BLUE)
-    ax.set(xlim=(-0.05, 16.8), ylim=(-2.62, 2.35), aspect="equal")
+        text(ax, focus + 0.75, y, words, ha="left", color=color)
+    box(ax, focus - 1.25, 1.37, 2.5, 0.66, "photomultiplier")
+    box(ax, 12.35, 1.37, 1.55, 0.9, "amplifier\n10$^{6}$ V/A")
+    box(ax, 14.55, 1.37, 1.9, 0.9, "oscilloscope")
+    for x0, x1 in ((focus + 1.25, 12.35), (13.9, 14.55)):
+        ax.plot([x0, x1], [1.37, 1.37], color=INK, lw=0.8, zorder=2)
+    ax.plot([6.48, 6.48, 15.5, 15.5], [LOW - 0.63, 0.15, 0.15, 0.92], color=BLUE, lw=0.9, zorder=2)
+    text(ax, 10.6, 0.4, "ramp of the laser, recorded", **new)
+    # weak beam along the cell, beside the drive beam. The vapor absorbs a part of it that depends on the density.
+    enter, leave, side, top = focus - 1.45, focus + 1.45, TOP + 0.36, TOP + 1.5
+    ax.plot([enter, enter, leave, leave], [top, side, side, top - 0.1], color=GLOW, lw=1.6, zorder=2)
+    arrow(ax, (leave, top - 0.35), (leave, top + 0.02), GLOW, 1.4, zorder=2)
+    for x, tilt in ((enter, -1), (leave, 1)):
+        ax.plot([x - 0.13, x + 0.13], [side - 0.13 * tilt, side + 0.13 * tilt], color=BLUE, lw=2.0, zorder=5)
+    box(ax, enter - 0.95, top + 0.3, 1.9, 0.6, "780 nm laser,\nweak beam", ec=BLUE)
+    box(ax, leave - 0.72, top + 0.3, 1.44, 0.5, "photodiode", ec=BLUE)
+    text(ax, focus, TOP + 1.05, "vapor density\nfrom the absorption", **new)
+    ax.set(xlim=(-2.05, 16.55), ylim=(-0.35, 6.5), aspect="equal")
     ax.axis("off")
 
 
@@ -178,13 +202,13 @@ def schedule(ax):
 
 def main():
     fig = plt.figure(figsize=(WIDTH, 4.75))
-    a = fig.add_axes((0.0, 0.5, 1.0, 0.47))
-    b = fig.add_axes((0.065, 0.09, 0.5, 0.36))
-    c = fig.add_axes((0.62, 0.09, 0.37, 0.36))
+    a = fig.add_axes((0.0, 0.455, 1.0, 0.54))
+    b = fig.add_axes((0.065, 0.09, 0.5, 0.34))
+    c = fig.add_axes((0.62, 0.09, 0.37, 0.34))
     layout(a)
     record(b, b.inset_axes((0.4, 0.61, 0.26, 0.39)))
     schedule(c)
-    for name, x, y in (("a", 0.002, 0.96), ("b", 0.002, 0.46), ("c", 0.6, 0.46)):
+    for name, x, y in (("a", 0.002, 0.965), ("b", 0.002, 0.44), ("c", 0.6, 0.44)):
         fig.text(x, y, name, weight="bold", size=9.5)
     save(fig, "campaign")
     print({p: round(center(p), 1) for p in PEAKS}, GRID.size)

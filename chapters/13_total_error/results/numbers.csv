@@ -1,18 +1,20 @@
 number,text
-noise,1.0%
-ignored,3.7%
-fitted,3.1%
-with a calibrated detector,1.9%
-with the loss from one day,2.3%
-"trapped light, left out",5.8%
+noise,1.1%
+ignored,4.4%
+fitted,3.3%
+with a calibrated detector,2.3%
+with the loss from one day,2.6%
+"trapped light, left out",15.1%
+returning beam,0.8%
+ring of a fiber,0.9%
 cut beam,13%
-five numbers,3.2%
-hours to pass a very good laboratory,4
-limit of the intensity,2%
-"average, usual",4.1%
-"average, both",2.7%
-"very good, usual",2.6%
-"very good, both",2.3%
+five numbers,3.4%
+hours to pass a very good laboratory,6
+limit of the intensity,3%
+"average, usual",4.2%
+"average, both",2.8%
+"very good, usual",2.7%
+"very good, both",2.5%
 "blind, difference",0.053%
 "blind, inside",70%
 "blind, experiments",400

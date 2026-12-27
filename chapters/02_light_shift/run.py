@@ -72,7 +72,7 @@ def draw(setting):
     s.text(0.03, 0.01, "collisions", color=BLUE)
 
     p.set(xlim=(-11, 15), ylim=(0, 1.08), ylabel="line", yticks=(0, 0.5, 1), xticks=(-10, 0, 10), xticklabels=())
-    t.set(xlim=(-11, 15), ylim=(-4, 4), xlabel="detuning (MHz)", ylabel="rest (‰)", yticks=(-3, 0, 3))
+    t.set(xlim=(-11, 15), ylim=(-4, 4), xlabel="detuning (MHz)", ylabel="residual (‰)", yticks=(-3, 0, 3))
     t.set_xticks((-10, 0, 10))
     q.set(xlim=(0, 8.6), ylim=(-3, 2), xlabel="light shift $S_0$ / b", ylabel="third moment / b³")
     q.set_xticks((0, 2, 4, 6, 8))

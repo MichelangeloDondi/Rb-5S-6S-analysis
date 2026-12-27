@@ -1,55 +1,49 @@
 # 4. Beams
 
-**Question.** Which properties of real beams change the line, and how much?
+The shape of the line depends on the profile of the beam much more than its center does. An aperture cut the beam of 2025. An analysis of the shape that takes this beam as Gaussian finds a polarizability that is <!--v:clipped, shape, whole-->47%<!--/v--> too low, and the usual analysis one that is <!--v:clipped, usual, whole-->6%<!--/v--> too low.
 
-**Answer.** The shape of the line depends on the profile of the beam much more than its center does. In 2025 an aperture cut the edge of the beam. An analysis of the shape that takes this beam as Gaussian finds a polarizability that is <!--v:clipped, shape, whole-->47%<!--/v--> too low. The usual analysis is <!--v:clipped, usual, whole-->6%<!--/v--> too low. The length of the beam that the detector sees matters as well, with <!--v:length, shape, whole-->16%<!--/v--> and <!--v:length, usual, whole-->9%<!--/v-->.
-
-**Adds.** A returning beam that differs from the forward one, a beam cut by an aperture, and the length of the beam that the detector sees.
-
-**Leaves out.** Collisions and laser noise (chapter 5), the modulator (6), the background of the line (7).
+This chapter treats three properties of real beams: a returning beam that differs from the forward one, a beam cut by an aperture, and the length of the beam that the detector sees.
 
 <p align="center">
   <img src="images/beams.png" width="100%" alt="Shift over coupling for unequal beams, profile of a clipped beam, intensity along the axis, and errors of the polarizability">
 </p>
 
-**Fig. 4.1. Real beams.** *(a) Light shift over coupling above its smallest value, against the angle between the polarizations, the distance of the axes, the difference of the widths and that of the powers. (b) Focus of a beam cut by the 3 mm bore of the modulator (blue) and of a Gaussian beam with the same radius (gray). (c) The same along the axis. Shaded: length that the detector sees. (d) Error of the polarizability if the analysis ignores one property of the beams, as in the table below.*
+**Fig. 4.1. Real beams.** *(a) Light shift over coupling above its smallest value, against differences of the beams. (b) Focus of a beam cut by the 3 mm bore of the modulator (blue) and of a Gaussian beam with the same radius (gray). (c) The same along the axis. Shaded: detected length. (d) Error of the polarizability if the analysis ignores one property.*
 
 ## The returning beam
 
-The light shift at a point follows the sum of the two intensities. The coupling needs one photon from each beam, so it follows the product of their fields. With the angle $\theta$ between the two polarizations the ratio at every point is
+The light shift at a point follows the sum of the two intensities. The coupling needs one photon from each beam, so it follows the product of their fields. With the angle $\theta$ between the two polarizations the ratio is
 
 $$ \frac{S}{\Omega} = \frac{|\Delta\alpha|}{2 T} \frac{I_1 + I_2}{2 \sqrt{I_1 I_2} \cos\theta} . $$
 
-It is smallest where the two intensities are equal and the polarizations parallel. Every difference between the beams raises it, and a small difference enters only with its square. For Gaussian beams, with every place weighted by its signal, an axis displaced by 0.2 waists adds <!--v:offset 0.2-->+1.0%<!--/v--> ([appendix](APPENDIX.md)). A beam that is 10% wider adds <!--v:width 10%-->+0.23%<!--/v-->, and a polarization turned by 5° adds <!--v:angle 5°-->+0.38%<!--/v-->. The 6% lower power assumed for 2025 adds only <!--v:power 0.94-->+0.05%<!--/v-->.
+It is smallest for equal intensities and parallel polarizations. A polarization turned by 5° adds <!--v:angle 5°-->+0.38%<!--/v-->, and the 6% lower power assumed for 2025 only <!--v:power 0.94-->+0.05%<!--/v-->.
 
-If the returning beam is tilted, the two Doppler shifts no longer cancel. A tilt of 1 mrad adds a symmetric width of 0.47 MHz.
+<p align="center">
+  <img src="images/returning_beam.png" width="100%" alt="Two beams that differ in distance, angle, width and place of the focus, and the change of the line by each of them">
+</p>
+
+**Fig. 4.2. Four ways to miss the forward beam.** *Above: forward beam (blue) and returning beam (orange) near the focus, with large differences. Below: change of the line at 225 mW if 1% of the light is lost by each. Line: the model. Points: path by path, from the fields of both beams.*
+
+A distance between the axes or different widths give the two beams different intensities. This raises the light shift over the coupling, by <!--v:ratio, 1% lost-->+0.25%<!--/v--> in the figure. An angle or a displaced focus gives the coupling a phase that changes across the beam. A flying atom sees it as a detuning, and the line becomes broader.
+
+Every effect goes with the square of the difference. If the beam comes from a fiber, the same squares give the share of the light that does not return into it ([appendix](APPENDIX.md#four-ways-to-miss-the-forward-beam)). One measurement limits all four. For 43 µm it is 1% for axes <!--v:distance-->4.3 µm<!--/v--> apart, an angle of <!--v:angle-->0.7 mrad<!--/v-->, widths that differ by 10% or foci <!--v:focus-->1.2 mm<!--/v--> apart.
 
 ## The aperture
 
-The beam passes a modulator with a bore of 3 mm. Its edge is cut off, and the focus becomes a diffraction pattern with weak rings (Fig. 4.1b). For the same power and the same radius at 1/e² its center is less bright. It has <!--v:clipped peak-->91%<!--/v--> of the intensity of a Gaussian beam if the radius before the bore is 2 mm, and 86% for 4 mm. A wide beam cannot be focused below 41 µm in this setup. The next campaign cleans the beam with a fiber, and a camera measures its profile.
+The 3 mm bore of the modulator cuts off the edge of the beam. The focus becomes a diffraction pattern with weak rings (Fig. 4.1b). Its center has <!--v:clipped peak-->91%<!--/v--> of the intensity of a Gaussian beam with the same power and radius, for a radius of 2 mm before the bore. The next campaign cleans the beam with a fiber, whose beam is not exactly Gaussian either. It contains <!--v:ring of a fiber-->6%<!--/v--> of a [ring mode](APPENDIX.md#the-beam-of-a-fiber).
 
 ## The length
 
-A Gaussian beam with a waist of 43 µm keeps its focus over a Rayleigh length of 5.8 mm. The detector sees 3.4 mm on each side of the focus. At the ends of this length the light shift is 25% lower. The mean over the length must be part of the model. A beam of the quality M² opens M² times faster, which acts like a longer detected length.
+A Gaussian beam with a waist of 43 µm keeps its focus over a Rayleigh length of 5.8 mm. The detector sees 3.4 mm on each side of the focus, where the light shift has fallen by up to 25%. The mean over the length must be part of the model. A beam of the quality M² opens M² times faster, which acts like a longer detected length.
 
-## The polarizability
+## Effect on the polarizability
 
-The table shows what each property does if an analysis takes the beams as equal, Gaussian and seen only at the focus. A returning beam 10% wider also has a lower intensity, which every analysis takes for a smaller polarizability.
-
-| ignored property | (a) usual | (b) shape | (c) joint |
-|:--|--:|--:|--:|
-| length of 3.4 mm on each side | <!--v:length, usual-->−8.7%<!--/v--> | <!--v:length, shape-->−16.2%<!--/v--> | <!--v:length, joint-->−12.6%<!--/v--> |
-| aperture of the modulator | <!--v:clipped, usual-->−6.0%<!--/v--> | <!--v:clipped, shape-->−47.3%<!--/v--> | <!--v:clipped, joint-->−25.9%<!--/v--> |
-| return displaced by 0.2 waists | <!--v:offset, usual-->−1.3%<!--/v--> | <!--v:offset, shape-->−4.8%<!--/v--> | <!--v:offset, joint-->−3.1%<!--/v--> |
-| return 10% wider | <!--v:wider, usual-->−8.5%<!--/v--> | <!--v:wider, shape-->−21.3%<!--/v--> | <!--v:wider, joint-->−15.3%<!--/v--> |
-| nothing, statistical error | <!--v:error, usual-->3.1%<!--/v--> | <!--v:error, shape-->2.9%<!--/v--> | <!--v:error, joint-->2.1%<!--/v--> |
-
-An error of 10% in the length still costs <!--v:shorter, usual-->−1.5%<!--/v-->, <!--v:shorter, shape-->−2.0%<!--/v--> and <!--v:shorter, joint-->−1.7%<!--/v-->. An analysis of the shape therefore begins with a clean beam and a measured profile. The usual analysis depends less on both.
+An analysis that takes the beams as equal, Gaussian and seen only at the focus finds a polarizability that is too small (Fig. 4.1d). For the shape the aperture matters most, and for the center the detected length. The returning beam changes the result by at most 4% if each mismatch loses 1% of its light. An error of 10% in the length still changes the result by up to 2%. An analysis of the shape therefore needs a clean beam and a measured profile.
 
 ## How to repeat
 
 ```bash
 python chapters/04_beams/run.py          # figure and numbers, half a minute
 python chapters/04_beams/checks.py       # checks, seconds
-python chapters/04_beams/run.py lines    # the lines of the imperfect beams, ten minutes on five processors
+python chapters/04_beams/run.py lines    # the lines of imperfect beams path by path, five minutes on five processors
 ```

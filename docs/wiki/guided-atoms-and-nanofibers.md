@@ -16,9 +16,9 @@ Cold atoms do not fill the space uniformly. A trap holds them in one part of the
 
 ## Other differences
 
-- **Length.** A focused beam is intense over about one Rayleigh length. A guided mode keeps its size along the whole fiber, so the length is a choice.
-- **Transit.** In a hollow core with cold atoms the crossing takes much longer than in a hot vapor, and the transit broadening becomes small. Near a nanofiber the light extends over a few hundred nanometers, and even cold atoms cross it quickly.
-- **Surface.** At distances of a few hundred nanometers the glass attracts the atoms and shifts their levels. A nanofiber experiment has to separate this shift from that of the light.
+- A focused beam is intense over about one Rayleigh length. A guided mode keeps its size along the whole fiber, so the length is a choice.
+- In a hollow core with cold atoms the crossing takes much longer than in a hot vapor, and the transit broadening becomes small. Near a nanofiber the light extends over a few hundred nanometers, and even cold atoms cross it quickly.
+- At distances of a few hundred nanometers the glass attracts the atoms and shifts their levels. A nanofiber experiment has to separate this shift from that of the light. In [measured lines](../../chapters/18_other_lines/README.md) of rubidium the two lie on opposite sides.
 
 ## Connection with other work
 

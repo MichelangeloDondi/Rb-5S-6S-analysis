@@ -1,21 +1,30 @@
 number,text
-waist,43.0 ± 0.4 µm
-"less light, better by",192
-"laser noise of each line, better by",311
-"less light, free laser noise",31
-most light,60%
-"detector, better by",184
-"detector, growth",15%
-"beta, detector",7.7 ± 0.7
-narrowest line,3.6
-signal at 75 mW,74%
-drift of the heights,17 to 28%
-beta,5.5 ± 0.7
-"beta, all powers",6.6 ± 0.7
-"beta, weak drive",5.5 ± 0.7
-width at no density,−0.08 ± 0.02 MHz
-chi2,1.001
-width at 75 mW,0.28 ± 0.04 MHz
-width at 225 mW,0.08 ± 0.02 MHz
+"beta, both limits",1.5 ± 0.4
+waist,42.7 ± 0.4 µm
+"less light, better by",478
+"laser noise of each line, better by",467
+"less light, free laser noise",164
+most light,47%
+"returning beam, better by",64
+"returning beam, waist",57 µm
+"lens, at most",3.5 mm
+"beams apart, at most",10 µm
+"light left, at least",87%
+"detector, better by",359
+"detector, growth",24%
+"beta, detector",8.2 ± 0.7
+signal at 75 mW,72%
+drift of the heights,17 to 29%
+beta,3.7 ± 0.7
+"beta, one width",5.7 ± 0.7
+"beta, 225 mW",3.9 ± 0.7
+"each power, better by",73
+"weak drive, better by",73
+"beta, weak drive",5.6 ± 0.7
+width at no density,−0.07 ± 0.02 MHz
+"width at no density, 75 mW",0.11 ± 0.03 MHz
+chi2,1.004
+width at 75 mW,0.30 ± 0.04 MHz
+width at 225 mW,0.05 ± 0.04 MHz
 copies,120
-"copies, inside",60%
+"copies, inside",61%

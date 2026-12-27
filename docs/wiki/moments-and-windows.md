@@ -22,7 +22,7 @@ The line has wings that fall only as $1/\nu^2$. The second moment therefore neve
 
 ## Moments or a fit
 
-A fit compares every sample of the sweep with a model. It uses all the information, and no set of moments can do better. A few good ones come close. The center of each line and four moments give the polarizability to <!--n:11:polarizability, four-->3.6%<!--/n--> where the fit gives <!--n:11:polarizability, every sample-->3.4%<!--/n-->. These four are generalized moments. Their weights are cosines and a sine of the detuning in place of its powers.
+A fit compares every sample of the sweep with a model. It uses all the information, and no set of moments can do better. A few good ones come close. The center of each line and four moments give the polarizability to <!--n:11:polarizability, four-->3.6%<!--/n--> where the fit gives <!--n:11:polarizability, every sample-->3.5%<!--/n-->. These four are generalized moments. Their weights are cosines and a sine of the detuning in place of its powers.
 
 Moments have other strengths. They need no model to be calculated, they react differently to different faults, and many of them side by side show a term that the model lacks. [Chapter 11](../../chapters/11_shape/README.md) compares fourteen families of such numbers.
 

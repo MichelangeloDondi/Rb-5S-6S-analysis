@@ -1,16 +1,14 @@
 number,text
-"scatter, shape",5.3%
-"scatter, joint",3.5%
-"scatter, intensity",2.3%
-"scatter, waist",0.9%
-"inside, shape",68%
+"scatter, shape",5.9%
+"scatter, joint",3.6%
+"scatter, intensity",2.1%
+"scatter, waist",0.8%
 "inside, joint",68%
-"inside, intensity",70%
-"scatter, five",3.7%
-"inside, five",64%
-"scatter, five, intensity",2.4%
-"usual, average",4.7%
-"one hour, joint",1.0%
-"one hour, average",4.0%
-"one hour, very good",2.5%
+"inside, intensity",69%
+"scatter, five",3.8%
+"scatter, five, intensity",2.2%
+"usual, average",5.2%
+"one hour, joint",1.1%
+"one hour, average",4.1%
+"one hour, very good",2.6%
 experiments,400
