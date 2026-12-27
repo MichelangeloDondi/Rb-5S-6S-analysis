@@ -8,7 +8,7 @@ The light shift is held at zero in all fits of this chapter, because the directi
   <img src="images/data_2025.png" width="100%" alt="Collisional width against density for the four components, Lorentzian width against the power, eight explanations of its change, and coefficients found in simulated copies">
 </p>
 
-**Fig. 16.1. The complete model on real sweeps.** *(a) Width of the lines at 225 mW beyond the natural one, against the density. Black: joint fit of all sweeps. Gray: theory. (b) The same width at 130 °C against the power. Black: mean of the four components. Dashed: collisions according to the theory. (c) How much eight explanations lower $\chi^2$ against one width for all powers, and the numbers that they add (white). (d) Coefficient found in simulated copies of the data (blue), with mean and scatter (black), in kHz for 10¹² cm⁻³.*
+**Fig. 16.1. The complete model on real sweeps.** *(a) Width of the lines at 225 mW beyond the natural one, against the density. Black: joint fit of all sweeps. Gray: theory. (b) The same width at 130 °C against the power. Black: mean of the four components. Dashed: collisions according to the theory. (c) How much eight explanations lower χ² against one width for all powers, and the numbers that they add (white). (d) Coefficient found in simulated copies of the data (blue), with mean and scatter (black), in kHz for 10¹² cm⁻³.*
 
 ## Data
 
