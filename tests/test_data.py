@@ -28,7 +28,6 @@ def test_the_data_folder_holds_no_traces():
         "published/positronium_1s2s/one_speed.csv",
         "published/positronium_1s2s/simulation.csv",
         "published/positronium_1s2s/spectrum.csv",
-        "published/rubidium_nanofiber/gokhroo_2022_fig6.csv",
     }
     assert files == {LOG.name} | published
 

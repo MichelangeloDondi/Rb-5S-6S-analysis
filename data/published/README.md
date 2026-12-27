@@ -1,8 +1,8 @@
 # Published data used as tests
 
-**`rubidium_nanofiber/gokhroo_2022_fig6.csv`** holds the measured lines of 5S-6S with cold rubidium atoms around a nanofiber, for four powers. They were read from Fig. 6 of V. Gokhroo, F. Le Kien and S. Nic Chormaic, [J. Phys. B 55, 125301 (2022)](https://doi.org/10.1088/1361-6455/ac6bd4), published under CC BY 4.0, with the image in the source of [arXiv:2201.06000](https://arxiv.org/abs/2201.06000). The detuning is that of the transition, and the signal is the number of counts in 0.1 ms. `error_bar` is half the length of the bars in the figure, for the 137 that could be read. Ten points that others cover were read by eye.
-
 **`positronium_1s2s/`** holds three tables of the 1S-2S line of positronium from the [data set](https://doi.org/10.5281/zenodo.18035337) of P. Crivelli and E. Thorpe-Woods, released under CC BY 4.0. It belongs to L. de Sousa Borges et al., [Phys. Rev. A 113, 032804 (2026)](https://doi.org/10.1103/gq2l-9rh8). `one_speed.csv` joins the simulations of atoms with one speed, `simulation.csv` holds every seventh point of the simulation of the experiment, and `spectrum.csv` is the measured line. The detuning is that of the laser, half of that of the transition.
+
+**Rubidium near a nanofiber.** The measured lines in [chapter 18](../../chapters/18_other_lines/README.md) are read from the image of Fig. 6 in the source of [arXiv:2201.06000](https://arxiv.org/abs/2201.06000), the preprint of V. Gokhroo, F. Le Kien and S. Nic Chormaic, [J. Phys. B 55, 125301 (2022)](https://doi.org/10.1088/1361-6455/ac6bd4). They are not copied here.
 
 **Ytterbium.** The measured lines in [chapter 18](../../chapters/18_other_lines/README.md) are read from the figure files in the source of [arXiv:physics/0512111](https://arxiv.org/abs/physics/0512111). They are not copied here.
 

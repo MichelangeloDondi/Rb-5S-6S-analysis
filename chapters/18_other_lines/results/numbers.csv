@@ -15,10 +15,10 @@ light force,1.03 ± 0.16
 "light force, simulated scans",0.96 ± 0.08
 interference,0.72 ± 0.15
 "interference, wrong angle",0.27 ± 0.09
-"nanofiber, ours",473
-"nanofiber, none",949
-"nanofiber, none, free power",511
-"nanofiber, opposite",1664
+"nanofiber, ours",472
+"nanofiber, none",940
+"nanofiber, none, free power",505
+"nanofiber, opposite",1644
 ytterbium,−0.31 ± 0.02
 "ytterbium, without the power",−0.27 ± 0.03
 "positronium, excited",0.3%

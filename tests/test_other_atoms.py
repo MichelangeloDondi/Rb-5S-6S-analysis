@@ -65,7 +65,7 @@ def test_the_field_of_a_nanofiber_obeys_the_maxwell_equations_and_carries_its_po
 
 
 def test_only_the_calculated_sign_gives_a_signal_at_high_frequency():
-    """Lines near a nanofiber at 2.4 mW: signal at +35 MHz over that at -35 MHz, which is 1.6 in the measurement."""
+    """Lines near a nanofiber at 2.4 mW: signal at +35 MHz over that at -35 MHz, which is 1.5 in the measurement."""
     path = Path(__file__).resolve().parents[1] / "chapters" / "18_other_lines" / "nanofiber.py"
     spec = importlib.util.spec_from_file_location("lines_near_a_nanofiber", path)
     script = importlib.util.module_from_spec(spec)
@@ -73,7 +73,5 @@ def test_only_the_calculated_sign_gives_a_signal_at_high_frequency():
     atoms = script.Atoms("linear", n_r=200)
     lines = {sign: atoms.line(1.44 * 2.4, sign) for sign in (1, -1)}
     ratio = {sign: np.interp(35.0, script.NU, y) / np.interp(-35.0, script.NU, y) for sign, y in lines.items()}
-    x, y, _ = script.read()[2.4]
-    assert np.interp(35.0, x, y) / np.interp(-35.0, x, y) > 1.3
     assert ratio[1] > 1.3
     assert ratio[-1] < 0.3

@@ -1,5 +1,9 @@
 # Changelog
 
+## After 7.1.0
+
+The measured points near a nanofiber are no longer in the repository. The program of [chapter 18](chapters/18_other_lines/README.md) reads them from the figure of the paper. It finds 143 points in place of 144, and the numbers of the page change by up to 4%.
+
 ## 7.1.0, 27 December 2026
 
 The model now contains the trapped light of the vapor in full, and the simulated campaign has beams as in a laboratory. The figures of the setup are corrected. The numbers of the chapters 5 and 8 to 17 change.

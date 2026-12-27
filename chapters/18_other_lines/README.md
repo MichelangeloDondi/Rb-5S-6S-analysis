@@ -16,9 +16,9 @@ Two calculations of the light shift of 5S-6S give nearly the same size and [oppo
 
 At low power the line has a tail on the left, as expected from the glass, which attracts an atom in 6S more than one in 5S. At high power it is broad on both sides and has two peaks. The calculation contains the [guided light](../../rb5s6s/nanofiber.py) with its light shift and coupling, and the attraction of the glass, for atoms at rest. One joint fit of the four lines adjusts the power at the nanofiber, one height, one background and a dip near zero. The dip describes the atoms that the light pushes away, with which the authors explain the two peaks. The fits are compared by the sum $Q$ of the squared residuals over assumed errors. The model is not complete, so $Q$ gives no significance.
 
-The light shift of Orson et al. fails for the three polarizations and for all powers up to six times that at the output. The light would then move all atoms to the left. $Q$ is <!--v:nanofiber, opposite-->1664<!--/v--> for 144 points, against <!--v:nanofiber, ours-->473<!--/v--> with the light shift calculated here.
+The light shift of Orson et al. fails for the three polarizations and for all powers up to six times that at the output. The light would then move all atoms to the left. $Q$ is <!--v:nanofiber, opposite-->1644<!--/v--> for 143 points, against <!--v:nanofiber, ours-->472<!--/v--> with the light shift calculated here.
 
-These lines do not measure the light shift. The power at the nanofiber is not published. If it is at most 1.8 times that at the output, as the losses of an earlier nanofiber of the group suggest, $Q$ is <!--v:nanofiber, none-->949<!--/v--> without a light shift. With six times the power it is <!--v:nanofiber, none, free power-->511<!--/v-->, nearly as good as with one. The two peaks alone are no evidence either, because the authors also saw them with one photon at 795 nm, where this light shift is absent ([appendix](APPENDIX.md#rubidium-near-a-nanofiber)). The lines are therefore a check of the calculated sign.
+These lines do not measure the light shift. The power at the nanofiber is not published. If it is at most 1.8 times that at the output, as the losses of an earlier nanofiber of the group suggest, $Q$ is <!--v:nanofiber, none-->940<!--/v--> without a light shift. With six times the power it is <!--v:nanofiber, none, free power-->505<!--/v-->, nearly as good as with one. The two peaks alone are no evidence either, because the authors also saw them with one photon at 795 nm, where this light shift is absent ([appendix](APPENDIX.md#rubidium-near-a-nanofiber)). The lines are therefore a check of the calculated sign.
 
 ## Ytterbium: the polarizability from measured lines
 
@@ -80,7 +80,7 @@ A second laser in the same focus gives the light shift at other wavelengths. Nea
 python chapters/18_other_lines/run.py             # figures and numbers, half a minute
 python chapters/18_other_lines/checks.py          # checks
 python chapters/18_other_lines/run.py hydrogen    # joint fit of the calculated lines, two minutes on five processors
-python chapters/18_other_lines/nanofiber.py       # rubidium near a nanofiber, half a minute
+python chapters/18_other_lines/nanofiber.py       # rubidium near a nanofiber, half a minute, needs the source of the paper
 python chapters/18_other_lines/positronium.py     # positronium, half a minute
 python chapters/18_other_lines/ytterbium.py       # ytterbium, ten minutes on eight processors, needs the source of the paper
 python chapters/18_other_lines/measured.py        # measured lines, two minutes, needs the published data (62 MB)

@@ -1,18 +1,22 @@
 """Chapter 18. The sign of the light shift of 5S-6S from measured lines of cold rubidium atoms around a nanofiber.
 
-V. Gokhroo, F. Le Kien and S. Nic Chormaic, J. Phys. B 55, 125301 (2022), CC BY 4.0, measured the fluorescence of the
-atoms for four powers of the light at 993 nm, which enters the nanofiber from both ends. The points are read from Fig. 6
-of arXiv:2201.06000.
+V. Gokhroo, F. Le Kien and S. Nic Chormaic, J. Phys. B 55, 125301 (2022), measured the fluorescence of the atoms for
+four powers of the light at 993 nm, which enters the nanofiber from both ends. The points are read from the image of
+their Fig. 6, fig6.png in the source of arXiv:2201.06000. They are not part of this repository. Unpack the source and
+set RB5S6S_NANOFIBER to its folder.
 
 python nanofiber.py       results/nanofiber*.csv, joint fits of the four lines for many light shifts, one minute
 """
 
-import csv
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
+from scipy import ndimage
 from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
 
@@ -23,7 +27,8 @@ from rb5s6s.nanofiber import INDEX_795, Mode, attraction, coupling, light_shift 
 from rb5s6s.polarizability import DELTA_ALPHA  # noqa: E402
 from rb5s6s.report import write_rows  # noqa: E402
 
-DATA = HERE.parents[1] / "data" / "published" / "rubidium_nanofiber" / "gokhroo_2022_fig6.csv"
+#: Colors of the four series in the figure, by the power in mW at the output of the nanofiber
+COLORS = {0.2: (165, 82, 0), 0.6: (16, 148, 0), 1.5: (8, 132, 156), 2.4: (115, 49, 231)}
 RADIUS = 200e-9  # m
 NU = np.r_[np.arange(-150, -30, 3.0), np.arange(-30, 30, 1.0), np.arange(30, 141, 3.0)]  # MHz
 SIZES = np.arange(-6, 7) / 4.0  # light shift over the calculated one
@@ -42,12 +47,44 @@ DIPS = (
 )
 
 
-def read(mirrored=False):
-    """Measured lines as {power in mW at the output of the nanofiber: (detuning in MHz, counts, error bar)}."""
-    with open(DATA, encoding="utf-8") as f:
-        table = np.array([[float(v or "nan") for v in row.values()] for row in csv.DictReader(f)])
-    lines = {p: table[table[:, 0] == p, 1:].T for p in np.unique(table[:, 0])}
-    return {p: v[:, ::-1] * [[-1], [1], [1]] for p, v in lines.items()} if mirrored else lines
+def samples(folder):
+    """The measured points {power in mW: (detuning in MHz, counts, half length of the error bar)} of the figure.
+
+    A marker is a place where its color fills most of a small square. One marker at 2.4 mW lies behind another one and
+    is missing. The bars run through the markers in the same color.
+    """
+    image = np.asarray(Image.open(Path(folder) / "fig6.png").convert("RGB")).astype(int)
+    out = {}
+    for power, color in COLORS.items():
+        same = np.abs(image - color).max(-1) <= 45
+        same[:640, 2150:] = False  # legend
+        smooth = ndimage.gaussian_filter(same.astype(float), 5.0)
+        top = (smooth == ndimage.maximum_filter(smooth, 23)) & (ndimage.uniform_filter(same.astype(float), 17) > 0.5)
+        label, n = ndimage.label(ndimage.binary_dilation(top, np.ones((3, 3))))
+        points = []
+        for row, column in np.rint(ndimage.center_of_mass(top, label, range(1, n + 1))).astype(int):
+            near = np.arange(-9, 10)
+            weight = np.clip(smooth[row - 9 : row + 10, column - 9 : column + 10] - 0.45, 0.0, None)
+            y, x = row + weight.sum(1) @ near / weight.sum(), column + weight.sum(0) @ near / weight.sum()
+            # the ticks of the axes give the two scales
+            points.append(((x - 1672.5) / 7.3104, 3.0 - (y - 400.5) / 458.86, bar(same, y, x) / 458.86))
+        out[power] = np.array(sorted(points)).T
+    return out
+
+
+def bar(same, y, x):
+    """Half the length in pixels of the line through a marker, or nan if other series cover too much of it."""
+
+    def end(line, step):
+        last = row = int(round(y))
+        while abs(row - last) <= 14 and 0 < row < line.size - 1:
+            row += step
+            last = row if line[row] else last
+        return abs(last - y)
+
+    found = [(end(line, -1), end(line, 1)) for line in same[:, int(round(x)) - 5 : int(round(x)) + 6].T]
+    found = [up + down for up, down in found if min(up, down) > 40 and abs(up - down) < 14]
+    return 0.5 * max(found) if found else np.nan
 
 
 class Atoms:
@@ -89,8 +126,9 @@ def dip(nu, center, width, depth):
 class Fit:
     """Joint fit of the four lines: power at the nanofiber, dips, and one height and one background for all lines."""
 
-    def __init__(self, polarization, size, mirrored=False, bars=False):
-        self.data, self.lines = read(mirrored), Atoms(polarization).lines(size)
+    def __init__(self, data, polarization, size, mirrored=False, bars=False):
+        self.data = {p: v[:, ::-1] * [[-1], [1], [1]] for p, v in data.items()} if mirrored else data
+        self.lines = Atoms(polarization).lines(size)
         self.y = np.concatenate([v[1] for v in self.data.values()])
         # the errors are assumed, somewhat larger than the scatter of neighboring points, or the bars of the figure
         self.error = np.concatenate([v[2] for v in self.data.values()]) if bars else 0.10 + 0.04 * self.y
@@ -143,8 +181,8 @@ class Fit:
         return out
 
 
-def one(case):
-    fit = Fit(*case)
+def one(case, data):
+    fit = Fit(data, *case)
     return {
         k: (fit.score(p), p, [fit.solve(p)[1] @ (c, np.ones(NU.size)) for c in fit.curves(p)])
         for k, p in fit.all().items()
@@ -152,12 +190,17 @@ def one(case):
 
 
 def main():
+    folder = os.environ.get("RB5S6S_NANOFIBER")
+    if not folder:
+        sys.exit("Set RB5S6S_NANOFIBER to the unpacked source of arXiv:2201.06000")
+    data = samples(folder)
+    print({power: line.shape[1] for power, line in data.items()}, "points")
     cases = [("linear", size) for size in (*SIZES, ORSON)]
     cases += [(p, size) for p in ("crossed", "circular") for size in (1.0, 0.0, ORSON)]
     cases += [("linear", size, True) for size in (1.0, ORSON)]
     cases += [("linear", size, False, True) for size in (1.0, 0.0, ORSON)]
     with ProcessPoolExecutor() as pool:
-        results = list(pool.map(one, cases))
+        results = list(pool.map(one, cases, repeat(data)))
     rows, curves = [], [{"detuning_MHz": f"{x:g}"} for x in NU]
     for (polarization, size, *rest), found in zip(cases, results):
         mirrored, bars = (*rest, False, False)[:2]
@@ -176,7 +219,7 @@ def main():
                 and not mirrored
                 and not bars
             ):
-                for power, line in zip(read(), lines):
+                for power, line in zip(data, lines):
                     for r, v in zip(curves, line):
                         r[f"{power:g} mW, {size:.4g}"] = f"{v:.4f}"
     write_rows(HERE / "results" / "nanofiber.csv", rows)

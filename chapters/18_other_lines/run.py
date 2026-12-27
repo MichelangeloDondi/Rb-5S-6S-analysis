@@ -247,8 +247,12 @@ def draw_measured():
 
 
 def draw_nanofiber():
-    """Four measured lines of rubidium near a nanofiber, and the joint fits for different light shifts."""
-    data = script("nanofiber").read()
+    """Rubidium near a nanofiber. The measured points are not in the repository, see nanofiber.py."""
+    folder = os.environ.get("RB5S6S_NANOFIBER")
+    if not folder:
+        print("images/nanofiber.png is not drawn again without RB5S6S_NANOFIBER")
+        return
+    data = script("nanofiber").samples(folder)
     curves = read("nanofiber_lines")
     nu = np.array([float(row["detuning_MHz"]) for row in curves])
     fig = plt.figure(figsize=(WIDTH, 2.3))
