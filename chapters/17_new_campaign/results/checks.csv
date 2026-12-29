@@ -1,9 +1,20 @@
 check,value,limit,pass
-"planted values, blind",2.7,3.3,True
-"further campaigns, mean square of the deviations of all quantities but the copies",-0.0318,0.1,True
-"further campaigns, bias of the polarizability",-0.0136,0.2,True
-"further campaigns, error of the polarizability",-0.0366,0.15,True
-error of the fit against the forecast,-0.0674,0.35,True
-"time at the lines, by the noise of the averages over the hours",1.35e-05,0.02,True
-samples and passes of a record,0,0.0,True
-"planted: values before the fit, largest deviation in errors",276,3.0,True
+"test, mean deviation of the polarizability in standard errors",0.396,2.5,True
+"test, root mean square of its deviations over the error, minus 1",0.18,0.3,True
+"test, measurements beyond two errors",8,10,True
+exponent of the infrared gain over its limit,0.903,1.0,True
+derivatives of the laws between parameters and lines,3.47e-10,1e-06,True
+"axis of one recording at the lines, median error in MHz",0.216,0.4,True
+"distance of the outer copies, scatter by the noise of the laser",-0.013,0.05,True
+"change of chi squared against its derivatives, for one error",-0.518,1.0,True
+hidden values of three settings without noise,1.41e-08,0.0001,True
+"averages: planted values, blind",2.7,3.3,True
+averages: mean square of the deviations of all quantities but the copies,-0.0318,0.1,True
+averages: bias of the polarizability,-0.0136,0.2,True
+averages: error of the polarizability,-0.0366,0.15,True
+averages: error of the fit against the forecast,-0.0674,0.35,True
+"averages: time at the lines, by the noise over the hours",1.35e-05,0.02,True
+averages: samples and passes of a record,0,0.0,True
+"planted: a straight axis at the lines, median error in MHz",83.4,0.4,True
+"planted: exponent of the infrared gain over its limit, all settings unmodulated",2.11,1.0,True
+"planted: averages: values before the fit, largest deviation in errors",276,3.0,True

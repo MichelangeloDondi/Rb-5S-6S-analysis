@@ -27,12 +27,19 @@ def center(peak: str) -> float:
 
 
 def layout(ax):
-    """The setup of 2025 with the parts to add in blue."""
-    modulator, coupler, flip, first, focus, second, eye, end = 3.35, (5.15, 7.0), 7.85, 8.6, 10.5, 12.4, 13.75, 15.35
-    h, new = HALF, {"color": BLUE}
+    """The setup of 2025 with the parts to add in blue.
+
+    Its polarizer is left out, because the beam splitter already polarizes the light. The end of the fiber, the focus,
+    the camera and the last mirror stand in the focal planes of the lenses next to them.
+    """
+    modulator, into, tips, out, first = 3.1, 4.95, (5.4, 6.75), 7.2, 8.15
+    flip, focus, second, eye, end = 8.68, 10.5, 12.4, 13.75, 15.35
+    wide, narrow = 2.15, 3.15  # heights of the two lenses of the telescope
+    h, n, new = HALF, 0.09, {"color": BLUE}  # half widths of the beam before and after the telescope
     # the light from the laser to the fiber in one piece, and the part for the nanofiber experiment
-    path = [(5.4, LOW - h), (SPLIT + h, LOW - h), (SPLIT - h, LOW + h), (SPLIT - h, TOP - h), (SPLIT + h, TOP + h)]
-    path += [(coupler[0], TOP + h), (coupler[0], TOP - h), (SPLIT + h, TOP - h), (SPLIT + h, LOW + h), (5.4, LOW + h)]
+    path = [(5.4, LOW - h), (SPLIT + h, LOW - h), (SPLIT - h, LOW + h), (SPLIT - h, wide), (SPLIT - n, narrow)]
+    path += [(SPLIT - n, TOP - n), (SPLIT + n, TOP + n), (into, TOP + n), (tips[0], TOP), (into, TOP - n)]
+    path += [(SPLIT + n, TOP - n), (SPLIT + n, narrow), (SPLIT + h, wide), (SPLIT + h, LOW + h), (5.4, LOW + h)]
     ax.add_patch(Polygon(path, fc=LIGHT, ec="none", alpha=0.42, zorder=2))
     through = [(SPLIT + h, LOW - h), (-0.75, LOW - h), (-0.75, LOW + h), (SPLIT - h, LOW + h)]
     ax.add_patch(Polygon(through, fc=LIGHT, ec="none", alpha=0.2, zorder=2))
@@ -47,24 +54,31 @@ def layout(ax):
     arrow(ax, (-0.05, LOW), (-0.95, LOW), LIGHT, 1.0, zorder=5)
     text(ax, -0.98, LOW - 0.42, "to the nanofiber\nexperiment", va="top")
     fold(ax, SPLIT, TOP)
-    plate(ax, 2.15, TOP, color="#b9b8b2")
-    plate(ax, 2.8, TOP)
-    text(ax, 2.45, TOP + 0.98, "polarizer,\nλ/2")
+    for y in (wide, narrow):
+        ax.add_patch(Ellipse((SPLIT, y), 1.0, 0.16, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
+    text(ax, SPLIT - 0.65, 0.5 * (wide + narrow), "telescope", ha="right", **new)
+    plate(ax, 2.5, TOP)
+    text(ax, 2.5, TOP + 0.72, "λ/2")
     box(ax, modulator, TOP, 1.4, 1.15)
     text(ax, modulator + 0.7, TOP, "modulator")
     text(ax, modulator + 0.7, TOP + 0.85, "always on", **new)
-    # the fiber, with a coupler at each end
-    for x in coupler:
-        ax.add_patch(Rectangle((x, TOP - 0.35), 0.2, 0.7, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
-    ax.plot([coupler[0] + 0.2, coupler[1]], [TOP, TOP], color=BLUE, lw=1.6, zorder=3)
+    # the fiber, with a lens at each end
+    for x in (into, out):
+        ax.add_patch(Ellipse((x, TOP), 0.14, 1.0, fc=GLASS, ec=BLUE, lw=1.1, zorder=4))
+    ax.plot(tips, [TOP, TOP], color=BLUE, lw=1.6, zorder=3)
+    middle = 0.5 * sum(tips)
     for r in (0.4, 0.32, 0.24):
-        ax.add_patch(Circle((6.15, TOP + 0.4), r, fc="none", ec=BLUE, lw=1.1, zorder=3))
-    text(ax, 6.15, TOP - 0.6, "single-mode\nfiber", va="top", **new)
-    beam_at(ax, [(coupler[1] + 0.2, h), (first, h), (focus, 0.03), (second, h), (eye, h), (end, 0.03)], TOP)
-    # mirror on a flip mount and camera for the profile of the beam
+        ax.add_patch(Circle((middle, TOP + 0.4), r, fc="none", ec=BLUE, lw=1.1, zorder=3))
+    text(ax, middle, TOP - 0.6, "single-mode fiber\nbetween two lenses", va="top", **new)
+    beam_at(ax, [(tips[1], 0.02), (out, h), (first, h), (focus, 0.03), (second, h), (eye, h), (end, 0.03)], TOP)
+    # mirror on a flip mount after the first lens, and the camera in the focal plane of this lens
     ax.plot([flip - 0.22, flip + 0.22], [TOP + 0.33, TOP - 0.33], color=BLUE, lw=2.0, zorder=5, ls=(0, (2, 1)))
-    ax.plot([flip, flip], [TOP - 0.1, 3.1], color=BLUE, lw=1.0, ls=(0, (3, 2)), zorder=2)
-    box(ax, flip - 0.75, 2.85, 1.5, 0.5, "camera", ec=BLUE)
+    half, sensor = h * (focus - flip) / (focus - first), TOP - (focus - flip)
+    for side in (-1, 1):
+        ax.plot(
+            [flip + side * half, flip + 0.03 * side], [TOP - 0.1, sensor], color=BLUE, lw=0.9, ls=(0, (3, 2)), zorder=2
+        )
+    box(ax, flip - 0.75, sensor - 0.25, 1.5, 0.5, "camera", ec=BLUE)
     lens(ax, first, TOP)
     cell_at(ax, focus, TOP, 2.2, 1.15)
     lens(ax, second, TOP)
@@ -183,8 +197,15 @@ def schedule(ax):
     )
     for i, (name, start, days) in enumerate(tasks):
         ax.barh(-i, days, left=start, height=0.42, color=BLUE, lw=0)
+        # the white ground keeps the lines of the days out of the words
         ax.text(
-            start if i < 3 else start + days, -i + 0.27, name, ha="left" if i < 3 else "right", va="bottom", size=7.5
+            start if i < 3 else start + days,
+            -i + 0.27,
+            name,
+            ha="left" if i < 3 else "right",
+            va="bottom",
+            size=7.5,
+            bbox={"fc": "white", "ec": "none", "pad": 0.6},
         )
     for day in range(9):
         ax.axvline(day, color=MUTED, lw=0.4, alpha=0.5, zorder=0)

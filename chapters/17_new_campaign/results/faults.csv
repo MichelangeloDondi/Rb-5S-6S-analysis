@@ -1,0 +1,14 @@
+fault,polarizability,error,intensity,size,size_error,chi2
+none,0,0.01457,2.22e-16,1,0.01696,8.411e-21
+laser noise larger at low power,-0.005261,0.015,-0.03072,1.008,0.01799,167.4
+focus 3% smaller at low power,-0.008703,0.01492,-0.03545,1.003,0.01788,205.2
+modulator takes 1% of the power,0.01991,0.01534,-0.02507,1.044,0.01874,7.855
+saturation 40% weaker than calculated,1.012e-11,0.01968,-5.758e-12,0.6,0.01302,5.509e-15
+light of the vapor 40% stronger,-0.0001593,0.01392,0.00385,0.9985,0.01596,3.581
+returning beam off by 0.3 radii,0.006606,0.01614,-0.004882,0.9829,0.01707,12.07
+halo with 5% of the power,0.004211,0.01591,0.006722,0.9981,0.01723,11.67
+filter of the returning beam 10% wrong,0.001182,0.01457,-0.02095,1,0.0169,9.868
+magnification 5% wrong,-0.0003062,0.01455,0.000617,0.9996,0.01693,2.753
+pumping: 5% more decays return,0.002228,0.01483,-0.003287,0.9814,0.01685,1.979
+line of the second program,-0.008546,0.0149,0.005875,0.9916,0.0175,111.3
+no saturation,-4.441e-15,0.02522,4.663e-15,6.702e-16,0.01069,7.324e-21

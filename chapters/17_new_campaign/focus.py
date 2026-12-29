@@ -35,7 +35,7 @@ from rb5s6s.spectrum import NU, area  # noqa: E402
 from rb5s6s.style import BLUE, GREEN, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise, sweeps  # noqa: E402
 
-SPEC = importlib.util.spec_from_file_location("campaign", HERE / "run.py")
+SPEC = importlib.util.spec_from_file_location("campaign", HERE / "averages.py")
 campaign = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(campaign)
 
@@ -174,8 +174,8 @@ def calculate_ignored():
 # --- the second program ---
 
 
-def against_the_flight(power, index):
-    """Difference between flight.c and the library, over the height, and the error of flight.c.
+def flight(power, index):
+    """Detunings of flight.c, its line minus that of the library, its error, and the line of the library.
 
     The library calculates the broad background for a weak drive. A straight line takes up the small rest, as in every
     fit.
@@ -190,7 +190,12 @@ def against_the_flight(power, index):
     rest = signal - ours - wide
     straight = np.column_stack([np.ones(nu.size), nu])
     far = np.abs(nu - campaign.COPY * np.round(nu / campaign.COPY) * (index > 0)) > 9.0
-    rest = rest - straight @ np.linalg.lstsq(straight[far], rest[far], rcond=None)[0]
+    return nu, rest - straight @ np.linalg.lstsq(straight[far], rest[far], rcond=None)[0], error, ours
+
+
+def against_the_flight(power, index):
+    """Largest difference between flight.c and the library, over the height, and the error of flight.c."""
+    _, rest, error, ours = flight(power, index)
     return np.abs(rest).max() / ours.max(), error.max() / ours.max()
 
 

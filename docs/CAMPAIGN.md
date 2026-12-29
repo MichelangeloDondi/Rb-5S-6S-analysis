@@ -18,7 +18,9 @@ In 2025 the modulator was on only in separate calibration sweeps, and the sweep 
 
 ### Clean and measured beam
 
-A single-mode fiber after the modulator removes the clipped edge of the beam. A mirror on a flip mount sends the beam to a camera at the position of the focus. The waist is then known to one percent, and a second pair of lenses gives a second waist. The transit broadening changes with the waist and the collisional broadening does not, which tests the separation of the two. The light that returns into the fiber shows when both beams are equal ([chapter 4](../chapters/04_beams/README.md#the-returning-beam)).
+In 2025 the aperture of the modulator cut the edge of the beam. A telescope now makes the beam small enough to pass, and a single-mode fiber after the modulator gives it a clean profile. The polarizer of 2025 is left out, because the beam splitter already polarizes the light.
+
+The lens after the fiber and the first lens before the cell form an image of the end of the fiber at the focus. The waist is the radius of the fiber mode times the ratio of the two focal lengths, so another lens after the fiber gives a second waist. A mirror on a flip mount after the first lens sends the beam to a camera in its focal plane. The waist is then known to one percent. The transit broadening changes with the waist and the collisional broadening does not, which tests the separation of the two. The light that returns into the fiber shows when both beams are equal ([chapter 4](../chapters/04_beams/README.md#the-returning-beam)).
 
 The mirror of 2025 was flat. If it tilts by 0.1 mrad, the returning focus moves by 30 µm, and at a waist of 43 µm the signal falls to 64 percent. A cat's eye behind the cell avoids this. It is a lens with the mirror in its focus. A tilt of the mirror then leaves the returning focus at its place and changes only the angle of the beam. The distance between this lens and the mirror sets the place of the returning focus along the beam.
 

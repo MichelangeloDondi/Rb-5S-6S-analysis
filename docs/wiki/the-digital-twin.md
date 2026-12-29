@@ -23,6 +23,8 @@ The twin also shows the effect of an assumption, for example if it has one beam 
 
 The uncertainty of a new campaign can be calculated before it is run. The twin shows that more sweeps alone would hardly improve the self-broadening coefficient, and which calibrations would (Fig. C2c of the [campaign page](../CAMPAIGN.md#forecast)).
 
+A second twin follows a proposed measurement of the polarizability recording by recording, with a sweep that is neither straight nor stable. Its analysis does not know the values that were put in, and they come out within the reported errors ([chapter 17](../../chapters/17_new_campaign/README.md#100-simulated-measurements)).
+
 ## Limits
 
 The twin contains the physics that was put into it. An effect that is missing in the twin and in the fit stays unnoticed, so their agreement tests the analysis alone. The residuals of the measured sweeps test the model.

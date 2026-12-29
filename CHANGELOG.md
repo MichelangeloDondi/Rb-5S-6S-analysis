@@ -1,8 +1,18 @@
 # Changelog
 
-## After 7.1.0
+## 7.2.0, 29 December 2026
 
-The measured points near a nanofiber are no longer in the repository. The program of [chapter 18](chapters/18_other_lines/README.md) reads them from the figure of the paper. It finds 143 points in place of 144, and the numbers of the page change by up to 4%.
+The proposal of a new campaign is now simulated recording by recording. Its analysis finds hidden values of the polarizability to 3.0%, with the intensity and the size of the saturation free. One sweep of 2025 had been read on the wrong line, which is corrected.
+
+- The campaign of [chapter 17](chapters/17_new_campaign/README.md) has twelve settings in place of ten, and half of its recordings cross only the strongest line. 100 measurements with 3960 recordings each were simulated sample by sample, with a sweep that has a hysteresis, a creep and a lag, and with a saturation between zero and the calculated one. The analysis was completed on earlier simulations. The simpler campaign of 7.1.0 is now a [second appendix](chapters/17_new_campaign/AVERAGES.md). It gave the polarizability to 1.2% for the calculated size of the saturation and to 3.3% for a free one.
+- One of the 159 sweeps of 2025 (⁸⁷Rb F = 2, 130 °C, 25 mW, the fifth) ends on the flank of a second line. The program took this flank for the line, because the last points were a little higher. The search for the line now needs a whole window on both sides (`around_line` in [`noise.py`](rb5s6s/noise.py)), and all fits of the sweeps were repeated. The self-broadening coefficient of [chapter 16](chapters/16_data_2025/README.md) stays 3.7 ± 0.7 kHz per 10¹² cm⁻³. Only the width of this line at 25 mW changes, from 0.35 ± 0.09 to 0.32 ± 0.08 MHz.
+- A joint fit of all sweeps of 2025 with a free common size of the saturation and of the trapped light gives −0.07 ± 0.18 of the calculated one ([chapter 16](chapters/16_data_2025/README.md#size-of-the-saturation-and-of-the-trapped-light)). The earlier versions said that the lines show less saturation than calculated.
+- With a coil whose current is reversed the line measures an unknown magnetic field, to 18 mG in one hour with 20 G ([chapter 15](chapters/15_self_calibration/README.md#the-magnetic-field-with-a-coil)).
+- The measured points near a nanofiber are no longer in the repository. The program of [chapter 18](chapters/18_other_lines/README.md) reads them from the figure of the paper. It finds 143 points in place of 144, and the numbers of the page change by up to 4%.
+- For positronium all pages now give the agreement of the whole line with the published simulation, 0.5% of its height. The first page had given that of the ionization alone, 0.01%. It had also called the three measured spectra of ytterbium three lines, but they belong to one line.
+- The drawing of the [proposal](docs/CAMPAIGN.md) shows a telescope before the modulator and the lenses at the ends of the fiber. The camera now stands in the focal plane of the first lens, and the polarizer is left out. Chapter 17 names the lenses for its smaller focus and the modulator that it needs. The page on the [waist](docs/wiki/beam-waist-and-clipping.md) explains why different fits of the lines give slightly different values.
+- A condition of the joint fit can now follow any law between its quantities and the shared parameters (`links` in [`joint.py`](rb5s6s/joint.py)), and the laser noise may differ from sweep to sweep.
+- A joint fit can now take exact derivatives of the small changes by real beams ([`two_beams.py`](rb5s6s/two_beams.py)). With derivatives at rounded values it could stop beside its minimum if the intensity and the size of the saturation are both free. Its errors can also contain a slow noise of the laser, which moves the copies of a line against each other (`slow` in [`joint.py`](rb5s6s/joint.py)).
 
 ## 7.1.0, 27 December 2026
 

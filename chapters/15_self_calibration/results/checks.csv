@@ -3,4 +3,7 @@ hidden values of a day without noise,-4.79e-08,0.001,True
 quantity lost without its series,0,0,True
 largest factor of the other quantities,1.45,20.0,True
 quadratic Zeeman shift by hand,3.15e-07,0.001,True
+shift of the sublevels in a small field by hand,-2.1e-08,0.0001,True
+"hidden field of an hour without noise, in G",1.22e-12,0.001,True
 "planted: a day without the wide sweep, error of the polarizability",inf,0.1,True
+"planted: a current in one direction only, error of the field in G",5.62e+04,0.1,True

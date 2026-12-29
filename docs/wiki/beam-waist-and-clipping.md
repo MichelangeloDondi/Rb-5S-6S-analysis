@@ -24,7 +24,11 @@ Three properties follow for the 3 mm aperture and the 150 mm lens of the experim
 
 ## In this repository
 
-The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern. The profile at the focus was not measured in 2025. The fits assume 43 ± 1 µm, and the line shape itself prefers 43.4 ± 0.3 µm ([table](../../results/waist_from_the_line.csv)). In the [next campaign](../CAMPAIGN.md) a single-mode fiber gives a clean beam, and a camera measures its focus. The beam of a fiber is close to a Gaussian beam, but [not equal to it](../../chapters/04_beams/APPENDIX.md#the-beam-of-a-fiber).
+The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern. The profile at the focus was not measured in 2025, and the fits assume 43 ± 1 µm.
+
+The lines also give a waist if it is free in the fit. All 159 sweeps with a model for weak light give 43.4 ± 0.3 µm ([table](../../results/waist_from_the_line.csv)). The waist was also fitted with the complete model of [chapter 16](../../chapters/16_data_2025/README.md), to the sweeps at 130 °C alone. This gives 43.7 ± 0.4 µm at the calculated intensity and 42.7 ± 0.4 µm at the intensity that describes these lines best. The values differ because the models and the sweeps differ. All of them lie within 1 µm of the assumed waist.
+
+In the [next campaign](../CAMPAIGN.md) a single-mode fiber gives a clean beam, and a camera measures its focus. The beam of a fiber is close to a Gaussian beam, but [not equal to it](../../chapters/04_beams/APPENDIX.md#the-beam-of-a-fiber).
 
 ## Example
 

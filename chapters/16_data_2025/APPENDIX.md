@@ -2,7 +2,7 @@
 
 ## Necessary and negligible effects
 
-The self-broadening coefficient of 2025 needs only a few parts of the complete model. Figure A16.1a shows the change of the coefficient if the joint fit of all sweeps leaves out one effect. A change below a third of the uncertainty is negligible, since it would raise the uncertainty by less than 6%.
+The self-broadening coefficient of 2025 needs only a few parts of the complete model. Figure A16.1a shows the change of the coefficient if the joint fit of all sweeps leaves out one effect. A change below a third of the uncertainty is negligible, since it would raise the uncertainty by less than 6% if both are added in quadrature.
 
 <p align="center">
   <img src="images/effects.png" width="100%" alt="Change of the self-broadening coefficient without each of ten effects, over its uncertainty, and the coefficient of three models">

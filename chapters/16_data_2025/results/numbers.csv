@@ -1,8 +1,9 @@
 number,text
 "beta, both limits",1.5 ± 0.4
 waist,42.7 ± 0.4 µm
+"waist, calculated light",43.7 ± 0.4 µm
 "less light, better by",478
-"laser noise of each line, better by",467
+"laser noise of each line, better by",466
 "less light, free laser noise",164
 most light,47%
 "returning beam, better by",64
@@ -18,13 +19,22 @@ drift of the heights,17 to 29%
 beta,3.7 ± 0.7
 "beta, one width",5.7 ± 0.7
 "beta, 225 mW",3.9 ± 0.7
-"each power, better by",73
+"each power, better by",74
 "weak drive, better by",73
 "beta, weak drive",5.6 ± 0.7
 width at no density,−0.07 ± 0.02 MHz
 "width at no density, 75 mW",0.11 ± 0.03 MHz
-chi2,1.004
+chi2,1.002
 width at 75 mW,0.30 ± 0.04 MHz
 width at 225 mW,0.05 ± 0.04 MHz
 copies,120
 "copies, inside",61%
+size,−0.07 ± 0.18
+"half the size, worse by",19
+"full size, worse by",146
+size of the saturation,0.0 ± 0.4
+size of the trapped light,−0.2 ± 0.7
+"laser noise, 25 mW",0.46 MHz
+"laser noise, 225 mW",0.31 MHz
+"size, one laser noise",−0.6 ± 0.1
+"one laser noise, worse by",122

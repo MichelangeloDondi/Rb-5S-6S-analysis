@@ -14,7 +14,7 @@ from .constants import PEAKS
 from .density import density
 from .fit import Condition, Fit, joint_fit
 from .line import Lines
-from .noise import noise, noise_model, signal_level
+from .noise import around_line, noise, noise_model, signal_level
 from .traces import groups, load_trace
 
 HALF_WINDOW = 18.0  # MHz, the part of a trace that is fitted: 3.4 linewidths on each side of the center
@@ -77,7 +77,7 @@ def fit_campaign(
         peak, temperature, power = r.key
         window = []
         for x, v, sigma in r.traces:
-            keep = np.abs(x - x[np.argmax(signal_level(v))]) <= half_window
+            keep = around_line(x, v, half_window)
             window.append((x[keep], v[keep], sigma[keep]))
         line = lines(temperature, PEAKS[peak]["isotope"], light_shift * 1e-3 * power)
         prepared.append(Condition(r.key, window, line, density(temperature + warmer, vapor), r.block))

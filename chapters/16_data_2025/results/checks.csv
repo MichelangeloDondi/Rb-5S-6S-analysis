@@ -1,9 +1,11 @@
 check,value,limit,pass
 planted values from the simulated copy,0.798,2.0,True
 scatter of the copies over their error,0.0972,0.2,True
-chi squared of the measured sweeps,0.0035,0.02,True
+chi squared of the measured sweeps,0.00228,0.02,True
 "lens 9 mm out of place, line against the fields at two times",0.000549,0.01,True
 "beams 0.9 waists apart, line against the fields at two times",0.000737,0.01,True
 "other optics with free laser noise, share of what less light gives",0.123,0.25,True
+"both sizes 1, line against the complete one",0,1e-09,True
 "coefficient against the theory, in errors with that of the density",0.223,2.0,True
 "planted: width independent of the power, in errors",4.2,3.0,True
+"planted: both sizes 0, line against the complete one",0.106,0.05,True

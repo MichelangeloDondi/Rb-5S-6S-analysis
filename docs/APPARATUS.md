@@ -1,6 +1,6 @@
 # Apparatus
 
-I built this apparatus at OIST in 2025 as the frequency reference of an experiment with an optical nanofiber of about 650 nm in diameter. The measurements of this repository were recorded on 17 and 18 July 2025.
+I proposed, built and ran this experiment at OIST in 2025. The cell was also the frequency reference of an experiment with an optical nanofiber of about 650 nm in diameter. The measurements of this repository were recorded on 17 and 18 July 2025.
 
 <p align="center">
   <img src="../figures/apparatus.png" width="100%" alt="Layout of the apparatus with the model of every part">

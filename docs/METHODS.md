@@ -92,7 +92,7 @@ The calculation gives a static polarizability of 5S of 318.3 atomic units, again
 
 A level of polarizability α shifts by −αE²/2 in light of rms field E. The transition therefore shifts by −[α(6S) − α(5S)]E²/2h. The drive lies below the D lines in frequency, so α(5S) = +832 atomic units is positive like the static value. The transitions from 6S to 6P, 7P and 8P lie below the drive and make α(6S) = −299 negative. The difference is −1132 atomic units, and the light raises the transition frequency.
 
-Orson et al. (2021) give the shift as ½[α(5S) − α(6S)]E², which is the same expression. They print α(5S) − α(6S) = −1093 atomic units and obtain −0.66 MHz at 0.8 W and a waist of 63 µm. The value calculated here is +1132 atomic units, which gives +0.68 MHz. The published sign would need α(6S) = +1925 atomic units at 993 nm. The positive terms of the sum add up to only +649.
+Orson et al. (2021) give the shift as ½[α(5S) − α(6S)]E², which is the same expression. They print α(5S) − α(6S) = −1093 atomic units and obtain −0.66 MHz at 0.8 W and a waist of 63 µm. The same group gives a shift of this sign also in a later paper (Ayachitula et al. 2024). The value calculated here is +1132 atomic units, which gives +0.68 MHz. The published sign would need α(6S) = +1925 atomic units at 993 nm. The positive terms of the sum add up to only +649.
 
 The published sign is the one that Equation (2) of Martin et al. (2019) gives, which has a minus sign in front of the usual definition of the polarizability. Orson et al. cite this work for their method and do not print their own definition. The 5S → 5D line at 778.1 nm offers a test, because its light shift has been measured. It is negative, −2.5(2) × 10⁻¹³ of the frequency per mW/mm² (Martin et al. 2019). The definition used here gives −2.4 × 10⁻¹³ from the ground state alone, which dominates at this wavelength. Lines of 5S → 6S that Gokhroo et al. (2022) measured near a nanofiber are described much better with the sign used here than with the opposite one ([chapter 18](../chapters/18_other_lines/README.md)). They do not measure the light shift, because the power at the nanofiber is not known. A measurement at several powers against a stable reference would decide the question directly.
 
@@ -106,6 +106,7 @@ The published sign is the one that Equation (2) of Martin et al. (2019) gives, w
 ## References
 
 - C. B. Alcock, V. P. Itkin and M. K. Horrigan, Can. Metall. Q. 23, 309 (1984).
+- R. Ayachitula et al., [Phys. Rev. A 110, 022803](https://doi.org/10.1103/PhysRevA.110.022803) (2024).
 - F. Biraben, M. Bassini and B. Cagnac, "Line-shapes in Doppler-free two-photon spectroscopy. The effect of finite transit time", J. Phys. (Paris) 40, 445 (1979).
 - V. Gokhroo, F. Le Kien and S. Nic Chormaic, [J. Phys. B 55, 125301](https://doi.org/10.1088/1361-6455/ac6bd4) (2022).
 - E. Gomez, F. Baumer, A. D. Lange, G. D. Sprouse and L. A. Orozco, [Phys. Rev. A 72, 012502](https://doi.org/10.1103/PhysRevA.72.012502) (2005).

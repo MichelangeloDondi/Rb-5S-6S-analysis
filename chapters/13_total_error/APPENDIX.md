@@ -32,7 +32,7 @@ A good $\chi^2$ does not prove that a model is complete, and a bad one does not 
 
 The joint fit takes the intensity from the calculated saturation. If saturation, loss of atoms and trapped light were all 10% weaker, the polarizability would change by <!--v:weaker drive-->+6%<!--/v--> and $\chi^2$ by only <!--v:weaker drive, chi2-->0.03<!--/v-->. The sweeps alone cannot give the size of these effects as well, since the error of the polarizability then grows to <!--v:free size-->29%<!--/v-->. With an intensity measured to 1.7% the size can be free. The fit then gives the polarizability to <!--v:free size, measured intensity-->3.0%<!--/v--> and the size to <!--v:error of the size-->5%<!--/v-->, so the sweeps test the calculated saturation.
 
-A measurement of the polarizability therefore needs the power and the waist at the atoms ([chapter 17](../17_new_campaign/README.md)).
+A measurement with a series of powers alone therefore needs the power and the waist at the atoms. The copies of the line behind a modulator separate the intensity from the size of these effects ([chapter 17](../17_new_campaign/README.md)).
 
 ```bash
 python chapters/13_total_error/missing.py         # figure and numbers, seconds

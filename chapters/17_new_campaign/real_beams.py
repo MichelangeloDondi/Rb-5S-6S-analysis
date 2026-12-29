@@ -74,7 +74,7 @@ def part(arguments):
 
 def lines_of_the_campaign():
     """All lines of the settings and their copies, as {(power, temperature, coupling over the full one): setting}."""
-    from run import COMPLETE, WAIST, every_setting
+    from averages import COMPLETE, WAIST, every_setting
 
     out = {}
     for power, temperature, both in every_setting():

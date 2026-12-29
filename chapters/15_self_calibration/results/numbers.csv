@@ -12,3 +12,8 @@ free laser,0.5%
 "filling, 130 °C",0.6 to 5 years
 "filling, 25 °C",12 to 90 years
 "time constant, 2 years",25%
+"field, 20 G",18 mG
+"field, 50 G",1.6 mG
+simulated hours,160
+scatter of the field,0.92 ± 0.05
+"current, 50 G",2.5 mG

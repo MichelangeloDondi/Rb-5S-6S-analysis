@@ -92,9 +92,13 @@ def _with_trapped_light(setting, shift, coupling, transit, waist, lorentz, slice
         by_length = 0.5 * far * (loss["radius"] - loss["transit"]) - far * (loss["shift"] + loss["coupling"])
         more = {"shift": loss["shift"] / shift if shift else 0.0 * line, "coupling": loss["coupling"]}
         more |= {"transit": loss["transit"], "length": by_length, "radius": loss["radius"]}
-        rows["radius"] = 0.0 * line
+        rows["radius"], moved = 0.0 * line, rows.get("square", 0.0 * line)
         rows = {name: left * v - size * left**2 * line * more.get(name, 0.0) for name, v in rows.items()}
         rows["trapped"] = -(left**2) * line * loss["line"]
+        if square:  # the light also weakens what the shift by the other copies changes
+            for name, by in more.items():
+                rows[f"square by {name}"] = rows.get(f"square by {name}", 0.0) - size * left**2 * moved * by
+            rows["square by trapped"] = -(left**2) * moved * loss["line"]
         total = {name: total.get(name, 0.0) + v for name, v in rows.items()}
     return total
 
@@ -177,6 +181,9 @@ def curves(
             "share": waist * by_coupling,
             "speed": waist / speed * by_transit,
         }
+        if "square by trapped" in by:
+            changed["trapped"] = waist * by["square by trapped"]
+            changed["waist"] = changed["waist"] + by["square by radius"]
         rows |= {name: rows[name] + square * change for name, change in changed.items()}
     values = np.array(list(rows.values()))
     tilts = {}

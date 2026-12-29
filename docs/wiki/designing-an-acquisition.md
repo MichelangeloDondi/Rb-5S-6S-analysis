@@ -38,7 +38,7 @@ If the beam comes from a fiber, the light that returns into this fiber tests all
 
 If the power goes from high to low during the day, everything that changes with the time looks like an effect of the power. This happened in 2025 ([chapter 16](../../chapters/16_data_2025/README.md)). A random order of the settings separates the two. Settings that change within a second, such as the power and the modulation, can even alternate from record to record. The drift of the laser then averages out, and the centers of the lines can be compared.
 
-[Chapter 17](../../chapters/17_new_campaign/README.md) puts these rules into a plan and tests it on simulated records.
+[Chapter 17](../../chapters/17_new_campaign/README.md) puts these rules into a plan and tests it on simulated recordings.
 
 ## Example
 

@@ -22,7 +22,7 @@ Cold atoms do not fill the space uniformly. A trap holds them in one part of the
 
 ## Connection with other work
 
-The spectrometer of this repository was built as a frequency reference for an experiment with an [optical nanofiber](../../README.md). The effect of the guided intensity profile on the cooling of atoms in a hollow core is the subject of a [separate study](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling).
+The spectrometer of this repository was also the frequency reference of an experiment with an [optical nanofiber](../../README.md). The effect of the guided intensity profile on the cooling of atoms in a hollow core is the subject of a [separate study](https://github.com/MichelangeloDondi/Rb87-D1-clock-EIT-infiber-cooling).
 
 ## Further reading
 

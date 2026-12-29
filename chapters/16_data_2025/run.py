@@ -6,7 +6,9 @@ python run.py fit       results/widths.csv, explanations.csv and joint.csv from 
 python run.py joint     results/joint.csv alone, the joint fits of all sweeps, from the raw traces, half a minute
 python run.py copies    results/copies.csv, the same analysis of simulated copies of the data, five minutes
 python run.py effects   results/effects.csv, the coefficient without one effect, from the raw traces, five minutes
-python run.py           images/data_2025.png, images/effects.png and the numbers of the page
+python run.py sizes     results/sizes.csv, free sizes of the saturation and of the trapped light, from the raw traces,
+                        two minutes
+python run.py           images/data_2025.png, images/sizes.png, images/effects.png and the numbers of the page
 """
 
 import csv
@@ -19,6 +21,7 @@ from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
@@ -30,12 +33,12 @@ from rb5s6s.density import density  # noqa: E402
 from rb5s6s.experiment import back_to_same, component, speed  # noqa: E402
 from rb5s6s.joint import Condition, JointFit  # noqa: E402
 from rb5s6s.model import Line, Setting, curves, evaluate  # noqa: E402
-from rb5s6s.noise import signal_level  # noqa: E402
+from rb5s6s.noise import around_line, signal_level  # noqa: E402
 from rb5s6s.paths import path_line  # noqa: E402
 from rb5s6s.reference import WIDTHS  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import at, jitter, nodes, refine, slope  # noqa: E402
-from rb5s6s.style import BLUE, COLOR, INK, MARKER, MUTED, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, COLOR, INK, MARKER, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.window import slices  # noqa: E402
 
@@ -249,7 +252,7 @@ def measured():
     for r in load_campaign():
         sweeps = []
         for x, v, noise in r.traces:
-            keep = np.abs(x - x[np.argmax(signal_level(v))]) < WINDOW
+            keep = around_line(x, v, WINDOW)
             sweeps.append((x[keep] - x[keep].mean(), v[keep], noise[keep]))
         out[r.key] = r.block, r.axis_error, sweeps
     return out
@@ -343,7 +346,8 @@ def explanation(arguments):
         start |= {n: first.get(n, value) for d in depends.values() for n in d}
         conditions.append(Condition(line, sweeps, depends, fixed, scatter=RATE, full_scale=TOP))
     positive = tuple(n for n in start if n == "noise" or ("laser" in name and "mW" in n))
-    found = JointFit(conditions, start, positive=positive).run(iterations=120, keep=True)
+    # chi squared jitters by 0.005 at the minimum for optics far from the real ones, and one decimal of it is written
+    found = JointFit(conditions, start, positive=positive).run(iterations=120, keep=True, tolerance=0.02)
     sizes = iter(found.residuals)
     height = {key: np.mean([next(sizes)[3][0] for _ in v[2]]) for key, v in here.items()}
     row = {"changes": name, "light": light} | optics._asdict()
@@ -540,6 +544,78 @@ def calculate_effects():
     with ProcessPoolExecutor(4) as pool:
         found = list(pool.map(without_effect, [job[1:] for job in jobs]))
     write_rows(HERE / "results" / "effects.csv", [{"sweeps": job[0]} | row for job, row in zip(jobs, found)])
+
+
+# --- how large are the saturation and the trapped light ---
+
+
+class TwoSizes:
+    """The line of 2025 with a size for the saturation and one for the trapped light.
+
+    With 1 an effect is as large as calculated, and with 0 it is absent. The saturation includes the loss of atoms and
+    the slow atoms. The trapped light is taken at the calculated saturation.
+    """
+
+    def __init__(self, key):
+        self.setting = line_of(key).setting
+        self.power = self.setting.power
+        weak = self.setting.with_(strong=False, wave=False, trapped=False)
+        self.lines = [Cut(s) for s in (weak, self.setting.with_(trapped=False), self.setting)]
+
+    def evaluate(self, nu, names, saturation=1.0, trapped=1.0, **quantities) -> dict:
+        own = [n for n in dict.fromkeys(("line", *names)) if n not in ("saturation", "trapped")]
+        weak, clear, full = (line.evaluate(nu, own, **quantities) for line in self.lines)
+        out = {n: weak[n] + saturation * (clear[n] - weak[n]) + trapped * (full[n] - clear[n]) for n in own}
+        return out | {"saturation": clear["line"] - weak["line"], "trapped": full["line"] - clear["line"]}
+
+
+TWO = ("saturation", "trapped")
+#: The fits with free sizes, as {name: (parameter of each size, own laser noise of each condition)}
+FREE_SIZES = {
+    "one common size": (dict.fromkeys(TWO, "size"), True),
+    "one common size, one laser noise": (dict.fromkeys(TWO, "size"), False),
+    "two sizes": ({name: name for name in TWO}, True),
+}
+#: The sizes that are held in the other fits, one curve of the figure for each name
+HELD_SIZES = {"both": (1, 1), "saturation alone": (1, 0), "trapped light alone": (0, 1)}
+STEPS = (-0.5, -0.25, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0)
+
+
+def with_sizes(arguments):
+    """Joint fit of all sweeps with one constant width, for free sizes or for held ones."""
+    data, name, size = arguments
+    free, own_laser = FREE_SIZES.get(name, ({}, True))
+    held = {} if free else {n: size * share for n, share in zip(TWO, HELD_SIZES[name])}
+    conditions, start, priors = [], {n: 0.5 for n in free.values()}, {}
+    for key, (block, error, sweeps) in data.items():
+        rate, laser = f"rate {block[1]} {block[2]}", "sigma2" + (f" {key}" if own_laser else "")
+        widths = widths_of(key, each=False)
+        depends = {"lorentz": widths, "stretch": {rate: 1.0}, "sigma2": {laser: 1.0}}
+        depends |= {name: {parameter: 1.0} for name, parameter in free.items()}
+        start |= dict.fromkeys(widths, 0.1) | {rate: 0.0, laser: SIGMA2}
+        priors[rate] = 0.0, error
+        fixed = {"alpha": 0.0} | held
+        conditions.append(Condition(TwoSizes(key), sweeps, depends, fixed, scatter=RATE, full_scale=TOP))
+    positive = tuple(n for n in start if n.startswith("sigma2"))
+    found = JointFit(conditions, start, priors, positive).run(iterations=100)
+    row = {"sizes": name, "held at": "" if free else size}
+    for n in ("size", *TWO):
+        there = n in found.names
+        row |= {n: f"{found[n]:.4f}" if there else "", f"{n}_error": f"{found.error(n):.4f}" if there else ""}
+    row |= {"beta": f"{found['beta']:.3f}", "beta_error": f"{found.error('beta'):.3f}"}
+    for power in (25, 225):  # laser noise from the weighted mean variance of the four lines at 130 °C
+        here = [f"sigma2 {k}" for k in data if k[1:] == (130, power)] if own_laser else ["sigma2"]
+        weight = np.array([max(found.error(n), 1e-3) ** -2 for n in here])
+        row |= {f"laser noise at {power} mW": f"{(weight @ [found[n] for n in here] / weight.sum()) ** 0.5:.3f}"}
+    return row | {"chi2": f"{found.chi2:.1f}", "dof": found.dof}
+
+
+def calculate_sizes():
+    """Fits of all sweeps with free sizes of the saturation and of the trapped light, and with held ones."""
+    data = measured()
+    jobs = [(data, name, None) for name in FREE_SIZES] + [(data, name, s) for name in HELD_SIZES for s in STEPS]
+    with ProcessPoolExecutor(5) as pool:
+        write_rows(HERE / "results" / "sizes.csv", list(pool.map(with_sizes, jobs)))
 
 
 def copy_of_the_data(arguments):
@@ -756,6 +832,26 @@ def draw_effects(theory):
     save(fig, HERE / "images" / "effects.png")
 
 
+def draw_sizes():
+    """Root of the increase of chi squared against the size of the two effects."""
+    rows = read("sizes")
+    least = min(float(r["chi2"]) for r in rows if "one laser noise" not in r["sizes"])
+    fig, ax = plt.subplots(figsize=(0.55 * WIDTH, 2.3), layout="constrained")
+    ax.axvspan(-0.55, 0.0, color=MUTED, alpha=0.15, lw=0)
+    ax.axhline(2.0, color=MUTED, lw=0.8, ls=(0, (4, 2)))
+    colors = {"both": INK, "saturation alone": BLUE, "trapped light alone": ORANGE}
+    places = {"both": (0.62, 9.6), "saturation alone": (1.02, 4.0), "trapped light alone": (1.02, 7.8)}
+    for name, color in colors.items():
+        size, chi2 = np.array([(float(r["held at"]), float(r["chi2"])) for r in rows if r["sizes"] == name]).T
+        fine = np.linspace(size.min(), size.max(), 200)
+        ax.plot(fine, np.sqrt(np.maximum(CubicSpline(size, chi2)(fine) - least, 0.0)), color=color)
+        ax.text(*places[name], name.replace(" alone", "\nalone"), color=color, size=7.5, va="center")
+    ax.text(1.02, 2.25, "95%", color=MUTED, size=7.5)
+    ax.set(xlim=(-0.55, 1.4), ylim=(0, 13), xticks=(-0.5, 0, 0.5, 1))
+    ax.set(xlabel="size / calculated size", ylabel="$\\sqrt{\\Delta\\chi^2}$")
+    save(fig, HERE / "images" / "sizes.png")
+
+
 def narrowest(rows, best):
     """The line at 225 mW farthest below the joint fit, in its own errors."""
     below = [
@@ -776,9 +872,33 @@ def expected():
     return 1e-3 * self_broadening(130.0)["value"] * grown(130)
 
 
+def of_the_sizes():
+    """Numbers of the page from the fits with free sizes."""
+    rows = read("sizes")
+    free = {r["sizes"]: r for r in rows if r["sizes"] in FREE_SIZES}
+    held = {(r["sizes"], float(r["held at"])): r for r in rows if r["sizes"] in HELD_SIZES}
+    common, same, two = (free[name] for name in ("one common size", "one common size, one laser noise", "two sizes"))
+    value = lambda r, n, digits: (  # noqa: E731
+        f"{float(r[n]):.{digits}f} ± {float(r[f'{n}_error']):.{digits}f}".replace("-0.0 ", "0.0 ").replace("-", "−")
+    )
+    rise = lambda r, start=common: f"{float(r['chi2']) - float(start['chi2']):.0f}"  # noqa: E731
+    return {
+        "size": value(common, "size", 2),
+        "half the size, worse by": rise(held["both", 0.5]),
+        "full size, worse by": rise(held["both", 1.0]),
+        "size of the saturation": value(two, "saturation", 1),
+        "size of the trapped light": value(two, "trapped", 1),
+        "laser noise, 25 mW": f"{float(common['laser noise at 25 mW']):.2f} MHz",
+        "laser noise, 225 mW": f"{float(common['laser noise at 225 mW']):.2f} MHz",
+        "size, one laser noise": value(same, "size", 1),
+        "one laser noise, worse by": rise(same),
+    }
+
+
 def main():
     rows, joint, copies = read("widths"), {r["case"]: r for r in read("joint")}, read("copies")
     draw(rows, joint, copies, self_broadening(130.0))
+    draw_sizes()
     draw_effects(self_broadening(130.0))
     without = {limit: of_effects("2025", limit) for limit in LIMITS}
     lower = float(without["noise"]["nothing"]["chi2"]) - float(without["none"]["nothing"]["chi2"])
@@ -795,6 +915,7 @@ def main():
     drift = [100 * abs(float(row["laser noise of each line"][f"height {c} 25 mW"]) - 1) for c in COLOR]
     size = min((r for r in read("explanations") if r["waist"]), key=lambda r: float(r["chi2"]))
     free = [r for r in read("explanations") if r["waist"] and optics_of(r) != Optics()]
+    full = row["laser noise of each line, free waist"]  # at the calculated intensity
     missed = min(free, key=lambda r: float(r["chi2"]))
     inside = [abs(float(c["found"]) - float(c["planted"])) < float(c["error"]) for c in copies]
     of = lambda row, name="beta", digits=1: (  # noqa: E731
@@ -823,6 +944,7 @@ def main():
         {
             "beta, both limits": of(both["nothing"]),
             "waist": f"{43 * float(size['waist']):.1f} ± {43 * float(size['waist_error']):.1f} µm",
+            "waist, calculated light": f"{43 * float(full['waist']):.1f} ± {43 * float(full['waist_error']):.1f} µm",
             "less light, better by": f"{found['less light'][0]:.0f}",
             "laser noise of each line, better by": f"{noisy:.0f}",
             "less light, free laser noise": f"{found['the same with less light'][0] - noisy:.0f}",
@@ -850,11 +972,12 @@ def main():
             "width at 225 mW": f"{means[225][0]:.2f} ± {means[225][1]:.2f} MHz",
             "copies": f"{len(copies)}",
             "copies, inside": f"{100 * np.mean(inside):.0f}%",
-        },
+        }
+        | of_the_sizes(),
     )
 
 
 if __name__ == "__main__":
     modes = {"beam": calculate_beam, "optics": calculate_optics, "fit": calculate, "joint": calculate_joint}
-    modes |= {"effects": calculate_effects, "copies": calculate_copies}
+    modes |= {"effects": calculate_effects, "copies": calculate_copies, "sizes": calculate_sizes}
     next((run for name, run in modes.items() if name in sys.argv), main)()

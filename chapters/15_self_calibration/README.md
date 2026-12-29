@@ -32,15 +32,28 @@ $$ \gamma(t) = \gamma_\infty \left( 1 - e^{-t/\tau} \right) . $$
 
 Two measurements in borosilicate glass ([Dellis et al. 2016](https://doi.org/10.1364/OL.41.002775), [Carlé et al. 2023](https://doi.org/10.1063/5.0151899)) give $\tau$ = <!--v:filling, 130 °C-->0.6 to 5 years<!--/v--> at 130 °C and <!--v:filling, 25 °C-->12 to 90 years<!--/v--> at 25 °C. Neon needs centuries. With the coefficient of 5S → 5D, $\gamma_\infty$ is 0.2 MHz, and the lines of 2025 allow less than half of it. For $\tau$ = 1 year, one width a week with an error of 30 kHz gives $\tau$ to <!--v:time constant, 2 years-->25%<!--/v--> after two years.
 
+## The magnetic field, with a coil
+
+The linear Zeeman shifts of 5S and 6S are equal and cancel. The quadratic shift is left. For ⁸⁵Rb F = 3 it is 2.09 kHz in a field of 1 G at the sublevel m = 0 and zero at m = ±3 (Fig. 15.2a). The field of the Earth changes the distance between the two lines of ⁸⁵Rb by only <!--v:distance in 0.5 G-->0.7 kHz<!--/v-->, so the line alone does not show it.
+
+A coil makes a small field visible. The field $b$ of the coil adds to the unknown field $B$ along its axis, and the quadratic shift contains the product $2bB$. It changes its sign when the current is reversed. The sublevels m = ±3 stay in place and are the reference inside the same line, so a drift of the laser does no harm.
+
+<p align="center">
+  <img src="images/field.png" width="100%" alt="Quadratic shift of the sublevels against the magnetic field, the line without a field and at 50 G, and the error of the unknown field against the field of the coil">
+</p>
+
+**Fig. 15.2. The line as a magnetometer.** *(a) Shift of the sublevels m of ⁸⁵Rb F = 3, for positive m (solid) and negative m (dashed). (b) The line without a field and at 50 G. (c) Error of the unknown field after one hour, calculated (line) and from fits of simulated hours (circles).*
+
+One hour of sweeps with the spectrometer of 2025 gives the unknown field to <!--v:field, 20 G-->18 mG<!--/v--> with a coil of 20 G and to <!--v:field, 50 G-->1.6 mG<!--/v--> with 50 G. The current flows in both directions and is switched off for a third of the time each. In <!--v:simulated hours-->160<!--/v--> simulated hours with hidden fields up to 0.5 G the fit finds these fields, with deviations of <!--v:scatter of the field-->0.92 ± 0.05<!--/v--> times the reported error. The same fit gives the field of the coil per ampere. The current must have the same size in both directions. A difference of one part in 10⁴ looks like <!--v:current, 50 G-->2.5 mG<!--/v--> at 50 G.
+
 ## What must come from outside
 
 The two-photon coupling is calculated from published dipole elements to 0.2%. The natural width and the decay of 6S are known from other measurements. The profile of the beam and its polarization must be measured. The absolute density of the vapor enters the self-broadening coefficient and the effect of the trapped light.
-
-The magnetic field hardly moves this line, since the linear Zeeman shifts cancel. That of the Earth changes the distance between the two lines of ⁸⁵Rb by only <!--v:distance in 0.5 G-->0.7 kHz<!--/v-->.
 
 ## How to repeat
 
 ```bash
 python chapters/15_self_calibration/run.py      # figure and tables, half a minute
+python chapters/15_self_calibration/field.py    # the magnetic field with a coil, two minutes
 python chapters/15_self_calibration/checks.py   # checks
 ```

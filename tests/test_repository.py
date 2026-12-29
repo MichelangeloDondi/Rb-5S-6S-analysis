@@ -48,6 +48,12 @@ def test_links_to_sections_find_their_heading(page):
     assert not [(target.name, anchor) for target, anchor in local if anchor not in anchors(target)]
 
 
+def test_captions_hold_no_formulas():
+    """GitHub shows a formula inside slanted text with its dollar signs."""
+    lines = [(page.name, line) for page in PAGES for line in page.read_text(encoding="utf-8").splitlines()]
+    assert not [(name, line[:60]) for name, line in lines if line.startswith("**Fig.") and "$" in line]
+
+
 @pytest.mark.parametrize("page, i, code", EXAMPLES, ids=[f"{p.stem}-{i}" for p, i, _ in EXAMPLES])
 def test_the_examples_of_the_pages_run(page, i, code, capsys):
     exec(compile(code, f"{page.name}, example {i}", "exec"), {})

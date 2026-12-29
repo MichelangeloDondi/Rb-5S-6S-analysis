@@ -1,6 +1,6 @@
 # Appendix of chapter 17: the line at 25 µm
 
-A small focus gives the best forecast for the campaign of [chapter 17](README.md). The saturation, the loss of atoms, the growth of the beam and the asymmetry of the line grow with it as well. This page calculates these corrections at 25 µm and tests the model there. A second program that follows the atoms through the complete fields of both beams agrees with the library within <!--v:flight, 225 mW-->0.03%<!--/v--> of the height. The error of the polarizability is <!--v:error-->1.2%<!--/v-->.
+The campaign of [chapter 17](README.md) has a small focus, because its forecast is then the best. The saturation, the loss of atoms, the growth of the beam and the asymmetry of the line grow with it as well. This page calculates these corrections at 25 µm and tests the model there. A second program that follows the atoms through the complete fields of both beams agrees with the library within <!--v:flight, 225 mW-->0.03%<!--/v--> of the height. The joint fits of this page are those of a simpler campaign that starts from [averaged sweeps](AVERAGES.md). It gives the polarizability to <!--v:error-->1.2%<!--/v--> if the calculated size of the saturation is correct.
 
 ## Size of the corrections
 

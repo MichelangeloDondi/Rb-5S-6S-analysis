@@ -57,6 +57,15 @@ def against_the_fields(optics):
     return np.abs(table - ratio)[half < 20.0].max() / ratio.max()
 
 
+def sizes(**held):
+    """Largest difference of the line with these sizes of the two effects from the complete line, over its height."""
+    key = ("4192", 130, 225)
+    nu, widths = np.linspace(-20.0, 20.0, 201), {"lorentz": 0.1, "sigma2": 0.1}
+    here = chapter.TwoSizes(key).evaluate(nu, ["line"], **held, **widths)["line"]
+    full = chapter.line_of(key).evaluate(nu, ["line"], **widths)["line"]
+    return np.abs(here - full).max() / full.max()
+
+
 def main():
     copies = chapter.read("copies")
     planted, found, error = (np.array([float(c[k]) for c in copies]) for k in ("planted", "found", "error"))
@@ -89,13 +98,17 @@ def main():
                 0.01,
             ),
             "other optics with free laser noise, share of what less light gives": (better[0] / better[1], 0.25),
+            "both sizes 1, line against the complete one": (sizes(saturation=1.0, trapped=1.0), 1e-9),
             "coefficient against the theory, in errors with that of the density": (
                 (beta - theory["value"])
                 / np.sqrt(float(best["beta_error"]) ** 2 + theory["error"] ** 2 + (0.13 * beta) ** 2),
                 2.0,
             ),
         },
-        {"width independent of the power, in errors": (change / np.hypot(means[75][1], means[225][1]), 3.0)},
+        {
+            "width independent of the power, in errors": (change / np.hypot(means[75][1], means[225][1]), 3.0),
+            "both sizes 0, line against the complete one": (sizes(saturation=0.0, trapped=0.0), 0.05),
+        },
     )
 
 

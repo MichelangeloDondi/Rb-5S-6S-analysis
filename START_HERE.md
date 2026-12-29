@@ -75,7 +75,7 @@ The sweeps have no noise here, so the values that were put in come out exactly. 
 - The [apparatus](docs/APPARATUS.md) has photographs and the name of every part.
 - The [methods](docs/METHODS.md) hold the equations and the errors.
 - The [analysis of the 2025 data](analysis/README.md) has seven steps, each a script that writes one table.
-- The [proposal](chapters/17_new_campaign/README.md) for a new campaign is tested on simulated records.
+- The [proposal](chapters/17_new_campaign/README.md) for a new campaign is tested on simulated recordings. Its four program files show how a whole experiment is simulated and analyzed.
 
 ## From the raw traces to the result
 

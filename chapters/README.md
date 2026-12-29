@@ -36,7 +36,7 @@ The [page of all terms](TERMS.md) lists the effects with their sizes, also those
 14. [Intensity](14_intensity/README.md): the saturation of the line measures the light at the place of the atoms.
 15. [Self-calibration](15_self_calibration/README.md): waist, temperature, frequency axis, detector and match of the beams from one day of recording.
 16. [Data of 2025](16_data_2025/README.md): a self-broadening that depends on the model, less saturation than calculated, and no polarizability.
-17. [New campaign](17_new_campaign/README.md): a proposal of <!--n:17:hours-->5.5<!--/n--> hours, which finds the polarizability to <!--n:17:polarizability-->1.2%<!--/n--> on simulated records, or to <!--n:17:size, free-->3.3%<!--/n--> with a free size of the saturation.
+17. [New campaign](17_new_campaign/README.md): a proposal of <!--n:17:hours-->5.5<!--/n--> hours, which finds hidden values of the polarizability to <!--n:17:deviation-->3.0%<!--/n--> in simulated measurements, with the intensity and the size of the saturation free.
 18. [Other lines](18_other_lines/README.md): a check of the sign of the light shift on lines near a nanofiber, and the model on published lines of ytterbium, positronium and hydrogen.
 
 ```bash

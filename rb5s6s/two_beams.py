@@ -176,7 +176,7 @@ class _Answers:
         The rows stand for light shift and coupling, the columns for weight, profile and detuning.
         """
         if transit not in self.kept:
-            if len(self.kept) > 50:
+            if len(self.kept) > 90:
                 self.kept.clear()
             most = 2.0e6 * math.pi * transit
             y2 = (self.x / most) ** 2
@@ -299,6 +299,9 @@ def changes(setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=
     The quantities are those of model.curves. The width by collisions and the light of the vapor change these small
     changes by little and are left out.
     """
+    if alpha * gain * setting.shift < 0.0:  # the same changes with every detuning of the other sign
+        found = changes(setting, share, -alpha, gain, waist, length, speed)
+        return {name: row[::-1] for name, row in found.items()}
     atom = answers(component(setting.isotope, setting.F))
     s, w, b = alpha * gain * setting.shift, share * gain * setting.coupling, speed * setting.transit / waist
     total: dict = {}
@@ -323,16 +326,18 @@ def changes(setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=
 STEPPED = ("alpha", "gain", "waist", "length", "speed", "share")
 
 
-@lru_cache(200)
-def slopes_of_changes(setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=1.0, speed=1.0) -> dict:
-    """Derivatives of changes() by the quantities STEPPED at these values, from differences.
+@lru_cache(700)
+def slopes_of_changes(
+    setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=1.0, speed=1.0, step=0.02
+) -> dict:
+    """Derivatives of changes() by the quantities STEPPED at these values, from differences of the relative size `step`.
 
     They belong to the derivatives of the line in a fit. With the slopes of the nominal values a fit that ends far from
     them stops beside its minimum. `near` lets one set serve for all values within a quarter of a percent.
     """
     here, out = dict(zip(STEPPED, (alpha, gain, waist, length, speed, share))), {}
     for quantity, value in here.items():
-        h = 0.02 * (abs(value) or 1.0)
+        h = step * (abs(value) or 1.0)
         up, down = (changes.__wrapped__(setting, **(here | {quantity: value + s})) for s in (h, -h))
         out[quantity] = {name: (up[name] - down[name]) / (2.0 * h) for name in up}
     return out
@@ -387,6 +392,12 @@ def seen_by_background(setting: Setting) -> dict:
 class _RealBeams:
     """A line of model.py with the differences SIZES as further quantities."""
 
+    #: True takes the derivatives of these small changes at the nominal values. This saves time in the first steps of a
+    #: fit, and its last steps need better ones
+    rough = False
+    #: True takes them exactly at the values of the quantities, and False at rounded ones (`near`), which saves time. If
+    #: two quantities nearly compensate each other, a fit with the rounded ones stops beside its minimum
+    exact = False
     _kept = None, None
 
     def _shares(self, quantities) -> dict:
@@ -396,6 +407,13 @@ class _RealBeams:
     def _turns(self, quantities) -> list:
         """Derivative of each of these couplings by the modulation index."""
         return [0.0]
+
+    def _slopes(self, share, quantities) -> dict:
+        """The derivatives of changes() for a copy with the coupling `share`."""
+        here = {} if self.rough else {k: v for k, v in quantities.items() if k in STEPPED}
+        if self.exact and not self.rough:
+            return slopes_of_changes(self.setting, share, step=0.005, **here)
+        return slopes_of_changes(self.setting, near(share) or 0.005, **{k: near(v) for k, v in here.items()})
 
     def _changes(self, sigma2=0.0, **quantities) -> dict:
         """Rows of changes() for every coupling, averaged over the wander of the laser."""
@@ -423,8 +441,7 @@ class _RealBeams:
                 rows["detuning"] = slope(rows["line"])
                 rows["sigma2"] = 0.5 * slope(rows["detuning"])
                 if set(moved) - {"line", "detuning", "sigma2"}:
-                    here = {k: near(v) for k, v in quantities.items() if k in STEPPED}
-                    known = slopes_of_changes(self.setting, near(share) or 0.005, **here)
+                    known = self._slopes(share, quantities)
                     by = jitter(np.array([sum(v * known[q][n] for n, v in sizes.items()) for q in STEPPED]), wander)
                     rows |= dict(zip(STEPPED, by))
                     rows["index"] = turn * rows["share"]

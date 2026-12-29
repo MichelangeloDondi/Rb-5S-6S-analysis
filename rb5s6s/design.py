@@ -91,10 +91,11 @@ def information(runs, stable=True) -> tuple[list, np.ndarray]:
     return fit.names, fit.information()
 
 
-def errors(matrix, names, known=()) -> dict:
+def errors(matrix, names, known=(), shared=None) -> dict:
     """Standard error of every quantity when all others are fitted too, except those that are `known`.
 
-    It is infinite for a quantity that the sweeps cannot tell from others.
+    It is infinite for a quantity that the sweeps cannot tell from others. `shared` is the covariance of the gradient
+    by a noise that the fit does not know, as JointFit.by_slow_noise returns it.
     """
     free = [i for i, name in enumerate(names) if name not in known and matrix[i, i] > 0.0]
     part = matrix[np.ix_(free, free)]
@@ -102,6 +103,9 @@ def errors(matrix, names, known=()) -> dict:
     values, vectors = np.linalg.eigh(part / np.outer(scale, scale))
     lost = values < 1e-9 * values[-1]
     variance = (vectors[:, ~lost] ** 2 / values[~lost]).sum(1) / scale**2
+    if shared is not None:
+        inverse = (vectors[:, ~lost] / values[~lost]) @ vectors[:, ~lost].T / np.outer(scale, scale)
+        variance = variance + np.diag(inverse @ shared[np.ix_(free, free)] @ inverse)
     variance[(vectors[:, lost] ** 2).sum(1) > 1e-6] = np.inf
     out = {name: np.inf for name in names if name not in known}
     return out | {names[i]: float(np.sqrt(variance[k])) for k, i in enumerate(free)}

@@ -18,7 +18,7 @@ from rb5s6s.campaign import load_campaign  # noqa: E402
 from rb5s6s.constants import PEAKS  # noqa: E402
 from rb5s6s.joint import Condition, JointFit  # noqa: E402
 from rb5s6s.model import Line, Setting  # noqa: E402
-from rb5s6s.noise import running_mean, signal_level  # noqa: E402
+from rb5s6s.noise import around_line, running_mean, signal_level  # noqa: E402
 from rb5s6s.report import write_rows  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.wander import leaning  # noqa: E402
@@ -67,7 +67,7 @@ def widths(key, sweeps):
     """
     line, out = Line(setting_of(key)), []
     for x, v in sweeps:
-        keep = np.abs(x - x[np.argmax(signal_level(v))]) < WINDOW
+        keep = around_line(x, v, WINDOW)
         x, v = x[keep] - x[keep].mean(), v[keep]
         noise = Noise().sigma(signal_level(v), np.gradient(running_mean(v, 9), x), signal_level(v).max())
         condition = Condition(line, [(x, v, noise)], {"lorentz": {"w": 1.0}}, {"alpha": 0.0, "sigma2": SIGMA2})
@@ -100,7 +100,7 @@ def wander(arguments):
     axis and both widths are free for every sweep and integrated out. The light shift is left out.
     """
     record, rate = arguments
-    keep = [np.abs(x - x[np.argmax(signal_level(v))]) < WINDOW for x, v, _ in record.traces]
+    keep = [around_line(x, v, WINDOW) for x, v, _ in record.traces]
     sweeps = [(x[k] - x[k].mean(), v[k], e[k]) for (x, v, e), k in zip(record.traces, keep)]
     line, depends = Line(setting_of(record.key)), {"lorentz": {"width": 1.0}, "sigma2": {"laser": 1.0}}
     condition = Condition(line, sweeps, depends, {"alpha": 0.0}, scatter=0.0075)

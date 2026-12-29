@@ -34,7 +34,7 @@ Two effects of 2025 have no calculated size. The beam may have warmed the modula
 
 ## Density of the vapor
 
-Two terms grow with the density of the vapor and with the signal, the trapped light and the infrared gain. They look like a stronger saturation. The simulated experiments from chapter 8 on therefore have a vapor of 110 °C, and the campaign of chapter 17 one of 95 °C. A few comparisons go above this limit, with 130 °C or with more than 300 mW. The [appendix of chapter 5](05_collisions_laser/APPENDIX.md) calculates both terms.
+Two terms grow with the density of the vapor and with the signal, the trapped light and the infrared gain. They look like a stronger saturation. The simulated experiments from chapter 8 on therefore have a vapor of 110 °C, and most settings of the campaign of chapter 17 one of 95 °C. A few comparisons go above this limit, with 130 °C or with more than 300 mW. The [appendix of chapter 5](05_collisions_laser/APPENDIX.md) calculates both terms.
 
 ```bash
 python chapters/terms.py    # the sizes of the effects that are left out

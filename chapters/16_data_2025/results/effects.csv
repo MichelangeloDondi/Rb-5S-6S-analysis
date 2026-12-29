@@ -1,43 +1,43 @@
 sweeps,left out,limit,beta,beta_error,chi2,dof
-2025,nothing,none,4.0856,0.7881,133740.21,133354
-2025,laser noise,none,1.8270,0.6327,134068.89,133386
-2025,width at zero density,none,3.6649,0.3693,133780.08,133359
-2025,trapped light,none,4.8991,0.7900,133737.97,133354
-2025,"light shift, sweeps up",none,4.2260,0.7766,133820.95,133354
-2025,"light shift, sweeps down",none,4.4380,0.7762,133772.32,133354
-2025,aperture,none,3.5690,0.8121,133832.99,133354
-2025,saturation and loss,none,4.0086,0.7970,133741.05,133354
-2025,loss into the other F,none,4.0542,0.7922,133739.94,133354
-2025,beam grows along z,none,4.3972,0.7922,133760.49,133354
-2025,slow atoms,none,4.0894,0.7887,133740.22,133354
-2025,soft ends,none,4.1369,0.7890,133738.81,133354
-2025,all from the aperture on,none,3.6593,0.8275,133746.89,133354
-2025,nothing,noise,3.7099,0.7301,133825.11,133358
-2025,laser noise,noise,1.8270,0.6327,134068.89,133386
-2025,width at zero density,noise,3.1476,0.3624,133918.10,133365
-2025,trapped light,noise,5.8124,0.7499,133752.09,133356
-2025,"light shift, sweeps up",noise,4.0886,0.7239,133898.92,133358
-2025,"light shift, sweeps down",noise,4.1839,0.7237,133855.41,133358
-2025,aperture,noise,4.0327,0.7717,133862.26,133357
-2025,saturation and loss,noise,3.9757,0.7337,133786.93,133358
-2025,loss into the other F,noise,3.9395,0.7385,133802.13,133358
-2025,beam grows along z,noise,3.3661,0.7165,134039.67,133367
-2025,slow atoms,noise,3.7167,0.7305,133824.76,133358
-2025,soft ends,noise,3.4786,0.7195,133878.43,133361
-2025,all from the aperture on,noise,3.8477,0.7795,133820.34,133358
-2025,nothing,noise and width,1.5053,0.4217,133838.75,133360
-2025,laser noise,noise and width,1.8270,0.6327,134068.89,133386
-2025,width at zero density,noise and width,3.1476,0.3624,133918.10,133365
-2025,trapped light,noise and width,3.3969,0.4436,133767.98,133358
-2025,"light shift, sweeps up",noise and width,1.7665,0.4172,133914.27,133360
-2025,"light shift, sweeps down",noise and width,1.7430,0.4172,133872.41,133361
-2025,aperture,noise and width,3.9598,0.4502,133862.27,133358
-2025,saturation and loss,noise and width,3.9757,0.7337,133786.93,133358
-2025,loss into the other F,noise and width,2.5407,0.4287,133807.54,133359
-2025,beam grows along z,noise and width,-2.0367,0.4131,134130.67,133374
-2025,slow atoms,noise and width,1.5135,0.4220,133838.36,133360
-2025,soft ends,noise and width,0.6993,0.4114,133900.55,133364
-2025,all from the aperture on,noise and width,3.8477,0.7795,133820.34,133358
+2025,nothing,none,4.0852,0.7881,133997.16,133773
+2025,laser noise,none,1.8264,0.6327,134326.07,133805
+2025,width at zero density,none,3.6665,0.3693,134037.30,133778
+2025,trapped light,none,4.8988,0.7900,133994.91,133773
+2025,"light shift, sweeps up",none,4.2257,0.7766,134077.89,133773
+2025,"light shift, sweeps down",none,4.4376,0.7762,134029.26,133773
+2025,aperture,none,3.5685,0.8121,134090.03,133773
+2025,saturation and loss,none,4.0082,0.7970,133997.99,133773
+2025,loss into the other F,none,4.0538,0.7922,133996.88,133773
+2025,beam grows along z,none,4.3969,0.7922,134017.36,133773
+2025,slow atoms,none,4.0891,0.7887,133997.16,133773
+2025,soft ends,none,4.1365,0.7890,133995.74,133773
+2025,all from the aperture on,none,3.6588,0.8275,134003.85,133773
+2025,nothing,noise,3.7097,0.7301,134082.04,133777
+2025,laser noise,noise,1.8264,0.6327,134326.07,133805
+2025,width at zero density,noise,3.1492,0.3623,134175.34,133784
+2025,trapped light,noise,5.8121,0.7499,134009.04,133776
+2025,"light shift, sweeps up",noise,4.0883,0.7239,134155.85,133777
+2025,"light shift, sweeps down",noise,4.1837,0.7237,134112.34,133777
+2025,aperture,noise,4.0322,0.7717,134119.29,133776
+2025,saturation and loss,noise,3.9754,0.7337,134043.86,133777
+2025,loss into the other F,noise,3.9392,0.7385,134059.06,133777
+2025,beam grows along z,noise,3.3653,0.7165,134296.54,133787
+2025,slow atoms,noise,3.7164,0.7305,134081.69,133777
+2025,soft ends,noise,3.4784,0.7195,134135.33,133780
+2025,all from the aperture on,noise,3.8473,0.7795,134077.29,133777
+2025,nothing,noise and width,1.5052,0.4217,134095.68,133779
+2025,laser noise,noise and width,1.8264,0.6327,134326.07,133805
+2025,width at zero density,noise and width,3.1492,0.3623,134175.34,133784
+2025,trapped light,noise and width,3.3967,0.4436,134024.93,133777
+2025,"light shift, sweeps up",noise and width,1.7663,0.4172,134171.19,133779
+2025,"light shift, sweeps down",noise and width,1.7427,0.4172,134129.34,133780
+2025,aperture,noise and width,3.9595,0.4502,134119.31,133777
+2025,saturation and loss,noise and width,3.9754,0.7337,134043.86,133777
+2025,loss into the other F,noise and width,2.5405,0.4287,134064.47,133778
+2025,beam grows along z,noise and width,-2.0372,0.4131,134387.54,133794
+2025,slow atoms,noise and width,1.5134,0.4220,134095.29,133779
+2025,soft ends,noise and width,0.6992,0.4114,134157.45,133783
+2025,all from the aperture on,noise and width,3.8473,0.7795,134077.29,133777
 simulated,nothing,noise,3.5000,0.8147,0.00,133843
 simulated,laser noise,noise,3.0571,0.6470,307.91,133875
 simulated,width at zero density,noise,4.4424,0.3751,2.21,133848

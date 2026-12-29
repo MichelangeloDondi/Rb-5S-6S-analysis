@@ -10,7 +10,7 @@ from rb5s6s.experiment import component, speed
 from rb5s6s.model import COMPLETE, Setting
 from rb5s6s.paths import path_line
 from rb5s6s.spectrum import area, at, nodes, transform
-from rb5s6s.two_beams import RealCopies, RealLine, changes, mean_beam, ring_of_fiber, seen_by_background
+from rb5s6s.two_beams import RealCopies, RealLine, _RealBeams, changes, mean_beam, ring_of_fiber, seen_by_background
 from rb5s6s.vapor import table
 
 THIN = Setting(waist=25e-6, temperature=110.0)
@@ -106,13 +106,16 @@ def as_a_fit_sees(row, line, detuning):
     return row - own @ np.linalg.lstsq(own, row, rcond=None)[0]
 
 
-@pytest.mark.parametrize("far", [{}, {"alpha": 1.1, "gain": 0.7, "waist": 1.06}])
+@pytest.mark.parametrize("exact", [False, True])
+@pytest.mark.parametrize("far", [{}, {"alpha": 1.1213, "gain": 0.7277, "waist": 1.0605}])
 @pytest.mark.parametrize("name", ["alpha", "gain", "waist", "length", "speed", "sigma2", "index"])
-def test_the_slopes_of_real_beams_are_those_of_their_line(name, far):
+def test_the_slopes_of_real_beams_are_those_of_their_line(name, far, exact, monkeypatch):
     """A fit needs the derivatives of the changed line, and one that misses an effect ends far from the nominal values.
 
     Those of the ideal line are 7 to 10% too large, and those of the nominal values 3 to 4% wrong at the second place.
+    Those of rounded values are right to 1%. A fit in which two quantities nearly compensate each other needs more.
     """
+    monkeypatch.setattr(_RealBeams, "exact", exact)
     line, nu = RealCopies(COMPLETE.with_(waist=25e-6), 40.0, 3), np.arange(-60.0, 60.0, 0.5)
     here = {"alpha": 1.0, "gain": 1.0, "waist": 1.0, "length": 1.0, "speed": 1.0, "sigma2": 0.137, "index": 1.43} | far
     here |= {"distance": 0.01, "angle": 0.01, "width": 0.01, "focus": 0.01, "ring": 0.06}
@@ -120,4 +123,4 @@ def test_the_slopes_of_real_beams_are_those_of_their_line(name, far):
     up, down = (line.evaluate(nu, ["line"], **(here | {name: here[name] + s}))["line"] for s in (step, -step))
     rows = line.evaluate(nu, ["line", "detuning", name], **here)
     found, true = (as_a_fit_sees(v, rows["line"], rows["detuning"]) for v in (rows[name], (up - down) / (2.0 * step)))
-    assert np.linalg.norm(found - true) < 0.01 * np.linalg.norm(true)
+    assert np.linalg.norm(found - true) < (5e-4 if exact else 0.01) * np.linalg.norm(true)

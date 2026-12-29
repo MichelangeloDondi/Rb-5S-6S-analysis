@@ -22,6 +22,17 @@ def signal_level(v):
     return smooth - np.median(np.sort(smooth)[: len(smooth) // 5])
 
 
+def around_line(x, v, half_window) -> np.ndarray:
+    """Which samples lie within `half_window` of the highest point of the line, for a rising `x`.
+
+    The highest point must have the whole window on both sides, because a sweep can end on the flank of another line.
+    """
+    whole = (x - x[0] >= half_window) & (x[-1] - x >= half_window)
+    if not whole.any():
+        raise ValueError(f"a sweep over {x[-1] - x[0]:.1f} MHz has no window of {half_window:.1f} MHz on both sides")
+    return np.abs(x - x[np.argmax(np.where(whole, signal_level(v), -np.inf))]) < half_window
+
+
 def _level_and_square(traces):
     """Signal level and squared noise of every sample of the repeats of a condition.
 

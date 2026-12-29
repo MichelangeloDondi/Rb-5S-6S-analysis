@@ -1,5 +1,6 @@
 """Chapter 15. What the experiment calibrates itself. Writes images/self_calibration.png and the tables."""
 
+import csv
 import sys
 from pathlib import Path
 
@@ -200,6 +201,11 @@ def written(name, error) -> str:
     return f"{text}{'' if unit == '%' else ' '}{unit}"
 
 
+def read(name):
+    with open(HERE / "results" / f"{name}.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
 def zeeman():
     """Change of the distance between the lines F = 2 and F = 3 of 85Rb by a magnetic field, in kHz for 1 G squared.
 
@@ -263,6 +269,20 @@ def draw(found):
     save(fig, HERE / "images" / "self_calibration.png")
 
 
+def of_the_coil():
+    """Numbers of the page from the tables of field.py."""
+    field, fits = read("field"), read("field_fits")
+    error = {float(r["coil_G"]): float(r["field_error_mG"]) for r in field}
+    off = np.array([(float(r["found_mG"]) - float(r["hidden_mG"])) / float(r["error_mG"]) for r in fits])
+    return {
+        "field, 20 G": f"{error[20.0]:.0f} mG",
+        "field, 50 G": f"{error[50.0]:.1f} mG",
+        "simulated hours": f"{off.size}",
+        "scatter of the field": f"{np.mean(off**2) ** 0.5:.2f} ± {np.mean(off**2) ** 0.5 / (2 * off.size) ** 0.5:.2f}",
+        "current, 50 G": f"{1e3 * 50.0 * 1e-4 / 2:.1f} mG",
+    }
+
+
 def main():
     names, parts = information()
     found = table(names, parts)
@@ -283,7 +303,7 @@ def main():
         few, more = filling(temperature)
         texts[f"filling, {temperature:.0f} °C"] = f"{few:.{digits}f} to {float(f'{more:.1g}'):.0f} years"
     texts["time constant, 2 years"] = f"{100 * clock(2):.0f}%"
-    write_numbers(HERE, texts)
+    write_numbers(HERE, texts | of_the_coil())
 
 
 if __name__ == "__main__":

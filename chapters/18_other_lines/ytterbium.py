@@ -1,11 +1,11 @@
-"""Chapter 18. Three measured lines of ytterbium with a strong light shift, and the polarizability from their shape.
+"""Chapter 18. Three measured spectra of one ytterbium line with a strong light shift, and its polarizability.
 
 J. E. Stalnaker et al., Phys. Rev. A 73, 043416 (2006) measured the line 6s2 1S0 - 5d6s 3D1 at 408 nm in an atomic beam
 that crosses the standing wave of a cavity. A static electric field allows the transition with one photon. The samples
 of three lines are drawn in the file ScansFits.eps of the source of arXiv:physics/0512111. They are not part of this
 repository. Unpack the source and set RB5S6S_YTTERBIUM to its folder.
 
-python ytterbium.py       results/ytterbium*.csv, joint fit of the three lines, twenty minutes on eight processors
+python ytterbium.py       results/ytterbium*.csv, joint fit of the three spectra, twenty minutes on eight processors
 """
 
 import os
