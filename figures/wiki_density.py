@@ -1,4 +1,4 @@
-"""Density of the rubidium vapor against the temperature, and what it does to the width of the line."""
+"""Density of the rubidium vapor against the temperature, and the resulting width of the line."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,13 +25,13 @@ def main():
     per_density = 1e-3 * self_broadening()["value"]
     terms = (
         ("natural width", [GAMMA_NAT] * t.size, INK, (62, 4.0)),
-        ("transit through the beam", [transit_fwhm(WAIST, x, 85) for x in t], ORANGE, (62, 1.56)),
+        ("transit time", [transit_fwhm(WAIST, x, 85) for x in t], ORANGE, (62, 1.56)),
         ("collisions", [per_density * density(x) for x in t], BLUE, (95, 0.030)),
     )
     for name, widths, color, place in terms:
         b.semilogy(t, widths, color=color, lw=1.4)
         b.text(*place, name, color=color, va="bottom", ha="left" if name != "collisions" else "right")
-    b.set(xlim=(60, 145), ylim=(1e-3, 9), xlabel="temperature of the cell (°C)", ylabel="width alone (MHz)")
+    b.set(xlim=(60, 145), ylim=(1e-3, 9), xlabel="temperature of the cell (°C)", ylabel="individual width (MHz)")
     for x in TEMPERATURES_C:
         print(f"{x} C: density {density(x):.2f}, collisional width {per_density * density(x):.4f} MHz")
     letter(a, "a")

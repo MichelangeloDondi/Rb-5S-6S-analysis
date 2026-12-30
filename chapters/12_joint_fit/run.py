@@ -1,4 +1,4 @@
-"""Chapter 12. One fit of everything.
+"""Chapter 12. Joint fit of centers and shapes.
 
 python run.py experiments    results/experiments.csv, 400 simulated experiments and their three analyses
 python run.py                images/joint_fit.png and the numbers of the page
@@ -29,7 +29,7 @@ FIRST = {"alpha": 1.0, "gain": 1.0, "waist": 1.0, "length": 1.0, **START, "zero"
 
 
 def simulated(seed):
-    """The five power runs of one experiment, with noise and with a laser that wanders from sweep to sweep."""
+    """The five power runs of one experiment, with noise and with a random laser offset in every sweep."""
     rng, out = np.random.default_rng(seed), []
     for run in RUNS:
         c = run.condition(stable=True)
@@ -92,13 +92,13 @@ def read():
 
 
 def forecast(alone):
-    """Error of the joint fit and of the usual analysis against the recording time and the known intensity.
+    """Error of the joint fit and of the line-center analysis against the recording time and the known intensity.
 
-    `alone` is the statistical error of the usual analysis for 500 sweeps. Both know the detected length equally well.
-    """
+    `alone` is the statistical error of the line-center analysis for 500 sweeps. Both use the same prior uncertainty of
+    the detected length."""
     names, matrix = information(RUNS)
     i, k = names.index("gain"), names.index("length")
-    keep = ("beta",)  # one temperature cannot tell the collisions from a constant width
+    keep = ("beta",)  # one temperature does not separate the collisions from a constant width
 
     def joint(times, known):
         """For `times` 500 sweeps, with the intensity known to the relative error `known`."""
@@ -113,7 +113,7 @@ def forecast(alone):
 
 def main():
     found = read()
-    factor = np.median(found["usual"])  # the usual analysis divides by this factor of the model (chapter 10)
+    factor = np.median(found["usual"])  # the line-center analysis divides by this factor of the model (chapter 10)
     found["usual"], found["usual_error"] = found["usual"] / factor, found["usual_error"] / factor
     rng = np.random.default_rng(7)
     outside = np.hypot(LABORATORIES["average"], length_effect())  # errors of the intensity and of the detected length
@@ -141,9 +141,9 @@ def draw(found, laboratory, joint, usual):
     rng = np.random.default_rng(3)
     for i, (name, values, color) in enumerate(
         (
-            ("usual", laboratory, MUTED),
-            ("shape alone", found["shape"], ORANGE),
-            ("five numbers", found["five"], GREEN),
+            ("line center", laboratory, MUTED),
+            ("line shape", found["shape"], ORANGE),
+            ("moments", found["five"], GREEN),
             ("joint fit", found["joint"], BLUE),
         )
     ):
@@ -165,8 +165,8 @@ def draw(found, laboratory, joint, usual):
         s.loglog(minutes, [100 * usual(m / each, known_to) for m in minutes], color=MUTED, ls=style)
     p.set(xlabel="polarizability / true value", xlim=(0.8, 1.2), ylim=(-3.5, 0.6), yticks=())
     q.set(xlabel="intensity / true value", ylabel="polarizability / true value")
-    r.set(xlabel="error of the known intensity (%)", ylabel="error of the polarizability (%)", ylim=(0.5, 30))
-    s.set(xlabel="recording time (min)", ylabel="error of the polarizability (%)", ylim=(0.3, 10))
+    r.set(xlabel="intensity uncertainty (%)", ylabel="polarizability uncertainty (%)", ylim=(0.5, 30))
+    s.set(xlabel="recording time (min)", ylabel="polarizability uncertainty (%)", ylim=(0.3, 10))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "joint_fit.png")

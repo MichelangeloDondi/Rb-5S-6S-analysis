@@ -1,4 +1,4 @@
-"""The numbers of the experiment: decay of the four components, speed of the atoms, light shift and coupling."""
+"""Parameters of the experiment: decay of the four components, atomic speed, light shift and coupling."""
 
 from __future__ import annotations
 

@@ -1,44 +1,44 @@
-# From one atom to a new measurement
+# Line model, analysis and proposed measurement
 
-These eighteen chapters show how the polarizability of an atom can be found from the position and the shape of a two-photon line, and how the same line calibrates the experiment. Each chapter takes one step, checks it by hand and ends with the commands that repeat it. The program behind all of them is the library [`rb5s6s`](../rb5s6s).
+These eighteen chapters show how the center and the shape of a two-photon line determine the polarizability of an atom, and how the same line calibrates the experiment. Each chapter adds one step, verifies it independently and ends with the commands that reproduce it. All chapters use the library [`rb5s6s`](../rb5s6s).
 
-The chapters compare the error of the polarizability from 500 sweeps with the powers and the noise of 2025. The polarizability is here always the difference between those of 6S and 5S, which sets the light shift of the line. The error is calculated for three analyses. The usual one follows the center of the line against the power. The second uses only the shape of the line. The third fits centers and shapes together.
+The chapters compare the bias and the uncertainty of the polarizability for 500 sweeps with the powers and the noise of 2025. The polarizability is always the differential polarizability of 6S and 5S, which determines the light shift of the line. Three analyses are compared. The line-center analysis is a linear regression of the line center against the power. The line-shape analysis uses only the shape of the line. The joint fit combines centers and shapes.
 
 <p align="center">
-  <img src="../figures/effects.png" width="100%" alt="Error of the polarizability for three analyses if one of twelve effects is ignored">
+  <img src="../figures/effects.png" width="100%" alt="Bias of the polarizability in three analyses if one of twelve effects is neglected">
 </p>
 
-**What each effect does to the polarizability if an analysis ignores it.** *Gray: center against power. Orange: shape alone. Blue: joint fit. The intensity and the waist are known here. Open triangles: below 0.05%. The shape depends on all of these effects, so its analysis needs a complete model.*
+**Bias of the polarizability if one effect is neglected.** *Gray: line center against power. Orange: line shape alone. Blue: joint fit. Intensity and waist are known in this comparison. Open triangles: below 0.05%. The line shape depends on all of these effects, so its analysis requires a complete model.*
 
-The [page of all terms](TERMS.md) lists the effects with their sizes, also those that the model leaves out.
+The [terms of the model](TERMS.md) are listed with their magnitudes, including the terms that the model neglects.
 
-## The line
+## Line model
 
-1. [Transit](01_transit/README.md): the line of atoms that cross a focused beam in 0.3 µs, 5.1 MHz wide.
-2. [Light shift](02_light_shift/README.md): it moves the line by two thirds of the shift at the center of the focus and makes it asymmetric.
-3. [Strong drive](03_strong_drive/README.md): saturation, and the loss of atoms into the other ground level. For two equal beams the light shift is 0.80 times the coupling at any power.
-4. [Beams](04_beams/README.md): a returning beam that misses the forward one, the aperture of the modulator, and the length that the detector sees.
-5. [Collisions and laser](05_collisions_laser/README.md): the broadening that all atoms share, and the light that a dense vapor traps.
-6. [Modulator](06_modulator/README.md): copies of the line with different drives at the same light shift.
-7. [Background](07_background/README.md): pairs of photons from one beam, and slow atoms in the standing wave.
-8. [Recording](08_recording/README.md): one noise law for all sweeps of 2025, and the small errors of detector and sweep.
+1. [Transit-time broadening](01_transit/README.md): line of atoms that cross a focused beam in 0.3 µs, with a width of 5.1 MHz.
+2. [Light shift and line asymmetry](02_light_shift/README.md): displacement of the line by two thirds of the light shift at the center of the focus, and the resulting asymmetry.
+3. [Saturation and optical pumping](03_strong_drive/README.md): optical Bloch equations on every trajectory. For two equal beams the light shift is 0.80 times the two-photon Rabi frequency at any power.
+4. [Beam overlap and beam profile](04_beams/README.md): mismatch of the retroreflected beam, diffraction at the modulator aperture, and the detected length.
+5. [Collisions, radiation trapping and laser noise](05_collisions_laser/README.md): broadening mechanisms common to all atoms, and the reabsorption of fluorescence in a dense vapor.
+6. [Phase modulation](06_modulator/README.md): replicas of the line with different Rabi frequencies at the same light shift.
+7. [Doppler background and standing wave](07_background/README.md): absorption of two photons from one beam, and atoms with low axial velocity.
+8. [Noise, detector response and frequency axis](08_recording/README.md): one noise model for all sweeps of 2025, and the systematic errors of detector and sweep.
 
-## The polarizability in three analyses
+## Polarizability from three analyses
 
-9. [Identifiability](09_identifiability/README.md): which series of settings separates which quantities. A series of powers separates the polarizability from the intensity.
-10. [Usual analysis](10_usual_analysis/README.md): the center of the line against the power. Without a correction it finds <!--n:10:factor at 225 mW-->0.87<!--/n--> of the true value, and it needs a known intensity.
-11. [Shape](11_shape/README.md): four moments of each line beside its center, and a test for terms that the model lacks.
-12. [Joint fit](12_joint_fit/README.md): centers and shapes together, without a known intensity. After an hour the noise alone leaves an error of <!--n:12:one hour, joint-->1.1%<!--/n-->.
-13. [Total error](13_total_error/README.md): the same with an imperfect apparatus, <!--n:13:fitted-->3.3%<!--/n--> after an hour, and a blind test with a second program.
+9. [Identifiability of the parameters](09_identifiability/README.md): series of settings that separate the parameters. A power series separates the polarizability from the intensity.
+10. [Line-center analysis](10_usual_analysis/README.md): regression of the line center against the power. Without corrections it yields <!--n:10:factor at 225 mW-->0.87<!--/n--> of the true value, and it requires a known intensity.
+11. [Generalized moments of the line shape](11_shape/README.md): four moments of each line in addition to its center, and a test for missing model terms.
+12. [Joint fit of centers and shapes](12_joint_fit/README.md): polarizability without a known intensity. After one hour the statistical uncertainty is <!--n:12:one hour, joint-->1.1%<!--/n-->.
+13. [Uncertainty budget with instrumental imperfections](13_total_error/README.md): <!--n:13:fitted-->3.3%<!--/n--> after one hour, and a blind test with a second program.
 
-## Calibration and use
+## Calibration and applications
 
-14. [Intensity](14_intensity/README.md): the saturation of the line measures the light at the place of the atoms.
-15. [Self-calibration](15_self_calibration/README.md): waist, temperature, frequency axis, detector and match of the beams from one day of recording.
-16. [Data of 2025](16_data_2025/README.md): a self-broadening that depends on the model, less saturation than calculated, and no polarizability.
-17. [New campaign](17_new_campaign/README.md): a proposal of <!--n:17:hours-->5.5<!--/n--> hours, which finds hidden values of the polarizability to <!--n:17:deviation-->3.0%<!--/n--> in simulated measurements, with the intensity and the size of the saturation free.
-18. [Other lines](18_other_lines/README.md): a check of the sign of the light shift on lines near a nanofiber, and the model on published lines of ytterbium, positronium and hydrogen.
+14. [Measuring the intensity with the atoms](14_intensity/README.md): intensity at the position of the atoms from the saturation of the line.
+15. [Calibrating the experiment with its own spectra](15_self_calibration/README.md): waist, temperature, frequency axis, detector and beam overlap from one simulated day of recording.
+16. [Analyzing the spectra of 2025](16_data_2025/README.md): a model-dependent self-broadening coefficient, lines without power broadening, and no polarizability.
+17. [Measuring the polarizability in a new campaign](17_new_campaign/README.md): a proposal of <!--n:17:hours-->5.5<!--/n--> hours. In simulated measurements the joint fit recovers the polarizability with a root mean square error of <!--n:17:deviation-->3.0%<!--/n-->, with free intensity and free scale factor of the saturation.
+18. [Testing the model on other transitions](18_other_lines/README.md): sign of the light shift from spectra near a nanofiber, and published lines of ytterbium, positronium and hydrogen.
 
 ```bash
-pytest tests/test_chapters.py    # repeats all checks, a few minutes
+pytest tests/test_chapters.py    # runs all checks, several minutes
 ```

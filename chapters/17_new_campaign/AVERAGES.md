@@ -1,59 +1,59 @@
-# Second appendix of chapter 17: a campaign of averaged sweeps
+# Appendix 17B. Simulating a campaign with averaged sweeps
 
-The versions 7.0 and 7.1 proposed a simpler campaign than that of [chapter 17](README.md), also with <!--v:hours-->5.5<!--/v--> hours but with <!--v:settings-->10<!--/v--> settings. Its simulation begins with the averaged sweeps of every setting, on a frequency axis that is already known to a few parts in a thousand. A joint fit then takes a minute. This page uses it to study what single faults do to the result.
+The versions 7.0 and 7.1 proposed a simpler campaign than that of [chapter 17](README.md), also with <!--v:hours-->5.5<!--/v--> hours but with <!--v:settings-->10<!--/v--> settings. Its simulation begins with the averaged sweeps of every setting, on a frequency axis that is already known to several parts in a thousand. A joint fit then takes one minute. This page uses the campaign to examine the influence of single perturbations on the result.
 
-The simulated campaign gives the polarizability to <!--v:polarizability-->1.2%<!--/v--> and the intensity at the atoms to <!--v:intensity-->2.1%<!--/v-->, if the calculated size of the saturation is correct. If this size is free, the polarizability is known to <!--v:size, free-->3.3%<!--/v-->. The usual analysis ends at <!--v:usual, average-->4.7%<!--/v--> in an average laboratory and at <!--v:usual, very good-->3.4%<!--/v--> in a very good one.
-
-<p align="center">
-  <img src="images/averages.png" width="100%" alt="A simulated record of five seconds with six passes over the four components, one component with its copies, deviations of the values found from the hidden ones in 200 simulated campaigns, and forecast of the error against the recording time">
-</p>
-
-**Fig. A17.3. The campaign of averaged sweeps.** *(a) One record of 500,000 samples in 5 s: signal (blue) and detuning (red). (b) The strongest component with its copies after half an hour, with the model (line). (c) Found minus true values over their errors in 200 campaigns, with median and middle 68% (black). (d) Error of the polarizability against the recording time.*
-
-## The settings
-
-All records are wide ones. The laser sweeps six times over all four components in 5 s. The waist is 25 µm, and the vapor has 95 °C in the first two series.
+The simulated campaign determines the polarizability to <!--v:polarizability-->1.2%<!--/v--> and the intensity at the atoms to <!--v:intensity-->2.1%<!--/v-->, if the calculated magnitude of the saturation is correct. With a free scale factor of the saturation the polarizability is determined to <!--v:size, free-->3.3%<!--/v-->. The line-center analysis reaches <!--v:usual, average-->4.7%<!--/v--> with a typical intensity calibration and <!--v:usual, very good-->3.4%<!--/v--> with a precise one.
 
 <p align="center">
-  <img src="images/averages_settings.png" width="62%" alt="The ten settings in the plane of power and coupling of the central copy">
+  <img src="images/averages.png" width="100%" alt="A simulated record of five seconds with six passes over the four components, one component with its replicas, normalized deviations of the fitted parameters in 200 simulated campaigns, and forecast of the uncertainty against the recording time">
 </p>
 
-**Fig. A17.4. The settings.** *Coupling of the central copy of the line at the center of the focus against the power. Blue: five modulation depths at 225 mW. Orange: three powers at a constant drive of the central copy. The setting with the open symbol is repeated at 110 and 125 °C.*
+**Fig. A17.3. Simulated campaign with averaged sweeps.** *(a) One recording of 500,000 samples in 5 s: signal (blue) and detuning (red). (b) Strongest component with its replicas after half an hour, with the model (line). (c) Fitted minus true values divided by their uncertainties in 200 campaigns, with median and central 68% (black). (d) Uncertainty of the polarizability against the recording time.*
 
-The series of the depth changes the drive at constant light shift, and that with a constant carrier the light shift at constant drive. The two higher temperatures separate the collisions and the trapped light from everything else. The setting without modulation has the strongest drive and takes one hour.
+## Choosing the settings
 
-Every other setting takes half an hour. The first two series alternate from record to record, and their order turns around after every cycle, so a linear drift of the laser cancels. The forecast assumes that 3 kHz of drift are left. A setting that is recorded twice in every cycle tests this.
-
-## Result of the simulation
-
-The simulated records contain <!--v:quantities-->95<!--/v--> unknown values, with all imperfections of [chapter 13](../13_total_error/README.md). In <!--v:campaigns-->200<!--/v--> campaigns <!--v:inside-->70%<!--/v--> of the main quantities lie within one error bar, as expected. The deviations of the polarizability over its error have the mean <!--v:mean deviation-->−0.01 ± 0.07<!--/v--> and the standard deviation <!--v:scatter-->0.96 ± 0.05<!--/v-->, so the reported error is correct.
-
-The noise alone leaves <!--v:noise-->0.6%<!--/v-->. The differences of the beams add <!--v:share, beams-->0.7%<!--/v-->, the drift of the laser <!--v:share, laser-->0.5%<!--/v-->, the power meter <!--v:share, meter-->0.3%<!--/v--> and the ripples of the sweep <!--v:share, ripples-->0.1%<!--/v-->. The calculated coupling adds 0.2%. A drift of 10 kHz between the settings raises the error to <!--v:drift of 10 kHz-->1.6%<!--/v-->, one of 30 kHz to <!--v:drift of 30 kHz-->2.2%<!--/v--> and a free one to <!--v:free laser-->2.4%<!--/v-->.
-
-The calculated strong drive is the most important assumption. If saturation, loss of atoms and trapped light were all 10% weaker, the polarizability would be wrong by <!--v:size, wrong-->9.1%<!--/v--> and $\chi^2$ would rise by only <!--v:size, chi2-->6<!--/v-->. Without the setting of the strongest drive the result moves by <!--v:size, moved-->1.5%<!--/v-->, hardly more than its scatter of <!--v:size, scatter-->1.1%<!--/v-->. The fit should therefore leave the size of these effects free. It then finds the size to <!--v:size, error-->4%<!--/v--> and the polarizability to <!--v:size, free-->3.3%<!--/v-->, or to <!--v:size, measured intensity-->2.3%<!--/v--> with an intensity measured to 1.7%.
-
-A laser that is noisier at low power, as possible in [2025](../16_data_2025/README.md), moves the polarizability by <!--v:noisier laser-->7.3%<!--/v-->. A smaller focus there moves it by <!--v:smaller focus-->3.5%<!--/v-->. With own widths, focus and intensity for every setting $\chi^2$ falls by <!--v:noisier laser, chi2-->694<!--/v--> and <!--v:smaller focus, chi2-->1463<!--/v-->, so the sweeps show both. The fit is then right for the laser and wrong by <!--v:smaller focus, fitted-->1.8%<!--/v--> for the focus, with an error of <!--v:unsteady-->2.8%<!--/v-->.
-
-## Real beams
-
-The beam of a fiber is not exactly Gaussian, and the returning beam never meets it exactly ([chapter 4](../04_beams/README.md)). A separate program followed the atoms through the fields of two such beams.
+All recordings are wide ones. The laser sweeps six times over all four components in 5 s. The waist is 25 µm, and the vapor temperature is 95 °C in the first two series.
 
 <p align="center">
-  <img src="images/real_beams.png" width="100%" alt="Profile of the beam of a fiber and of a Gaussian beam, residuals of two fits, and polarizability that two fits find for real beams">
+  <img src="images/averages_settings.png" width="62%" alt="The ten settings in the plane of power and Rabi frequency of the central replica">
 </p>
 
-**Fig. A17.5. Real beams.** *(a) Intensity in the focus for a fiber (blue) and a Gaussian beam (gray). (b) Residuals of two fits of the strongest line, over the noise. (c) Polarizability from the two fits, over the true one.*
+**Fig. A17.4. Settings of the campaign.** *Rabi frequency of the central replica at the center of the focus against the power. Blue: five modulation depths at 225 mW. Orange: three powers at a constant Rabi frequency of the central replica. The setting with the open symbol is repeated at 110 and 125 °C.*
 
-A fit that takes them as equal and Gaussian is wrong by up to <!--v:real beams, gaussian fit-->1.3%<!--/v--> for the polarizability and <!--v:real beams, gaussian fit, intensity-->5.1%<!--/v--> for the intensity. No spectrum shows it, since $\chi^2$ rises by only <!--v:real beams, chi2-->31<!--/v-->. With twelve numbers for the differences the polarizability is right to <!--v:real beams, full fit-->0.4%<!--/v-->. The forecast assumes that they are known to about 1% of the light. Five times worse, the error grows to <!--v:share, poor beams-->2.0%<!--/v-->.
+The series of the modulation depth changes the Rabi frequency at constant light shift, and the series with a constant carrier changes the light shift at constant Rabi frequency. The two higher temperatures separate collisions and radiation trapping from all other effects. The setting without modulation has the strongest excitation and takes one hour.
 
-## How to repeat
+Every other setting takes half an hour. The first two series alternate from recording to recording, and their order is reversed after every cycle, so a linear drift of the laser cancels. The forecast assumes a residual drift of 3 kHz. A setting that is recorded twice in every cycle tests this assumption.
+
+## Results of the simulation
+
+The simulated recordings contain <!--v:quantities-->95<!--/v--> unknown parameters, with all imperfections of [chapter 13](../13_total_error/README.md). In <!--v:campaigns-->200<!--/v--> campaigns <!--v:inside-->70%<!--/v--> of the main parameters lie within one standard uncertainty, as expected. The deviations of the polarizability divided by its uncertainty have the mean <!--v:mean deviation-->−0.01 ± 0.07<!--/v--> and the standard deviation <!--v:scatter-->0.96 ± 0.05<!--/v-->, so the reported uncertainty is correct.
+
+The statistical contribution is <!--v:noise-->0.6%<!--/v-->. The mismatch of the beams adds <!--v:share, beams-->0.7%<!--/v-->, the drift of the laser <!--v:share, laser-->0.5%<!--/v-->, the power meter <!--v:share, meter-->0.3%<!--/v--> and the ripples of the sweep <!--v:share, ripples-->0.1%<!--/v-->. The calculated matrix element adds 0.2%. A drift of 10 kHz between the settings increases the uncertainty to <!--v:drift of 10 kHz-->1.6%<!--/v-->, one of 30 kHz to <!--v:drift of 30 kHz-->2.2%<!--/v--> and an unconstrained drift to <!--v:free laser-->2.4%<!--/v-->.
+
+The calculated magnitude of saturation, optical pumping and radiation trapping is the most important assumption. If all three were 10% weaker, the polarizability would have a bias of <!--v:size, wrong-->9.1%<!--/v--> and $\chi^2$ would increase by only <!--v:size, chi2-->6<!--/v-->. Without the setting of the strongest excitation the result changes by <!--v:size, moved-->1.5%<!--/v-->, only slightly more than its standard deviation of <!--v:size, scatter-->1.1%<!--/v-->. The scale factor of these effects should therefore be a free parameter of the fit. The fit then determines the scale factor to <!--v:size, error-->4%<!--/v--> and the polarizability to <!--v:size, free-->3.3%<!--/v-->, or to <!--v:size, measured intensity-->2.3%<!--/v--> with an intensity measured to 1.7%.
+
+A laser with a higher noise at low power, as possible in [2025](../16_data_2025/README.md), changes the polarizability by <!--v:noisier laser-->7.3%<!--/v-->. A smaller waist at low power changes it by <!--v:smaller focus-->3.5%<!--/v-->. With individual widths, waists and intensities for every setting $\chi^2$ decreases by <!--v:noisier laser, chi2-->694<!--/v--> and <!--v:smaller focus, chi2-->1463<!--/v-->, so the sweeps reveal both perturbations. The fit is then unbiased for the laser noise and has a bias of <!--v:smaller focus, fitted-->1.8%<!--/v--> for the waist, with an uncertainty of <!--v:unsteady-->2.8%<!--/v-->.
+
+## Influence of imperfect beams
+
+The mode of a fiber is not exactly Gaussian, and the retroreflected beam never coincides exactly with the forward beam ([chapter 4](../04_beams/README.md)). A separate program calculates the trajectories of the atoms through the fields of two such beams.
+
+<p align="center">
+  <img src="images/real_beams.png" width="100%" alt="Profile of the beam of a fiber and of a Gaussian beam, residuals of two fits, and polarizability from the two fits for imperfect beams">
+</p>
+
+**Fig. A17.5. Fits to the lines of imperfect beams.** *(a) Intensity in the focal plane for a fiber mode (blue) and a Gaussian beam (gray). (b) Residuals of two fits of the strongest line, divided by the noise. (c) Polarizability from the two fits, relative to the true one.*
+
+A fit that assumes equal Gaussian beams has a bias of up to <!--v:real beams, gaussian fit-->1.3%<!--/v--> for the polarizability and <!--v:real beams, gaussian fit, intensity-->5.1%<!--/v--> for the intensity. The spectra do not reveal this bias, since $\chi^2$ increases by only <!--v:real beams, chi2-->31<!--/v-->. With twelve parameters for the deviations the polarizability is accurate to <!--v:real beams, full fit-->0.4%<!--/v-->. The forecast assumes that these parameters are known to about 1% of the light. If they are known five times less accurately, the uncertainty increases to <!--v:share, poor beams-->2.0%<!--/v-->.
+
+## Reproducing the results
 
 ```bash
 python chapters/17_new_campaign/averages.py          # figures and numbers of this page, two minutes
 python chapters/17_new_campaign/averages.py blind    # 201 simulated campaigns and their joint fits, an hour
-python chapters/17_new_campaign/averages.py blind 16 # only the first 17 of them, five minutes
-python chapters/17_new_campaign/averages.py anomaly  # lines that change with the power as in 2025, half an hour
-python chapters/17_new_campaign/averages.py beams    # fits of the real beams, five minutes
-python chapters/17_new_campaign/averages.py size     # a strong drive weaker than calculated, two minutes
-python chapters/17_new_campaign/real_beams.py        # their lines path by path, half an hour
+python chapters/17_new_campaign/averages.py blind 16 # first 17 of these campaigns, five minutes
+python chapters/17_new_campaign/averages.py anomaly  # power-dependent lines as in 2025, half an hour
+python chapters/17_new_campaign/averages.py beams    # fits of imperfect beams, five minutes
+python chapters/17_new_campaign/averages.py size     # strong excitation weaker than calculated, two minutes
+python chapters/17_new_campaign/real_beams.py        # lines of imperfect beams on every trajectory, half an hour
 ```

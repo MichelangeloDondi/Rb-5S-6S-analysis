@@ -145,7 +145,7 @@ class JointFit:
                 linear = np.column_stack(linear)
                 target, square = v * weight, 0.0
                 height = np.linalg.lstsq(linear, target, rcond=None)[0]
-                if compressed:  # the loss follows from the signal of the model, not from the noisy data
+                if compressed:  # the compression is calculated from the noiseless signal of the model
                     for _ in range(3):
                         square = (linear @ height) ** 2 / (weight * c.full_scale)
                         height = np.linalg.lstsq(linear, target + of_sweep["compression"] * square, rcond=None)[0]
@@ -194,7 +194,7 @@ class JointFit:
         return out
 
     def information(self) -> np.ndarray:
-        """What the sweeps know of the shared parameters at their first values (the Fisher matrix), for a design.
+        """Fisher information of the sweeps on the shared parameters at their first values, for a design.
 
         The heights, backgrounds and centers of the sweeps are fitted along. The inverse is the covariance. A parameter
         that only moves sweeps whose center is free has exactly no information, without a rest of rounding.
@@ -291,7 +291,7 @@ def _blurred(rows, nu, variance) -> dict:
 
 
 def lowest(conditions, starts, priors=None, positive=("sigma2",), **options) -> Result:
-    """The fit with the lowest chi squared from several first values, for a model that lacks an effect.
+    """Fit with the lowest chi squared from several first values, for a model that omits an effect.
 
     Such a fit has more than one minimum, and it can stop in a narrow valley before the lowest point. It therefore
     starts again from its end until chi squared changes by less than 0.5, or by 0.2% of a large misfit. First values

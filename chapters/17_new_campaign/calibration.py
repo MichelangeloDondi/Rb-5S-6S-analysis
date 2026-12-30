@@ -26,7 +26,7 @@ from recordings import BEFORE, KINDS, WALK, Experiment
 RATE = KINDS["wide"].span / KINDS["wide"].samples  # MHz, distance of two samples
 STRONG = COMPONENTS.index(STRONGEST)
 PARTS = 4  # of a narrow recording that are calibrated separately
-#: What differs from one recording to the next, with its usual size in MHz: offset of the laser, scale over the whole
+#: Variations between recordings, with their typical magnitudes in MHz: offset of the laser, scale over the whole
 #: range, time of the trigger, hysteresis and drift within the recording
 CHANGES = np.array([0.08, 0.17, 0.14, 0.09, 0.15])
 JITTER = 0.2  # MHz, noise of the laser while it crosses one line once
@@ -35,7 +35,7 @@ SPECTRA = {"wide": 16, "narrow": 4}  # mean spectra of a setting: halves of the 
 
 
 def grid(wide_window):
-    """Middles in MHz of the bins of a mean spectrum, with all copies of the line or with the line alone."""
+    """Middles in MHz of the bins of a mean spectrum, with all replicas of the line or with the line alone."""
     reach = 145.0 if wide_window else 30.0
     return np.arange(-reach + STEP / 2, reach, STEP)
 
@@ -59,7 +59,7 @@ def crossings(kind):
 
 
 def design(kind, number):
-    """What the five CHANGES do to every line of a recording, and to which mean spectrum of its setting it belongs."""
+    """Effect of the five CHANGES on every line of a recording, and the mean spectrum to which the line belongs."""
     rows, own = [], []
     for part, down, j, half in windows(kind, number):
         way = 1 - 2 * down
@@ -102,7 +102,7 @@ class Axes:
 
     def find_wide(self, experiment):
         """First by the best overlap of the sweeps without modulation with the calculated lines, then three times by
-        the centers of all lines and by the distances of their copies, which give the local rate."""
+        the centers of all lines and by the distances of their replicas, which give the local rate."""
         kind = KINDS["wide"]
         recordings = [experiment.record(0, kind, BEFORE + i)[0] for i in range(40)]
         times, rows = kind.times, []
@@ -154,14 +154,14 @@ class Axes:
         self.set("wide", axes)
 
     def find_narrow(self, experiment):
-        """A polynomial of the time for each direction, from a fit of the mean sweep with all copies of the line."""
+        """A polynomial of the time for each direction, from a fit of the mean sweep with all replicas of the line."""
         kind, axes = KINDS["narrow"], []
         numbers = [BEFORE + 100 + i for i in range(12)]
         recordings = [(experiment.record(0, kind, i)[0], kind.on(i)) for i in numbers]
         x, y, _ = self.template(0, STRONG, True)
         used = np.abs(kind.times) < 0.86
         time = kind.times[used]
-        limits = np.array([1e3, 1e3, 20.0, 1.5, 0.4, 0.2, 0.2, 0.2])  # MHz. The outer copies are weak
+        limits = np.array([1e3, 1e3, 20.0, 1.5, 0.4, 0.2, 0.2, 0.2])  # MHz. The outer replicas are weak
         for down in (0, 1):
             v = np.mean([u[down::2][on[down::2]].mean(0) for u, on in recordings], 0)[used]
             sigma, half = noise(v, 0.0, 0) / (50 * len(recordings)) ** 0.5, 0.5 * kind.span * (1 - 2 * down)
@@ -202,8 +202,9 @@ class Axes:
         return slice(here.start + moved, here.stop + moved), nu[middle + moved] - nu[middle]
 
     def matrices(self, name, number, down, j, on):
-        """What turns the samples of a line into its height, its displacement and, by its copies, the error of the
-        local rate, and what turns them into the variance of the laser frequency beyond the calculated one."""
+        """Weights that turn the samples of a line into its height, its displacement and, by its replicas, the error of
+        the local rate, and weights that turn them into the variance of the laser frequency beyond the calculated
+        one."""
         key = name, number, down, j, on
         if key not in self._matrix:
             x, (nu, y, slope) = self._window[name, down, j, on][1], self.template(number, j, on)
@@ -240,7 +241,7 @@ def changes_of_recordings(plan, moves, expected):
     """Laser frequency and sweep of every recording from the displacements of the lines of all recordings.
 
     `moves` holds the displacements of the lines and their errors by recording, and `expected` the frequency at which
-    the laser was expected there. Returns the five changes of every recording, what they leave of the displacements,
+    the laser was expected there. Returns the five changes of every recording, the residuals of the displacements,
     the covariance of the displacements of the mean spectra with the place of each group of them, and the change of the
     variance of the laser frequency in every mean spectrum.
     """

@@ -42,7 +42,7 @@ def main():
         xlim=(0, 3.1),
         ylim=(0, 1.05),
         yticks=(0, 0.5, 1),
-        xlabel="size of the interval (standard errors)",
+        xlabel="half width of the interval (standard uncertainties)",
         ylabel="fraction of intervals with\nthe injected value",
     )
 
@@ -55,7 +55,7 @@ def main():
     c.plot(x, norm.pdf(x), color=INK, lw=1.2)
     c.set(xlim=(-10, 8.5), ylim=(0, 0.65), yticks=(0, 0.2, 0.4, 0.6), ylabel="density of the campaigns")
     for ax in (a, c):
-        ax.set_xlabel("deviation / reported error")
+        ax.set_xlabel("deviation / reported uncertainty")
     print(f"correct waist: mean {right.mean():+.3f}, standard deviation {right.std(ddof=1):.3f}, n = {right.size}")
     print("coverage", {float(m): round(float(np.mean(np.abs(right) < m)), 3) for m in (1, 2)})
     for ax, name in zip((a, b, c), "abc"):

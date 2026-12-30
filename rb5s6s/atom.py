@@ -6,7 +6,7 @@ variables, the light shift S, the coupling W and the rate x = v / w, therefore h
 line of a vapor is a weighted sum of its values (vapor.py).
 
 The function is the mean number of excitations P of one atom, from the optical Bloch equations of chapter 3. The
-table holds P / W^2 times x, which stays finite for a weak drive and for a slow atom.
+table holds P / W^2 times x, which stays finite in the weak-field limit and for a slow atom.
 """
 
 from __future__ import annotations

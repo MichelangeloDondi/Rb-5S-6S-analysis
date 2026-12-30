@@ -1,8 +1,8 @@
-"""The drive behind a phase modulator: copies of the line, and what they do to each other.
+"""Two-photon excitation behind a phase modulator: replicas of the line and their mutual light shifts.
 
 The modulator gives the light the phase beta sin(2 pi f t). Both beams carry it, so the product of the two fields has
-the phase 2 beta sin(2 pi f t). The line then appears at all distances k f from its place, with the coupling
-J_k(2 beta) times that of the light without modulation. The intensity does not change, so every copy has the light
+the phase 2 beta sin(2 pi f t). The line then appears at all distances k f from its position, with the coupling
+J_k(2 beta) times that of the light without modulation. The intensity does not change, so every replica has the light
 shift of the full power.
 """
 
@@ -18,14 +18,14 @@ from .atom import MHZ, PATH, cross, excitations, rates
 
 
 def index(beta: float, frequency: float = 0.0, delay: float = 0.0) -> float:
-    """Modulation index of the pair of photons. `frequency` in MHz, `delay` of the returning beam in µs."""
+    """Two-photon modulation index. `frequency` in MHz, `delay` of the retroreflected beam in µs."""
     return 2.0 * beta * math.cos(math.pi * frequency * delay)
 
 
 def push(order: int, coupling: float, both: float, frequency: float, reach: int = 12) -> float:
-    """Shift in MHz of the copy at the distance order x frequency, caused by all others, at the center of the focus.
+    """Shift in MHz of the replica at the distance order x frequency by all others, at the center of the focus.
 
-    `coupling` is that without modulation and `both` the index of the pair of photons. When this copy is resonant,
+    `coupling` is that without modulation and `both` the two-photon modulation index. When this replica is resonant,
     another one is at the distance d above the resonance. With the coupling W it moves the resonance by - W^2 / (2 d).
     The shift follows the square of the intensity. Neighbors come closer to each other.
     """
@@ -34,10 +34,11 @@ def push(order: int, coupling: float, both: float, frequency: float, reach: int 
 
 
 def meeting(order: int, both: float, frequency: float, sigma: float, reach: int = 12) -> np.ndarray:
-    """Weights of the functions G and H of background.meetings for the copy `order`, for the coupling 1 of all copies.
+    """Weights of the functions G and H of background.meetings for the replica `order`, for the coupling 1 of all
+    replicas.
 
-    The light of one beam alone drives an atom with 2 v_z / wavelength = m x frequency near this copy, with half of the
-    couplings of the copies `order` - m and `order` + m. `sigma` is the width of the Doppler background in MHz.
+    The light of one beam alone drives an atom with 2 v_z / wavelength = m x frequency near this replica, with half of
+    the couplings of the replicas `order` - m and `order` + m. `sigma` is the width of the Doppler background in MHz.
     """
     m = np.array([m for m in range(-reach, reach + 1) if m])
     atoms = np.exp(-0.5 * (m * frequency / sigma) ** 2)
@@ -50,7 +51,7 @@ NODES = (22, 12, 6)
 
 
 def _one_rate(arguments):
-    """Part of the line that belongs to one rate x = v / w: in the modulated light, and as a sum of copies."""
+    """Part of the line that belongs to one rate x = v / w: in the modulated light, and as a sum of replicas."""
     atom, shift, coupling, both, frequency, transit, nu, x, weight = arguments
     r, r_weights = np.polynomial.legendre.leggauss(NODES[1])
     r, r_weights = 1.1 * (r + 1.0), 1.1 * r_weights
@@ -76,7 +77,7 @@ def _one_rate(arguments):
 
 
 def modulated_line(atom, shift, coupling, both, frequency, transit, nu, workers=5):
-    """The line of the vapor in the modulated light, and the sum of its copies on the same paths, at the detunings nu.
+    """The line of the vapor in the modulated light, and the sum of its replicas on the same paths, at the detunings nu.
 
     The first solves the Bloch equations with the changing phase of the light. It takes half a minute.
     """

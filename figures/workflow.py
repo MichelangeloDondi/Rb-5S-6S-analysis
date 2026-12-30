@@ -1,4 +1,4 @@
-"""The seven steps of the analysis, what each gives, and the modules of the library that it uses."""
+"""The seven steps of the analysis, their results, and the modules of the library that they use."""
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
@@ -12,7 +12,7 @@ STEPS = {
     4: ((5.5, 2.5), ORANGE, "4  Twin recovery", "test of the analysis", "twin"),
     5: ((8.1, 2.5), ORANGE, "5  Campaign forecast", "design of the next campaign", "twin"),
     6: ((5.5, 0.7), GREEN, "6  Polarizability", "light shift, magic wavelengths", "polarizability, matrix_elements"),
-    7: ((8.1, 0.7), GREEN, "7  Collision theory", "expected coefficient", "collisions"),
+    7: ((8.1, 0.7), GREEN, "7  Collision theory", "theoretical coefficient", "collisions"),
 }
 SIZE = (2.2, 1.2)
 

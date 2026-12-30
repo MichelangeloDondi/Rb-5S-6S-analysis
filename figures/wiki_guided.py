@@ -94,7 +94,7 @@ def main():
         letter(below, "def"[column])
         mean = np.average(0.5 * (bins[1:] + bins[:-1]), weights=distribution(intensity, inner, outer, bins))
         print(f"{name}: mean light shift {mean:.2f} of the largest")
-    axes[1, 0].set_ylabel("density of the signal")
+    axes[1, 0].set_ylabel("signal density")
     save(fig, "wiki_guided")
 
 

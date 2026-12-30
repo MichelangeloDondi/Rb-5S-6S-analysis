@@ -1,4 +1,4 @@
-"""What the profiles of a campaign share in the joint fit, and what is free in each of them."""
+"""Shared and individual parameters of the joint fit of a campaign."""
 
 import matplotlib.pyplot as plt
 import numpy as np

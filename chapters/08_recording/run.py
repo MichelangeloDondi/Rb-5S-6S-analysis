@@ -1,4 +1,4 @@
-"""Chapter 8. From the light of the atoms to the file. Writes images/recording.png and the tables of the page.
+"""Chapter 8. Noise, detector response and frequency axis. Writes images/recording.png and the tables of the page.
 
 One panel shows a measured sweep and needs the raw traces. `data.py` writes the tables of 2025 that this script reads.
 """
@@ -21,7 +21,7 @@ from rb5s6s.model import COMPLETE, Line  # noqa: E402
 from rb5s6s.noise import running_mean, signal_level  # noqa: E402
 from rb5s6s.reference import POWERS, VOLTS, WIDTHS, X, three_ways  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, INK, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, INK, MUTED, ORANGE, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise, sweeps  # noqa: E402
 from rb5s6s.wander import RATE, growth  # noqa: E402
 
@@ -82,20 +82,27 @@ def draw(found):
     law = law_of(rows) ** 0.5 * 1e3
     s.loglog(law, ratio, ".", color=BLUE, ms=3, alpha=0.7)
     s.plot((1, 100), (1, 100), color=INK, lw=0.8)
-    s.set(xlim=(1.1, 80), ylim=(1.1, 80), xlabel="noise from the law (mV)", ylabel="noise of 2025 (mV)")
+    s.set(xlim=(1.1, 80), ylim=(1.1, 80), xlabel="noise of the model (mV)", ylabel="noise of 2025 (mV)")
     for axis in (s.xaxis, s.yaxis):
         axis.set_major_locator(FixedLocator((2, 5, 10, 20, 50)))
         axis.set_major_formatter("{x:g}")
         axis.set_minor_locator(NullLocator())
 
-    cases = (("compression", "detector"), ("bend", "bend"), ("ripple", "ripple"))
+    cases = (("compression", "compression"), ("bend", "curvature"), ("ripple", "ripple"))
     for i, (case, _) in enumerate(cases):
         for k, (analysis, color) in enumerate((("usual", MUTED), ("shape", ORANGE), ("joint", BLUE))):
             value = 100 * found[case][analysis][0]
-            t.barh(-i - 0.26 * (k - 1), value, height=0.22, color=color, lw=0, label=analysis if i == 0 else None)
+            t.barh(
+                -i - 0.26 * (k - 1),
+                value,
+                height=0.22,
+                color=color,
+                lw=0,
+                label=technical(analysis) if i == 0 else None,
+            )
     t.axvline(0, color=INK, lw=0.6)
-    t.legend(loc="lower right", handlelength=0.8, borderpad=0, labelspacing=0.25)
-    t.set(xlabel="error of polarizability (%)", yticks=[-i for i in range(3)], ylim=(-3.4, 0.55))
+    t.legend(loc="lower left", handlelength=0.8, borderpad=0, labelspacing=0.25)
+    t.set(xlabel="polarizability bias (%)", yticks=[-i for i in range(3)], xlim=(-3.7, 2.3), ylim=(-3.4, 0.55))
     t.set_yticklabels([name for _, name in cases])
     for ax, name in zip("prst", "abcd"):
         letter(axes[ax], name)

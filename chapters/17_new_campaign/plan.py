@@ -1,4 +1,4 @@
-"""The plan of the new campaign: its settings, what its lines have in common, and the hidden values of a simulation.
+"""Plan of the new campaign: settings, shared parameters of the lines, and hidden values of a simulation.
 
 A recording has 500,000 samples in 5 s. A wide one sweeps eight times over all four components, up and down in turn, and
 a narrow one 200 times over the strongest component at the same speed. The modulator is on in half of the sweeps, and
@@ -57,7 +57,7 @@ OF_BEAMS |= {"halo": (BEAMS["halo"], BEAMS["halo"] / 3**0.5), "ring": (ring_of_f
 
 
 def constant_carrier(power):
-    """Modulation index of the pair of photons that keeps the drive of the central copy at a third of the power."""
+    """Two-photon modulation index that keeps the drive of the central replica at a third of the power."""
     return brentq(lambda both: jv(0, both) * power - POWER / 3, 0, 2.4) if power > POWER / 3 * 1.0001 else 0.0
 
 
@@ -69,9 +69,9 @@ class Choice:
     hours: float
     power: float = POWER  # W
     temperature: float = TEMPERATURE  # °C
-    index: float = 1.43  # modulation index of the pair of photons
+    index: float = 1.43  # two-photon modulation index
     waist: float = WAIST  # m
-    returned: float = 0.94  # power of the returning beam over that of the forward beam
+    returned: float = 0.94  # power of the retroreflected beam over that of the forward beam
     magnification: float = 1.8  # of the detection, which sets the detected length
     alone: bool = False  # recorded after the first block, in a block of its own
     always_on: bool = False  # the modulator is on in all sweeps
@@ -130,7 +130,7 @@ def volts(choice, component):
 
 
 class SizedLine:
-    """A line whose saturation, pumping and light of the vapor have a common size, the quantity `size`.
+    """Line with a common scale factor of saturation, pumping and radiation trapping, the quantity `size`.
 
     This is model.Sized for real beams, whose small changes are those of the line with the calculated size.
     """
@@ -247,7 +247,7 @@ def of_line(values):
 
 
 def copy_names():
-    """The couplings of the copies at all modulation indices."""
+    """The couplings of the replicas at all modulation indices."""
     return list(dict.fromkeys(name for s in SETTINGS for terms in copies(s.index).values() for name in terms))
 
 
@@ -267,10 +267,10 @@ def first():
 
 
 def priors(laser, **more):
-    """What is known beforehand, as {parameter: (value, error)}.
+    """Prior knowledge, as {parameter: (value, uncertainty)}.
 
-    The ratio of the beams is known to 4%, the magnification to 2%, the light of the vapor to 20% and the coupling of a
-    copy to 5%. `laser` holds the errors in MHz of the mean laser frequency by setting and kind of recording.
+    The ratio of the beams is known to 4%, the magnification to 2%, the trapped radiation to 20% and the coupling of a
+    replica to 5%. `laser` holds the errors in MHz of the mean laser frequency by setting and kind of recording.
     """
     out = {"trapped": (0.0, SIZES["trapped"]), "ratio": (1.0, 0.04)} | OF_BEAMS
     out |= {"imaging 1.8": (1.0, 0.02), "imaging 0.9": (1.0, 0.02)}

@@ -1,7 +1,7 @@
-"""The imperfections of the apparatus as quantities of the fit, each with the size that a careful laboratory reaches.
+"""Instrumental imperfections as parameters of the fit, each with its expected magnitude.
 
-An analysis can ignore an imperfection, which moves its result, or fit it together with everything else. In the second
-case its expected size enters as if it had been measured to be zero with this error.
+An analysis can neglect an imperfection, which biases its result, or include it as a parameter. In the second case the
+expected magnitude enters as the standard deviation of a prior with zero mean.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ def _wave(function, period):
 AXIS = {"bend": lambda x: (x / 25.0) ** 2}
 AXIS |= {f"ripple {k} {p:g}": _wave(f, p) for p in RIPPLES for k, f in (("sine", np.sin), ("cosine", np.cos))}
 
-#: Sizes: loss of the detector at the highest signal, relative error of the calculated effect of the trapped light, bend
+#: Sizes: detector compression at the highest signal, relative error of the calculated radiation trapping, curvature
 #: of the sweep and its ripples in MHz, error of the ratio of two powers, drift of the laser between two powers in MHz
 SIZES = {"compression": 0.003, "trapped": 0.2, "bend": 0.02, "meter": 0.003, "laser": 0.003}
 SIZES |= {name: 0.001 for name in AXIS if name != "bend"}
@@ -73,10 +73,9 @@ def budget(names, matrix, wanted="alpha", known=(), sizes=None) -> dict:
     """Error of one quantity from the Fisher matrix of a fit with the imperfections among its parameters.
 
     "noise" is the error of the noise alone. For each group of imperfections there are two numbers: the shift of the
-    result if the fit does not know them, and what they add to the error (in quadrature) if it fits them. "ignored" and
-    "fitted" are the total errors of these two ways. `known` names the quantities that are not fitted at all, and
-    `sizes` replaces some of the expected sizes.
-    """
+    result if the fit neglects them, and their contribution to the uncertainty (in quadrature) if it includes them.
+    "ignored" and "fitted" are the total errors of these two ways. `known` names the quantities that are not fitted at
+    all, and `sizes` replaces some of the expected sizes."""
 
     def expected(name):
         return (sizes or {}).get(name, size_of(name))

@@ -1,12 +1,12 @@
-"""Chapter 16. The sweeps of 2025, read with the complete model.
+"""Chapter 16. Analysis of the spectra of 2025 with the complete model.
 
-python run.py beam      results/beam.csv, change of the line by the aperture that cut the beam, a quarter of an hour
-python run.py optics    results/optics.csv, the same by a returning beam out of place and by other beams, ten minutes
+python run.py beam      results/beam.csv, change of the line by the clipping at the aperture, a quarter of an hour
+python run.py optics    results/optics.csv, the same for a misaligned retroreflected beam, ten minutes
 python run.py fit       results/widths.csv, explanations.csv and joint.csv from the raw traces, three minutes
 python run.py joint     results/joint.csv alone, the joint fits of all sweeps, from the raw traces, half a minute
 python run.py copies    results/copies.csv, the same analysis of simulated copies of the data, five minutes
 python run.py effects   results/effects.csv, the coefficient without one effect, from the raw traces, five minutes
-python run.py sizes     results/sizes.csv, free sizes of the saturation and of the trapped light, from the raw traces,
+python run.py sizes     results/sizes.csv, free scale factors of saturation and radiation trapping, from the raw traces,
                         two minutes
 python run.py           images/data_2025.png, images/sizes.png, images/effects.png and the numbers of the page
 """
@@ -92,7 +92,8 @@ def calculate_beam():
 
 
 class Optics(NamedTuple):
-    """What was not measured in 2025. The radius of the beam before the bore is zero for the one that gives 43 µm."""
+    """Quantities that were not measured in 2025. The radius of the beam before the bore is zero for the one that gives
+    43 µm."""
 
     before_mm: float = 0.0
     lens_mm: float = 0.0  # displacement of the lens behind the cell along the beam
@@ -111,7 +112,7 @@ def beam_before(radius_mm):
 
 
 class Returning:
-    """The coupling of a cut beam and a returning beam that may miss it, without a light shift.
+    """Coupling of a clipped beam and a misaligned retroreflected beam, without a light shift.
 
     The lens behind the cell and the mirror image the plane in front of the lens onto itself. With the lens out of place
     by d the returning field at z is therefore the forward one at 2 d - z. The place z is counted from the middle
@@ -222,7 +223,7 @@ class OtherOptics(Cut):
     """The same for other optics.
 
     A line of equal beams has the same light in the middle between the foci and the same focus. A factor close to one
-    holds what else changes the line.
+    contains the other changes of the line.
     """
 
     def __init__(self, setting, optics):
@@ -311,7 +312,7 @@ class FixedPower(Cut):
         return found | {"tilts": tilts}
 
 
-#: What may change with the power in the lines at 130 °C, as {name: (quantity of the line, first value)}
+#: Quantities that may change with the power at 130 °C, as {name: (quantity of the line, first value)}
 CHANGING = {"nothing": None, "width": ("lorentz", 0.2), "laser noise": ("sigma2", 0.14), "focus": ("waist", 1.0)}
 #: Further cases: a laser noise for each line at each power, since each line has its own series, the same with one waist
 #: for all powers, and a loss of the detector that all sweeps share
@@ -387,7 +388,7 @@ def calculate():
 
 
 EVERY = (25, 75, 125, 175, 225)  # mW
-#: The joint fits, as {name: (powers, strong drive, free detector, a constant width for each power)}
+#: The joint fits, as {name: (powers, strong excitation, free detector, a constant width for each power)}
 JOINT = {
     "complete model, a width for each power": (EVERY, True, False, True),
     "complete model, one width": (EVERY, True, False, False),
@@ -432,7 +433,7 @@ def calculate_joint(data=None):
 class Weak(Cut):
     """The line without saturation and without the loss into the other level.
 
-    The trapped light changes it as much as the complete line.
+    The trapped radiation changes it as much as the complete line.
     """
 
     beam = Cut
@@ -460,7 +461,7 @@ class Simple(Weak):
 def without_limit(kind):
     """The same line, for which the variance of the laser noise may be negative.
 
-    This is no physical line. It shows what the limit at zero does to the other quantities of a fit.
+    This is no physical line. It shows the effect of the constraint at zero on the other parameters.
     """
 
     class Free(kind):
@@ -474,7 +475,7 @@ def without_limit(kind):
     return Free
 
 
-#: What the fit leaves out, as (kind of line, changes of the setting, constants, quantity that is not fitted)
+#: Omitted effects, as (kind of line, changes of the setting, constants, quantity that is not fitted)
 EFFECTS = {
     "nothing": (Cut, {}, {}, ""),
     "laser noise": (Cut, {}, {"sigma2": 0.0}, "sigma2"),
@@ -497,7 +498,7 @@ LIMITS = {"none": (), "noise": ("sigma2",), "noise and width": ("sigma2", "gas")
 
 
 def without_effect(arguments):
-    """Self-broadening from all sweeps with a model that lacks an effect."""
+    """Self-broadening from all sweeps with a model that omits an effect."""
     data, name, limit = arguments
     kind, changes, constants, dropped = EFFECTS[name]
     conditions, start, priors = [], {}, {}
@@ -546,14 +547,14 @@ def calculate_effects():
     write_rows(HERE / "results" / "effects.csv", [{"sweeps": job[0]} | row for job, row in zip(jobs, found)])
 
 
-# --- how large are the saturation and the trapped light ---
+# --- scale factors of saturation and radiation trapping ---
 
 
 class TwoSizes:
-    """The line of 2025 with a size for the saturation and one for the trapped light.
+    """Line of 2025 with a scale factor for the saturation and one for the radiation trapping.
 
-    With 1 an effect is as large as calculated, and with 0 it is absent. The saturation includes the loss of atoms and
-    the slow atoms. The trapped light is taken at the calculated saturation.
+    With 1 an effect is as large as calculated, and with 0 it is absent. The saturation includes the optical pumping and
+    the atoms of low axial velocity. The trapped radiation is taken at the calculated saturation.
     """
 
     def __init__(self, key):
@@ -611,7 +612,7 @@ def with_sizes(arguments):
 
 
 def calculate_sizes():
-    """Fits of all sweeps with free sizes of the saturation and of the trapped light, and with held ones."""
+    """Fits of all sweeps with free and with fixed scale factors of saturation and radiation trapping."""
     data = measured()
     jobs = [(data, name, None) for name in FREE_SIZES] + [(data, name, s) for name in HELD_SIZES for s in STEPS]
     with ProcessPoolExecutor(5) as pool:
@@ -619,7 +620,7 @@ def calculate_sizes():
 
 
 def copy_of_the_data(arguments):
-    """All sweeps, simulated with a known self-broadening, and what the joint fit finds in them."""
+    """Joint fit of all sweeps, simulated with a known self-broadening."""
     seed, beta, gas = arguments
     rng, data, rates = np.random.default_rng(seed), {}, {}
     for r in read("conditions"):
@@ -690,7 +691,7 @@ def better():
 
 
 def farthest(missed, above=4.0):
-    """How far out of place the returning beam can be, for `missed` as lens or distance in ascending order.
+    """Largest misalignment of the retroreflected beam, for `missed` as lens or distance in ascending order.
 
     There chi squared is `above` its minimum, with free laser noise and the calculated waist. The line changes with the
     square u of the displacement, so chi squared is a parabola in u for small ones.
@@ -747,7 +748,7 @@ def draw(rows, joint, copies, theory):
     names = [
         {
             "less light": "lower intensity",
-            "returning beam out of place": "displaced\nreturning beam",
+            "returning beam out of place": "misaligned\nretroreflection",
             "the same with less light": "the same with\nlower intensity",
         }.get(n, n.replace(" at", "\nat").replace(" of", "\nof"))
         for n in found
@@ -772,14 +773,14 @@ VAPOR = 0.13  # relative error of the vapor density
 LABELS = {
     "laser noise": "laser noise",
     "width at zero density": "width at zero density",
-    "trapped light": "trapped light",
+    "trapped light": "radiation trapping",
     "light shift": "light shift",
     "aperture": "aperture",
-    "saturation and loss": "saturation and loss of atoms",
-    "loss into the other F": "loss of atoms alone",
-    "slow atoms": "slow atoms",
-    "beam grows along z": "growth of the beam",
-    "soft ends": "soft ends of the detected length",
+    "saturation and loss": "saturation and pumping",
+    "loss into the other F": "optical pumping alone",
+    "slow atoms": "low axial velocity",
+    "beam grows along z": "beam divergence",
+    "soft ends": "fluorescence scattering",
 }
 
 
@@ -815,8 +816,8 @@ def draw_effects(theory):
     q.axvspan(theory["value"] - theory["error"], theory["value"] + theory["error"], color=MUTED, alpha=0.25, lw=0)
     shown = {
         "nothing": "complete",
-        "trapped light": "without\ntrapped light",
-        "all from the aperture on": "simple model",
+        "trapped light": "without\nradiation trapping",
+        "all from the aperture on": "simplified model",
     }
     marks = {"none": (0.22, "o", "white"), "noise": (0.0, "o", BLUE), "noise and width": (-0.22, "s", BLUE)}
     for i, name in enumerate(shown):
@@ -833,7 +834,7 @@ def draw_effects(theory):
 
 
 def draw_sizes():
-    """Root of the increase of chi squared against the size of the two effects."""
+    """Square root of the increase of chi squared against the scale factor of the two effects."""
     rows = read("sizes")
     least = min(float(r["chi2"]) for r in rows if "one laser noise" not in r["sizes"])
     fig, ax = plt.subplots(figsize=(0.55 * WIDTH, 2.3), layout="constrained")
@@ -841,19 +842,20 @@ def draw_sizes():
     ax.axhline(2.0, color=MUTED, lw=0.8, ls=(0, (4, 2)))
     colors = {"both": INK, "saturation alone": BLUE, "trapped light alone": ORANGE}
     places = {"both": (0.62, 9.6), "saturation alone": (1.02, 4.0), "trapped light alone": (1.02, 7.8)}
+    shown = {"both": "both", "saturation alone": "saturation\nalone", "trapped light alone": "trapping\nalone"}
     for name, color in colors.items():
         size, chi2 = np.array([(float(r["held at"]), float(r["chi2"])) for r in rows if r["sizes"] == name]).T
         fine = np.linspace(size.min(), size.max(), 200)
         ax.plot(fine, np.sqrt(np.maximum(CubicSpline(size, chi2)(fine) - least, 0.0)), color=color)
-        ax.text(*places[name], name.replace(" alone", "\nalone"), color=color, size=7.5, va="center")
+        ax.text(*places[name], shown[name], color=color, size=7.5, va="center")
     ax.text(1.02, 2.25, "95%", color=MUTED, size=7.5)
     ax.set(xlim=(-0.55, 1.4), ylim=(0, 13), xticks=(-0.5, 0, 0.5, 1))
-    ax.set(xlabel="size / calculated size", ylabel="$\\sqrt{\\Delta\\chi^2}$")
+    ax.set(xlabel="scale factor", ylabel="$\\sqrt{\\Delta\\chi^2}$")
     save(fig, HERE / "images" / "sizes.png")
 
 
 def narrowest(rows, best):
-    """The line at 225 mW farthest below the joint fit, in its own errors."""
+    """Largest deviation of a line at 225 mW below the joint fit, in units of its uncertainty."""
     below = [
         (
             1e-3 * float(best["beta"]) * grown(int(r["temperature_C"]))

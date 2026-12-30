@@ -16,7 +16,7 @@ ATOMS = (
     (24.0, 240.0, 155.0, LIGHT, (72, -58), (0.13, 0.5), (-1.45, 0.5)),
     (-40.0, 80.0, 82.0, "#e8978f", (22, -73), (0.42, 0.17), (0.4, 1.04)),
 )
-SHIFT = 3.0  # MHz, light shift at the center of the focus. An illustration, not a value of the experiment
+SHIFT = 3.0  # MHz, light shift at the center of the focus, exaggerated for illustration
 PEAK, TEMPERATURE, POWER = 4192, 130, 225
 
 
@@ -77,7 +77,7 @@ def main():
         "all atoms", (4.2, 0.19), (5.4, 0.42), ha="center", arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.7}
     )
     a.set(xlim=(-80, 80), ylim=(-80, 80), xticks=(-50, 0, 50), yticks=(-50, 0, 50), xlabel="x (µm)", ylabel="y (µm)")
-    b.set(xlim=(-0.6, 0.6), ylim=(0, 1.12), xlabel="time (µs)", ylabel="intensity seen by the atom", yticks=(0, 0.5, 1))
+    b.set(xlim=(-0.6, 0.6), ylim=(0, 1.12), xlabel="time (µs)", ylabel="relative intensity", yticks=(0, 0.5, 1))
     c.set(xlim=(-3, 7), ylim=(0, 1.12), xlabel="detuning (MHz)", ylabel="spectrum (peak = 1)", yticks=(0, 0.5, 1))
 
     row = next(

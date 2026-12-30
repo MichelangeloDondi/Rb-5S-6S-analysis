@@ -26,7 +26,7 @@ from rb5s6s.report import write_rows  # noqa: E402
 
 SETTING = COMPLETE.with_(waist=25e-6, temperature=95.0)
 AROUND = (-20, -14, -10, -8, -6, -4.5, -3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 6, 8, 10, 14, 20)
-#: Power in W, index of the pair of photons behind a modulator of 40 MHz, places of the copies, and atoms for each seed
+#: Power in W, two-photon modulation index behind a modulator of 40 MHz, places of the replicas, and atoms for each seed
 CASES = ((0.225, 0.0, (0,), 12_000), (0.450, 0.0, (0,), 12_000), (0.225, 1.43, (0, 1), 6_000))
 FREQUENCY, SEEDS = 40.0, 8
 

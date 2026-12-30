@@ -23,7 +23,7 @@ SHIFT = 3.0  # MHz, larger than in the experiment so that the eye can see it
 
 
 def remainder(setting):
-    """What the best symmetric line leaves of a line with light shift, over its height."""
+    """Residual of the best symmetric profile for a line with light shift, relative to its height."""
     line = Line(setting)
     x, signal, noise = sweeps(line, 1, X, 1.0 / line.curves()["line"].max(), Noise(), None)[0]
     shape = {"lorentz": {"lorentz": 1.0}, "sigma2": {"sigma2": 1.0}}
@@ -57,7 +57,7 @@ def draw(setting):
     lines = [atom.line(k * small, WEAK, small)["line"] for k in points]
     calculated = [moments(line, atom.atom.width, small)[2] / small**3 for line in lines]
     q.plot(points, calculated, "o", color=BLUE, mfc="white")
-    q.text(3.2, 1.62, "same path", color=BLUE, ha="center")
+    q.text(3.2, 1.62, "correlated", color=BLUE, ha="center")
     q.text(2.9, -1.55, "independent", color=ORANGE, ha="center")
 
     time = np.linspace(1e-4, 0.4, 200)

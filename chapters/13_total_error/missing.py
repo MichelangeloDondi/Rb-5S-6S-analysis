@@ -1,8 +1,8 @@
-"""Appendix of chapter 13. How wrong the polarizability becomes if the model lacks an effect, and what shows it.
+"""Appendix of chapter 13. Bias of the polarizability if the model omits an effect, and detection of the omission.
 
 python missing.py fits     results/missing.csv, the reference experiment without noise fitted with incomplete models,
                            three minutes on five processors
-python missing.py size     results/size.csv, the same if the strong drive has another size than calculated, seconds
+python missing.py size     results/size.csv, the same if the strong excitation has another size than calculated, seconds
 python missing.py count    results/missing_count.csv, the same for three models in 200 noisy experiments, ten minutes
 python missing.py          images/missing.png and the numbers of the page
 
@@ -31,7 +31,7 @@ from rb5s6s.joint import OF_THE_SWEEP, lowest  # noqa: E402
 from rb5s6s.model import COMPLETE, Line, Sized  # noqa: E402
 from rb5s6s.reference import COUNT, LABORATORIES, LENGTH, POWERS  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, FAINT, GREEN, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, MUTED, ORANGE, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.three_ways import Series, fit_moments  # noqa: E402
 
 FIRST = {"alpha": 1.0, "gain": 1.0, "waist": 1.0, "length": 1.0, "lorentz": 0.1, "sigma2": 0.14}
@@ -39,9 +39,9 @@ STARTS = ({}, {"gain": 1.25, "alpha": 0.8}, {"gain": 0.8, "alpha": 1.25})  # an 
 ALARMS = 0.05
 INTENSITY = LABORATORIES["very good"]  # relative error of an intensity measured at the atoms
 
-#: What the model lacks, as (changes of its settings, change of its atom, quantities that are not fitted). Without the
-#: strong drive it has neither saturation nor loss of atoms nor trapped light. Without the detected length all light
-#: comes from the plane of the focus, so the growth of the beam and the soft ends are missing together.
+#: Omitted effects, as (changes of its settings, change of its atom, quantities that are not fitted). Without the strong
+#: excitation it has neither saturation nor optical pumping nor trapped radiation. Without the detected length all light
+#: comes from the plane of the focus, so the growth of the beam and the gradual ends are missing together.
 MISSING = {
     "nothing": ({}, {}, ()),
     "strong drive": ({"strong": False}, {}, ()),
@@ -83,11 +83,10 @@ def probability(misfit, dof):
 
 
 def fitted(name):
-    """Joint fits with a model that lacks something: all samples, all samples with a measured intensity, and moments.
+    """Joint fits with an incomplete model: all samples, all samples with a measured intensity, and moments.
 
-    Without the strong drive the lines contain only the product of polarizability and intensity, which has no single
-    solution. The intensity is then fixed, and the polarizability counts as not determined.
-    """
+    Without the strong excitation the lines contain only the product of polarizability and intensity, which has no
+    single solution. The intensity is then fixed, and the polarizability counts as not determined."""
     settings, change, gone = MISSING[name]
     made, lost = experiment(), name == "strong drive"
     left = (*gone, "gain") if lost else gone
@@ -107,7 +106,7 @@ def fitted(name):
         for start in starts(left):
             try:
                 ends.append(fit_moments(series, reference=made[0].reference, known=known, start=start))
-            except RuntimeError:  # this start does not come to rest
+            except RuntimeError:  # this start does not converge
                 continue
         few = min(ends, key=lambda f: f.chi2)
     row = {"missing": name}
@@ -134,15 +133,15 @@ def calculate():
     write_rows(HERE / "results" / "missing.csv", rows)
 
 
-#: The fits of `with_size` as (size of the strong drive in the lines, whether the fit may change it, relative error of a
-#: measured intensity)
+#: The fits of `with_size` as (size of the strong excitation in the lines, whether the fit may change it, relative error
+#: of a measured intensity)
 SIZES = ((0.9, False, None), (1.0, True, None), (1.0, True, INTENSITY), (0.9, True, INTENSITY))
 
 
 def with_size(arguments):
-    """Joint fit of lines whose strong drive has another size than calculated.
+    """Joint fit of lines with another scale factor of saturation, optical pumping and radiation trapping.
 
-    The size multiplies the effects of saturation, loss of atoms and trapped light together.
+    The size multiplies the effects of saturation, optical pumping and trapped radiation together.
     """
     size, free, intensity = arguments
     made, first = experiment(), FIRST | {"zero": 0.0, "size": 1.0}
@@ -168,7 +167,7 @@ def calculate_sizes():
 
 
 def sizes():
-    """The numbers of the page on the size of the strong drive."""
+    """Numbers of the page on the scale factor of the strong excitation."""
     with open(HERE / "results" / "size.csv", encoding="utf-8") as f:
         weaker, alone, measured, _ = csv.DictReader(f)
     percent = lambda v, digits=0: f"{100 * float(v):.{digits}f}%"  # noqa: E731
@@ -261,7 +260,7 @@ def main():
             texts[f"intensity without {name}"] = percent(r, "samples, intensity")
         else:
             p.plot(x, -i, ">", color=color, ms=4.5)
-            p.text(x - 0.25, -i + 0.33, "not determined", size=7, ha="right", va="center")
+            p.text(x - 0.25, -i + 0.33, "undetermined", size=7, ha="right", va="center")
         seen = {k: 100 * float(r[k]) for k in ("samples, detected", "moments, detected", "samples, one size")}
         q.plot((min(seen.values()), max(seen.values())), (-i, -i), color=FAINT, lw=1.4, zorder=1)
         q.plot(seen["samples, one size"], -i, "D", color=MUTED, ms=3.4, zorder=2)
@@ -272,9 +271,9 @@ def main():
     q.axvline(100 * ALARMS, color=MUTED, lw=0.7, ls=(0, (1, 1.5)), zorder=0)
     q.text(58, -3.05, "all samples", color=BLUE, size=7, va="center")
     q.text(58, -3.6, "center and four moments", color=ORANGE, size=7, va="center")
-    p.set_yticks([-i for i in range(len(names))], names)
-    p.set(xlim=(0, 7.6), ylim=(0.45 - len(names), 0.8), xlabel="change of the polarizability / its error")
-    q.set(xlim=(-4, 104), xticks=(0, 25, 50, 75, 100), xlabel="probability of detection (%)")
+    p.set_yticks([-i for i in range(len(names))], [technical(name) for name in names])
+    p.set(xlim=(0, 7.6), ylim=(0.45 - len(names), 0.8), xlabel="polarizability bias / uncertainty")
+    q.set(xlim=(-4, 104), xticks=(0, 25, 50, 75, 100), xlabel="detection probability (%)")
     letter(p, "a")
     letter(q, "b")
     save(fig, HERE / "images" / "missing.png")

@@ -1,4 +1,4 @@
-"""Chapter 11. What the shape of the line knows, read with a few numbers for each line.
+"""Chapter 11. Generalized moments of the line shape.
 
 python run.py families    results/families.csv and results/combinations.csv, with the package twinfit, five minutes
 python run.py few         results/few_numbers.csv, elsewhere.csv, sign.csv and costs.csv, three minutes
@@ -36,7 +36,7 @@ from rb5s6s.reference import (  # noqa: E402
 )
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import at  # noqa: E402
-from rb5s6s.style import BLUE, FAINT, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise, sweeps  # noqa: E402
 from rb5s6s.three_ways import information_of_moments, slopes_of_moments  # noqa: E402
 from rb5s6s.wander import add_wander, drawn  # noqa: E402
@@ -61,7 +61,8 @@ OF_TWINFIT = {
 
 
 class Changed(Line):
-    """The line with one fault: a bent or rippled sweep, or more trapped light. `wave` adds the slow atoms."""
+    """Line with one perturbation: sweep curvature, sweep ripple, or stronger radiation trapping. `wave` adds the atoms
+    of low axial velocity."""
 
     def __init__(self, power, bend=0.0, ripple=0.0, trapped=0.0, wave=True):
         super().__init__(COMPLETE.with_(power=power, wave=wave))
@@ -72,19 +73,20 @@ class Changed(Line):
         return super().evaluate(nu + moved, names, trapped=self.trapped, **quantities)
 
 
-#: Faults of the experiment with the sizes of chapter 8 and of the list of all terms
+#: Instrumental perturbations with the magnitudes of chapter 8 and of the list of all terms
 SMALL = {
     "detector loses 0.3%": {"loss": 0.003},
     "sweep bends by 20 kHz": {"bend": 0.02},
     "sweep ripples by 1 kHz": {"ripple": 0.001},
     "trapped light off by 20%": {"trapped": 0.2},
 }
-MISSING = {"slow atoms": {"wave": True}}  # a term of the line that the model of the fit would lack
+MISSING = {"slow atoms": {"wave": True}}  # a term that the model of the fit omits
 HERE_ = widths(COMPLETE.temperature)  # collisional width and laser noise of the simulated experiment
 
 
 def problem(setting, faults):
-    """The five powers as a problem of twinfit with the model `setting`, and the change of every sweep by each fault."""
+    """The five powers as a problem of twinfit with the model `setting`, and the change of every sweep by each
+    perturbation."""
     from twinfit.problem import Problem, Record
 
     lines, here = {p: Line(setting.with_(power=p)) for p in POWERS}, widths(setting.temperature)
@@ -243,9 +245,9 @@ def few_numbers():
     write_rows(HERE / "results" / "few_numbers.csv", rows)
 
 
-# --- the four in other experiments ---
+# --- the four moments in other experiments ---
 
-#: The best four whole orders, and the orders 2 to 5 in the window that is best for the third
+#: The best four integer orders, and the orders 2 to 5 in the window that is best for the third
 TWO_WINDOWS = tuple(Moment(k, p, w) for k, p, w in (("even", 2, 3), ("odd", 3, 3), ("even", 2, 12), ("even", 4, 12)))
 ONE_WINDOW = tuple(Moment("odd" if p % 2 else "even", p, 7) for p in (2, 3, 4, 5))
 SETS = {"four": FOUR, "two windows": TWO_WINDOWS, "one window": ONE_WINDOW}
@@ -365,10 +367,11 @@ def first_order(model):
 
 
 def costs(draws=1000, seed=1):
-    """Scatter of the polarizability from the shape for five chi functions, and its shift by the missing slow atoms.
+    """Scatter of the polarizability from the shape for five loss functions, and its shift by the missing atoms of low
+    axial velocity.
 
     The scatter is that of the complete model. In the second case one sample of a hundred carries a glitch. The shift
-    is that of a fit without the slow atoms, over its own error.
+    is that of a fit without the atoms of low axial velocity, over its own error.
     """
     from twinfit.losses import cost_parts
 
@@ -453,7 +456,7 @@ def even_moment(power, half, order):
 
 
 def central_moments(shift, half=7.0):
-    """Mean and central moments of the line of a weak drive in a window around its mean, by their order."""
+    """Mean and central moments of the line in the weak-field limit in a window around its mean, by their order."""
     setting = Setting(strong=False)
     line = curves(setting, alpha=shift / setting.shift)["line"]
     x, w = np.polynomial.legendre.leggauss(300)
@@ -509,13 +512,13 @@ def draw_appendix():
         ax.set_xlabel("half width of the window (MHz)")
         letter(ax, name)
     p.set(ylabel="second moment (MHz²)")
-    q.set(ylabel="error of the third moment (%)")
-    r.set(ylabel="bias by the noise / error (%)")
+    q.set(ylabel="uncertainty of the third moment (%)")
+    r.set(ylabel="noise bias / uncertainty (%)")
     save(fig, HERE / "images" / "noise_and_window.png")
 
 
 def draw_uses():
-    """The second figure of the appendix: ratios, the sign of the light shift, and other costs than the square."""
+    """Third figure of the appendix: ratios, sign of the light shift, and loss functions."""
     fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.5), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.04, wspace=0.05)
     found = exponents()
@@ -539,19 +542,19 @@ def draw_uses():
         normal, glitches = (float(row[k]) / float(rows[0]["scatter"]) for k in ("scatter", "scatter_with_glitches"))
         r.plot([normal, glitches], [-i, -i], color=FAINT, lw=1.0, zorder=0)
         r.plot(normal, -i, "o", color=BLUE, ms=4, label="normal noise" if i == 0 else None)
-        r.plot(glitches, -i, "o", color=ORANGE, mfc="white", ms=4, label="1% glitches" if i == 0 else None)
+        r.plot(glitches, -i, "o", color=ORANGE, mfc="white", ms=4, label="1% outliers" if i == 0 else None)
     r.legend(loc="lower right", handletextpad=0.1, borderpad=0)
     r.set_yticks([-i for i in range(len(rows))], [row["cost"] for row in rows])
     p.set(xlabel="exponent in the light shift", xlim=(-0.1, 2.2))
-    q.set(xlabel="power (mW)", ylabel="right sign from one sweep (%)", ylim=(45, 102), xlim=(60, 240))
-    r.set(xlabel="error / error of the fit", xlim=(0.95, 1.45), ylim=(-len(rows) - 0.3, 0.5))
+    q.set(xlabel="power (mW)", ylabel="correct sign from one sweep (%)", ylim=(45, 102), xlim=(60, 240))
+    r.set(xlabel="uncertainty / least squares", xlim=(0.95, 1.45), ylim=(-len(rows) - 0.3, 0.5))
     for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "uses.png")
 
 
 def draw_elsewhere():
-    """The third figure of the appendix: the four moments in experiments for which they were not chosen."""
+    """Second figure of the appendix: the four moments in experiments for which they were not selected."""
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.9), sharey=True, layout="constrained")
     fig.get_layout_engine().set(w_pad=0.05, wspace=0.05)
     rows = read("elsewhere")
@@ -568,14 +571,14 @@ def draw_elsewhere():
                 (BLUE, GREEN, ORANGE),
                 (BLUE, "white", "white"),
                 (4, 5.5, 4),
-                ("the four", "orders 2, 3, 4 in two windows", "orders 2 to 5 in one window"),
+                ("four moments", "orders 2, 3, 4 in two windows", "orders 2 to 5 in one window"),
             ):
                 ax.plot(value, -i, "o", color=color, mfc=face, ms=size, label=label if i == 0 else None, zorder=2)
         ax.axvline(1.0, color=INK, lw=0.7, ls=(0, (4, 2)))
-        ax.set(xlabel=f"error of the {wanted} / error of the fit", xscale="log", xlim=(0.93, 5))
+        ax.set(xlabel=f"uncertainty of the {wanted} / fit", xscale="log", xlim=(0.93, 5))
         ax.set_xticks((1, 2, 3, 4), ("1", "2", "3", "4"))
         ax.minorticks_off()
-    axes[0].set_yticks([-i for i in range(len(rows))], [row["case"] for row in rows])
+    axes[0].set_yticks([-i for i in range(len(rows))], [technical(row["case"]) for row in rows])
     fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower right", ncols=3, handletextpad=0.1)
     for ax, name in zip(axes, "ab"):
         letter(ax, name)
@@ -584,14 +587,15 @@ def draw_elsewhere():
     return {"four, elsewhere": f"{100 * (most('four') - 1):.0f}%"}
 
 
-#: The five numbers and the quantities that they answer to, as the figure names them
+#: Center and four moments, and the parameters that change them, as the figure names them
 FIVE = ("center", "cos, 0.05 µs", "cos, 0.1 µs", "cos, 0.2 µs", "sin, 0.1 µs")
 ANSWERS = {"alpha": "polariz-\nability", "gain": "inten-\nsity", "waist": "waist", "length": "length"}
 ANSWERS |= {"lorentz": "colli-\nsions", "sigma2": "laser\nnoise"}
 
 
 def draw_five():
-    """The second figure of the page: the four functions, the five numbers against the power, and what changes them."""
+    """Second figure of the page: the four weight functions, the center and the moments against the power, and their
+    sensitivities."""
     fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.6), width_ratios=(0.9, 0.9, 1.5), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.04, wspace=0.05)
     u, colors = np.linspace(-14, 14, 1401), (INK, BLUE, GREEN, VIOLET, ORANGE)
@@ -627,7 +631,7 @@ def draw_five():
     r.spines[:].set_visible(False)
     r.set_aspect("auto")
     p.set(xlabel="distance from the center (MHz)", ylabel="weight", xlim=(-14, 14), ylim=(-1.15, 1.15))
-    q.set(xlabel="power (mW)", ylabel="change / error of 100 sweeps", xlim=(0, 240))
+    q.set(xlabel="power (mW)", ylabel="change / uncertainty, 100 sweeps", xlim=(0, 240))
     letter(p, "a")
     letter(q, "b")
     letter(r, "c", x=-0.27)
@@ -659,7 +663,7 @@ def draw():
     )
     for kind, color in zip(KINDS, (ORANGE, GREEN, VIOLET, BLUE)):
         here = [(int(v["moments"]), 100 * float(v["polarizability"])) for v in rows if v["kind"] == kind]
-        q.plot(*zip(*here), "o-", color=color, mfc="white", ms=3.5, lw=1.0, label=kind.split(",")[0])
+        q.plot(*zip(*here), "o-", color=color, mfc="white", ms=3.5, lw=1.0, label=technical(kind.split(",")[0]))
     q.axhline(100 * every, color=INK, lw=0.8, ls=(0, (4, 2)))
     q.plot(4, 100 * four, "+", color=INK, ms=7)
     q.legend(loc="upper right", handlelength=0.8, handletextpad=0.4, borderpad=0, labelspacing=0.25, fontsize=7)
@@ -671,14 +675,14 @@ def draw():
         r.text(float(row["error_over_fit"]) + 0.15, -i, f"{float(row['error_over_fit']):.1f}", va="center", size=7)
         for fault, color in zip(SMALL, (LIGHT, ORANGE, VIOLET, MUTED)):
             bias = abs(float(row[f"{fault}, bias"])) / float(row["error_over_fit"])
-            s.plot(bias, -i, "o", color=color, ms=3.5, mfc="none", label=fault if i == 0 else None)
+            s.plot(bias, -i, "o", color=color, ms=3.5, mfc="none", label=technical(fault) if i == 0 else None)
     r.set_yticks([-i for i in range(len(rows))], [row["family"] for row in rows], size=7)
     s.set_yticks([-i for i in range(len(rows))], [""] * len(rows))
     fig.legend(*s.get_legend_handles_labels(), loc="outside lower right", ncols=4, handletextpad=0.1, fontsize=7)
     p.set(xlabel="order of the moment", ylabel="standardized moment", ylim=(0, 8), xlim=(-0.6, 6.2))
-    q.set(xlabel="moments beside the center", ylabel="error of the polarizability (%)", xlim=(1.7, 6.3), ylim=(3, 8.4))
-    r.set(xlabel="error / error of the fit", xlim=(0, 8.5))
-    s.set(xlabel="bias / own error", xlim=(0, None), ylim=r.get_ylim())
+    q.set(xlabel="number of moments", ylabel="polarizability uncertainty (%)", xlim=(1.7, 6.3), ylim=(3, 8.4))
+    r.set(xlabel="uncertainty / fit", xlim=(0, 8.5))
+    s.set(xlabel="bias / uncertainty", xlim=(0, None), ylim=r.get_ylim())
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "shape.png")

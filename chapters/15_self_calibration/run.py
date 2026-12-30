@@ -1,4 +1,4 @@
-"""Chapter 15. What the experiment calibrates itself. Writes images/self_calibration.png and the tables."""
+"""Chapter 15. Calibration of the experiment with its own spectra. Writes images/self_calibration.png and the tables."""
 
 import csv
 import sys
@@ -16,7 +16,7 @@ from rb5s6s.joint import JointFit  # noqa: E402
 from rb5s6s.model import COMPLETE  # noqa: E402
 from rb5s6s.reference import SAMPLES, STABILITY, STEP  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.wide import Wide, without_others  # noqa: E402
 
@@ -123,7 +123,7 @@ def wide_sweep(condition, count):
 
 
 def first():
-    """First values of the quantities of the table, and of the coupling of every copy of the line."""
+    """First values of the quantities of the table, and of the coupling of every replica of the line."""
     depths = dict.fromkeys(both for settings, _, _ in SERIES.values() for _, _, both in settings if both)
     names = [name for both in depths for d in copies(both).values() for name in d]
     return {name: value for name, (_, value, _) in ROWS.items()} | dict.fromkeys(names, 1.0)
@@ -251,19 +251,22 @@ def draw(found):
         *p.get_legend_handles_labels(), loc="outside upper center", ncols=5, columnspacing=1.0, handletextpad=0.2
     )
     p.set(xscale="log", xlim=(0.6, 90.0), ylim=(-len(ROWS) + 0.4, 0.6))
-    p.set_xticks((1, 2, 5, 10, 20, lost), ("1", "2", "5", "10", "20", "lost"))
+    p.set_xticks((1, 2, 5, 10, 20, lost), ("1", "2", "5", "10", "20", "∞"))
+    p.get_xticklabels()[-1].set_size(11)
     p.set_xticks((0.7, 0.8, 0.9, 3, 4, 6, 7, 8, 9, 30), minor=True)
     p.xaxis.set_minor_formatter("")
-    p.set_yticks([-i for i in range(len(ROWS))], [f"{row[0]}, {written(n, full[n])}" for n, row in ROWS.items()])
-    p.set_xlabel("error without one part / error of the whole day")
+    p.set_yticks(
+        [-i for i in range(len(ROWS))], [f"{technical(row[0])}, {written(n, full[n])}" for n, row in ROWS.items()]
+    )
+    p.set_xlabel("uncertainty without one series / complete schedule")
     t = np.linspace(0, 6, 200)
     for temperature, color, place in ((130.0, BLUE, (5.9, 172)), (25.0, MUTED, (5.9, 40))):
         fast, slow = (1e3 * HELIUM * (1 - np.exp(-t / tau)) for tau in filling(temperature))
         q.fill_between(t, slow, fast, color=color, alpha=0.45, lw=0)
         q.text(*place, f"{temperature:.0f} °C", color=INK, ha="right")
     q.axhline(1e3 * HELIUM, color=INK, lw=0.7, ls=(0, (4, 2)))
-    q.text(0.1, 1e3 * HELIUM + 4, "pressure of the air", color=INK, size=7)
-    q.set(xlim=(0, 6), ylim=(0, 225), xlabel="time (years)", ylabel="width by helium (kHz)")
+    q.text(0.1, 1e3 * HELIUM + 4, "equilibrium", color=INK, size=7)
+    q.set(xlim=(0, 6), ylim=(0, 225), xlabel="time (years)", ylabel="collisional width by helium (kHz)")
     letter(p, "a")
     letter(q, "b")
     save(fig, HERE / "images" / "self_calibration.png")

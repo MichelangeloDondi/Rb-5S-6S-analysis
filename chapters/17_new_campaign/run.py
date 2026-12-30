@@ -4,7 +4,7 @@ python run.py measure 251 350   results/measurements.csv: simulated measurements
                              and their joint fits. One of them takes ten minutes to an hour, and four run at the same
                              time. The analysis was completed on the numbers 1 to 24 and 201 to 232
 python run.py settings       results/settings.csv: calculated errors while the settings are added, two minutes
-python run.py faults         results/faults.csv: joint fits of spectra with a fault, half an hour
+python run.py faults         results/faults.csv: joint fits of spectra with an unexpected imperfection, half an hour
 python run.py axis           results/axis.csv: error of the frequency axis of the recordings, two minutes
 python run.py                images and numbers of the page, a minute
 """
@@ -42,14 +42,14 @@ CROSSED = {"wide": 2, "narrow": 50}  # times that a recording crosses a line in 
 NAMES = {
     "alpha": "polarizability",
     "power": "intensity",
-    "size": "size of the saturation",
+    "size": "saturation scale factor",
     "M2": "M²",
-    "ratio": "ratio of the beams",
+    "ratio": "power ratio of the beams",
     "waist": "waist",
     "beta": "self-broadening",
     "gas": "width at zero density",
-    "trapped": "light of the vapor",
-    "loss": "loss of the detector",
+    "trapped": "radiation trapping",
+    "loss": "detector compression",
 }
 
 
@@ -62,7 +62,7 @@ def light_shift(p):
 
 
 def one_measurement(seed):
-    """The hidden values, what the joint fit finds and its errors, for one simulated measurement."""
+    """Hidden values, fitted values and uncertainties of one simulated measurement."""
     experiment, measured = measure(seed)
     found = fit(measured, workers=1)
     rows = [(name, experiment.values[name], found[name], found.error(name)) for name in MAIN]
@@ -78,13 +78,15 @@ def one_measurement(seed):
 
 
 def calculate_measurements(start, end, workers=4):
-    """Measurements `start` to `end`. Those that the table already has are calculated again."""
+    """Measurements `start` to `end`. One that the table already has stays until its new result is ready."""
     path = HERE / "results" / "measurements.csv"
-    kept = [r for r in read("measurements") if not start <= int(r["measurement"]) <= end] if path.exists() else []
     with ProcessPoolExecutor(workers) as pool:
         for done in as_completed([pool.submit(one_measurement, seed) for seed in range(start, end + 1)]):
-            kept += done.result()  # every result is stored at once
-            write_rows(path, sorted(kept, key=lambda r: int(r["measurement"])))
+            found = done.result()  # stored at once
+            seed = int(found[0]["measurement"])
+            others = [r for r in read("measurements") if int(r["measurement"]) != seed] if path.exists() else []
+            write_rows(path, sorted(others + found, key=lambda r: int(r["measurement"])))
+            print(f"measurement {seed} is stored", flush=True)
 
 
 def read(name):
@@ -140,7 +142,7 @@ def hours_of(numbers, narrow=0.5):
 
 
 def known(hours, **more):
-    """What is known beforehand. The more recordings a setting has, the better is its laser frequency known."""
+    """Prior knowledge. The uncertainty of the laser frequency of a setting decreases with its number of recordings."""
     laser = {(n, kind): 1.0 for n in range(len(SETTINGS)) for kind in KINDS}
     for (n, kind), h in hours.items():
         if not SETTINGS[n].alone:
@@ -150,7 +152,7 @@ def known(hours, **more):
 
 
 def information(job):
-    """What one hour of one setting, kind of recording and half of the sweeps tells of the parameters, and what the
+    """Information of one hour of one setting, kind of recording and half of the sweeps on the parameters, and the
     flicker noise of the laser adds to it."""
     number, kind, half = job
     joint = SharedFit(expected(number, kind, 1.0, (half,)), first(), {})
@@ -197,7 +199,7 @@ def calculate_settings():
     write_rows(HERE / "results" / "settings.csv", rows)
 
 
-# ---- faults that the fit does not expect
+# ---- imperfections that the fit does not include
 
 
 def low(s):
@@ -230,9 +232,8 @@ FAULTS = {
 def second_program(s, on, x):
     """Relative difference between the lines of the second program (flight.c) and of the library at the detunings `x`.
 
-    It was calculated at the first setting, without modulation and for two copies of the line behind the modulator. The
-    difference follows the square of the coupling, and further copies have that of the second one.
-    """
+    It was calculated at the first setting, without modulation and for two replicas of the line behind the modulator.
+    The difference follows the square of the coupling, and further replicas have that of the second one."""
     here = SETTINGS[0]
     nu, rest, _, line = flight(here.power, here.index if on else 0.0)
     rest = rest / line * (s.power / here.power) ** 2 * (here.waist / s.waist) ** 4 * s.returned / here.returned
@@ -245,8 +246,8 @@ def second_program(s, on, x):
 
 
 def with_fault(name, size=None):
-    """Joint fit of the expected mean spectra of the whole campaign with one fault, or with a true `size` of the
-    saturation that the fit knows as its first value."""
+    """Joint fit of the expected mean spectra of the whole campaign with one imperfection, or with a true `size` of the
+    saturation that is the first value of the fit."""
     hours, start = hours_of(range(len(SETTINGS))), first() | ({"size": size} if size is not None else {})
     more = {"fault": FAULTS.get(name, lambda s, n, on, q: {"size": size})}
     more = {"other": second_program} if name == "line of the second program" else more
@@ -303,7 +304,7 @@ def deviations():
 
 
 def measured_values(quantity="alpha"):
-    """Hidden values, found values and errors of one quantity, by default the polarizability."""
+    """Hidden values, fitted values and uncertainties of one quantity, by default the polarizability."""
     rows = [r for r in read("measurements") if r["quantity"] == quantity]
     return np.array([[float(r[k]) for r in rows] for k in ("hidden", "found", "error")])
 
@@ -344,7 +345,7 @@ def draw_campaign(experiment, pulls):
     h, found, e = measured_values()
     r.axhline(0, color=MUTED, lw=0.8)
     r.errorbar(h, 100 * (found / h - 1), 100 * e / h, fmt="o", ms=3, lw=0.8, color=BLUE)
-    r.set(xlim=(0.66, 1.44), xlabel="hidden polarizability / calculated", ylabel="deviation (%)")
+    r.set(xlim=(0.66, 1.44), xlabel="true / calculated polarizability", ylabel="deviation (%)")
     s.axvspan(-2, 2, color=BLUE, alpha=0.08, lw=0)
     s.axvspan(-1, 1, color=BLUE, alpha=0.12, lw=0)
     for i, d in enumerate(pulls.T):
@@ -352,7 +353,7 @@ def draw_campaign(experiment, pulls):
         s.errorbar(d.mean(), -i, xerr=d.std(ddof=1) / d.size**0.5, fmt="D", ms=3.4, color=INK, mfc="white", lw=1.2)
     s.set_yticks([-i for i in range(len(NAMES))], list(NAMES.values()), size=7)
     limit = 1.05 * max(3.2, np.abs(pulls).max())
-    s.set(xlim=(-limit, limit), xlabel="(found − hidden) / error")
+    s.set(xlim=(-limit, limit), xlabel="(fitted − true) / uncertainty")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "new_campaign.png")
@@ -365,7 +366,7 @@ def draw_settings(rows):
         "modulator": "modulation\non and off",
         "depths and powers": "four depths,\nfour powers",
         "temperatures": "110 and\n125 °C",
-        "weak returning beam": "weak\nreturning beam",
+        "weak returning beam": "attenuated\nretroreflection",
         "focus and magnification": "43 µm, half\nmagnification",
         "narrow recordings": "narrow\nrecordings",
     }
@@ -381,7 +382,7 @@ def draw_settings(rows):
     ax.set_xticks(range(len(ticks)), list(ticks.values()))
     ax.set_yticks((1, 2, 5, 10, 20), ("1", "2", "5", "10", "20"))
     ax.minorticks_off()
-    ax.set(xlim=(-0.4, len(ticks) - 0.6), ylim=(1, 90), ylabel="error (%)")
+    ax.set(xlim=(-0.4, len(ticks) - 0.6), ylim=(1, 90), ylabel="uncertainty (%)")
     ax.grid(axis="y", color=FAINT, lw=0.5)
     ax.legend(ncols=4, loc="upper right", columnspacing=1.2, handletextpad=0.5)
     save(fig, HERE / "images" / "settings.png")
@@ -405,7 +406,7 @@ def draw_axis(experiment):
             q.semilogy(x[inside], y[inside], color=color, ls=style, lw=1.1)
     for place in PLACE.values():
         q.axvline(1e-3 * place, color=MUTED, lw=0.6, ls=(0, (1, 2)), zorder=0)
-    q.text(-0.3, 45, "straight axis", color=ORANGE, size=7, ha="center")
+    q.text(-0.3, 45, "linear axis", color=ORANGE, size=7, ha="center")
     q.text(0.1, 2.2, "after the calibration", color=BLUE, size=7, ha="center")
     q.set(xlim=(x[inside].min(), x[inside].max()), ylim=(0.05, 400), xlabel="frequency (GHz)")
     q.yaxis.set_major_formatter("{x:g}")
@@ -417,6 +418,12 @@ def draw_axis(experiment):
 
 def signed(value, error):
     return f"{value:+.2f} ± {error:.2f}".replace("-", "−")
+
+
+def rms_error(deviations):
+    """Error of the root mean square of deviations, from the scatter of their squares."""
+    squares = deviations**2
+    return float(squares.std(ddof=1) / (2 * (squares.mean() * squares.size) ** 0.5))
 
 
 def scatter(pulls):
@@ -448,7 +455,10 @@ def numbers(pulls):
         "recordings": str(len(schedule())),
         "measurements": str(h.size),
         "deviation": percent(rms(found / h - 1)),
+        "deviation, error": percent(rms_error(found / h - 1)),
         "error": percent(float(np.median(e / h))),
+        "within 3%": str(int(np.sum(np.abs(found / h - 1) < 0.03))),
+        "largest deviation": percent(np.abs(found / h - 1).max(), 0),
         "within one": str(int(np.sum(np.abs(pulls[:, 0]) < 1))),
         "within two": str(int(np.sum(np.abs(pulls[:, 0]) < 2))),
         "expected within one": f"{0.6827 * h.size:.0f}",

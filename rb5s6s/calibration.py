@@ -1,7 +1,7 @@
 """Frequency axis of the traces, from the comb of sidebands that the modulator adds to the line.
 
-With the 12.5 MHz modulation on, one sweep shows copies of the line that are 12.5 MHz apart on the transition axis.
-The time between two copies gives the sweep rate.
+With the 12.5 MHz modulation on, one sweep shows replicas of the line that are 12.5 MHz apart on the transition axis.
+The time between two replicas gives the sweep rate.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from .noise import noise, signal_level
 from .tables import read_table
 
 ORDERS = np.arange(-3, 4)  # sidebands in the model
-SPACING_MS = (130.0, 165.0)  # search range of the time between neighboring copies
+SPACING_MS = (130.0, 165.0)  # search range of the time between neighboring replicas
 
 
 def comb(t, center, spacing, width):

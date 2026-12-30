@@ -1,4 +1,4 @@
-"""Closed formulas for a weak drive in a thin slice of a Gaussian beam. The chapters check the calculation with them."""
+"""Closed-form expressions in the weak-field limit for a thin slice of a Gaussian beam, used as checks."""
 
 from __future__ import annotations
 

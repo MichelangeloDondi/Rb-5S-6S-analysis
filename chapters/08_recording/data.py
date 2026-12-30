@@ -1,4 +1,4 @@
-"""The noise, the repeated sweeps and the wandering laser of 2025. Needs the raw traces.
+"""Noise, repeated sweeps and laser frequency noise of 2025. Requires the raw traces.
 
 Writes results/noise_2025.csv, the variance of the noise against signal and slope for the 32 conditions,
 results/repeats_2025.csv, the width of every sweep from a fit of its own, and results/wander_2025.csv, how much the
@@ -96,7 +96,7 @@ def binned(values, n=3):
 def wander(arguments):
     """Logarithm of the likelihood of each size of the wander, for the sweeps of one condition.
 
-    Only the part of the wander counts that makes the line lean to one side. Height, background, center, stretch of the
+    Only the part of the random walk that causes an asymmetry contributes. Height, background, center, stretch of the
     axis and both widths are free for every sweep and integrated out. The light shift is left out.
     """
     record, rate = arguments

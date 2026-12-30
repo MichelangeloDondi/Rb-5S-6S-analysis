@@ -1,4 +1,4 @@
-"""Chapter 4. Real beams.
+"""Chapter 4. Imperfect beams.
 
 python run.py lines     results/lines.csv, the lines of imperfect beams path by path, five minutes
 python run.py           images/beams.png, images/returning_beam.png and the numbers of the page
@@ -23,12 +23,12 @@ from rb5s6s.paths import path_line  # noqa: E402
 from rb5s6s.reference import POWERS, WIDTHS, three_ways  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import at, jitter, nodes, refine, slope  # noqa: E402
-from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.two_beams import RealLine, changes, ring_of_fiber  # noqa: E402
 
 COARSE = nodes(64)
-SMALL = 0.1  # size of each of the four differences between the two beams: 1% of the light does not return
-DIFFERENCES = {"distance": "distance", "angle": "angle", "width": "width", "focus": "place of the focus"}
+SMALL = 0.1  # magnitude of each of the four differences between the two beams, a loss of 1%
+DIFFERENCES = {"distance": "displacement", "angle": "tilt", "width": "waist", "focus": "axial focus position"}
 ANALYSES = (("usual", MUTED), ("shape", ORANGE), ("joint", BLUE))
 
 
@@ -84,8 +84,8 @@ def draw(found):
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     x = np.linspace(0, 0.4, 100)
     for name, ratio, color in (
-        ("distance", shift_over_coupling(offset=x), LIGHT),
-        ("width", shift_over_coupling(width=1 + x), GREEN),
+        ("displacement", shift_over_coupling(offset=x), LIGHT),
+        ("waist", shift_over_coupling(width=1 + x), GREEN),
         ("power", shift_over_coupling(power=1 + x), ORANGE),
         ("polarization", shift_over_coupling(angle=x), VIOLET),
     ):
@@ -109,22 +109,22 @@ def draw(found):
         for k, (analysis, color) in enumerate(ANALYSES):
             value = 100 * found[case][analysis][0]
             y = -i - 0.26 * (k - 1)
-            s.barh(y, value, height=0.22, color=color, lw=0, label=analysis if i == 0 else None)
+            s.barh(y, value, height=0.22, color=color, lw=0, label=technical(analysis) if i == 0 else None)
     s.axvline(0, color=INK, lw=0.6)
     s.legend(loc="center left", bbox_to_anchor=(0.0, 0.62), handlelength=0.8, borderpad=0, labelspacing=0.25)
 
-    p.set(xlim=(0, 0.4), ylim=(0, 5), xlabel="difference between the beams", ylabel="shift / coupling (+%)")
-    q.set(xlim=(0, 160), ylim=(1e-5, 1.3), xlabel="distance from the axis (µm)", ylabel="intensity in the focus")
+    p.set(xlim=(0, 0.4), ylim=(0, 5), xlabel="relative mismatch", ylabel="increase of $S/\\Omega$ (%)")
+    q.set(xlim=(0, 160), ylim=(1e-5, 1.3), xlabel="distance from the axis (µm)", ylabel="intensity at the focus")
     r.set(xlim=(-7.5, 7.5), ylim=(0, 1.05), xlabel="distance from the focus (mm)", ylabel="intensity on the axis")
-    s.set(xlabel="error of the polarizability (%)", yticks=[0, -1], ylim=(-1.6, 0.55))
-    s.set_yticklabels(("length", "clipping"))
+    s.set(xlabel="polarizability bias (%)", yticks=[0, -1], ylim=(-1.6, 0.55))
+    s.set_yticklabels(("detected\nlength", "clipping"))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "beams.png")
 
 
 def draw_returning():
-    """The four ways in which the returning beam can miss the forward one, and what each does to the line."""
+    """The four types of misalignment of the retroreflected beam, and the change of the line by each."""
     fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 3.0), height_ratios=(0.8, 1), layout="constrained", sharey="row")
     fig.get_layout_engine().set(w_pad=0.03, h_pad=0.03, wspace=0.04, hspace=0.06)
     z = np.linspace(-2.6, 2.6, 201)
@@ -152,7 +152,7 @@ def draw_returning():
         below.set(xlim=(-12, 12), xticks=(-10, 0, 10), xlabel="detuning (MHz)")
         letter(top, "abcd"[i])
     axes[0, 0].text(-2.5, -5.0, "forward →", color=BLUE, size=7)
-    axes[0, 0].text(2.5, -5.0, "← returning", color=ORANGE, size=7, ha="right")
+    axes[0, 0].text(2.5, -5.0, "← retroreflected", color=ORANGE, size=7, ha="right")
     axes[1, 0].set_ylabel("change (0.1% of the height)")
     save(fig, HERE / "images" / "returning_beam.png")
 

@@ -28,9 +28,8 @@ def weak_line(optics, points=512, step=2e-6, directions=12):
     """The line of the cut beam for weak light, from the fields alone.
 
     The program compares the product of the two fields at the places of an atom at two times and takes the mean over all
-    places and velocities. It needs neither paths nor Bloch equations. The soft ends of the detected length (chapter 5)
-    enter as weights.
-    """
+    places and velocities. It needs neither paths nor Bloch equations. The gradual ends of the detected length (chapter
+    5) enter as weights."""
     x, both = step * (np.arange(points) - points // 2), 0.0
     y, w = np.polynomial.legendre.leggauss(4)
     for start, end in ((0.0, COLLECTION_HALF_LENGTH), (COLLECTION_HALF_LENGTH, 4.0 * COLLECTION_HALF_LENGTH)):

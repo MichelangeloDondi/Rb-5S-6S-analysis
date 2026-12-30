@@ -1,9 +1,9 @@
-"""The experiment of the last table of every chapter: 500 sweeps at five powers, with the noise of 2025.
+"""Reference experiment of the chapters: 500 sweeps at five powers, with the noise of 2025.
 
 The vapor has the temperature of the model, 130 °C as in 2025 for the chapters 2 to 7 and 110 °C from chapter 8 on.
 
-The table answers one question. How wrong is the polarizability if an analysis does not know the new effect, and how
-large is its error if it does? The analyses are (a) the usual one, (b) the shape alone, (c) the joint fit.
+For every effect it gives the bias of the polarizability if an analysis neglects the effect, and the statistical
+uncertainty if the analysis includes it. The analyses are (a) line center, (b) line shape and (c) joint fit.
 """
 
 from __future__ import annotations
@@ -26,8 +26,8 @@ SAMPLES = 1177.0 / 50.0  # samples of a sweep for each MHz, as in 2025
 STEP = 0.2  # MHz. The samples in each step stand as one, which loses nothing
 X = np.arange(-25.0, 25.0, STEP)  # MHz
 SIGNAL = 4.37  # V, height of the strongest line of 2025, at 225 mW and 130 °C
-#: Relative error of the intensity at the atoms if it is measured from outside. An average laboratory knows the power of
-#: both beams to 3% and the waist to 1%, which counts twice. A very good one knows them to 1% and 0.7%.
+#: Relative uncertainty of an external measurement of the intensity at the atoms. A typical calibration determines the
+#: power of both beams to 3% and the waist to 1%, which enters twice. A precise one determines them to 1% and 0.7%.
 LABORATORIES = {"average": 0.036, "very good": 0.017}
 LENGTH = 0.1  # relative error of the detected length, which follows from the lens and the slit of the detector
 VOLTS = SIGNAL / curves(Setting(length=COLLECTION_HALF_LENGTH), **WIDTHS)["line"].max()  # for one unit of the line
@@ -46,7 +46,7 @@ def volts(setting) -> float:
 
 
 def series(truth, model, x=X, count=COUNT, loss=0.0, **quantities):
-    """Sweeps without noise that follow `truth`, for an analysis that believes in `model`.
+    """Sweeps without noise that follow `truth`, for an analysis that assumes `model`.
 
     Both are functions that give the line for a power, or settings. Each sweep stands for the mean of `count` sweeps
     and carries the noise of this mean. `loss` is the relative loss of the detector at the highest signal, and
@@ -66,12 +66,10 @@ def series(truth, model, x=X, count=COUNT, loss=0.0, **quantities):
 def three_ways(truth, model=None, ignored=(), x=X, count=COUNT, loss=0.0, true=None, fixed=None, free=None) -> dict:
     """Relative error of the polarizability that a wrong model causes, and statistical error, for the three analyses.
 
-    Everything else is known exactly: power, waist, temperature and returning beam. The usual analysis takes the factor
-    between center and light shift from the model. `ignored` names widths that the analysis leaves out, and
-    `loss` is that of the detector, which it does not know. `true` holds
-    further quantities of the true line, `fixed` those that the analysis takes as known, and `free` the starting values
-    of those that it fits.
-    """
+    Everything else is known exactly: power, waist, temperature and retroreflected beam. The line-center analysis takes
+    the factor between center and light shift from the model. `ignored` names widths that the analysis leaves out, and
+    `loss` is the detector compression, which the analysis neglects. `true` holds further quantities of the true line,
+    `fixed` those that the analysis takes as known, and `free` the starting values of those that it fits."""
     model = model or truth
     fixed, free = fixed or {}, free or {}
     first = {name: value for name, value in START.items() if name not in ignored} | free
@@ -90,7 +88,7 @@ def three_ways(truth, model=None, ignored=(), x=X, count=COUNT, loss=0.0, true=N
 
 
 def length_effect(setting=COMPLETE, relative=LENGTH) -> float:
-    """Relative error of the usual analysis if the detected length is wrong by `relative`."""
+    """Relative error of the line-center analysis if the detected length is wrong by `relative`."""
     longer, right = (
         by_center(series(setting, setting, length=v), reference=STABILITY / COUNT**0.5, start=dict(START)).alpha
         for v in (1.0 + relative, 1.0)

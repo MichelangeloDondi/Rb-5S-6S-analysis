@@ -1,4 +1,4 @@
-"""A sweep over the Doppler background: the line, and the pairs of photons that come from one beam (chapter 7)."""
+"""Sweep over the Doppler background: the line, and the absorption of two photons from one beam (chapter 7)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ COMPONENTS = ((85, 3), (85, 2), (87, 2), (87, 1))
 
 
 class Wide(Line):
-    """The line with its background, whose area for a weak drive is (1 + mismatch) / 2 of that of the line.
+    """The line with its background, whose area in the weak-field limit is (1 + mismatch) / 2 of that of the line.
 
     The quantity `mismatch` is zero for two equal beams with parallel polarizations. The width of the background gives
     the speed of the atoms. The lines of the other three components are not part of the model: `without_others` leaves

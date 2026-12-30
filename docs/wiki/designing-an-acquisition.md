@@ -1,48 +1,48 @@
 # Designing an acquisition
 
-Three rules set the speed of a sweep, its range and the number of samples.
+The speed of a sweep, its range and the order of the settings determine both the statistical and the systematic uncertainty of a measurement.
 
 <p align="center">
-  <img src="../../figures/wiki_acquisition.png" width="100%" alt="Laser frequency against time for a slow sweep over one line and fast sweeps over all lines, and the error of the polarizability against the recording time">
+  <img src="../../figures/wiki_acquisition.png" width="100%" alt="Laser frequency against time for a slow sweep over one line and fast sweeps over all lines, and the uncertainty of the polarizability against the recording time">
 </p>
 
-**Fig. 1. Two ways to record.** *(a) Laser frequency in a slow sweep over one line (blue) and in fast sweeps over all four (orange). Gray: places of the lines. (b) Error of the polarizability by the noise alone, for three powers and a waist of 25 µm. The gray line is the size of the errors that an imperfect apparatus leaves.*
+**Fig. 1. Slow and fast sweeps.** *(a) Laser frequency in a slow sweep over one line (blue) and in fast sweeps over all four (orange). Gray: positions of the lines. (b) Statistical uncertainty of the polarizability, for three powers and a waist of 25 µm. The gray line is the contribution of the instrumental imperfections.*
 
-## Time on the line counts
+## Maximizing the time on resonance
 
-The noise comes from the photons that the detector counts. What reduces it is the time that the laser spends on the lines. The number of samples does not matter, as long as a line has at least about ten of them across its width. Twice as many samples in the same time have more noise each, and together they contain the same information.
+The noise originates from the number of detected photons. The statistical uncertainty is therefore determined by the time that the laser spends on the lines. The number of samples is irrelevant as long as a line contains at least about ten of them across its width. Twice as many samples in the same time have a higher noise each and contain the same information.
 
-A slow sweep over 50 MHz spends its whole time on the line. A fast sweep over all four lines covers 8600 MHz and spends most of its time between them. For the same noise it needs about forty times longer (Fig. 1b).
+A slow sweep over 50 MHz spends its entire time on the line. A fast sweep over all four lines covers 8600 MHz and spends most of its time between them. For the same statistical uncertainty it requires about forty times more time (Fig. 1b).
 
-## Slow errors need fast sweeps
+## Detecting drifts with fast sweeps
 
-The noise is not the only error. The laser drifts, the temperature drifts, and the sweep itself is not perfectly straight. Such errors do not average away if they repeat in every sweep. Fast sweeps up and down turn them into something that can be seen:
+The noise is not the only source of uncertainty. The laser frequency and the temperature drift, and the sweep itself is not perfectly linear. Such errors do not average out if they repeat in every sweep. Fast upward and downward sweeps make them observable:
 
-- a drift is the same for the sweep up and the sweep down,
-- a delay of the detector moves the two in opposite directions,
-- four lines at known distances show whether the frequency axis is straight.
+- a drift is the same for the upward and the downward sweep,
+- a delay of the detector displaces the two in opposite directions,
+- four lines at known intervals test the linearity of the frequency axis.
 
-The modulator helps twice. Its copies fill a part of the empty space between the lines, and each of them brings information (dashed line in Fig. 1b).
+The modulator provides two advantages. Its replicas fill a part of the empty range between the lines, and each of them contributes information (dashed line in Fig. 1b).
 
-## A vapor that is not too hot
+## Choosing the vapor temperature
 
-The signal grows with the density of the vapor, so a hot cell seems best. But a dense vapor traps its own light, and it amplifies the infrared light of the first decay. Both look like a stronger saturation. Between 90 and 130 °C the total error of the polarizability falls only from 3.6 to 3.0% ([chapter 14](../../chapters/14_intensity/APPENDIX.md#the-temperature)). The simulated experiments therefore have 110 °C, and the proposed campaign has 95 °C.
+The signal increases with the density of the vapor, which favors a hot cell. However, a dense vapor reabsorbs its fluorescence (radiation trapping), and it amplifies the infrared fluorescence of the first decay. Both effects resemble a stronger saturation. Between 90 and 130 °C the total uncertainty of the polarizability decreases only from 3.6 to 3.0% ([chapter 14](../../chapters/14_intensity/APPENDIX.md#vapor-temperature)). The simulated experiments therefore have 110 °C, and the proposed campaign has 95 °C.
 
-## Let the returning beam retrace the forward one
+## Aligning the retroreflected beam
 
-The two photons of an excitation come from two beams. If the returning beam misses the forward one, there is less light at the atoms than the power meter shows, and the shape of the line changes. Four numbers describe a small miss: the distance and the angle of the two axes, the difference of the widths and the distance of the two foci along the beam ([chapter 4](../../chapters/04_beams/APPENDIX.md#four-ways-to-miss-the-forward-beam)).
+The two photons of an excitation originate from two beams. If the retroreflected beam does not coincide with the forward beam, the intensity at the atoms is lower than the power meter indicates, and the line shape changes. Four parameters describe a small misalignment: the lateral displacement and the tilt of the axis, the difference of the waists and the axial distance of the foci ([chapter 4](../../chapters/04_beams/APPENDIX.md#misalignment-of-the-retroreflected-beam)).
 
-If the beam comes from a fiber, the light that returns into this fiber tests all four at once. It is largest when the two beams are equal. The mirror sets the distance and the angle, and the lens behind the cell sets the place of the focus. This lens belongs on a translation stage along the beam, because a lens that is out of place by δ moves the returning focus by 2δ.
+If a single-mode fiber delivers the beam, the light that is coupled back into this fiber tests all four parameters simultaneously. It is maximal for two equal beams. The mirror adjusts the displacement and the tilt, and the lens behind the cell adjusts the axial position of the focus. This lens should be mounted on a translation stage along the beam, because a displacement of the lens by δ moves the focus of the retroreflected beam by 2δ.
 
-## Mix the order
+## Randomizing the order of the settings
 
-If the power goes from high to low during the day, everything that changes with the time looks like an effect of the power. This happened in 2025 ([chapter 16](../../chapters/16_data_2025/README.md)). A random order of the settings separates the two. Settings that change within a second, such as the power and the modulation, can even alternate from record to record. The drift of the laser then averages out, and the centers of the lines can be compared.
+If the power decreases from high to low values during the day, any change with time is indistinguishable from an effect of the power. The data of 2025 were recorded in this order ([chapter 16](../../chapters/16_data_2025/README.md)). A random order of the settings separates the two. Settings that change within a second, such as the power and the modulation, can even alternate from recording to recording. The drift of the laser then averages out, and the line centers can be compared.
 
-[Chapter 17](../../chapters/17_new_campaign/README.md) puts these rules into a plan and tests it on simulated recordings.
+[Chapter 17](../../chapters/17_new_campaign/README.md) combines these rules in a proposed schedule and tests it on simulated recordings.
 
 ## Example
 
-The error of the polarizability after one hour of slow sweeps at three powers:
+The following program calculates the uncertainty of the polarizability after one hour of slow sweeps at three powers:
 
 ```python
 from rb5s6s.design import Run, errors, information

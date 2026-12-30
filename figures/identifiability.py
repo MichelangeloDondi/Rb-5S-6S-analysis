@@ -1,4 +1,4 @@
-"""Fig. 4. What the spectra constrain: the change of the line with each parameter, and the fit of the waist."""
+"""Fig. 4. Constraints from the spectra: change of the line with each parameter, and fit of the waist."""
 
 import matplotlib.pyplot as plt
 import numpy as np

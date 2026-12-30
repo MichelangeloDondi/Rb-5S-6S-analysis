@@ -34,14 +34,14 @@ def main():
     b.plot(1e3 * power, weak[:, 0] / unit, color=MUTED, ls=(0, (4, 2)))
     b.plot(1e3 * power, strong[:, 0] / unit, color=LIGHT)
     b.text(370, 0.62, "square law", color=MUTED, ha="right")
-    b.text(495, 0.3, "with saturation", color=LIGHT, ha="right")
+    b.text(495, 0.2, "with saturation", color=LIGHT, ha="right")
     c.plot(1e3 * power, weak[:, 1], color=MUTED, ls=(0, (4, 2)))
     c.plot(1e3 * power, strong[:, 1], color=LIGHT)
     c.text(490, 5.09, "light shift alone", color=MUTED, ha="right", va="top")
     c.text(290, 5.5, "with saturation", color=LIGHT, ha="right")
     for ax in (b, c):
         ax.axvspan(25, 225, color=ORANGE, alpha=0.1, lw=0)
-    a.set(xlim=(-15, 15), ylim=(0, 0.55), xlabel="detuning (MHz)", ylabel="share of the time in 6S")
+    a.set(xlim=(-15, 15), ylim=(0, 0.55), xlabel="detuning (MHz)", ylabel="fraction of the time in 6S")
     b.set(xlim=(0, 500), ylim=(0, 1), xlabel="power (mW)", ylabel="height of the line")
     c.set(xlim=(0, 500), ylim=(5, 5.9), xlabel="power (mW)", ylabel="width of the line (MHz)")
     for ax, name in zip((a, b, c), "abc"):

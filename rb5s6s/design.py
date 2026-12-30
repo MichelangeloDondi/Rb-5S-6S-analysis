@@ -1,4 +1,4 @@
-"""What an experiment can tell: the errors of all quantities for a set of settings, before any data exist."""
+"""Design of an experiment: calculated uncertainties of all parameters for a set of settings."""
 
 from __future__ import annotations
 
@@ -26,11 +26,11 @@ QUANTITIES = {
     "sigma2": 0.37**2,
     "zero": 0.0,
 }
-COPIES = 3  # copies on each side of the line that a fit distinguishes
+COPIES = 3  # replicas on each side of the line that a fit distinguishes
 
 
 def copies(index: float) -> dict:
-    """The coupling of every copy behind a modulator as a parameter of its own, for Condition.depends.
+    """Coupling of every replica behind a modulator as an independent parameter, for Condition.depends.
 
     A real modulator does not follow the Bessel functions exactly (chapter 6). The value 1 stands for these functions.
     """
@@ -45,7 +45,7 @@ def first_values(conditions) -> dict:
 
 @dataclass(frozen=True)
 class Run:
-    """Sweeps of one setting: how many, and the modulation index of the pair of photons if there is a modulator.
+    """Sweeps of one setting: how many, and the two-photon modulation index if there is a modulator.
 
     The power meter gives the ratios of the powers. With `metered` set to False the intensity of the run is a quantity
     of its own. `passed` is the share of the light that a gray filter lets through to the detector.
@@ -94,8 +94,8 @@ def information(runs, stable=True) -> tuple[list, np.ndarray]:
 def errors(matrix, names, known=(), shared=None) -> dict:
     """Standard error of every quantity when all others are fitted too, except those that are `known`.
 
-    It is infinite for a quantity that the sweeps cannot tell from others. `shared` is the covariance of the gradient
-    by a noise that the fit does not know, as JointFit.by_slow_noise returns it.
+    It is infinite for a quantity that is degenerate with others. `shared` is the covariance of the gradient
+    by a noise that is not part of the fit, as JointFit.by_slow_noise returns it.
     """
     free = [i for i, name in enumerate(names) if name not in known and matrix[i, i] > 0.0]
     part = matrix[np.ix_(free, free)]

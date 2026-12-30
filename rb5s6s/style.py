@@ -86,6 +86,55 @@ def letter(ax, text, x=0.0, y=1.0, pad=4.0):
     )
 
 
+#: Technical terms that the figures show for the short names of the tables
+TERMS = {
+    "usual": "line center",
+    "shape": "line shape",
+    "joint": "joint fit",
+    "average": "typical",
+    "very good": "precise",
+    "trapped light": "radiation trapping",
+    "light of the vapor": "radiation trapping",
+    "slow atoms": "low axial velocity",
+    "strong drive": "strong excitation",
+    "loss into the other F": "optical pumping",
+    "soft ends": "fluorescence scattering",
+    "beam grows along z": "beam divergence",
+    "two copies at once": "two resonant replicas",
+    "in the focus": "focal plane",
+    "along the beam": "detected length",
+    "saturation, loss": "saturation, pumping",
+    "all": "all effects",
+    "detector loses 0.3%": "detector compression 0.3%",
+    "sweep bends by 20 kHz": "sweep curvature 20 kHz",
+    "sweep ripples by 1 kHz": "sweep ripple 1 kHz",
+    "trapped light off by 20%": "radiation trapping off by 20%",
+    "whole orders": "integer orders",
+    "weak returning beam": "weak retroreflected beam",
+    "laser not stable": "unstable laser",
+    "laser wanders in a sweep": "random walk of the laser",
+    "five powers, laser without reference": "five powers, unstable laser",
+    "five powers, no power meter": "five powers, unknown ratios",
+    "with other temperatures": "with a temperature series",
+    "with a second waist as well": "with a second waist",
+    "depth": "modulation depth",
+    "one spectrum": "single spectrum",
+    "temperature of the atoms": "atomic temperature",
+    "constant width": "width at zero density",
+    "shift by collisions": "collisional shift",
+    "frequency without light": "unperturbed frequency",
+    "bend of the sweep": "sweep curvature",
+    "loss of the detector": "detector compression",
+    "mismatch of the beams": "beam mismatch",
+    "light held in the vapor": "radiation trapping",
+}
+
+
+def technical(name: str) -> str:
+    """The technical term for a short name of the tables, or the name itself."""
+    return TERMS.get(name, name)
+
+
 def save(fig, path) -> None:
     """Write the figure as PNG, and as PDF with the option --pdf."""
     path = Path(path)

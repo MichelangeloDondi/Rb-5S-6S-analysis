@@ -1,10 +1,10 @@
-"""A second appendix of chapter 17: a simpler campaign of ten settings, simulated with averaged sweeps.
+"""Appendix 17B. A simpler campaign of ten settings, simulated with averaged sweeps.
 
 python averages.py blind    results/blind.csv and blind_deviations.csv, the campaign of the figure and 200 further ones
                             with hidden values and their joint fits, an hour ("blind 16" makes the first 16)
 python averages.py anomaly  results/anomaly.csv, if the lines change with the power as in 2025, half an hour
 python averages.py beams    results/real_beams.csv, with the lines of real beams (real_beams.py), five minutes
-python averages.py size     results/size.csv, if the strong drive is weaker than calculated, two minutes
+python averages.py size     results/size.csv, if the strong excitation is weaker than calculated, two minutes
 python averages.py          images/averages.png, averages_settings.png, real_beams.png and the numbers of AVERAGES.md
 """
 
@@ -31,7 +31,7 @@ from rb5s6s.model import COMPLETE, Copies, Line, Sized, curves  # noqa: E402
 from rb5s6s.reference import LABORATORIES, SAMPLES, VOLTS, length_effect  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import area, at, jitter, refine  # noqa: E402
-from rb5s6s.style import BLUE, FAINT, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.two_beams import SIZES as BEAMS  # noqa: E402
 from rb5s6s.two_beams import RealCopies, RealLine, RealWide  # noqa: E402
@@ -56,13 +56,13 @@ SHAPES = {name: AXIS[name] for name in RIPPLES} | {
     "bend": lambda x: np.where(np.abs(x) < 150.0, x / 100.0, 0.0) ** 2
 }  # MHz
 OF_SWEEP = ("center", "stretch", "compression", *SHAPES)
-#: What may change from setting to setting without a known reason, and by how much: widths in MHz and MHz^2, waist and
+#: Quantities that may change between settings, and their expected changes: widths in MHz and MHz^2, waist and
 #: intensity relative to their values. The forecast is repeated with these changes as further quantities of the fit.
 UNSTEADY = {"lorentz": 0.3, "sigma2": 0.3, "waist": 0.1, "gain": 0.1}
 
-#: The settings as (power in W, temperature in °C, modulation index of the pair of photons). The first one has the
-#: strongest drive. Without it the error of the polarizability would be 1.6% in place of 1.2%.
-BASE = 95.0  # °C, where the light that stays in the vapor changes the line by one percent only
+#: The settings as (power in W, temperature in °C, two-photon modulation index). The first one has the
+#: strongest excitation. Without it the error of the polarizability would be 1.6% in place of 1.2%.
+BASE = 95.0  # °C, where radiation trapping changes the line by one percent only
 SERIES = {
     "modulation depth": [(POWER, BASE, both) for both in (0.0, 0.9, 1.43, 1.9, 2.405)],
     "constant carrier": [(p, BASE, constant_carrier(p)) for p in np.linspace(POWER / 3, POWER, 4)[:3]],
@@ -187,14 +187,14 @@ def first(unsteady=()):
 
 
 def copy_names():
-    """The couplings of the copies at all modulation indices."""
+    """The couplings of the replicas at all modulation indices."""
     return list(dict.fromkeys(n for *_, both in every_setting() if both for d in copies(both).values() for n in d))
 
 
 def priors(unsteady=()):
-    """What is known beforehand: the sizes of laser drift, power meter, trapped light, beams and ripples of the sweep.
+    """Prior uncertainties: laser drift, power meter, trapped radiation, beams and ripples of the sweep.
 
-    The couplings of the copies are known to 5%, which matters only for copies that are hardly visible.
+    The couplings of the replicas are known to 5%, which affects only the weakest replicas.
     """
     out = {"trapped": (0.0, SIZES["trapped"])} | OF_BEAMS | dict.fromkeys(copy_names(), (1.0, 0.05))
     out |= {f"{name} {way}": (0.0, SIZES[name]) for name in RIPPLES for way in ("+1", "-1")}
@@ -243,7 +243,7 @@ def best_fit(conditions):
 
     At the largest depth the carrier vanishes, and the line shows only the square of its coupling. The depth therefore
     has a second and higher minimum of chi squared on the other side of its first value. There the sweeps are not
-    described, or the copies differ from the Bessel functions by more than a modulator can explain.
+    described, or the replicas differ from the Bessel functions by more than a modulator can explain.
     """
     fit, known = JointFit(conditions, first(), priors()).run(iterations=60), priors()
     copies = [(fit[name] - known[name][0]) / known[name][1] for name in copy_names()]
@@ -268,7 +268,7 @@ def mean_square(values):
 def calculate_blind(more=MORE):
     """The campaign of the figure, and `more` further ones that test the error bars.
 
-    The copies are left out of the mean square, since they scatter by less than what is known of them beforehand.
+    The replicas are left out of the mean square, since their scatter is smaller than their prior uncertainty.
     """
     with ProcessPoolExecutor(4) as pool:
         found = list(pool.map(blind_campaign, (SHOWN, *range(1, more + 1))))
@@ -288,7 +288,7 @@ def calculate_blind(more=MORE):
         print(row)
 
 
-#: First values that differ from the calculated ones. A fit whose model lacks something has several minima.
+#: First values that differ from the calculated ones. A fit with an incomplete model has several minima.
 STARTS = ({}, {"gain": 1.2, "alpha": 0.9})
 
 
@@ -318,9 +318,9 @@ def with_anomaly(arguments):
 
 
 def sized(conditions, size=1.0):
-    """The conditions with the size of the strong drive as a further quantity, and with the lines of this size.
+    """The conditions with the scale factor of the strong excitation as a further parameter.
 
-    The size multiplies the effects of saturation, loss of atoms and trapped light together.
+    The size multiplies the effects of saturation, optical pumping and trapped radiation together.
     """
     for condition in conditions:
         line, kind = condition.line, type(condition.line)
@@ -334,9 +334,9 @@ def sized(conditions, size=1.0):
 
 
 def with_weaker_drive(settings):
-    """Joint fit of a campaign without noise whose strong drive is 10% weaker than that of the model.
+    """Joint fit of a campaign without noise whose strong excitation is 10% weaker than that of the model.
 
-    `settings` is "all", or "without the first" for the campaign without the setting of the strongest drive.
+    `settings` is "all", or "without the first" for the campaign without the setting of the strongest excitation.
     """
     made, conditions = sized(campaign(), 0.9), campaign()
     for condition, other in zip(conditions, made):
@@ -354,7 +354,7 @@ def calculate_size():
 
 
 def free_size(intensity=None):
-    """Errors of all quantities if the size of the strong drive is free, with a measured `intensity` or without."""
+    """Errors of all quantities if the size of the strong excitation is free, with a measured `intensity` or without."""
     known = priors() | ({"gain": (1.0, intensity)} if intensity else {})
     fit = JointFit(sized(campaign()), first() | {"size": 1.0}, known)
     return errors(fit.information(), fit.names)
@@ -382,7 +382,7 @@ def with_real_beams(arguments):
     """Joint fit of a campaign without noise whose lines were calculated path by path for real beams.
 
     With `gaussian` the fit takes the beams as equal and Gaussian, and leaves the area of the background free. Without
-    it, the fit has the quantities of two_beams.py with what is known of them beforehand.
+    it, the fit has the quantities of two_beams.py with their prior uncertainties.
     """
     beams, gaussian = arguments
     true, ideal = changes_by_real_beams(beams), dict.fromkeys(BEAMS, 0.0)
@@ -391,7 +391,7 @@ def with_real_beams(arguments):
         power, temperature, both = every_setting()[number // (2 * len(COMPONENTS))]
         component = COMPONENTS[number // 2 % len(COMPONENTS)]
         x, v, noise = condition.sweeps[0]
-        if "mismatch" in condition.depends and beams == "different":  # what the background shows of the difference
+        if "mismatch" in condition.depends and beams == "different":  # contribution of the difference to the background
             seen = condition.depends["mismatch"]
             excess = {"mismatch": sum(seen.get(name, 0.0) * size**2 for name, size in DIFFERENCES.items())}
             here = {k: q for k, q in condition.quantities(first() | ideal).items() if k not in OF_SWEEP}
@@ -408,7 +408,7 @@ def with_real_beams(arguments):
         for condition in conditions:
             background = "mismatch" in condition.depends
             condition.depends = {k: v for k, v in condition.depends.items() if k not in BEAMS}
-            condition.depends["alpha"] = {"alpha": 1.0, "mismatch": 0.25}  # what the area of the background tells
+            condition.depends["alpha"] = {"alpha": 1.0, "mismatch": 0.25}  # information from the area of the background
             condition.depends |= {"mismatch": {"mismatch": 1.0}} if background else {}
         start |= {"mismatch": 0.0}
     fit = lowest(conditions, [start | at for at in STARTS], known, iterations=300, tolerance=0.1, keep=True)
@@ -421,7 +421,7 @@ def with_real_beams(arguments):
 
 
 def calculate_real_beams():
-    """Fits of the lines of real beams, and what they leave of the strongest line without modulation, over its noise."""
+    """Fits of the lines of imperfect beams, and residuals of the strongest line without modulation, over its noise."""
     with ProcessPoolExecutor(4) as pool:
         found = list(pool.map(with_real_beams, [(b, g) for b in ("fiber", "different") for g in (True, False)]))
     write_rows(HERE / "results" / "real_beams.csv", [row for row, _, _ in found])
@@ -455,13 +455,13 @@ def draw_real_beams():
     r.axhline(1.0, color=MUTED, lw=0.8)
     q.axhline(0.0, color=MUTED, lw=0.6)
     q.text(0.03, 0.17, "equal Gaussian beams", color=ORANGE, transform=q.transAxes, va="top", size=7)
-    q.text(0.03, 0.09, "twelve numbers more", color=BLUE, transform=q.transAxes, va="top", size=7)
-    p.text(0.95, 0.9, "beam of a fiber", color=BLUE, transform=p.transAxes, ha="right", size=7)
+    q.text(0.03, 0.09, "with twelve parameters", color=BLUE, transform=q.transAxes, va="top", size=7)
+    p.text(0.95, 0.9, "fiber mode", color=BLUE, transform=p.transAxes, ha="right", size=7)
     p.text(0.95, 0.8, "Gaussian beam", color=MUTED, transform=p.transAxes, ha="right", size=7)
-    p.set(xlim=(0, 50), ylim=(0, 1.2), xlabel="distance from the axis (µm)", ylabel="intensity in the focus")
+    p.set(xlim=(0, 50), ylim=(0, 1.2), xlabel="distance from the axis (µm)", ylabel="intensity at the focus")
     q.set(xlim=(-20, 20), ylim=(-0.23, 0.17), xlabel="detuning (MHz)", ylabel="residual / noise")
     r.set(xlim=(-0.6, 1.6), ylabel="polarizability / true value")
-    r.set_xticks((0, 1), ("both beams\nequal", "returning beam\ndifferent"))
+    r.set_xticks((0, 1), ("both beams\nequal", "retroreflected\nbeam different"))
     for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "real_beams.png")
@@ -505,7 +505,8 @@ def deviations():
 
 
 def usual(intensity):
-    """Error of the usual analysis of the same days by laser drift, power ratios, detected length and intensity."""
+    """Error of the line-center analysis of the same days by laser drift, power ratios, detected length and
+    intensity."""
     powers = np.array([s[0] for s in SERIES["constant carrier"]] + [POWER])
     here = COMPLETE.with_(waist=WAIST, temperature=BASE)
     per_watt = 2 / 3 * here.shift / here.power
@@ -515,7 +516,8 @@ def usual(intensity):
 
 
 def shares():
-    """What each imperfection adds to the error of the polarizability after the whole campaign, in quadrature.
+    """Contribution of each imperfection to the uncertainty of the polarizability after the complete campaign, in
+    quadrature.
 
     "poor beams" is the error of the whole campaign if the differences of the beams are known five times worse.
     """
@@ -554,7 +556,7 @@ def forecast(hours):
 def free_laser(drift=100.0):
     """Errors of all quantities if the laser drifts by `drift` in MHz between the settings.
 
-    With the default the laser is free, and the centers say nothing.
+    With the default the laser is free, and the centers contain no information.
     """
     free = {f"laser {number}": (0.0, drift) for number in range(len(every_setting()))}
     fit = JointFit(campaign(), first(), priors() | free)
@@ -562,7 +564,7 @@ def free_laser(drift=100.0):
 
 
 def weaker_drive():
-    """Errors of all quantities without the setting of the strongest drive."""
+    """Errors of all quantities without the setting of the strongest excitation."""
     fit = JointFit(campaign()[2 * len(COMPONENTS) :], first(), priors())
     return errors(fit.information(), fit.names)
 
@@ -578,14 +580,14 @@ NAMES = {
     "gain": "intensity",
     "waist": "waist",
     "length": "detected length",
-    "speed": "speed of the atoms",
+    "speed": "atomic speed",
     "beta": "self-broadening",
     "gas": "foreign gas",
     "sigma2": "laser noise",
     "index": "modulation depth",
-    "ring": "profile of the beams",
-    "loss": "loss of the detector",
-    "delay": "delay of the detector",
+    "ring": "beam profile",
+    "loss": "detector compression",
+    "delay": "detector delay",
 }
 
 
@@ -622,24 +624,26 @@ def draw(hours, total, noise, pulls):
     for (name, known), style, side in zip(LABORATORIES.items(), ("-", (0, (4, 2))), (1.07, 0.92)):
         s.axhline(100 * usual(known), color=MUTED, ls=style, lw=1.2)
         above = "bottom" if side > 1 else "top"
-        s.text(55, 100 * side * usual(known), f"usual, {name}", color=MUTED, ha="right", va=above, size=7)
+        s.text(
+            55, 100 * side * usual(known), f"line center, {technical(name)}", color=MUTED, ha="right", va=above, size=7
+        )
     s.text(9, 1.2, "joint fit", color=BLUE, size=7)
-    s.text(1.5, 0.25, "its noise", color=BLUE, size=7, ha="center")
+    s.text(1.5, 0.25, "statistical", color=BLUE, size=7, ha="center")
     s.yaxis.set_major_locator(FixedLocator((0.1, 0.2, 0.5, 1, 2, 5)))
     s.yaxis.set_major_formatter("{x:g}")
     s.yaxis.set_minor_locator(NullLocator())
     s.xaxis.set_major_locator(FixedLocator((1, 10)))
     s.xaxis.set_major_formatter("{x:g}")
     q.set(xlim=(-145, 145), ylim=(1e-3, 1), xlabel="detuning (MHz)", ylabel="signal (V)")
-    r.set(xlim=(-3.6, 3.6), xlabel="(found − hidden) / error")
-    s.set(xlabel="recording time (hours)", ylabel="error of the polarizability (%)", ylim=(0.1, 7))
+    r.set(xlim=(-3.6, 3.6), xlabel="(fitted − true) / uncertainty")
+    s.set(xlabel="recording time (hours)", ylabel="polarizability uncertainty (%)", ylim=(0.1, 7))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "averages.png")
 
 
 def draw_settings():
-    """The settings of the campaign: total power, and coupling of the central copy at the center of the focus."""
+    """The settings of the campaign: total power, and coupling of the central replica at the center of the focus."""
     fig, ax = plt.subplots(figsize=(0.62 * WIDTH, 2.5), layout="constrained")
     full = COMPLETE.with_(power=POWER, waist=WAIST).coupling
     at = lambda p, both: full * p / POWER * abs(jv(0, both))  # noqa: E731
@@ -662,7 +666,7 @@ def draw_settings():
     ):
         ax.text(x, y, words, color=color, ha=side, va="center")
     ax.set(xlim=(0, 240), ylim=(-0.05 * full, 1.12 * full), xticks=(0, 75, 125, 175, 225))
-    ax.set(xlabel="power (mW)", ylabel="coupling of the central copy (MHz)")
+    ax.set(xlabel="power (mW)", ylabel="central Rabi frequency (MHz)")
     save(fig, HERE / "images" / "averages_settings.png")
 
 

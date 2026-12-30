@@ -74,7 +74,7 @@ def main():
         c.text(*place, text, color=INK if color == MUTED else color, ha="right", va="center", linespacing=1.1)
     theory = self_broadening(130.0)["error"]
     c.axhline(theory, color=INK, lw=0.8, ls=(0, (4, 3)))
-    c.text(640, theory + 0.012, "error of the theory", ha="right", va="bottom")
+    c.text(640, theory + 0.012, "uncertainty of the theory", ha="right", va="bottom")
     c.set(
         xscale="log",
         xlim=(4, 700),
@@ -82,7 +82,7 @@ def main():
         xticks=(5, 20, 100, 500),
         xticklabels=("5", "20", "100", "500"),
         xlabel="sweeps per condition",
-        ylabel="standard error of the coefficient\n(kHz per 10$^{12}$ cm$^{-3}$)",
+        ylabel="uncertainty of the coefficient\n(kHz per 10$^{12}$ cm$^{-3}$)",
     )
     c.minorticks_off()
     for ax, name in zip((a, b, c), "abc"):

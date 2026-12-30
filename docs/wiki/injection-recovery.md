@@ -1,30 +1,30 @@
 # Injection-recovery test
 
-An analysis can be tested on data with a known answer. A value is put into a simulation, the simulated data go through the complete analysis, and the result is compared with the value.
+An injection-recovery test applies an analysis to simulated data with known parameters. A value is injected into a simulation, the simulated data pass the complete analysis, and the result is compared with the injected value.
 
 <p align="center">
-  <img src="../../figures/wiki_recovery.png" width="100%" alt="Deviations from the injected value in units of the reported error, coverage of the intervals, and the result of a wrong assumption">
+  <img src="../../figures/wiki_recovery.png" width="100%" alt="Deviations from the injected value in units of the reported uncertainty, coverage of the intervals, and the result of an incorrect assumption">
 </p>
 
-**Fig. 1. Test of the campaign fit.** *(a) Deviation of the self-broadening coefficient from the injected value, in units of the reported error. Line: normal distribution. (b) Fraction of the intervals that contain the injected value. (c) The same as (a) for a focus of 43 µm and fits that assume 41 or 45 µm, without the width at zero density.*
+**Fig. 1. Injection-recovery test of the campaign fit.** *(a) Deviation of the self-broadening coefficient from the injected value, in units of the reported uncertainty. Line: normal distribution. (b) Fraction of the intervals that contain the injected value. (c) The same as (a) for a focus of 43 µm and fits that assume 41 or 45 µm, without the width at zero density.*
 
 ## Results of the test
 
-The mean deviation shows whether the analysis misses the value systematically. For the 240 campaigns of Fig. 1a it is 0.19 ± 0.07 of the reported error.
+The mean deviation quantifies a systematic error of the analysis. For the 240 campaigns of Fig. 1a it is 0.19 ± 0.07 of the reported uncertainty.
 
-The deviations should scatter by one reported error. Here they scatter by 1.06. The interval of one standard error contains the injected value in 67.5 percent of the campaigns and that of two in 92.9 percent. The normal distribution gives 68.3 and 95.4 percent.
+The deviations should have a standard deviation of one reported uncertainty. Here it is 1.06. The interval of one standard uncertainty contains the injected value in 67.5% of the campaigns and that of two in 92.9%. The normal distribution predicts 68.3 and 95.4%.
 
-A fit with a wrong waist and no width at zero density misses the value by 5 to 7 reported errors (Fig. 1c). Its error does not show this. The test reveals on which assumptions a result depends.
+A fit with an incorrect waist and no width at zero density deviates from the injected value by 5 to 7 reported uncertainties (Fig. 1c). Its reported uncertainty does not indicate this error. The test thereby identifies the assumptions on which a result depends.
 
 ## Limits of the test
 
-The simulation and the fit share the same line model. If an effect is missing in both, the test succeeds and the measurement is still wrong. The residuals of the measured profiles are the test of the model. They show no structure beyond the noise ([methods](../METHODS.md#noise)).
+The simulation and the fit share the same line model. If both lack an effect, the test succeeds although the measured result is biased. The residuals of the measured profiles test the model. They show no structure beyond the noise ([methods](../METHODS.md#modeling-the-noise)).
 
-The whole analysis has to run in the test, including the estimate of the noise and the choice of the window. A test of a simplified version says little about the real one.
+The test has to include the complete analysis, with the estimate of the noise and the choice of the window. A test of a simplified version provides little information about the complete one.
 
-## In this repository
+## Implementation in this repository
 
-[Step 4 of the analysis](../../analysis/4_twin_recovery.py) makes this test with the [digital twin](the-digital-twin.md). The [tutorial](../../examples/tutorial.ipynb) shows it on a small campaign.
+[Step 4 of the analysis](../../analysis/4_twin_recovery.py) performs this test with the [digital twin](the-digital-twin.md). The [tutorial](../../examples/tutorial.ipynb) demonstrates it on a small campaign.
 
 ## Further reading
 

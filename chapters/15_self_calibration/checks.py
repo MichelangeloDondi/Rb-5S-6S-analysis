@@ -37,7 +37,7 @@ HIDDEN["trapped"] = 0.1
 
 
 def hidden_day():
-    """Largest deviation of the hidden values from what the fit of a whole day without noise finds."""
+    """Largest deviation of the fit of a complete day without noise from the hidden values."""
     start, planted = chapter.first(), chapter.first() | HIDDEN
     data = []
     for name in chapter.PLANS["whole day"]:

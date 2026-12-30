@@ -1,6 +1,6 @@
 # AC Stark shift
 
-Light shifts the energy levels of an atom even when it is far from every resonance. A transition moves when its two states shift by different amounts. It stays in place when they shift equally.
+Light shifts the energy levels of an atom even if it is far detuned from every resonance. The frequency of a transition changes if its two states shift by different amounts, and it is unchanged if they shift equally.
 
 <p align="center">
   <img src="../../figures/polarizability.png" width="100%" alt="Polarizabilities of 5S and 6S against wavelength, and the terms of their difference at 993 nm">
@@ -8,25 +8,25 @@ Light shifts the energy levels of an atom even when it is far from every resonan
 
 **Fig. 1. Calculated polarizabilities of 5S and 6S.** *(a) Dependence on the wavelength of the light. Circles mark the magic wavelengths. (b) Contributions to the difference at 993 nm.*
 
-## Shift of a level and shift of a line
+## Shift of a level and of a transition
 
 A state with the polarizability α shifts by
 
 $$ \Delta E = -\frac{1}{2} \alpha(\omega) E^2 , $$
 
-where E is the rms field of the light and E² is proportional to the intensity. A positive polarizability lowers the state. The transition moves by the difference of the two shifts, so what matters is α(6S) − α(5S).
+where E is the rms field of the light and E² is proportional to the intensity. A positive polarizability lowers the energy of the state. The transition frequency changes by the difference of the two level shifts, which is proportional to the differential polarizability α(6S) − α(5S).
 
-At 993 nm the polarizability of 5S is positive, because the drive lies below the D lines in frequency. That of 6S is negative, because the transitions from 6S to 6P, 7P and 8P lie below the drive. The light lowers 5S and raises 6S, and the line moves to higher frequency.
+At 993 nm the polarizability of 5S is positive, because the frequency of the drive is lower than that of the D lines. The polarizability of 6S is negative, because the transitions from 6S to 6P, 7P and 8P have lower frequencies than the drive. The light lowers 5S and raises 6S, which shifts the line to higher frequency.
 
-The [calculation](../../rb5s6s/polarizability.py) is a sum over the transitions to the P levels. The [methods](../METHODS.md#polarizabilities) give its sources and compare it with measurements.
+The [calculation](../../rb5s6s/polarizability.py) is a sum over the transitions to the P levels. The [methods](../METHODS.md#polarizabilities) state its sources and compare it with measurements.
 
 ## Magic wavelengths
 
-At a magic wavelength the polarizabilities of the two states are equal. A trap at this wavelength holds the atom without a shift of the transition, wherever the atom is in the trap. For this line the calculation gives three magic wavelengths between 1200 and 1340 nm. They hold for linearly polarized light. With circular polarization a vector shift adds to the scalar one.
+At a magic wavelength the polarizabilities of the two states are equal. A trap at this wavelength confines the atom without a shift of the transition at any position in the trap. For this line the calculation yields three magic wavelengths between 1200 and 1340 nm. They apply to linearly polarized light. With circular polarization a vector shift adds to the scalar one.
 
-## In a focused beam
+## Dependence on the position in a focused beam
 
-The shift follows the intensity, which changes from place to place in a focused beam. An ensemble of atoms therefore shows a [distribution of light shifts](the-light-shift-distribution.md) and has no single value.
+The shift is proportional to the intensity, which varies with the position in a focused beam. An ensemble of atoms therefore has a [distribution of light shifts](the-light-shift-distribution.md) and no single value.
 
 ## Example
 

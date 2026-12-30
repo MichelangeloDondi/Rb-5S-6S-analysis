@@ -2,9 +2,10 @@
 
 python real_beams.py    results/real_lines.csv, half an hour on five processors
 
-Both beams come from a step-index fiber with V = 2.2, whose end is imaged to the focus. In the second case the returning
-beam also differs in place, direction, width and focus, and the focus does not lie in the middle of the detected length.
-Nothing is expanded in small numbers. The strongest component stands for all four.
+Both beams come from a step-index fiber with V = 2.2, whose end is imaged to the focus. In the second case the
+retroreflected beam also differs in position, direction, waist and axial focus position, and the focus is displaced from
+the center of the detected length. No expansion in small parameters is used. The strongest component represents all
+four.
 """
 
 import math
@@ -25,12 +26,12 @@ from rb5s6s.spectrum import nodes  # noqa: E402
 from rb5s6s.two_beams import modes_of_fiber  # noqa: E402
 
 V = 2.2  # of the fiber
-#: Distance, angle, width and focus as in two_beams.py: 3.3% of the light does not return. The place of the detected
+#: Distance, angle, width and focus as in two_beams.py: 3.3% of the light is not coupled back. The place of the detected
 #: length in Rayleigh lengths of 2.0 mm
 DIFFERENCES = {"distance": 0.10, "angle": -0.08, "width": 0.05, "focus": 0.12}
 MOVED = 0.2
 SPEEDS, PATHS, DIRECTIONS = 20, 16, 4
-COPIES = 3  # copies of the line on each side that count
+COPIES = 3  # replicas of the line on each side that contribute
 
 
 def field(x, y, z, half, modes, differences):
@@ -45,13 +46,13 @@ def field(x, y, z, half, modes, differences):
 
 
 def part(arguments):
-    """What one speed adds to the line at the place z."""
+    """Contribution of one speed to the line at the axial position z."""
     shift, coupling, transit, retro, z, i, modes, differences = arguments
     atom, nu, radius = component(85, 3), nodes(64), math.sqrt(1.0 + z**2)
     most = 2.0e6 * math.pi * transit / radius
     x, weight = (v[i] for v in rates(SPEEDS, 0.8 * most, 4.5 * most))
     y = x / most
-    if y < 0.02:  # hardly any atom is so slow
+    if y < 0.02:  # negligible number of atoms
         return np.zeros(nu.size)
     r, w = np.polynomial.legendre.leggauss(PATHS)
     angle = math.pi * (np.arange(DIRECTIONS) + 0.5) / DIRECTIONS
@@ -73,7 +74,7 @@ def part(arguments):
 
 
 def lines_of_the_campaign():
-    """All lines of the settings and their copies, as {(power, temperature, coupling over the full one): setting}."""
+    """All lines of the settings and their replicas, as {(power, temperature, coupling over the full one): setting}."""
     from averages import COMPLETE, WAIST, every_setting
 
     out = {}

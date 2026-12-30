@@ -50,7 +50,7 @@ def main():
     # a wide beam lights the bore evenly, and its focus is the pattern of Airy
     edge = brentq(lambda v: (2 * j1(v) / v) ** 2 - math.exp(-2), 1, 3.5)
     airy = edge * WAVELENGTH * LENS_F / (2 * math.pi * BORE_RADIUS)
-    # moments of the line over the detected length of a Gaussian beam, for a weak drive
+    # moments of the line over the detected length of a Gaussian beam, in the weak-field limit
     long = Setting(length=3.4e-3, strong=False)
     z = 3.4e-3 / (math.pi * long.waist**2 / WAVELENGTH)
     lower = 0.5 * (z / (1 + z**2) + math.atan(z)) / math.atan(z)

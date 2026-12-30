@@ -1,11 +1,11 @@
-"""The part of the beam that the detector sees through the vapor.
+"""Detection efficiency along the beam with scattering of the fluorescence in the vapor.
 
-The detector counts photons at 795 nm. In a dense vapor other atoms absorb such a photon and emit it again many times
-before it leaves the cell. The lens then sees it come from another place than the atom of the beam that made it, so the
-two ends of the detected length are soft.
+The detector counts photons at 795 nm. In a dense vapor such a photon is absorbed and emitted many times before it
+leaves the cell. The lens images the position of the last emission, which differs from the position of the excited atom
+in the beam, so the detection efficiency decreases gradually at the ends of the detected length.
 
-`leave` follows photons from the beam to the wall of the cell. The file window.npz holds how far along the beam from
-their origin they seem to come. `python -m rb5s6s.window` repeats it in a minute.
+`leave` simulates the photons from the beam to the wall of the cell. The file window.npz holds the distribution of the
+displacement along the beam. `python -m rb5s6s.window` repeats it in a minute.
 """
 
 from __future__ import annotations
@@ -91,7 +91,8 @@ def _distances(temperature_C):
 
 
 def seen(z, length, temperature_C):
-    """Share of the photons from the place z of the beam that seem to come from between -length and +length, in m."""
+    """Fraction of the photons from the position z of the beam that appear to originate between -length and +length, in
+    m."""
     closer = lambda x: np.interp(x, _distances(temperature_C), SHARES, left=0.0)  # noqa: E731
     z = np.abs(z)
     return 0.5 * (closer(length + z) + np.where(z < length, closer(length - z), -closer(z - length)))

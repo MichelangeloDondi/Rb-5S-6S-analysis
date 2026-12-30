@@ -2,8 +2,8 @@
 
 A simulated trace has the format of a measured one. Its line comes from `rb5s6s.line`, its height and noise are those of
 the 2025 conditions (results/line_fits.csv), and its frequency axis carries the errors of the 2025 calibration
-(results/sweep_rates.csv). The twin tests that the analysis returns what was put in, and it gives the uncertainty that
-a campaign would reach before it is run.
+(results/sweep_rates.csv). The twin tests that the analysis recovers the injected values, and it predicts the
+uncertainty of a campaign before the measurement.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ SAMPLE_MHZ = 0.0425  # spacing of the samples on the transition axis in 2025
 
 @dataclass(frozen=True)
 class Setting:
-    """One condition of a campaign: what is set, and the height and noise that the line has."""
+    """One condition of a campaign: its settings, and the height and noise of the line."""
 
     key: tuple  # (peak, temperature in C, power in mW)
     block: tuple
@@ -39,7 +39,8 @@ class Setting:
 
 @dataclass(frozen=True)
 class Truth:
-    """What the simulated atoms and the simulated laser do. The defaults are close to the fit of the 2025 data."""
+    """True parameters of the simulated atoms and of the simulated laser. The defaults are close to the fit of the 2025
+    data."""
 
     beta: float = 0.0058  # self-broadening coefficient, MHz per 1e12 atoms per cm^3
     offset: float = 0.0  # Lorentzian width at zero density, MHz

@@ -26,12 +26,12 @@ def main():
     a.stairs(shift_distribution(gaussian, x, half_length=0.0, n_r=400001), x, color=ORANGE, lw=1.4)
     a.stairs(shift_distribution(lines.beam, x), x, color=BLUE, lw=1.4)
     a.text(0.3, 0.95, "thin slice", color=ORANGE, ha="right")
-    a.text(0.33, 2.45, "clipped beam,\ncollected length", color=BLUE, ha="center", linespacing=1.1)
+    a.text(0.33, 2.45, "clipped beam,\ndetected length", color=BLUE, ha="center", linespacing=1.1)
     a.set(
         xlim=(0, 1.02),
         ylim=(0, 3.1),
         xlabel="light shift / largest light shift",
-        ylabel="density of the signal",
+        ylabel="signal density",
         xticks=(0, 0.5, 1),
     )
 
@@ -65,7 +65,7 @@ def main():
     c.plot(SHIFTS, full[:, 2], "o-", color=BLUE, mec="white", mew=0.5, lw=1.2)
     c.plot(fine, -(fine**3) / 135, color=MUTED, ls=(0, (4, 2)), lw=1.2)
     c.text(2.05, 1.32, "thin slice", color=ORANGE, ha="right")
-    c.text(4.05, 0.62, "clipped beam,\ncollected length", color=BLUE, ha="right", va="bottom", linespacing=1.1)
+    c.text(4.05, 0.62, "clipped beam,\ndetected length", color=BLUE, ha="right", va="bottom", linespacing=1.1)
     c.text(2.4, -0.33, "independent transit\nand light shift", color=MUTED, ha="right", va="center", linespacing=1.1)
     c.set(
         xlim=(-0.1, 4.15),
@@ -78,7 +78,7 @@ def main():
         print(
             f"{s:.1f} MHz: thin slice mean {t[0]:.3f} variance {t[1]:.3f} third {t[2]:.3f} "
             f"(formula {2 / 9 * s * thin[0, 1] - s**3 / 135:.3f}),"
-            f" collected length mean {f[0]:.3f} variance {f[1]:.3f} third {f[2]:.3f}"
+            f" detected length mean {f[0]:.3f} variance {f[1]:.3f} third {f[2]:.3f}"
         )
     for ax, name in zip((a, b, c), "abc"):
         letter(ax, name)

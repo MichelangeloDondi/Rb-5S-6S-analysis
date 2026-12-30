@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 
+from .report import write_rows
 from .traces import RESULTS
 
 
@@ -13,14 +14,11 @@ def _cell(value):
 
 def write_table(name: str, rows: list[dict]) -> None:
     """Write `rows` to results/<name>.csv, with six significant digits."""
-    RESULTS.mkdir(exist_ok=True)
-    with open(RESULTS / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(
-            {k: _cell(float(v) if hasattr(v, "dtype") and v.dtype.kind == "f" else v) for k, v in row.items()}
-            for row in rows
-        )
+    cells = [
+        {k: _cell(float(v) if hasattr(v, "dtype") and v.dtype.kind == "f" else v) for k, v in row.items()}
+        for row in rows
+    ]
+    write_rows(RESULTS / f"{name}.csv", cells)
     print(f"wrote {RESULTS / name}.csv, {len(rows)} rows")
 
 

@@ -112,7 +112,7 @@ def error(nominal, currents=(1.0, 0.0, -1.0)):
 
 
 def found(arguments):
-    """What the fit finds in one simulated hour. It starts without a field and with a coil constant that is 2% off."""
+    """Result of the fit for one simulated hour. It starts without a field and with a coil constant that is 2% off."""
     nominal, seed = arguments
     hidden, conditions = hour(nominal, seed)
     fit = JointFit(conditions, START | {"coil": 1.02}, PRIORS).run(iterations=60)
@@ -174,7 +174,7 @@ def draw():
     r.loglog([float(v["coil_G"]) for v in rows], [float(v["field_error_mG"]) for v in rows], color=BLUE)
     for coil, (scatter, _) in fits().items():
         r.plot(coil, scatter, "o", color=BLUE, mfc="white", ms=4.5, mew=0.9)
-    r.set(xlim=(8, 75), ylim=(0.5, 500), xlabel="field of the coil (G)", ylabel="error of the field (mG)")
+    r.set(xlim=(8, 75), ylim=(0.5, 500), xlabel="coil field (G)", ylabel="field uncertainty (mG)")
     r.set_xticks((10, 20, 50), ("10", "20", "50"))
     r.set_yticks((1, 10, 100), ("1", "10", "100"))
     r.minorticks_off()

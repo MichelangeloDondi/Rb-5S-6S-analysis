@@ -1,4 +1,4 @@
-"""A line held by 128 numbers.
+"""Representation of a line by 128 values.
 
 With nu = SCALE tan(theta / 2) the axis of all detunings becomes a circle. On the circle a line times
 1 + (nu / SCALE)^2 is smooth and periodic, so its values at 128 evenly spaced angles give the line at every detuning,

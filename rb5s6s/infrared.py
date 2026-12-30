@@ -1,11 +1,10 @@
 """Gain of the vapor on the infrared lines 6S-5P along the focus.
 
-6S lives longer than 5P, so an atom of the beam stands on average more often in 6S than in 5P. Such an inversion
-amplifies the light at 1324 and 1367 nm, and the excited atoms form a thin pencil along the beam. A strong amplification
-would empty 6S faster than the decay and look like a stronger saturation. The program of the line does not contain this.
-Here are the exponent of the gain for a plane wave on the axis, the amplification with the diffraction that drives the
-light out of the pencil, and the stimulated decays that follow. An experiment should stay below LIMIT.
-"""
+The lifetime of 6S exceeds that of 5P, so the mean population of 6S in the beam exceeds that of 5P. This inversion
+amplifies the light at 1324 and 1367 nm along the thin column of excited atoms. A strong amplification would depopulate
+6S faster than the decay and resemble a stronger saturation. The line model does not contain this effect. The module
+calculates the gain exponent of a plane wave on the axis, the amplification with diffraction out of the column, and the
+resulting stimulated decays. An experiment should remain below LIMIT."""
 
 from __future__ import annotations
 

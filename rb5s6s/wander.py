@@ -1,8 +1,8 @@
-"""A laser whose frequency wanders while the sweep crosses the line, as in the sweeps of 2025 (chapter 8).
+"""Random walk of the laser frequency while the sweep crosses the line, as in the sweeps of 2025 (chapter 8).
 
-The error of the frequency grows like a random walk. Its value at the center moves the whole line. What it gains on
-the way to the wings makes the line lean to one side, at random from sweep to sweep. The part that is equal on both
-sides does this, and it has the same shape as the effect of a bend of the sweep.
+The frequency error at the center displaces the whole line. Its change between the center and the wings causes an
+asymmetry of random sign from sweep to sweep. The part that is equal on both sides has this effect, with the same shape
+as a curvature of the sweep.
 """
 
 from __future__ import annotations

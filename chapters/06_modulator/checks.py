@@ -14,12 +14,12 @@ from rb5s6s.modulator import modulated_line, push  # noqa: E402
 from rb5s6s.report import write_checks  # noqa: E402
 from rb5s6s.spectrum import at  # noqa: E402
 
-BOTH = 1.43  # index of the pair of photons at which the copies -1, 0 and +1 have the same height
+BOTH = 1.43  # two-photon modulation index at which the replicas -1, 0 and +1 have the same height
 AROUND = np.linspace(-6, 7, 14)  # MHz
 
 
 def compare(frequency):
-    """What the closed push leaves of the shift of the first copy, and of its shape, in the modulated light."""
+    """Residual of the closed-form shift of the first replica, and of its shape, against the modulated field."""
     setting = Setting()
     shift, coupling, transit = setting.shift, setting.coupling, setting.transit
     nu = AROUND + frequency

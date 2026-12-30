@@ -42,7 +42,7 @@ def test_the_derivatives_are_those_of_the_line():
 
 
 def test_the_derivatives_are_those_of_the_copies():
-    """Also at a small focus, where every copy shifts its neighbors by up to 60 kHz, and in a hot vapor."""
+    """Also at a small focus, where every replica shifts its neighbors by up to 60 kHz, and in a hot vapor."""
     line, nu = Copies(COMPLETE.with_(waist=25e-6, temperature=125.0), 40.0), np.linspace(-90, 90, 361)
     point = {"alpha": 1.1, "gain": 0.8, "waist": 1.05, "length": 1.1, "lorentz": 0.2, "sigma2": 0.14}
     point |= {"share:1": 1.02, "index": 1.43, "trapped": 0.1}

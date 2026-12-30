@@ -95,7 +95,7 @@ def main():
     for curve, color, name, place in (
         (up, BLUE, "6S", (0.13, 0.175)),
         (between, GREEN, "5P", (0.25, 0.04)),
-        (1 - low - up - between, ORANGE, "lost", (0.34, 0.175)),
+        (1 - low - up - between, ORANGE, "pumped", (0.32, 0.175)),
     ):
         q.plot(time, curve, color=color)
         q.text(*place, name, color=color, ha="center")
@@ -131,7 +131,7 @@ def main():
             rows_h = published[published["power_W"] == power][::3]
             s.semilogy(2 * rows_h["laser_detuning_kHz"], rows_h["rate_cm2_per_s"], "o", color=ORANGE, mfc="white", ms=3)
             s.semilogy(kilohertz, line, color=INK, lw=0.9)
-            s.text(59, line[108] * 1.35, f"{power:g} W", color=INK, size=7, ha="right")
+            s.text(63, line[-1], f"{power:g} W", color=INK, size=7, va="center")
         speeds = []
         for power in (None, 0.5):
             setting = strong.with_(power=power or 0.5)
@@ -139,8 +139,8 @@ def main():
             signal = np.array(list(pool.map(by_speed, [(k, setting.shift, coupling) for k in v])))
             speeds.append(np.trapezoid(signal * v, v) / np.trapezoid(signal, v))
 
-    q.set(xlim=(-0.4, 0.45), ylim=(0, 0.42), xlabel="time (µs)", ylabel="share of the atoms", yticks=(0, 0.2, 0.4))
-    r.set(xlim=(-10, 12), ylim=(0.5, 1.02), xlabel="detuning (MHz)", ylabel="line / line of a weak drive")
+    q.set(xlim=(-0.4, 0.45), ylim=(0, 0.42), xlabel="time (µs)", ylabel="fraction of the atoms", yticks=(0, 0.2, 0.4))
+    r.set(xlim=(-10, 12), ylim=(0.5, 1.02), xlabel="detuning (MHz)", ylabel="line / weak-field line")
     s.set(xlim=(-60, 60), xlabel="detuning (kHz)", ylabel="hydrogen 1S-2S (cm²/s)")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)

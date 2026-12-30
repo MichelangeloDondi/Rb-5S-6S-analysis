@@ -31,7 +31,7 @@ class Moment:
     "log"     ln |u|                            the top and the wings together
     "decay"   exp(-|u| / p)                     the top
     "cos"     cos(2 pi p u), p in µs            mainly the modulus of the Fourier transform
-    "sin"     sin(2 pi p u)                     mainly its phase, which hardly answers to symmetric broadening
+    "sin"     sin(2 pi p u)                     mainly its phase, insensitive to symmetric broadening
 
     Close to the center |u| stands for sqrt(u^2 + SOFT^2). Without this rounding a fractional or negative power depends
     on where the samples lie, and this dependence would pass for information.
@@ -57,9 +57,9 @@ class Moment:
         return f"{self.kind} {self.p:g} in {self.window:g} MHz"
 
 
-#: Four numbers that hold nearly all that the shape knows (chapter 11). The cosines follow mainly the modulus of
-#: the Fourier transform at three times, which every broadening changes, and the sine its phase, which belongs to the
-#: light shift. The times are in microseconds.
+#: Four moments that contain nearly all information of the line shape (chapter 11). The cosines follow mainly the
+#: modulus of the Fourier transform at three times, which every broadening changes, and the sine its phase, which
+#: belongs to the light shift. The times are in microseconds.
 FOUR = (*(Moment("cos", t, WINDOW) for t in (0.05, 0.1, 0.2)), Moment("sin", 0.1, WINDOW))
 
 
@@ -86,7 +86,7 @@ def read(x, v, moments) -> Reading:
 
     A straight line through both wings is subtracted. The center is the point about which the first moment vanishes.
     Every moment is divided by the integral of the signal over its own window. The moments therefore depend neither on
-    the height nor on the background, nor on the place of the line in the sweep, if the sweep contains both wings.
+    the height nor on the background, nor on the position of the line in the sweep, if the sweep contains both wings.
     """
     base = np.column_stack([np.ones_like(x), x])
     edge = np.r_[0 : x.size // 10, x.size - x.size // 10 : x.size]  # a first background, to find the top above it

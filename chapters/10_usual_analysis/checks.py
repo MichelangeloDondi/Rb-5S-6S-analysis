@@ -21,7 +21,7 @@ SPEC.loader.exec_module(chapter)
 def main():
     nu = 0.37 + np.linspace(-18, 18, 401)
     line = at(curves(Setting(strong=False), alpha=0.0)["line"], nu - 0.37)
-    # the same factor with the profile of the library, which knows the time that the atoms spend in the light
+    # the same factor with the profile of the library, which includes the transit time
     thin = chapter.THIN
     library = three_ways(thin)["factor"]
     return write_checks(

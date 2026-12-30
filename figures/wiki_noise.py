@@ -33,7 +33,7 @@ def main():
     held = np.linalg.inv(fit.covariance[np.ix_(used, used)])[list(used).index(i), list(used).index(i)] ** -0.5
     d = np.linspace(-0.09, 0.09, 200)
     for error, color, words, at in (
-        (held, ORANGE, "others\nheld", (0.036, 6.6)),
+        (held, ORANGE, "others\nfixed", (0.036, 6.6)),
         (fitted, BLUE, "others\nfitted again", (0.058, 2.3)),
     ):
         b.plot(fit[name] + d, (d / error) ** 2, color=color)

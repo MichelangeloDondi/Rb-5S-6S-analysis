@@ -1,4 +1,4 @@
-"""The light of the decay that stays in the vapor, the infrared gain, and what the detector sees."""
+"""Radiation trapping, infrared gain, and detection efficiency."""
 
 import math
 
@@ -12,7 +12,7 @@ from rb5s6s.window import seen, slices
 
 
 def lost(setting):
-    """Share of the height that the line loses by the light of the vapor."""
+    """Relative loss of height of the line by radiation trapping."""
     return 1.0 - np.divide(*(curves(setting.with_(trapped=v))["line"].max() for v in (True, False)))
 
 

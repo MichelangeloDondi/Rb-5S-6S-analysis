@@ -16,5 +16,6 @@ def shift(intensity: float, delta_alpha: float = DELTA_ALPHA) -> float:
 
 
 def peak_shift(power_W: float, beam, retro: float = RETRO, delta_alpha: float = DELTA_ALPHA) -> float:
-    """Shift in MHz at the center of the focus, averaged over the standing wave of the forward and returning beams."""
+    """Shift in MHz at the center of the focus, averaged over the standing wave of the forward and retroreflected
+    beams."""
     return shift(power_W * beam.peak_per_watt * (1.0 + retro), delta_alpha)

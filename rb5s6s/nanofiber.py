@@ -1,4 +1,4 @@
-"""The line 5S-6S of cold atoms around a nanofiber: guided light, light shift, coupling and the attraction of the glass.
+"""The line 5S-6S of cold atoms around a nanofiber: guided field, light shift, coupling and van der Waals interaction.
 
 The nanofiber is a glass cylinder in vacuum that guides only its fundamental mode HE11. The fields are those of F. Le
 Kien et al., Opt. Commun. 242, 445 (2004). All frequencies are those of the transition in MHz.

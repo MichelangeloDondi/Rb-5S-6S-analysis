@@ -1,26 +1,26 @@
 # Apparatus
 
-I proposed, built and ran this experiment at OIST in 2025. The cell was also the frequency reference of an experiment with an optical nanofiber of about 650 nm in diameter. The measurements of this repository were recorded on 17 and 18 July 2025.
+I proposed, built and operated this experiment at OIST in 2025. The cell also served as the frequency reference of an experiment with an optical nanofiber of about 650 nm in diameter. The measurements of this repository were recorded on 17 and 18 July 2025.
 
 <p align="center">
-  <img src="../figures/apparatus.png" width="100%" alt="Layout of the apparatus with the model of every part">
+  <img src="../figures/apparatus.png" width="100%" alt="Layout of the apparatus with the model of every component">
 </p>
 
-**Fig. A1. Layout.** *The light goes from the laser to the cell and returns on itself. The second output of the beam splitter goes to the nanofiber experiment. Not to scale.*
+**Fig. A1. Optical layout.** *The laser beam passes through the cell and is retroreflected by a mirror. The second output of the beam splitter supplies the nanofiber experiment. Not to scale.*
 
 ## Laser
 
-The titanium-sapphire laser (M Squared SolsTiS) is pumped with 18.5 W at 532 nm (Coherent Verdi V-18) and runs at 993 nm, half the energy of the 5S → 6S transition. A triangular ramp of its reference cavity sweeps the frequency. The four hyperfine components lie within 5.2 GHz on the transition axis. A fast sweep shows them on both sides of its turning point (Fig. A2).
+The titanium-sapphire laser (M Squared SolsTiS) is pumped with 18.5 W at 532 nm (Coherent Verdi V-18) and operates at 993 nm, half the energy of the 5S → 6S transition. A triangular ramp of its reference cavity sweeps the frequency. The four hyperfine components lie within 5.2 GHz on the transition axis. A fast sweep records them on both sides of its turning point (Fig. A2).
 
 <p align="center">
   <img src="photographs/2025-06-10_spectrum_on_oscilloscope.jpg" width="60%" alt="Oscilloscope with the triangular ramp and the hyperfine components, which appear again after the turning point">
 </p>
 
-**Fig. A2. Spectrum of 10 June 2025.** *Yellow: ramp of the laser cavity. Green: fluorescence with three of the four components on each side of the turning point. The narrow lines are free of the Doppler shift. The broad pedestals come from atoms that absorb two photons from the same direction.*
+**Fig. A2. Spectrum of 10 June 2025.** *Yellow: ramp of the laser cavity. Green: fluorescence with three of the four components on each side of the turning point. The narrow lines are Doppler-free. The broad pedestals originate from atoms that absorb two photons from the same direction.*
 
-The linewidth measurements use slower sweeps of 85 MHz per second across a single component, with 2000 samples in one second. The oscilloscope was not triggered by the ramp and the ramp was not saved. The direction of a sweep and the absolute frequency are therefore unknown, and only the shape of the line is used.
+The linewidth measurements use slower sweeps of 85 MHz per second across a single component, with 2000 samples in one second. The oscilloscope was not triggered by the ramp, and the ramp was not recorded. The direction of a sweep and the absolute frequency are therefore unknown, and only the line shape is used.
 
-The laser is locked to its reference cavity. After a new lock its frequency falls by 38 MHz in eight minutes and still drifts by about 1 MHz per minute at the end of this time (Fig. A3). With a settled lock a record of 53 minutes shows 0.2 MHz per minute (11 June 2025). A drift of 1 MHz per minute changes the sweep rate by 0.04 percent, so it does not affect the widths.
+The laser is locked to its reference cavity. After a new lock its frequency decreases by 38 MHz in eight minutes and still drifts by about 1 MHz per minute at the end of this time (Fig. A3). With a settled lock a record of 53 minutes shows a drift of 0.2 MHz per minute (11 June 2025). A drift of 1 MHz per minute changes the sweep rate by 0.04%, which has no influence on the widths.
 
 <p align="center">
   <img src="photographs/2025-07-18_laser_settling_after_lock.jpg" width="60%" alt="Wavemeter record of the laser frequency during the eight minutes after a lock">
@@ -28,46 +28,46 @@ The laser is locked to its reference cavity. After a new lock its frequency fall
 
 **Fig. A3. Laser frequency after a new lock, 18 July 2025.** *Record of the wavemeter over eight minutes. The vertical axis spans 40 MHz of the laser frequency.*
 
-## Beam and modulator
+## Beam path and modulator
 
-An optical isolator (Isowave I-98T-5L) behind the laser stops the light that returns from the cell. A half-wave plate and a polarizing beam splitter divide the light between the nanofiber experiment and the cell, and so set the power in the cell. A power meter between the cell and the mirror reads this power. A polarizer and a second half-wave plate stand directly before the modulator.
+An optical isolator (Isowave I-98T-5L) behind the laser blocks the light that returns from the cell. A half-wave plate and a polarizing beam splitter divide the light between the nanofiber experiment and the cell, which adjusts the power in the cell. A power meter between the cell and the mirror measures this power. A polarizer and a second half-wave plate are placed directly before the modulator.
 
-The electro-optic modulator is resonant at 12.5 MHz. A function generator (Tektronix AFG31021) drives it with a sine of 10 V from peak to peak. Ezra Kassa of the Experimental Quantum Information Physics Unit of OIST lent the modulator. For the calibration sweeps I turned the second half-wave plate, so that the modulator changed the amplitude of the light as well as its phase. The first sidebands then stand high although the modulation is weak.
+The electro-optic modulator is resonant at 12.5 MHz. A function generator (Tektronix AFG31021) drives it with a sinusoidal voltage of 10 V from peak to peak. Ezra Kassa of the Experimental Quantum Information Physics Unit of OIST lent the modulator. For the calibration sweeps I rotated the second half-wave plate, so that the modulator changed both the phase and the amplitude of the light. The first sidebands are then high although the modulation is weak.
 
-No lens stands between the laser and the modulator. The clear aperture of the modulator is 3 mm and clips the edge of the beam, which was visible on an infrared card. This matters for the analysis, because the focus of a clipped beam differs from a Gaussian focus ([methods](METHODS.md#line-model)). A lens of 150 mm focal length focuses the beam into the cell. An equal lens behind the cell makes it parallel again, and a flat mirror sends it back.
+No lens is placed between the laser and the modulator. The clear aperture of the modulator is 3 mm and clips the edge of the beam, which was visible on an infrared card. This clipping is relevant for the analysis, because the focus of a clipped beam differs from a Gaussian focus ([methods](METHODS.md#line-model)). A lens of 150 mm focal length focuses the beam into the cell. An identical lens behind the cell collimates it, and a flat mirror retroreflects it.
 
-The modulator was off for the line profiles and on for the frequency calibration, which shows the line several times at known distances (Fig. A4, [explanation](wiki/modulation-sidebands.md)).
+The modulator was off for the line profiles and on for the frequency calibration, which records several replicas of the line at known frequency intervals (Fig. A4, [explanation](wiki/modulation-sidebands.md)).
 
 <p align="center">
   <img src="photographs/2025-07-15_sidebands_on_oscilloscope.jpg" width="60%" alt="Oscilloscope trace of the line with the sidebands of the modulator">
 </p>
 
-**Fig. A4. Calibration sweep, 15 July 2025.** *The line and its copies. From one copy to the next the laser moves by 6.25 MHz and the sum of the two photons by 12.5 MHz.*
+**Fig. A4. Calibration sweep, 15 July 2025.** *The line and its replicas. Between neighboring replicas the laser frequency changes by 6.25 MHz and the sum of the two photon frequencies by 12.5 MHz.*
 
 ## Vapor cell
 
-The glass cell holds rubidium with both natural isotopes. It sits in a heated copper block, wrapped in foil during the measurements. Four thermocouples, two at each end, monitor its temperature with a tolerance of 2 °C. The cell is tilted by about 3° so that the reflections of its windows leave the beam path. The focus lies about 2 mm from the wall that faces the detector. This shortens the way of the 795 nm photons through the vapor, which would absorb them again.
+The glass cell contains rubidium with both natural isotopes. It is placed in a heated copper block, which was wrapped in foil during the measurements. Four thermocouples, two at each end, monitor its temperature with a tolerance of 2 °C. The cell is tilted by about 3° so that the reflections of its windows leave the beam path. The focus lies about 2 mm from the wall that faces the detector. This distance shortens the path of the 795 nm photons through the vapor, where they could be reabsorbed.
 
 <p align="center">
   <img src="photographs/2025-07-01_cell_in_copper_block.jpg" width="60%" alt="Vapor cell in its copper block with two thermocouples marked">
 </p>
 
-**Fig. A5. The cell in its copper block, 1 July 2025.** *Two of the four thermocouples are at the positions marked 3 and 4.*
+**Fig. A5. Vapor cell in its copper block, 1 July 2025.** *Two of the four thermocouples are at the positions marked 3 and 4.*
 
 ## Detection
 
-An excited atom decays from 6S to 5P and then to 5S. The 795 nm photon of the second step is detected at right angles to the beam. A lens of 18 mm focal length and the 795 nm filter stand in one tube, which is mounted on the photomultiplier along the axis of its sensor. The filter suppresses the laser, the room light and the 780 nm light of the other decay path by about 50 dB.
+An excited atom decays from 6S to 5P and then to 5S. The 795 nm photon of the second step is detected perpendicular to the beam. A lens of 18 mm focal length and the 795 nm filter are mounted in one tube, which is attached to the photomultiplier along the axis of its sensor. The filter suppresses the laser light, the room light and the 780 nm light of the other decay path by about 50 dB.
 
-The lens images the focus on the photocathode of the photomultiplier (Hamamatsu R636-10 in a Thorlabs PXT1/M module), whose 12 mm length lies along the beam. The detector sees 6.8 mm of the beam. This follows from the assumed distance of 50 mm between lens and photocathode, which gives a magnification of 1.78. An amplifier with a gain of 10⁶ V/A follows, and the oscilloscope (Agilent DSO-X 3054A in its high resolution mode) stores 2000 samples in one second.
+The lens images the focus on the photocathode of the photomultiplier (Hamamatsu R636-10 in a Thorlabs PXT1/M module), whose 12 mm length is parallel to the beam. The detected length is 6.8 mm of the beam. This value follows from the assumed distance of 50 mm between lens and photocathode, which gives a magnification of 1.78. An amplifier with a gain of 10⁶ V/A follows, and the oscilloscope (Agilent DSO-X 3054A in its high resolution mode) stores 2000 samples in one second.
 
 <p align="center">
   <img src="photographs/2025-07-18_detection_region.jpg" width="75%" alt="Optical table with the wrapped cell, the photomultiplier module and the temperature controller">
 </p>
 
-**Fig. A6. The table during the campaign, 18 July 2025.** *The cell is under the foil in the center, with the photomultiplier module below it. The temperature controller is at the upper right.*
+**Fig. A6. Optical table during the campaign, 18 July 2025.** *The cell is under the foil in the center, with the photomultiplier module below it. The temperature controller is at the upper right.*
 
-## Campaign of 17 and 18 July 2025
+## Recording the spectra of 17 and 18 July 2025
 
-The drive power was varied between 25 and 225 mW at 130 °C, and the temperature between 70 and 130 °C at 225 mW. Each condition was recorded five times for each of the four components. The [acquisition log](../data/acquisition_log.csv) lists every file with its settings, and the reason if a file is not used.
+The drive power was varied between 25 and 225 mW at 130 °C, and the temperature between 70 and 130 °C at 225 mW. Each condition was recorded five times for each of the four components. The [acquisition log](../data/acquisition_log.csv) lists every file with its settings, and the reason if a file is excluded.
 
-What a repetition should record in addition is listed in the [plan of a new campaign](../chapters/17_new_campaign/README.md) (the scan ramp and the beam profile at the focus) and in the [proposal for the self-broadening](CAMPAIGN.md) (the vapor density).
+The additional quantities that a repetition should record are listed in the [proposal of a new campaign](../chapters/17_new_campaign/README.md) (the scan ramp and the beam profile at the focus) and in the [proposal for the self-broadening](CAMPAIGN.md) (the vapor density).

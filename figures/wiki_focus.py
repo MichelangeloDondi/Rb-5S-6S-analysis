@@ -26,7 +26,7 @@ def main():
     b.axvspan(-1e3 * COLLECTION_HALF_LENGTH, 1e3 * COLLECTION_HALF_LENGTH, color=FAINT, alpha=0.6, lw=0)
     b.plot(z, gaussian.intensity(np.zeros_like(z), 1e-3 * z), color=ORANGE, lw=1.3)
     b.plot(z, clipped.intensity(np.zeros_like(z), 1e-3 * z), color=BLUE, lw=1.3)
-    b.text(0, 0.07, "seen by\nthe detector", ha="center", va="bottom", linespacing=1.1)
+    b.text(0, 0.07, "detected\nlength", ha="center", va="bottom", linespacing=1.1)
     b.set(
         xlim=(-7.5, 7.5),
         ylim=(0, 1.08),

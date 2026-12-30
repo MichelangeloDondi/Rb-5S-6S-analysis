@@ -21,7 +21,7 @@ ATOM = component(85, 3)
 
 
 def area_from_one_atom(f=60.0):
-    """Area of the two side lines over that of the narrow line, for a fast atom in both beams and a weak drive."""
+    """Area of the two side lines over that of the narrow line, for a fast atom in both beams and a weak excitation."""
     nu, x, n = np.arange(-400.0, 400.0, 0.5), 6.5e6, 6000
     t = np.linspace(-PATH, PATH, 2 * n + 1)[:, None, None] / x
     u = np.exp(-2 * (x * t) ** 2) * (1 + np.cos(MHZ * f * t + np.array([[0.3], [2.4], [4.5]])))

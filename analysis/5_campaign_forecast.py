@@ -53,7 +53,7 @@ DESIGNS = {
 def one_sweep(setting, truth, sidebands: bool) -> tuple[float, float]:
     """Standard errors of the collisional width in MHz and of the frequency scale for a single sweep.
 
-    With sidebands the frequency scale and the height of every copy of the line are free, and the whole sweep over
+    With sidebands the frequency scale and the height of every replica of the line are free, and the whole sweep over
     85 MHz is used. Without them the scale is known exactly and one line is fitted in the window of the 2025 analysis.
     """
     peak, temperature, _ = setting.key

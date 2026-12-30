@@ -1,20 +1,20 @@
-"""The light of the decay that stays in the vapor, and what it does to the line.
+"""Radiation trapping: reabsorption of the fluorescence in a dense vapor, and its effect on the line.
 
 An atom that decays from 6S through 5P emits an infrared photon at 1324 or 1367 nm and then one at 795 or 780 nm. Both
 act on the other atoms around the beam.
 
-The second photon does not get far. At 130 °C another atom absorbs it after some ten micrometers, and it is emitted
-and absorbed again many times. Every absorption takes an atom out of its ground level. It stays in 5P for 27 ns and
-then falls into one of the two ground levels. Around the beam the driven level therefore holds fewer atoms.
+The mean free path of the second photon is short. At 130 °C another atom absorbs it after some ten micrometers, and it
+is emitted and absorbed again many times. Every absorption shelves an atom in 5P for 27 ns, from where it decays to one
+of the two ground levels. The population of the driven level around the beam is therefore reduced.
 
-The infrared photon meets the excited atoms of the beam. More of them stand in 6S than in every level of 5P, so it is
-copied more often than it is absorbed, and 6S decays faster.
+The infrared photon interacts with the excited atoms of the beam. The population of 6S exceeds that of every level of
+5P, so stimulated emission exceeds absorption, and 6S decays faster.
 
-Both effects grow with the density and with the signal itself, so they look like a stronger saturation.
+Both effects increase with the density and with the signal itself, so they resemble a stronger saturation.
 
-`follow` sends photons through the vapor and counts the atoms that they excite at every distance from the axis.
-`infrared_light` gives the infrared light. `TrappedLight` combines both with the answer of one atom to such light and
-gives the change of a line. `python -m rb5s6s.trapped` repeats its tables in an hour.
+`follow` is a Monte Carlo simulation of the photons and counts the atoms excited at every distance from the axis.
+`infrared_light` gives the infrared radiation. `TrappedLight` combines both with the response of one atom and gives the
+change of a line. `python -m rb5s6s.trapped` repeats its tables in an hour.
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ LEVELS = {
 INFRARED = {0.5: 1323.9e-9, 1.5: 1366.9e-9}  # wavelengths in m of the decays from 6S to the two levels 5P
 FAR = 1.5e-3  # m from the axis, where gains and losses are equal and a photon is given up
 RINGS = np.concatenate([[0.0], np.geomspace(4e-6, FAR, 44)])  # m, edges of the rings in which atoms are counted
-#: What the light of the other atoms does. An atom of the driven level that it excites is "lost" or only "stored" in 5P
+#: Effects of the trapped radiation. An atom of the driven level that it excites is "lost" or only "stored" in 5P
 #: until it returns, an atom of the other ground level may be "gained", and "infrared" light shortens the life of 6S
 KINDS = ("lost", "stored", "gained", "infrared")
 #: Radii of the Gaussians exp(-2 r^2 / (s w)^2) that describe these profiles, over the radius w of the beam
@@ -63,7 +63,7 @@ TEMPERATURES, WAISTS = (60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0), (20.0, 32
 
 
 def share(j_low, f_low, j_up, f_up, spin) -> float:
-    """Share of the decays of the level (j_up, f_up) that end in (j_low, f_low), of all that end in j_low."""
+    """Fraction of the decays of the level (j_up, f_up) that end in (j_low, f_low), of all that end in j_low."""
     if abs(f_up - f_low) > 1 or f_up == f_low == 0:
         return 0.0
     return (2 * f_low + 1) * (2 * float(j_up) + 1) * six_j(j_low, j_up, 1, f_up, f_low, spin) ** 2
@@ -99,7 +99,7 @@ def absorption_length(temperature_C: float) -> float:
 
 
 def follow(isotope: int, F: int, temperature_C: float, waist: float, photons: int, seed: int = 0, moving=True):
-    """Atoms that the trapped light excites, in the rings RINGS, for each excitation of 6S and each area waist^2.
+    """Atoms that the trapped radiation excites, in the rings RINGS, for each excitation of 6S and each area waist^2.
 
     The first row counts atoms of the driven level that will decay into the other one, the second row those that will
     return, and the third row atoms of the other ground level that will decay into the driven one. Every atom counts
@@ -311,7 +311,7 @@ def answers(own, workers=4):
     return np.moveaxis(found, 2, 1).astype(np.float32)
 
 
-# --- the trapped light as a sum of Gaussians, smooth in the density and in the radius of the beam ---
+# --- the trapped radiation as a sum of Gaussians, smooth in the density and in the radius of the beam ---
 
 DEGREES = (4, 3)  # powers of the logarithms of density and radius
 
@@ -347,7 +347,7 @@ def describe(found: dict) -> np.ndarray:
 
 
 class TrappedLight:
-    """What the light of the other atoms changes in a line, from the table trapped_light.npz."""
+    """Change of a line by radiation trapping, from the table trapped_light.npz."""
 
     def __init__(self):
         with np.load(TABLE) as data:

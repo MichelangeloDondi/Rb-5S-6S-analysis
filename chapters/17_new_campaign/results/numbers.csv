@@ -3,7 +3,10 @@ hours,5.5
 recordings,3960
 measurements,100
 deviation,3.0%
+"deviation, error",0.3%
 error,2.2%
+within 3%,78
+largest deviation,13%
 within one,61
 within two,92
 expected within one,68

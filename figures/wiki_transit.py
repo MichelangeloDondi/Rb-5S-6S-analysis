@@ -28,9 +28,7 @@ def main():
         a.text(0.93, 0.97 - 0.12 * i, f"{speed} m/s", color=color, ha="right", va="center")
     vapor = atomic_line(beam, 130, 85, half_length=0.0)
     b.plot(GRID, vapor / vapor.max(), color=INK, lw=1.6)
-    a.set(
-        xlim=(-0.75, 0.95), ylim=(0, 1.08), yticks=(0, 0.5, 1), xlabel="time (µs)", ylabel="intensity seen by the atom"
-    )
+    a.set(xlim=(-0.75, 0.95), ylim=(0, 1.08), yticks=(0, 0.5, 1), xlabel="time (µs)", ylabel="relative intensity")
     b.set(
         xlim=(-4, 4),
         ylim=(0, 1.08),

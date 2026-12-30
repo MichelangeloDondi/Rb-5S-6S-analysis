@@ -18,10 +18,10 @@ def atom(ax):
     text(ax, 0.9, 0.3, "speed v", color=BLUE, size=8)
     for side in (-1, 1):
         arrow(ax, (side * 4.2, -1.1), (side * 0.75, -1.1), LIGHT, 1.8)
-    text(ax, -2.5, -0.72, "photon from behind", size=8)
-    text(ax, 2.5, -0.72, "photon from the front", size=8)
-    text(ax, -2.5, -1.55, "seen at f (1 − v/c)", color=LIGHT, size=8)
-    text(ax, 2.5, -1.55, "seen at f (1 + v/c)", color=LIGHT, size=8)
+    text(ax, -2.5, -0.72, "co-propagating photon", size=8)
+    text(ax, 2.5, -0.72, "counter-propagating photon", size=8)
+    text(ax, -2.5, -1.55, "frequency f (1 − v/c)", color=LIGHT, size=8)
+    text(ax, 2.5, -1.55, "frequency f (1 + v/c)", color=LIGHT, size=8)
     text(ax, 0, -2.35, "sum = 2f for every speed", weight="bold", size=8.5)
     ax.set(xlim=(-4.4, 4.4), ylim=(-2.9, 0.9), aspect="equal")
     ax.axis("off")
@@ -42,8 +42,8 @@ def main():
     top = (line + pedestal).max()
     b.semilogy(nu, (line + pedestal) / top, color=INK, lw=1.1)
     b.fill_between(nu, 1e-6, pedestal / top, color=ORANGE, alpha=0.35, lw=0)
-    b.text(90, 0.3, "one photon from each side", va="center")
-    b.text(520, 6e-3, "two photons from\nthe same side", color=ORANGE, va="center", linespacing=1.1)
+    b.text(90, 0.3, "one photon from each beam", va="center")
+    b.text(520, 6e-3, "two photons from\nthe same beam", color=ORANGE, va="center", linespacing=1.1)
     b.set(
         xlim=(-1500, 1500),
         ylim=(1e-4, 1.6),

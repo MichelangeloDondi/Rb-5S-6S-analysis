@@ -1,28 +1,28 @@
 # Noise of the laser frequency
 
-No laser has a constant frequency. How its noise changes the line depends on how fast the frequency moves.
+The effect of laser frequency noise on the line depends on the time scale of the fluctuations relative to the lifetime of the excited state and to the duration of a sweep.
 
 <p align="center">
-  <img src="../../figures/wiki_laser_noise.png" width="100%" alt="Laser frequency against time with a slow and a fast part, and the line for three sizes of the slow noise">
+  <img src="../../figures/wiki_laser_noise.png" width="100%" alt="Laser frequency against time with a slow and a fast part, and the line for three magnitudes of the slow noise">
 </p>
 
-**Fig. 1. A wandering laser.** *(a) Simulated laser frequency (red) with its slow part (black). (b) The line without collisions for three sizes of the slow noise.*
+**Fig. 1. Slow and fast noise of the laser frequency.** *(a) Simulated laser frequency (red) with its slow part (black). (b) Line without collisions for three magnitudes of the slow noise.*
 
-## Slow, fast and very slow
+## Slow noise, fast noise and drift
 
-- Slow noise hardly moves the frequency during the life of an excited atom, which is 46 ns. Each atom then sees a laser with a constant but slightly wrong frequency. The recorded line is the average over these frequencies, a sum of shifted copies of the line. For a Gaussian distribution this adds a Gaussian width.
-- Fast noise changes the frequency many times during the life of the atom. The atom feels only the average of the phase, and the line gets an additional Lorentzian width. This looks exactly like a broadening by [collisions](self-broadening-and-vapor-density.md).
-- A drift over seconds moves the whole line. A steady drift during one sweep stretches or compresses the line. A random one makes the line lean to one side, as in the sweeps of 2025 ([chapter 8](../../chapters/08_recording/README.md)). A drift between two sweeps moves its center.
+- Slow noise changes the frequency only negligibly during the lifetime of an excited atom, which is 46 ns. Each atom then interacts with light of a constant frequency that deviates slightly from the nominal one. The recorded line is the average over these frequencies. For a Gaussian distribution of the deviations this adds a Gaussian width.
+- Fast noise changes the frequency many times during the lifetime of the atom. The atom responds only to the average of the phase, and the line acquires an additional Lorentzian width. This broadening is indistinguishable from a [collisional broadening](self-broadening-and-vapor-density.md).
+- A drift over seconds displaces the entire line. A steady drift during one sweep stretches or compresses the line. A random drift causes an asymmetry, as in the sweeps of 2025 ([chapter 8](../../chapters/08_recording/README.md)). A drift between two sweeps displaces the center.
 
-The slow noise of the 2025 measurement is about 0.37 MHz (rms) on the axis of the transition. It has little effect on the width of the line, 5.3 MHz, but a large one on what its shape seems to say ([chapter 5](../../chapters/05_collisions_laser/README.md)).
+The slow noise of the 2025 measurement is about 0.37 MHz (rms) on the transition axis. It has a small effect on the linewidth of 5.3 MHz, but a large effect on parameters derived from the line shape ([chapter 5](../../chapters/05_collisions_laser/README.md)).
 
-## What helps
+## Separating and reducing the noise
 
-The two kinds of noise have different shapes, so a fit can tell them apart in part. A change of the density moves the collisions and not the laser. Two different sweep speeds show the drift. A lock to a stable cavity removes the slow part, and a reference line recorded at the same time removes the drift.
+The two types of noise have different line shapes, so a fit separates them partially. A change of the density affects the collisional width alone. Two different sweep speeds reveal the drift. A lock to a stable cavity suppresses the slow noise, and a reference line recorded simultaneously removes the drift.
 
 ## Example
 
-The full width at half maximum for three sizes of the slow noise:
+The following program calculates the full width at half maximum for three magnitudes of the slow noise:
 
 ```python
 import numpy as np

@@ -1,4 +1,4 @@
-"""Chapter 13. The total error.
+"""Chapter 13. Uncertainty budget with instrumental imperfections.
 
 python run.py cut      results/cut_beam.csv, the lines of the beam of 2025 at five powers, two minutes
 python run.py blind    results/blind.csv, analysis of the hidden lines of the second program
@@ -42,13 +42,13 @@ from rb5s6s.reference import (  # noqa: E402
 )
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import at, jitter, nodes, refine  # noqa: E402
-from rb5s6s.style import BLUE, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise  # noqa: E402
 from rb5s6s.three_ways import by_center, information_of_moments  # noqa: E402
 from rb5s6s.two_beams import RealLine, changes, ring_of_fiber  # noqa: E402
 
 HOUR = 6000  # sweeps of 50 MHz in one hour, at 85 MHz per second
-OLD = COMPLETE.with_(temperature=130.0, trapped=False, soft=False)  # what the lines of the second program contain
+OLD = COMPLETE.with_(temperature=130.0, trapped=False, soft=False)  # contents of the lines of the second program
 
 
 def calculate_cut():
@@ -80,7 +80,7 @@ def change_by_ring(power):
 
 
 def taken_as_gaussian(change):
-    """Result of the joint fit, which knows only Gaussian beams, for sweeps of a beam that changes the line."""
+    """Result of the joint fit with Gaussian beams for sweeps of an imperfect beam."""
     conditions = []
     for power in POWERS:
         c = Run(COMPLETE.with_(power=power), HOUR / len(POWERS)).condition(stable=True)
@@ -123,16 +123,16 @@ def read(name):
 
 #: The imperfections with their sizes as the figure shows them
 SHOWN = {
-    "detector": "detector, 0.3%",
-    "trapped light": "trapped light, 20%",
-    "ripple of the sweep": "ripples, 1 kHz",
+    "detector": "detector compression, 0.3%",
+    "trapped light": "radiation trapping, 20%",
+    "ripple of the sweep": "sweep ripple, 1 kHz",
     "drift of the laser": "laser drift, 3 kHz",
-    "bend of the sweep": "bend, 20 kHz",
-    "returning beam": "returning beam, 1% each",
-    "oval focus": "oval focus",
+    "bend of the sweep": "sweep curvature, 20 kHz",
+    "returning beam": "misalignment, 1% each",
+    "oval focus": "astigmatism",
     "halo": "halo, 1%",
-    "ring": "ring of the beam, 1%",
-    "place of the focus": "place of the focus, 0.5 mm",
+    "ring": "higher-order mode, 1%",
+    "place of the focus": "focus position, 0.5 mm",
     "ratios of the powers": "power ratios, 0.3%",
 }
 
@@ -143,7 +143,7 @@ def draw(parts, times, curves, bars, blind):
     groups = sorted(GROUPS, key=lambda g: -parts[g][0])
     for i, group in enumerate(groups):
         ignored, fitted = parts[group]
-        p.barh(-i + 0.2, 100 * ignored, height=0.36, color=MUTED, lw=0, label="ignored" if i == 0 else None)
+        p.barh(-i + 0.2, 100 * ignored, height=0.36, color=MUTED, lw=0, label="neglected" if i == 0 else None)
         p.barh(-i - 0.2, 100 * fitted, height=0.36, color=BLUE, lw=0, label="fitted" if i == 0 else None)
     p.set_yticks([-i for i in range(len(groups))], [SHOWN[g] for g in groups], size=7)
     p.legend(loc="lower right", handlelength=0.8, borderpad=0, labelspacing=0.25)
@@ -159,7 +159,7 @@ def draw(parts, times, curves, bars, blind):
         for k, (value, color) in enumerate(zip(values, (MUTED, BLUE, LIGHT))):
             r.bar(i + 0.28 * (k - 1), 100 * value, width=0.26, color=color, lw=0)
             r.text(i + 0.28 * (k - 1), 100 * value + 0.06, f"{100 * value:.1f}", ha="center", size=7)
-    r.set_xticks(range(len(bars)), [f"{name}{chr(10)}laboratory" for name in bars])
+    r.set_xticks(range(len(bars)), [f"{technical(name)}{chr(10)}calibration" for name in bars])
     for name, color in (("alpha", BLUE), ("gain", ORANGE)):
         x, y, e = (np.array([b[k] for b in blind if b["quantity"] == name]) for k in ("true", "found", "error"))
         s.errorbar(x, y, e, fmt="o", color=color, ms=3, mfc="white", lw=1)
@@ -169,17 +169,18 @@ def draw(parts, times, curves, bars, blind):
     for axis in (q.xaxis, q.yaxis):
         axis.set_major_formatter("{x:g}")
         axis.set_minor_locator(NullLocator())
-    p.set(xlabel="error of the polarizability (%)")
-    q.set(xlabel="recording time (min)", ylabel="error of the polarizability (%)")
-    r.set(ylabel="total error after one hour (%)")
-    s.set(xlabel="value in the lines", ylabel="value of the fit", xlim=(0.6, 1.5), ylim=(0.6, 1.5))
+    p.set(xlabel="polarizability change (%)")
+    q.set(xlabel="recording time (min)", ylabel="polarizability uncertainty (%)")
+    r.set(ylabel="total uncertainty after one hour (%)")
+    s.set(xlabel="true value", ylabel="fitted value", xlim=(0.6, 1.5), ylim=(0.6, 1.5))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "total_error.png")
 
 
 def usual(count, intensity):
-    """Total error of the usual analysis: noise, laser drift, ratios of the powers, detected length and intensity."""
+    """Total error of the line-center analysis: noise, laser drift, ratios of the powers, detected length and
+    intensity."""
     each = count / len(POWERS)
     laser = np.hypot(STABILITY / each**0.5, SIZES["laser"])
     found = by_center(series(COMPLETE, COMPLETE, count=each), reference=laser, start=dict(START))
@@ -290,7 +291,7 @@ def main():
     texts["with a calibrated detector"] = percent(better["fitted"])
     filtered = budget(names, matrix, known=("beta",), sizes={"compression": 0.0016})  # the gray filter of chapter 15
     texts["with the loss from one day"] = percent(filtered["fitted"])
-    nothing = budget(names, matrix, known=("beta",), sizes={"trapped": 1.0})  # the model lacks this light
+    nothing = budget(names, matrix, known=("beta",), sizes={"trapped": 1.0})  # the model omits this effect
     texts["trapped light, left out"] = percent(nothing["trapped light"][0])
     texts["returning beam"] = percent(parts["returning beam"][0])
     texts["ring of a fiber"] = percent(abs(taken_as_gaussian(change_by_ring)["alpha"] - 1.0))

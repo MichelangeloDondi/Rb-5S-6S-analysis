@@ -1,7 +1,7 @@
-"""The polarizability from a series of powers, in three ways.
+"""Polarizability from a power series with three analyses.
 
-(a) `by_center` is the usual analysis, the center of a symmetric profile against the power. (b) `by_fit` without a
-stable laser reads the shape of the lines alone. (c) `by_fit` with a stable laser is the joint fit of centers and
+(a) `by_center` is the line-center analysis, the center of a symmetric profile against the power. (b) `by_fit` without a
+stable laser uses the shape of the lines alone. (c) `by_fit` with a stable laser is the joint fit of centers and
 shapes. `by_moments` replaces the samples of every line by its center and a few generalized moments. The result is
 always the polarizability over its calculated value.
 """
@@ -71,7 +71,7 @@ def by_center(series, known=None, reference=0.0, factor=2.0 / 3.0, start=None, f
 def by_fit(series, reference=np.inf, known=None, start=None, fixed=None) -> Estimate:
     """Joint fit of all sweeps. With a finite `reference` the centers take part, otherwise only the shape.
 
-    `known` holds what the laboratory measured beforehand, as {name: (value, error)} for the waist and the gain, both
+    `known` holds external measurements, as {name: (value, error)} for the waist and the gain, both
     over their nominal values, and for the compression of the detector at the largest signal of the series. `start`
     holds the first values of the fitted quantities, and `fixed` those that are taken as known.
     """
@@ -187,9 +187,9 @@ def slopes_of_moments(condition, names, of_line, moments=FOUR):
 
 
 def information_of_moments(conditions, start, moments=FOUR) -> np.ndarray:
-    """What the center and the moments of each line know of the shared parameters, as JointFit.information for samples.
+    """Fisher information of the center and the moments of each line, as JointFit.information for samples.
 
-    The faults of the apparatus may be among the parameters. Each condition holds the mean of its sweeps.
+    Instrumental imperfections may be among the parameters. Each condition holds the mean of its sweeps.
     """
     fit = JointFit(conditions, start)
     matrix = np.zeros((len(fit.names), len(fit.names)))

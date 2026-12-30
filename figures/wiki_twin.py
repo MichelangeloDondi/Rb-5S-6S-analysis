@@ -38,7 +38,7 @@ def main():
             1.55,
             ORANGE,
             "Digital twin",
-            "sum over the\npaths of the atoms",
+            "sum over the\natomic trajectories",
             "noise and errors of\nthe frequency axis",
             simulated_sweep(),
         ),
@@ -57,7 +57,10 @@ def main():
         arrow(ax, (8.65, y), (9.2, y), MUTED)
     text(ax, 7.25, 0.0, "detuning (MHz)", size=6.5, va="bottom")
     box(ax, 9.2, 2.88, 1.95, 3.9, "noise model\nand\njoint fit", ec=GREEN, lw=1.4)
-    for y, words in ((4.2, "coefficient\nwith its error"), (1.55, "recovered value,\ncompared with\nthe injected one")):
+    for y, words in (
+        (4.2, "coefficient\nwith uncertainty"),
+        (1.55, "recovered value,\ncompared with\nthe injected one"),
+    ):
         arrow(ax, (11.15, y), (11.65, y), MUTED)
         text(ax, 11.75, y, words, ha="left", color=INK, size=7.5)
     save(fig, "wiki_twin")

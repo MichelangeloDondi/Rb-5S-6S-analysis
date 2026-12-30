@@ -57,7 +57,7 @@ def main():
             r = rows[name, 43]
             a.errorbar(r["beta_khz"], y, xerr=r["beta_err_khz"], fmt="o", color=BLUE, mec="white", mew=0.5, lw=1.0)
             ticks.append(y)
-            labels.append(NAMES.get(name, name))
+            labels.append(NAMES.get(name, name).replace("collected", "detected"))
     a.text(theory["value"], 0.95, "theory", ha="center", va="bottom")
     a.set(
         xlim=(2.6, 9.1),
@@ -74,7 +74,7 @@ def main():
         "vapor density": "vapor density",
         "waist, 1 µm": "waist, ±1 µm",
         "light shift, calculated": "light shift",
-        "collected length, 2 mm": "collected length, ±2 mm",
+        "collected length, 2 mm": "detected length, ±2 mm",
         "total": "total",
     }
     for i, (key, name) in enumerate(names.items()):

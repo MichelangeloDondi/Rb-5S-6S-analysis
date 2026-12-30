@@ -36,7 +36,8 @@ def second_program():
 
 
 def direct_sum(power=0.225, size=0.1):
-    """Height lost by the light of the vapor from the equations of chapter 3 on every path, over that of the tables.
+    """Loss of height by radiation trapping from the equations of chapter 3 on every trajectory, over that of the
+    tables.
 
     The light has `size` times its calculated strength, so that the first order is enough.
     """

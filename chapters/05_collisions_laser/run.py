@@ -1,6 +1,6 @@
-"""Chapter 5. What the density of the vapor and the laser do to the line.
+"""Chapter 5. Collisions, radiation trapping and laser noise.
 
-python run.py photons    results/photons.csv, atoms that the trapped light excites, a minute
+python run.py photons    results/photons.csv, atoms that the trapped radiation excites, a minute
 python run.py            the images common_broadening, trapped_light and detected, and the tables of the page, a minute
 """
 
@@ -77,7 +77,7 @@ def one_temperature(temperature):
 
 
 def count_photons():
-    """Atoms that the trapped light excites, in rings around the beam, for three temperatures."""
+    """Atoms that the trapped radiation excites, in rings around the beam, for three temperatures."""
     area, rows = np.diff(RINGS**2), []
     with ProcessPoolExecutor(3) as pool:
         for temperature, counts, errors_ in pool.map(one_temperature, SHOWN):
@@ -92,7 +92,7 @@ def count_photons():
 
 
 def height_lost(setting):
-    """Share of the height that a line loses by the light that stays in the vapor."""
+    """Relative loss of height of a line by radiation trapping."""
     with_it, without = (curves(setting.with_(trapped=v), **WIDTHS)["line"].max() for v in (True, False))
     return 1.0 - with_it / without
 
@@ -111,7 +111,8 @@ def infrared_share(setting):
 
 
 def draw_trapped_light():
-    """The first figure of the appendix: what the photons do to the atoms, and the atoms to the line."""
+    """First figure of the appendix: shelving and optical pumping by the trapped radiation, and the change of the
+    line."""
     fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.35), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     with open(HERE / "results" / "photons.csv", encoding="utf-8") as f:
@@ -124,7 +125,7 @@ def draw_trapped_light():
         p.errorbar(at_r, 100 * count, 100 * error, fmt="o", color=color, mfc="white", ms=2.5, lw=0.8)
         curve = trapped_light().profile((85, 3), 130.0, 43e-6, 1e-6 * x, kind) / middle
         p.plot(x, 100 * curve, color=color)
-    for x_, y, text, color in ((50, 26, "stored in 5P", BLUE), (52, 7.6, "lost", ORANGE), (3, 2.8, "gained", GREEN)):
+    for x_, y, text, color in ((50, 26, "shelved in 5P", BLUE), (52, 7.6, "removed", ORANGE), (3, 2.8, "added", GREEN)):
         p.text(x_, y, text, color=color, va="center")
     p.plot(x, 50 * np.exp(-4 * (x / 43) ** 2), color=LIGHT, lw=0.9, ls=(0, (4, 2)))
     for t, color in zip(SHOWN, ("#0f4c94", BLUE, "#8dbdf0")):
@@ -138,19 +139,19 @@ def draw_trapped_light():
     r.legend(loc="upper left", handlelength=0.9, borderpad=0, labelspacing=0.25)
     p.set(xlim=(0, 120), ylim=(0, 60), xlabel="distance from the axis (µm)", ylabel="atoms (% of the excitations)")
     q.set(xlim=(-15, 15), xlabel="detuning (MHz)", ylabel="change of the line (% of the height)")
-    r.set(xlabel="temperature (°C)", ylabel="height lost (%)", xlim=(70, 135), ylim=(0, None))
+    r.set(xlabel="temperature (°C)", ylabel="loss of height (%)", xlim=(70, 135), ylim=(0, None))
     for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "trapped_light.png")
 
 
 def draw_detected():
-    """The second figure of the appendix: gain along the beam, and the part of the beam that the detector sees."""
+    """Second figure of the appendix: gain and detection efficiency along the beam."""
     fig, (p, q, r) = plt.subplots(1, 3, figsize=(WIDTH, 2.35), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     temperatures = np.linspace(70, 135, 14)
     for waist, color in ((43e-6, INK), (25e-6, GREEN)):
-        # the shares of the excited atoms hardly depend on the temperature, so one calculation gives all of them
+        # the excited fractions depend only weakly on the temperature, so one calculation is sufficient
         one = gain_exponent(SETTING.with_(waist=waist, temperature=110.0)) / density(110.0)
         p.plot(temperatures, [one * density(t) for t in temperatures], color=color, label=f"{1e6 * waist:.0f} µm")
     p.axhline(LIMIT, color=MUTED, lw=0.9, ls=(0, (4, 2)))
@@ -161,16 +162,16 @@ def draw_detected():
         r.plot(z, seen(1e-3 * z, COLLECTION_HALF_LENGTH, t), color=color)
     r.plot((0, 1e3 * COLLECTION_HALF_LENGTH, 1e3 * COLLECTION_HALF_LENGTH, 10), (1, 1, 0, 0), color=MUTED, lw=0.8)
     q.legend(loc="lower right", handlelength=0.9, borderpad=0, labelspacing=0.25)
-    p.set(xlabel="temperature (°C)", ylabel="exponent of the infrared gain", xlim=(70, 135), ylim=(0, 20))
+    p.set(xlabel="temperature (°C)", ylabel="infrared gain exponent", xlim=(70, 135), ylim=(0, 20))
     p.set_yticks((0, 5, 10, 15, 20))
-    q.set(xlabel="distance along the beam (mm)", ylabel="photons from closer (share)", xlim=(0, 10), ylim=(0, 1.02))
-    r.set(xlabel="distance from the focus (mm)", ylabel="share that the detector sees", xlim=(0, 10), ylim=(0, 1.05))
+    q.set(xlabel="distance along the beam (mm)", ylabel="cumulative fraction of photons", xlim=(0, 10), ylim=(0, 1.02))
+    r.set(xlabel="distance from the focus (mm)", ylabel="detection efficiency", xlim=(0, 10), ylim=(0, 1.05))
     for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "detected.png")
 
 
-SHOWN = (130.0, 110.0, 90.0)  # °C, in the figure of the trapped light
+SHOWN = (130.0, 110.0, 90.0)  # °C, in the figure of the trapped radiation
 WIDER = (8, 11, 13, *range(15, 44, 2))  # first ones of the rings that are taken together in the figure
 KIND_COLORS = {"stored": BLUE, "lost": ORANGE, "gained": GREEN}
 
@@ -190,7 +191,7 @@ def main():
         lower = upper
     for name, y, color in (("natural width", 3.2, INK), ("transit", 4.2, INK)):
         p.text(0.7, y, name, color=color, va="center")
-    for name, color, x, y, place in (("light", LIGHT, 0.9, 4.97, 0.45), ("laser", ORANGE, 5.0, 5.14, 3.0)):
+    for name, color, x, y, place in (("trapping", LIGHT, 0.9, 4.97, 0.45), ("laser", ORANGE, 5.0, 5.14, 6.0)):
         p.annotate(name, (x, y), (place, 5.6), color=color, arrowprops={"arrowstyle": "-", "color": color, "lw": 0.7})
     p.text(70, 5.95, "collisions", color=VIOLET, ha="right")
 
@@ -212,7 +213,7 @@ def main():
     ellipse(s, one, center, color=MUTED, ls=(0, (4, 2)))
     ellipse(s, four, center, color=GREEN)
     s.plot(*center, "+", color=INK)
-    s.text(3.475, 0.1413, "130 °C alone", color=MUTED, ha="center")
+    s.text(3.475, 0.1413, "130 °C only", color=MUTED, ha="center")
     s.text(3.41, 0.1322, "four\ntemperatures", color=GREEN, ha="left")
     alone, series = one[0, 0] ** 0.5, four[0, 0] ** 0.5
 

@@ -1,56 +1,56 @@
-# 1. Transit
+# 1. Transit-time broadening
 
-An atom of the vapor at 130 °C crosses a beam with a waist of 43 µm in <!--v:time to cross two radii-->0.3 µs<!--/v-->. This short time alone makes a line <!--v:width without decay-->1.44 MHz<!--/v--> wide with the shape exp(−|ν|/b). Together with the decay of the upper level the line is <!--v:width with decay-->5.08 MHz<!--/v--> wide.
+An atom of the vapor at 130 °C crosses a beam with a waist of 43 µm in <!--v:time to cross two radii-->0.3 µs<!--/v-->. This finite interaction time alone results in a line with a width of <!--v:width without decay-->1.44 MHz<!--/v--> and the shape exp(−|ν|/b). Together with the decay of the upper level the linewidth is <!--v:width with decay-->5.08 MHz<!--/v-->.
 
-This chapter follows thermal atoms on straight paths through a Gaussian beam. The next four chapters add the light shift, the strong drive and the real beams, and then the collisions and the laser noise.
+This chapter considers thermal atoms on straight trajectories through a Gaussian beam. The next four chapters add the light shift, saturation and optical pumping, imperfect beams, and finally collisions and laser noise.
 
 <p align="center">
-  <img src="images/transit.png" width="100%" alt="Paths of three atoms through the beam, their spectra, the line of all atoms, and its width against the waist">
+  <img src="images/transit.png" width="100%" alt="Trajectories of three atoms through the beam, their spectra, the line of the vapor, and its width against the waist">
 </p>
 
-**Fig. 1.1. From the atoms to the line.** *(a) Three atoms cross the focus. The dashed circle has the radius of the waist. (b) Their spectra without decay. Atom 2 is fast, atom 3 is slow. (c) The line of all atoms, scaled to the same height. (d) Full width at half maximum. Circles: calculation atom by atom. Lines: closed formula.*
+**Fig. 1.1. Line shape from atomic trajectories.** *(a) Three atoms cross the focus. The dashed circle has the radius of the waist. (b) Their spectra without decay. Atom 2 is fast, atom 3 is slow. (c) Line of the thermal vapor, normalized to the same height. (d) Full width at half maximum. Circles: numerical sum over the atoms. Lines: closed-form expression.*
 
-## One atom
+## Excitation spectrum of a single atom
 
-Two photons of the same frequency, one from each beam, lift the atom from 5S to 6S. The atom sees one of them shifted up and the other shifted down by the Doppler effect. Their sum does not depend on the speed. What remains is the time that the atom spends in the light.
+Two photons of the same frequency, one from each beam, excite the atom from 5S to 6S. The Doppler effect shifts one photon to higher and the other to lower frequency by the same amount. Their sum is therefore independent of the velocity, and the remaining broadening results from the finite time that the atom spends in the beam.
 
-An atom with the speed $v$ on a path at the distance $r$ from the axis sees the intensity
+An atom with the speed $v$ on a trajectory at the distance $r$ from the axis experiences the intensity
 
 $$ u(t) = \exp\left( - 2 \frac{r^2 + v^2 t^2}{w_0^2} \right) $$
 
-relative to the center of the focus. The two-photon excitation follows this intensity. For a weak drive the spectrum of the atom is the squared Fourier transform of $u(t)$:
+relative to the center of the focus. The amplitude of the two-photon excitation follows this intensity. In the weak-field limit the spectrum of the atom is the squared Fourier transform of $u(t)$:
 
 $$ P(\nu) \propto \frac{1}{v^2} \exp\left( - \frac{4 r^2}{w_0^2} \right) \exp\left( - \frac{\pi^2 w_0^2 \nu^2}{v^2} \right) . $$
 
-A slow atom has a narrow and high spectrum, a fast atom a wide and low one (Fig. 1.1b). Here $\nu$ is the detuning of the sum of the two photons, as in all chapters.
+A slow atom has a narrow and high spectrum, a fast atom a broad and low one (Fig. 1.1b). In all chapters the detuning $\nu$ refers to the sum of the two photon frequencies.
 
-## All atoms
+## Average over the thermal vapor
 
-The number of atoms that cross the beam with the speed $v$ is proportional to $v^2 \exp(-v^2/v_p^2)$. The most probable speed is $v_p = \sqrt{2 k_B T / m}$, which is <!--v:most probable speed-->281 m/s<!--/v--> for ⁸⁵Rb at 130 °C. Slow atoms have the highest spectra but cross the beam rarely. The two factors cancel, and the sum has a closed form ([appendix](APPENDIX.md), [Biraben et al. 1979](https://doi.org/10.1051/jphys:01979004005044500)):
+The number of atoms that cross the beam with the speed $v$ is proportional to $v^2 \exp(-v^2/v_p^2)$. The most probable speed is $v_p = \sqrt{2 k_B T / m}$, which is <!--v:most probable speed-->281 m/s<!--/v--> for ⁸⁵Rb at 130 °C. Slow atoms have the highest spectra but cross the beam less frequently. The two dependences on the speed cancel, and the average has a closed form ([appendix](APPENDIX.md), [Biraben et al. 1979](https://doi.org/10.1051/jphys:01979004005044500)):
 
 $$ L(\nu) \propto \exp\left( - \frac{|\nu|}{b} \right) , \qquad b = \frac{v_p}{2 \pi w_0} . $$
 
 For 43 µm and 130 °C the transit rate $b$ is <!--v:b-->1.04 MHz<!--/v-->.
 
-## The decay of the upper level
+## Natural width of the 6S level
 
-The level 6S lives for <!--v:lifetime of 6S-->45.6 ns<!--/v-->, which gives the natural width Γ of <!--v:natural width-->3.49 MHz<!--/v-->. Most atoms decay while they are still in the beam, so the calculation follows every atom together with its decay. For a weak drive the result is also known in closed form. The Fourier transform of the line is
+The lifetime of 6S is <!--v:lifetime of 6S-->45.6 ns<!--/v-->, which corresponds to a natural width Γ of <!--v:natural width-->3.49 MHz<!--/v-->. Most atoms decay while they are still in the beam, so the calculation includes the decay on every trajectory. In the weak-field limit the result is also known in closed form. The Fourier transform of the line is
 
 $$ \tilde L(t) = \frac{\exp(-\pi \Gamma |t|)}{1 + (2 \pi b t)^2} . $$
 
-The width of the line depends on the waist and on the temperature only through $b$. At 70 °C it is <!--v:width at 70 °C-->4.93 MHz<!--/v-->, and with a waist of 22 µm it is <!--v:width at 22 µm-->6.9 MHz<!--/v--> (Fig. 1.1d). The line therefore measures the ratio of speed and waist, once the other broadenings are known (chapter 15).
+The linewidth depends on the waist and on the temperature only through $b$. At 70 °C it is <!--v:width at 70 °C-->4.93 MHz<!--/v-->, and with a waist of 22 µm it is <!--v:width at 22 µm-->6.9 MHz<!--/v--> (Fig. 1.1d). The line therefore determines the ratio of thermal speed and waist, once the other broadening mechanisms are known (chapter 15).
 
-## How it is calculated
+## Calculating the line from a single-atom table
 
-In a Gaussian beam every path is a weaker copy of the path through the center. One table of [one atom on the axis](../../rb5s6s/atom.py) therefore gives the line for every waist, temperature and power. The [line of the vapor](../../rb5s6s/vapor.py) is a sum over this table.
+In a Gaussian beam the intensity on every trajectory is proportional to that on the trajectory through the center. A single table of [one atom on the axis](../../rb5s6s/atom.py) therefore yields the line for every waist, temperature and power. The [line of the vapor](../../rb5s6s/vapor.py) is a weighted sum over this table.
 
-The result agrees with the closed line within 9 × 10⁻⁷ of its height, and its area with the closed value within 3 × 10⁻⁷. With a speed that is wrong by √2 the first difference would be 8%.
+The result agrees with the closed-form line within 9 × 10⁻⁷ of its height, and its area with the closed-form value within 3 × 10⁻⁷. A thermal speed with an error of a factor √2 would cause a deviation of 8%.
 
-## How to repeat
+## Reproducing the results
 
 ```bash
 python chapters/01_transit/run.py      # figure and numbers
 python chapters/01_transit/checks.py   # checks
 ```
 
-Both take a few seconds. The first run on a computer calculates the table, which takes about two minutes on five processors.
+Both commands take several seconds. The first run on a computer calculates the table, which takes about two minutes on five processors.

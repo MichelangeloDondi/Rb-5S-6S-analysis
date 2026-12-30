@@ -1,17 +1,17 @@
-"""Two beams that do not match, and beams that are not Gaussian: what they do to the line.
+"""Line of two mismatched or non-Gaussian beams.
 
-The returning beam can miss the forward one in place, direction, width and focus. At the focus two complex numbers hold
-all of this, as long as it is small:
+The retroreflected beam can differ from the forward beam in position, direction, waist and axial focus position. Two
+complex numbers describe small differences at the focus:
 
     A = a + i b    a  distance of the two axes over the waist
                    b  angle between them over the divergence w / z_R of the beam
     E = e + i c    e  relative difference of the two waists
                    c  distance of the two foci over 2 z_R
 
-The share |A|^2 + |E|^2 of the light does not return into the fiber that the beam came from. At the distance z from the
-focus the numbers turn by the Gouy phase G = arctan(z / z_R): A by -G and E by -2 G. The real parts give the two beams
-different intensities, which raises the light shift over the coupling. The imaginary parts give the coupling a phase
-that changes across the beam, which broadens the line. Every effect on the line goes with a square (appendix of
+The fraction |A|^2 + |E|^2 of the light is not coupled back into the fiber that delivers the beam. At the distance z
+from the focus the numbers turn by the Gouy phase G = arctan(z / z_R): A by -G and E by -2 G. The real parts give the
+two beams different intensities, which raises the light shift over the coupling. The imaginary parts give the coupling a
+phase that changes across the beam, which broadens the line. Every effect on the line goes with a square (appendix of
 chapter 4).
 
 An atom on a path sees time profiles that differ a little from exp(-2 s^2) with s = v t / w. The file two_beams.npz
@@ -44,18 +44,18 @@ from .wide import Wide
 TABLE = Path(__file__).resolve().parent / "two_beams.npz"
 SHIFTS, COUPLINGS, RATES, DETUNINGS = (13, 6.0), (10, 6.0), 36, 64  # nodes, and the largest value in MHz
 REACH = 3.2  # a path begins and ends at this s, and at 5.2 for a halo
-#: What the table holds: the atom itself, the derivatives by k for the light shift times 1 + k s^2 and 1 + k s^4, the
+#: Contents of the table: the atom itself, the derivatives by k for the light shift times 1 + k s^2 and 1 + k s^4, the
 #: same for light shift and coupling together, the change by the phase 2 c s^2 of the coupling over c^2, and the
 #: derivative by k for light shift and coupling with the profile exp(-2 s^2) + k exp(-s^2 / 2)
 PROFILES = ("plain", "shift 2", "shift 4", "both 2", "both 4", "phase", "halo")
 
-#: The differences of real beams, each with the size that a careful laboratory reaches. The first six are squares. Each
-#: of them stands for 1% of the light that does not return into the fiber. "twist" is E for a returning beam that is
-#: oval, with opposite signs for its two axes. "polarization" is the square of the angle between the polarizations.
-#: Then two for both beams together: the square of the relative difference of the two waists of an oval focus, and the
-#: square of half of the distance between its two foci over z_R. "moved" is the square of the distance in mm between the
-#: focus and the middle of the detected length. "halo" is the share of the power in a halo twice as wide as the beam,
-#: and "ring" the amplitude of the ring mode, which a beam from a fiber contains.
+#: Mismatch parameters of the beams, each with the magnitude of a carefully aligned experiment. The first six are
+#: squares. Each of them stands for 1% of the light that does not return into the fiber. "twist" is E for a
+#: retroreflected beam that is oval, with opposite signs for its two axes. "polarization" is the square of the angle
+#: between the polarizations. Then two for both beams together: the square of the relative difference of the two waists
+#: of an oval focus, and the square of half of the distance between its two foci over z_R. "moved" is the square of the
+#: distance in mm between the focus and the middle of the detected length. "halo" is the share of the power in a halo
+#: twice as wide as the beam, and "ring" the amplitude of the ring mode, which a beam from a fiber contains.
 SIZES = {
     "distance": 0.01,
     "angle": 0.01,
@@ -296,7 +296,7 @@ def _place(p, z, transit, retro) -> dict:
 def changes(setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=1.0, speed=1.0) -> dict:
     """Changes of the line by the differences SIZES, for the value 1 of each, at the detunings spectrum.NU.
 
-    The quantities are those of model.curves. The width by collisions and the light of the vapor change these small
+    The quantities are those of model.curves. The width by collisions and the trapped radiation change these small
     changes by little and are left out.
     """
     if alpha * gain * setting.shift < 0.0:  # the same changes with every detuning of the other sign
@@ -322,7 +322,7 @@ def changes(setting: Setting, share=1.0, alpha=1.0, gain=1.0, waist=1.0, length=
     return {name: waist * refine(row) for name, row in total.items()}
 
 
-#: The quantities of the line by which changes() depends on them. "share" is the coupling of a copy
+#: The quantities of the line by which changes() depends on them. "share" is the coupling of a replica
 STEPPED = ("alpha", "gain", "waist", "length", "speed", "share")
 
 
@@ -378,7 +378,7 @@ def _jump(u, v):
 
 
 def seen_by_background(setting: Setting) -> dict:
-    """How much every difference adds to the quantity `mismatch` of the background (wide.py), for its value 1.
+    """Contribution of every difference to the quantity `mismatch` of the background (wide.py), for its value 1.
 
     The background shows the real parts of the two numbers alone, as a mean over the detected length.
     """
@@ -401,7 +401,7 @@ class _RealBeams:
     _kept = None, None
 
     def _shares(self, quantities) -> dict:
-        """Distance and coupling of every copy of the line."""
+        """Distance and coupling of every replica of the line."""
         return {0.0: 1.0}
 
     def _turns(self, quantities) -> list:
@@ -409,7 +409,7 @@ class _RealBeams:
         return [0.0]
 
     def _slopes(self, share, quantities) -> dict:
-        """The derivatives of changes() for a copy with the coupling `share`."""
+        """The derivatives of changes() for a replica with the coupling `share`."""
         here = {} if self.rough else {k: v for k, v in quantities.items() if k in STEPPED}
         if self.exact and not self.rough:
             return slopes_of_changes(self.setting, share, step=0.005, **here)

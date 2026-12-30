@@ -1,4 +1,4 @@
-"""The line of the vapor for beams that are not one ideal Gaussian beam, path by path.
+"""Line of the vapor for imperfect beams, calculated on every trajectory.
 
 The table of vapor.py holds as long as light shift and coupling follow the same Gaussian profile. Here both are given at
 every point across the beam. The program solves the Bloch equations on many paths. It takes a minute for a line.

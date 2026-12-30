@@ -45,8 +45,8 @@ FLICKER /= FLICKER[0]
 def slow_noise(variance, crossed):
     """Covariance in MHz^2 of the laser frequency at two points of a mean spectrum, by their distance in MHz.
 
-    The flicker noise of the laser changes little while the laser goes from one copy of a line to the next. It moves
-    the copies against each other, and the mean spectrum averages this over the `crossed` sweeps.
+    The flicker noise of the laser changes little while the laser goes from one replica of a line to the next. It moves
+    the replicas against each other, and the mean spectrum averages this over the `crossed` sweeps.
     """
     return lambda distance: variance / crossed * np.interp(distance / RATE, np.arange(FLICKER.size), FLICKER)
 
@@ -166,7 +166,7 @@ def spectra(measured, p):
     for m in measured.means:
         background = m.kind == "wide" and not m.on and m.component == STRONGEST
         x, v, count = m.detuning, m.signal, m.count
-        if background:  # with what lies between the lines and a little beyond, where the axis is calibrated
+        if background:  # with the region between the lines and slightly beyond, where the axis is calibrated
             seen, total = (row[1:-1] for row in measured.between[m.number, m.way])
             nu = FROM + (np.arange(seen.size) + 0.5) * FAR
             used = (seen > 0) & (nu > min(PLACE.values()) - 700) & (nu < max(PLACE.values()) + 700)

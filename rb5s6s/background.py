@@ -1,10 +1,10 @@
-"""What two photons from the same beam do: the Doppler background, and the atoms that hardly move along the beam.
+"""Doppler background by two photons from one beam, and atoms with low axial velocity in the standing wave.
 
 An atom with the speed v_z along the beam sees the square of the field of both beams turn with the frequency
 f = 2 v_z / wavelength. For equal beams light shift and coupling follow 1 + cos(2 pi f t + phase). The constant part
 gives the narrow line. The turning part gives two weak lines at the distances +f and -f, with half the coupling. Over
 all speeds these add up to a background with the area of half of the line. For the few atoms with f below the width of
-the line the three lines are one, and the shift depends on the place in the standing wave.
+the line the three lines are one, and the shift depends on the position in the standing wave.
 """
 
 from __future__ import annotations
@@ -29,13 +29,13 @@ COMPONENTS = ((85, 3), (85, 2), (87, 2), (87, 1))
 
 
 def place(isotope: int, F: int) -> float:
-    """Place of a component in MHz on the axis of the two photons, from the center of gravity of the line of 85Rb."""
+    """Position of a component in MHz on the transition axis, from the center of gravity of the line of 85Rb."""
     ground, excited, spin, shift = HYPERFINE[isotope]
     return shift + 0.5 * (excited - ground) * (F * (F + 1) - spin * (spin + 1) - 0.75)
 
 
 def population(isotope: int, F: int) -> float:
-    """Share of all atoms that start in the lower level of a component."""
+    """Fraction of all atoms in the lower level of a component."""
     return SHARE[isotope] * (2 * F + 1) / (2 * (2 * HYPERFINE[isotope][2] + 1))
 
 
@@ -45,7 +45,7 @@ def doppler_sigma(temperature_C: float, isotope: int = 85) -> float:
 
 
 def area_ratio(power=1.0, width=1.0, offset=0.0, angle=0.0) -> float:
-    """Area of the background over that of the line, for a returning beam as in beams.shift_over_coupling.
+    """Area of the background over that of the line, for a retroreflected beam as in beams.shift_over_coupling.
 
     It is one half for equal beams, and larger for every mismatch.
     """
@@ -65,7 +65,7 @@ def background(nu, area, temperature_C: float, component=(85, 3), ratio=0.5):
     return ratio * area * total
 
 
-#: Nodes of the sum over the slow atoms: frequencies f and phases of the standing wave
+#: Nodes of the sum over the atoms of low axial velocity: frequencies f and phases of the standing wave
 WAVE = (20, 6)
 REACH = 45.0  # MHz, beyond it the standing wave is averaged
 
@@ -98,13 +98,12 @@ def slow_atoms(atom, shift, coupling, x, nu):
 
 
 def meetings(atom, shift, coupling, x, nu):
-    """Excitations of one atom that meets two copies of the line at once, behind a modulator (chapter 6).
+    """Excitations of one atom that is resonant with two replicas of the line, behind a modulator (chapter 6).
 
-    The light of one beam drives an atom near a copy if f is near a multiple of the modulator frequency, at a distance
-    d. With psi = 2 pi d t + phase the coupling is then W + a exp(i psi) + b exp(-i psi), where W belongs to the copy
-    and a, b to two others. Beyond the lines taken apart the excitations change by (a^2 + b^2) G + 2 a b H. The first
-    axis of the result holds G and H, summed over d in MHz and over W^2.
-    """
+    The light of one beam drives an atom near a replica if f is near a multiple of the modulator frequency, at a
+    distance d. With psi = 2 pi d t + phase the coupling is then W + a exp(i psi) + b exp(-i psi), where W belongs to
+    the replica and a, b to two others. Beyond the lines taken apart the excitations change by (a^2 + b^2) G + 2 a b H.
+    The first axis of the result holds G and H, summed over d in MHz and over W^2."""
     d, weights = np.polynomial.legendre.leggauss(2 * WAVE[0])
     d, weights = REACH * d, REACH * weights
     phase = 0.5 * math.pi * np.arange(4)  # leaves no first order in a, and none of the terms with 2 psi
@@ -140,7 +139,7 @@ def _one_rate(arguments):
 
 
 def standing_wave(atom, shift, coupling, transit, temperature_C, nu, workers=5):
-    """What the line gains by the atoms that hardly move along the beam, in the unit of Table.line, for equal beams."""
+    """Change of the line by the atoms with low axial velocity, in the unit of Table.line, for equal beams."""
     most = 2.0e6 * math.pi * transit
     x, weights = rates(12, 0.8 * most, 4.0 * most)
     jobs = [(atom, shift, coupling, transit, np.asarray(nu, float), *v) for v in zip(x, weights) if v[0] > 0.1 * most]
@@ -178,9 +177,10 @@ def _one_node(arguments):
 
 
 def calculate(atom, workers=5):
-    """The tables of the slow atoms and of those that meet two copies, for every rate, light shift and coupling.
+    """Tables of the atoms of low axial velocity and of those resonant with two replicas, for every rate, light shift
+    and coupling.
 
-    The change by the slow atoms has a tilt far from the line, which stands apart from the rest.
+    The change by the atoms of low axial velocity has a tilt far from the line, which stands apart from the rest.
     """
     x = _nodes()[0]
     jobs = [(atom, xi, i) for xi in x for i in range(SHIFTS[0])]
@@ -199,9 +199,9 @@ def calculate(atom, workers=5):
 
 
 class SlowAtoms:
-    """What the atoms that hardly move along the beam add to a line, from the table in standing_wave.npz.
+    """Change of a line by the atoms with low axial velocity, from the table in standing_wave.npz.
 
-    Behind a modulator the same table holds the atoms that meet two copies at once.
+    Behind a modulator the same table holds the atoms that are resonant with two replicas.
     """
 
     def __init__(self):
@@ -219,9 +219,8 @@ class SlowAtoms:
 
         "line" is the change itself. The others are its derivatives by the logarithms of light shift, coupling, transit
         rate and detected length. `sigma` is the width of the background in MHz. Behind a modulator `coupling` belongs
-        to one copy, `light` is that of all copies together, and `met` holds the weights of G and H of `meetings`, from
-        modulator.meeting. The derivatives by these weights are "one" and "both", that by ln(light) is "light".
-        """
+        to one replica, `light` is that of all replicas together, and `met` holds the weights of G and H of `meetings`,
+        from modulator.meeting. The derivatives by these weights are "one" and "both", that by ln(light) is "light"."""
         r, r_weights = gauss(16)
         r, r_weights = 1.15 * (r + 1.0), 1.15 * r_weights
         names = ("line", "shift", "coupling", "transit", "length", "light", "one", "both")

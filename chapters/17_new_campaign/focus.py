@@ -1,7 +1,7 @@
-"""Appendix of chapter 17. The line at a focus of 25 µm, and why the campaign uses this focus.
+"""Appendix 17A. Line shape at a waist of 25 µm, and choice of the waist.
 
 python focus.py choice     results/focus.csv, error of the campaign for several focuses, two minutes
-python focus.py ignored    results/ignored.csv, polarizability of the campaign if the fit leaves out one effect, an
+python focus.py ignored    results/ignored.csv, polarizability of the campaign if the fit omits one effect, an
                            hour. The first run calculates a table of atoms for a quarter of an hour
 python focus.py            images/small_focus.png, images/corrections.png and the numbers of the page, a minute
 """
@@ -32,7 +32,7 @@ from rb5s6s.moments import FOUR, read  # noqa: E402
 from rb5s6s.reference import LABORATORIES, SAMPLES, STEP, volts, widths  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.spectrum import NU, area  # noqa: E402
-from rb5s6s.style import BLUE, GREEN, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, GREEN, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save, technical  # noqa: E402
 from rb5s6s.sweeps import Noise, sweeps  # noqa: E402
 
 SPEC = importlib.util.spec_from_file_location("campaign", HERE / "averages.py")
@@ -49,7 +49,7 @@ def table(name):
         return list(csv.DictReader(f))
 
 
-# --- the campaign at another focus, or with a model that lacks an effect ---
+# --- the campaign at another waist, or with a model that omits an effect ---
 
 
 def at_focus(waist, **without):
@@ -83,7 +83,7 @@ def one_focus(waist):
     return row | {"lost by saturation": f"{lost[0]:.4f}", "lost by the vapor": f"{lost[1]:.4f}"}
 
 
-#: What lowers the line, each time as the setting with it and the one without
+#: Effects that reduce the height of the line, as the setting with and without the effect
 LOSSES = (({"trapped": False}, {"trapped": False, "strong": False, "wave": False}), ({}, {"trapped": False}))
 
 
@@ -92,8 +92,8 @@ def calculate_choice():
         write_rows(HERE / "results" / "focus.csv", list(pool.map(one_focus, FOCUSES)))
 
 
-#: Parts that a model may lack, as (settings of the model, change of the atom, constant quantities of the line). Without
-#: the strong drive it has neither saturation nor loss of atoms nor light of the vapor.
+#: Effects that a model may omit, as (settings of the model, change of the atom, constant quantities of the line).
+#: Without the strong excitation it has neither saturation nor optical pumping nor trapped radiation.
 PARTS = {
     "strong drive": ({"strong": False}, {}, {}),
     "loss into the other F": ({}, {"back": 1.0}, {}),
@@ -107,8 +107,9 @@ PARTS = {
 }
 
 
-#: The fits of `ignored` as (focus, part, relative error of a measured intensity). Without the strong drive the lines do
-#: not give the intensity. For the two parts that chi squared hardly shows, the fit is repeated with 1.7%.
+#: The fits of `ignored` as (focus, part, relative error of a measured intensity). Without the strong excitation the
+#: lines do not give the intensity. For the two effects that change chi squared only slightly, the fit is repeated with
+#: 1.7%.
 CASES = [(w, name, 0.01 if name == "strong drive" else None) for name in PARTS for w in (SMALL, WIDE)]
 CASES += [(SMALL, name, LABORATORIES["very good"]) for name in ("loss into the other F", "laser noise")]
 
@@ -121,7 +122,7 @@ def reference(waist):
 
 @contextmanager
 def lacking(waist, name):
-    """The campaign at this focus with a model that lacks a part. Afterwards the complete model is back in place."""
+    """The campaign at this waist with a model that omits one effect. Afterwards the complete model is restored."""
     settings, atom, _ = PARTS[name]
     kept = model.component, two_beams.component, model.meeting
     try:
@@ -137,7 +138,7 @@ def lacking(waist, name):
 
 
 def without(arguments):
-    """Joint fit of the campaign without noise, made with the complete model and fitted with one that lacks a part.
+    """Joint fit of the campaign without noise, made with the complete model and fitted with an incomplete one.
 
     `sweeps` comes from `reference`, so that every case is fitted to the same campaign. `measured` is the relative
     error of an intensity that is measured at the atoms, or None if the intensity is free.
@@ -177,9 +178,8 @@ def calculate_ignored():
 def flight(power, index):
     """Detunings of flight.c, its line minus that of the library, its error, and the line of the library.
 
-    The library calculates the broad background for a weak drive. A straight line takes up the small rest, as in every
-    fit.
-    """
+    The library calculates the broad background in the weak-field limit. A straight line takes up the small rest, as in
+    every fit."""
     rows = [r for r in table("flight") if (float(r["power_W"]), float(r["index"])) == (power, index)]
     nu, signal, error = (np.array([float(r[k]) for r in rows]) for k in ("detuning_MHz", "signal", "error"))
     setting = COMPLETE.with_(waist=SMALL, temperature=WARM, power=power, trapped=False, soft=False)
@@ -203,7 +203,7 @@ def against_the_flight(power, index):
 
 
 def symmetric_fit(setting):
-    """Center of the best symmetric profile, and what it leaves of the line over the height, at the detunings X."""
+    """Center of the best symmetric profile, and its residuals relative to the height, at the detunings X."""
     width, x = widths(setting.temperature), np.arange(-30.0, 30.0, STEP)
     line = Line(setting)
     x, v, noise = sweeps(line, 1, x, volts(setting), Noise(), None, **width)[0]
@@ -271,7 +271,7 @@ def odd_over_noise(waist):
 
 
 def draw_small_focus():
-    """Lines at two focuses, what a symmetric profile leaves of them, their asymmetry, and the usual analysis."""
+    """Lines at two waists, residuals of a symmetric profile, their asymmetry, and the line-center analysis."""
     fig, (p, q, r, s) = plt.subplots(1, 4, figsize=(WIDTH, 2.45), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     base, texts = COMPLETE.with_(temperature=WARM), {}
@@ -295,7 +295,7 @@ def draw_small_focus():
         odd = [100 * odd_part(base.with_(waist=SMALL, power=v, **change)) for v in powers]
         r.plot(1e3 * powers, odd, color=color)
         moved = {"all": 0.2, "saturation, loss": -0.2}.get(name, 0.0)  # the two labels are close
-        r.text(455, odd[-1] + moved, name, color=color, size=6.5, va="center")
+        r.text(455, odd[-1] + moved, technical(name), color=color, size=6.5, va="center")
         texts[f"odd part, {name}"] = f"{odd[3]:.1f}%"
     r.plot(1e3 * powers, [100 * odd_part(base.with_(waist=WIDE, power=v)) for v in powers], color=MUTED, ls=(0, (4, 2)))
     for waist, color in ((WIDE, MUTED), (35e-6, GREEN), (SMALL, BLUE)):
@@ -309,7 +309,7 @@ def draw_small_focus():
     p.set(xlim=(-15, 34), ylim=(0, 1.05), xlabel="detuning (MHz)", ylabel="line / height")
     q.set(xlim=(-15, 17), xlabel="detuning (MHz)", ylabel="residual of a symmetric fit (%)")
     r.set(xlim=(0, 640), ylim=(0, None), xlabel="power (mW)", ylabel="largest odd part (% of the height)")
-    s.set(xlim=(0, 560), ylim=(0.5, 1.0), xlabel="highest power (mW)", ylabel="usual analysis, found / true")
+    s.set(xlim=(0, 560), ylim=(0.5, 1.0), xlabel="highest power (mW)", ylabel="line-center result / true value")
     for ax in (r, s):
         ax.set_xticks((0, 150, 300, 450))
     for ax, name in zip((p, q, r, s), "abcd"):
@@ -324,7 +324,7 @@ def signed(value):
 
 
 def draw_corrections():
-    """Atoms lost on their way, height lost against the focus, effects left out, and the error against the focus."""
+    """Optical pumping, loss of height against the waist, omitted effects, and uncertainty against the waist."""
     fig, (p, q, r, s) = plt.subplots(1, 4, figsize=(WIDTH, 2.45), width_ratios=(1, 1, 1.35, 1), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
     distances, texts = np.linspace(0.0, 1.6, 33), {}
@@ -338,7 +338,10 @@ def draw_corrections():
         p.text(0.96, y + 0.3, name, transform=p.transAxes, ha="right", size=7, color=BLUE)
     rows = table("focus")
     x = [float(v["focus_um"]) for v in rows]
-    for key, color, name in (("lost by saturation", BLUE, "saturation, loss"), ("lost by the vapor", ORANGE, "vapor")):
+    for key, color, name in (
+        ("lost by saturation", BLUE, "saturation,\npumping"),
+        ("lost by the vapor", ORANGE, "trapping"),
+    ):
         y = [100 * float(v[key]) for v in rows]
         q.plot(x, y, color=color)
         q.text(45, 18.0 if key == "lost by saturation" else 2.4, name, color=color, ha="right", size=7)
@@ -356,10 +359,10 @@ def draw_corrections():
                 texts[f"intensity without {n}"] = signed(here[n]["intensity"])
     for v in again:
         texts[f"without {v['left out']}, measured intensity"] = signed(v["polarizability"])
-    r.set_yticks([-i for i in range(len(parts))], parts, size=7)
+    r.set_yticks([-i for i in range(len(parts))], [technical(part) for part in parts], size=7)
     s.semilogy(x, [100 * float(v["polarizability"]) for v in rows], color=BLUE)
     s.semilogy(x, [100 * float(v["polarizability, shares free"]) for v in rows], color=BLUE, ls=(0, (4, 2)))
-    s.text(26, 13.0, "shares free", color=BLUE, size=7)
+    s.text(26, 13.0, "free branching\nratios", color=BLUE, size=7)
     s.axvline(1e6 * SMALL, color=MUTED, lw=0.7, ls=(0, (1, 1.5)))
     near = next(v for v in rows if float(v["focus_um"]) == 1e6 * SMALL)
     of_share = [float(v) for k, v in near.items() if k.startswith("back")]
@@ -371,10 +374,10 @@ def draw_corrections():
         texts[f"error, shares free, {v['focus_um']} µm"] = f"{free:.{free < 10:d}f}%"
     texts["height, 25 µm"] = f"{100 * float(near['lost by saturation']):.0f}%"
     texts["vapor, 25 µm"] = f"{100 * float(near['lost by the vapor']):.1f}%"
-    p.set(xlim=(0, 40), ylim=(0, None), xlabel="distance from the axis (µm)", ylabel="lost into the other F (%)")
-    q.set(xlim=(17, 46), ylim=(0, None), xlabel="focus (µm)", ylabel="height lost (%)")
-    r.set(xscale="log", xlim=(0.01, 200), xlabel="error of the polarizability (%)")
-    s.set(xlim=(17, 46), ylim=(0.5, 20), xlabel="focus (µm)", ylabel="error of the polarizability (%)")
+    p.set(xlim=(0, 40), ylim=(0, None), xlabel="distance from the axis (µm)", ylabel="atoms pumped into F = 2 (%)")
+    q.set(xlim=(17, 46), ylim=(0, None), xlabel="waist (µm)", ylabel="loss of height (%)")
+    r.set(xscale="log", xlim=(0.01, 200), xlabel="polarizability bias (%)")
+    s.set(xlim=(17, 46), ylim=(0.5, 20), xlabel="waist (µm)", ylabel="polarizability uncertainty (%)")
     s.set_yticks((0.5, 1, 2, 5, 10, 20), ("0.5", "1", "2", "5", "10", "20"))
     s.minorticks_off()
     for ax, name in zip((p, q, r, s), "abcd"):

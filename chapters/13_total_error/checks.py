@@ -52,7 +52,7 @@ def difference_of_the_programs():
 
 
 def planted_faults():
-    """Shift of the polarizability by a fault that the fit does not know, against the shift that the budget calculates.
+    """Bias of the polarizability by an imperfection that the fit neglects, against the bias calculated by the budget.
 
     The difference is taken over the calculated shift, or over 0.1% of the polarizability if the shift is smaller.
     """

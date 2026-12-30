@@ -1,4 +1,4 @@
-"""Beams of a real experiment, point by point: a returning beam that differs, and a beam cut by an aperture."""
+"""Imperfect beams, point by point: a mismatched retroreflected beam, and a beam clipped by an aperture."""
 
 from __future__ import annotations
 
@@ -12,10 +12,9 @@ from .beam import ClippedBeam
 def shift_over_coupling(power=1.0, width=1.0, offset=0.0, angle=0.0) -> float:
     """Light shift over coupling for two Gaussian beams, relative to its value for equal beams.
 
-    `power` and `width` are those of the returning beam over those of the forward beam. `offset` is the distance of the
-    two axes in waists of the forward beam, and `angle` the angle between the two linear polarizations. The result is
-    the root of the mean square over the line, in which every place counts with its signal.
-    """
+    `power` and `width` are those of the retroreflected beam over those of the forward beam. `offset` is the distance of
+    the two axes in waists of the forward beam, and `angle` the angle between the two linear polarizations. The result
+    is the root of the mean square over the line, in which every place counts with its signal."""
     both = 1.0 + width**2
     unequal = (1.0 + (power / width) ** 2) * both / (4.0 * power) * np.exp(2.0 * offset**2 / both)
     return np.sqrt(0.5 * (1.0 + unequal)) / np.cos(angle)

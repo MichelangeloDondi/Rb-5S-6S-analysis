@@ -1,8 +1,8 @@
-"""Chapter 14. The atoms measure the intensity.
+"""Chapter 14. Measurement of the intensity with the atoms.
 
-python run.py experiments    results/experiments.csv, simulated experiments with light that is 10% weaker than believed
-python run.py choices        results/choices.csv and temperatures.csv, errors against power, waist, returning beam and
-                             temperature of the vapor, a minute or two
+python run.py experiments    results/experiments.csv, simulated experiments with light that is 10% weaker than assumed
+python run.py choices        results/choices.csv and temperatures.csv, uncertainties against power, waist, power of the
+                             retroreflected beam and temperature of the vapor, a minute or two
 python run.py                images/intensity.png, images/choices.png and the numbers of the page
 """
 
@@ -25,16 +25,17 @@ from rb5s6s.joint import JointFit  # noqa: E402
 from rb5s6s.model import COMPLETE  # noqa: E402
 from rb5s6s.reference import LABORATORIES, LENGTH, POWERS, length_effect  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, WIDTH, letter, save, technical  # noqa: E402
 
 POWER = 0.225  # W, the highest power
 HOUR = 6000 * 50.0  # MHz, range of all sweeps of one hour at 85 MHz per second
 DEPTHS = (0.0, 0.9, 1.43, 1.9, 2.405)  # indices of the pair of photons
-WEAKER = 0.9  # intensity at the atoms over the believed one, in the simulated experiments
+WEAKER = 0.9  # intensity at the atoms over the assumed one, in the simulated experiments
 
 
 def carrier_kept(power):
-    """Index at which the central copy at this power is driven like the full light at one third of the highest one."""
+    """Index at which the central replica at this power is driven like the full light at one third of the highest
+    one."""
     return brentq(lambda both: jv(0, both) * power - POWER / 3, 0, 2.4) if power > POWER / 3 * 1.0001 else 0.0
 
 
@@ -77,7 +78,8 @@ def rulers(name, waist, powers, element=0.002):
     from the second one.
     """
     conditions = [run.condition(stable=True) for run in runs(name, waist)]
-    for c in conditions:  # the line knows element x intensity and polarizability x intensity, "element" is a deviation
+    for c in conditions:  # the line depends on element x intensity and polarizability x intensity, "element" is a
+        # deviation
         c.depends |= {"gain": {"gain": 1.0, "element": 1.0}, "alpha": {"alpha": 1.0, "element": -1.0}}
         c.depends["speed"] = {"speed": 1.0}
     fit = JointFit(conditions, first_values(conditions) | {"element": 0.0})
@@ -148,7 +150,7 @@ RETURNS = (0.94, 0.5, 0.25, 0.1, 0.05)
 
 
 def experiment(seed):
-    """Fit of one hour of the power and depth series at 25 µm, with light that is 10% weaker than believed."""
+    """Fit of one hour of the power and depth series at 25 µm, with light that is 10% weaker than assumed."""
     rng, conditions = np.random.default_rng(seed), []
     for run in runs("power and depth", 25e-6):
         c = run.condition(stable=True)
@@ -172,7 +174,7 @@ def calculate(count=60):
 
 
 def draw_choices(two):
-    """The figure of the appendix: power and waist, returning beam, the two rulers of the light, and temperature."""
+    """Figure of the appendix: power and waist, retroreflected beam, absolute intensity, and temperature."""
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 4.6), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.05, h_pad=0.05, wspace=0.05, hspace=0.05)
     p, q, r, s = axes.flat
@@ -189,7 +191,7 @@ def draw_choices(two):
     for (name, known), style in zip(LABORATORIES.items(), ("-", (0, (4, 2)))):
         level = 100 * np.hypot(known, length_effect())
         p.axhline(level, color=MUTED, lw=1.0, ls=style)
-        p.text(560, 1.06 * level, f"usual, {name}", color=MUTED, size=7, ha="right", va="bottom")
+        p.text(560, 1.06 * level, f"line center, {technical(name)}", color=MUTED, size=7, ha="right", va="bottom")
     p.legend(loc="lower left", handlelength=0.8, borderpad=0, labelspacing=0.25)
     for waist, face in ((43, "white"), (25, None)):
         here = [
@@ -207,8 +209,8 @@ def draw_choices(two):
     r.loglog(100 * known, 100 * alone, color=ORANGE)
     r.loglog(100 * known, 100 * both, color=BLUE)
     r.text(0.11, 2.25, "camera to 1%", color=MUTED, size=7, va="bottom")
-    r.text(3.2, 1.35, "transit", color=ORANGE, size=7, ha="right", va="center")
-    r.text(9, 0.4, "saturation and transit", color=BLUE, size=7, ha="right", va="top")
+    r.text(3.2, 1.35, "transit time", color=ORANGE, size=7, ha="right", va="center")
+    r.text(9, 0.4, "saturation and transit time", color=BLUE, size=7, ha="right", va="top")
     x = [float(v["temperature_C"]) for v in warm]
     for key, color, style in (
         ("total", BLUE, "-"),
@@ -221,15 +223,13 @@ def draw_choices(two):
             for a, b, v in zip(x, y, warm):
                 safe = float(v["gain_exponent"]) <= LIMIT
                 s.plot(a, b, "o", color=color, mfc=color if safe else "white", ms=4)
-    s.text(107, 3.35, "faults of the apparatus", color=BLUE, size=7)
-    s.text(96, 2.48, "detector calibrated", color=GREEN, size=7)
-    s.text(107, 0.75, "noise", color=BLUE, size=7)
-    s.set(xlabel="temperature of the vapor (°C)", ylabel="error of the polarizability (%)", ylim=(0, 4), xlim=(77, 133))
-    p.set(xlabel="highest power (mW)", ylabel="error of the polarizability (%)", xlim=(90, 600), ylim=(0.15, 20))
-    q.set(xlabel="power of the returning beam / forward", ylabel="error of the polarizability (%)", ylim=(0, 2.6))
-    r.set(
-        xlabel="error of the known power (%)", ylabel="error of the polarizability (%)", xlim=(0.1, 10), ylim=(0.2, 12)
-    )
+    s.text(104, 3.5, "with imperfections", color=BLUE, size=7)
+    s.text(96, 2.48, "calibrated detector", color=GREEN, size=7)
+    s.text(107, 0.75, "statistical", color=BLUE, size=7)
+    s.set(xlabel="vapor temperature (°C)", ylabel="polarizability uncertainty (%)", ylim=(0, 4), xlim=(77, 133))
+    p.set(xlabel="highest power (mW)", ylabel="polarizability uncertainty (%)", xlim=(90, 600), ylim=(0.15, 20))
+    q.set(xlabel="retroreflected / forward power", ylabel="polarizability uncertainty (%)", ylim=(0, 2.6))
+    r.set(xlabel="power uncertainty (%)", ylabel="polarizability uncertainty (%)", xlim=(0.1, 10), ylim=(0.2, 12))
     r.set_xticks((0.1, 1, 10), ("0.1", "1", "10"))
     r.set_yticks((0.2, 0.5, 1, 2, 5, 10), ("0.2", "0.5", "1", "2", "5", "10"))
     r.minorticks_off()
@@ -277,13 +277,16 @@ def draw(table, found):
             q.text(1.1 * max(alpha, gain), y, f"{alpha:.2g}%", va="center", size=7)
     r.hist(found["gain"], np.linspace(0.892, 0.908, 17), color=BLUE)
     r.axvline(WEAKER, color=INK, lw=0.8, ls=(0, (4, 2)))
-    p.set(xlim=(0, 1.1), ylim=(0, 0.95), xlabel="coupling of a copy (MHz)", ylabel="light shift (MHz)")
+    p.set(xlim=(0, 1.1), ylim=(0, 0.95), xlabel="Rabi frequency of a replica (MHz)", ylabel="light shift (MHz)")
     q.set(
-        xscale="log", xlim=(0.08, 12), xlabel="error after one hour (%)", yticks=[-i - 0.2 for i in range(len(names))]
+        xscale="log",
+        xlim=(0.08, 12),
+        xlabel="uncertainty after one hour (%)",
+        yticks=[-i - 0.2 for i in range(len(names))],
     )
-    q.set_yticklabels(names)
+    q.set_yticklabels([technical(name) for name in names])
     q.set_xticks((0.1, 1, 10), ("0.1", "1", "10"))
-    r.set(xlabel="intensity / believed intensity", ylabel="experiments")
+    r.set(xlabel="intensity / assumed intensity", ylabel="experiments")
     for ax, name in zip((p, q, r), "abc"):
         letter(ax, name)
     save(fig, HERE / "images" / "intensity.png")

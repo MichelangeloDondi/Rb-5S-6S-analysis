@@ -1,6 +1,6 @@
 """Chapter 7. Background of the line and standing wave. Writes images/background.png and the numbers of the page.
 
-The effect of the atoms that hardly move along the beam is tabulated in rb5s6s/standing_wave.npz. The program
+The effect of the atoms with low axial velocity is tabulated in rb5s6s/standing_wave.npz. The program
 rb5s6s/background.py calculates this table in a quarter of an hour on five processors.
 """
 
@@ -48,13 +48,13 @@ class WithBackground(Line):
 
 
 def slow_atoms(nu):
-    """Change of the line at 225 mW by the atoms that hardly move along the beam."""
+    """Change of the line at 225 mW by the atoms with low axial velocity."""
     whole, without = (Line(SETTING.with_(wave=wave)).evaluate(nu, ["line"], **WIDTHS)["line"] for wave in (True, False))
     return whole - without
 
 
 def two_copies(waist):
-    """Share of its height that the central of three equal copies at 40 MHz loses by atoms that meet two copies."""
+    """Relative loss of height of the central of three equal replicas at 40 MHz by atoms resonant with two replicas."""
     setting, index = SETTING.with_(waist=waist, wave=True), 1.43
     met = meeting(0, index, 40.0, doppler_sigma(setting.temperature))
     with_it, without = (curves(setting, share=jv(0, index), met=v, **WIDTHS)["line"].max() for v in (met, None))
@@ -84,8 +84,8 @@ def draw(found):
     ):
         excess = 2 * area_ratio(**kind) - 1
         q.plot(100 * excess, 100 * (shift_over_coupling(**kind) - 1), color=color, lw=3.2 if name == "offset" else 1.4)
-    q.text(13, 7.3, "angle", color=VIOLET, ha="right")
-    q.text(19.5, 1.6, "offset, width", color=LIGHT, ha="right", va="top")
+    q.text(13, 7.3, "polarization", color=VIOLET, ha="right")
+    q.text(19.5, 1.6, "position, waist", color=LIGHT, ha="right", va="top")
 
     z = np.linspace(0, 1.5, 400)
     r.fill_between(z, 1 + np.cos(4 * np.pi * z / (1e6 * WAVELENGTH)), color=LIGHT, alpha=0.15, lw=0)
@@ -99,9 +99,9 @@ def draw(found):
     s.axhline(0, color=MUTED, lw=0.6)
     s.plot(around, 1e3 * change / height, color=BLUE)
 
-    p.set(xlim=(-2600, 5600), ylim=(1e-3, 9), xlabel="detuning (MHz)", ylabel="signal / highest line")
-    q.set(xlim=(0, 20), ylim=(0, 10), xlabel="excess of the background (%)", ylabel="shift / coupling (+%)")
-    r.set(xlim=(0, 1.5), ylim=(0, 2.1), xlabel="place along the beam (µm)", ylabel="intensity / mean")
+    p.set(xlim=(-2600, 5600), ylim=(1e-3, 9), xlabel="detuning (MHz)", ylabel="signal / highest peak")
+    q.set(xlim=(0, 20), ylim=(0, 10), xlabel="excess of the background (%)", ylabel="increase of $S/\\Omega$ (%)")
+    r.set(xlim=(0, 1.5), ylim=(0, 2.1), xlabel="position along the beam (µm)", ylabel="intensity / mean")
     s.set(xlim=(-25, 27), xlabel="detuning (MHz)", ylabel="change of the line (‰)")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)

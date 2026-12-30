@@ -8,13 +8,18 @@ from pathlib import Path
 
 
 def write_rows(path, rows) -> None:
-    """Write dictionaries with the same keys as a CSV table."""
+    """Write dictionaries with the same keys as a CSV table. An older table stays until the new one is complete."""
     path = Path(path)
     path.parent.mkdir(exist_ok=True)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    unfinished = path.with_name(f"{path.name}.unfinished")
+    try:
+        with open(unfinished, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        unfinished.replace(path)
+    finally:
+        unfinished.unlink(missing_ok=True)
 
 
 def write_checks(folder, checks: dict, breaks: dict | None = None) -> bool:

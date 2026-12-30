@@ -1,4 +1,4 @@
-"""The wander of the laser frequency during a sweep."""
+"""Random walk of the laser frequency during a sweep."""
 
 import numpy as np
 import pytest

@@ -1,9 +1,8 @@
 """A simulated recording, sample by sample: the sweep of the laser, the four lines, the noise and the detector.
 
-The analysis does not know what the apparatus does here. The sweep has a hysteresis, a creep after every turn and a
-lag, and the trigger jitters. The laser drifts from recording to recording and has a flicker noise, and the detector
-is slow. All of this differs from one simulated measurement to the next.
-"""
+The properties of the apparatus defined here are hidden from the analysis. The sweep has a hysteresis, a creep after
+every turn and a lag, and the trigger jitters. The laser drifts from recording to recording and has a flicker noise, and
+the detector is slow. All of this differs from one simulated measurement to the next."""
 
 from __future__ import annotations
 
@@ -41,7 +40,8 @@ GRID = 0.04  # MHz, step of the calculated signal
 LAG = 0.3e-3  # s, of the laser behind the voltage of the sweep
 WALK = 0.06  # MHz, drift of the laser from one recording to the next
 BEFORE = 10**6  # number of the first recording taken before the measurement
-PATTERN = np.array([1, 0, 0, 1, 0, 1, 1, 0], bool)  # modulator on or off. A linear or quadratic drift cancels
+#: Modulator on or off. A linear or quadratic drift cancels in the mean of both directions
+PATTERN = np.array([1, 0, 0, 1, 0, 1, 1, 0], bool)
 
 
 class Kind(NamedTuple):
@@ -77,7 +77,7 @@ KINDS = {"wide": Kind("wide", 8, FROM, TO - FROM), "narrow": Kind("narrow", 200,
 
 
 class Experiment:
-    """The hidden values of one simulated measurement, and what its apparatus does.
+    """Hidden values of one simulated measurement, and the properties of its apparatus.
 
     `changes` replaces some of the hidden values. A `quiet` experiment has neither noise nor drift.
     """

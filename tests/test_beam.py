@@ -46,7 +46,8 @@ def test_waist_below_the_diffraction_limit_is_refused():
 
 
 def test_an_oval_focus_keeps_the_area_and_widens_the_line():
-    """Without decay and with a weak drive the line of a round focus is exp(-|nu| / b), with the area of the focus."""
+    """Without decay and in the weak-field limit the line of a round focus is exp(-|nu| / b), with the area of the
+    focus."""
     nu = np.linspace(-80.0, 80.0, 64001)
     round_ = oval_line(lambda b: np.exp(-np.abs(nu) / b) / b**2, 1.0, 1.0)
     oval = oval_line(lambda b: np.exp(-np.abs(nu) / b) / b**2, 1.0, 1.5)

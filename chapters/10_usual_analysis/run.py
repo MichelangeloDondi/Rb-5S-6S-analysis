@@ -1,4 +1,4 @@
-"""Chapter 10. The center of the line against the power. Writes images/usual_analysis.png and the tables."""
+"""Chapter 10. Line-center analysis. Writes images/usual_analysis.png and the tables."""
 
 import sys
 from pathlib import Path
@@ -65,7 +65,8 @@ def straight(powers, centers, errors):
 
 
 def factor(setting, top):
-    """What the usual analysis finds over the true polarizability, if it takes the center as 2/3 of the light shift."""
+    """Result of the line-center analysis over the true polarizability, if the center is taken as 2/3 of the light
+    shift."""
     powers = top * PARTS
     (slope, zero), errors = straight(powers, *series(setting, powers))
     unit = 2 / 3 * setting.shift / setting.power
@@ -73,7 +74,7 @@ def factor(setting, top):
 
 
 def weak_factor(shift_over_b, waist):
-    """The same for one line of a weak drive, all samples alike."""
+    """The same for one line in the weak-field limit, all samples alike."""
     s = Setting(waist=waist, strong=False)
     alpha = shift_over_b * s.transit / s.shift
     half = 3.0 * (3.5 + 2 * s.transit)
@@ -103,10 +104,10 @@ def draw(tops, factors, chart):
     for (waist, values), color in zip(chart.items(), (LIGHT, ORANGE, BLUE, MUTED)):
         s.plot(SHIFTS[: len(values)], values, color=color, label=f"{1e6 * waist:.0f} µm")
     s.legend(loc="lower right", handlelength=1.2, borderpad=0, labelspacing=0.25)
-    p.set(xlim=(0, 520), ylim=(0, 1.15), xlabel="power (mW)", ylabel="center of the line (MHz)")
-    q.set(xlim=(0, 520), ylim=(-7, 7), xlabel="power (mW)", ylabel="center − line (kHz)")
+    p.set(xlim=(0, 520), ylim=(0, 1.15), xlabel="power (mW)", ylabel="line center (MHz)")
+    q.set(xlim=(0, 520), ylim=(-7, 7), xlabel="power (mW)", ylabel="center − regression (kHz)")
     r.set(xlim=(0, 500), ylim=(0.8, 1.0), xlabel="highest power (mW)", ylabel="result / true value")
-    s.set(xlim=(0, 6), ylim=(0.92, 1.0), xlabel="light shift $S_0$ / b", ylabel="center / mean of the line")
+    s.set(xlim=(0, 6), ylim=(0.92, 1.0), xlabel="light shift $S_0$ / b", ylabel="fitted center / mean of the line")
     for ax in (r, s):
         ax.set_yticks(np.arange(*((0.8, 1.01, 0.05) if ax is r else (0.92, 1.01, 0.02))))
     for ax, name in zip((p, q, r, s), "abcd"):

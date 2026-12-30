@@ -8,7 +8,7 @@ python measured.py tests    results/measured_tests.csv: simulated scans, and the
 
 A scan holds 32 lines, recorded at the same time by 2 detectors in 16 groups of speeds. Each line gets a Voigt profile
 of its own. All lines of a scan share the flux of the atoms, which changes by about one percent from point to point.
-What is left is compared with the odd part of the lines that the authors calculated: once for the light force, once for
+The residual is compared with the odd part of the lines that the authors calculated: once for the light force, once for
 the interference of the two upper levels. The result is the measured over the calculated size of each. The authors show
 the agreement of both without a number in Extended Data Fig. 1 of their paper (arXiv 2602.14980).
 """
@@ -87,7 +87,8 @@ def fit(x, y, steps=40):
 
 
 def rests(group):
-    """What a Voigt profile leaves of the calculated lines over their height, for both kinds and all 32 lines."""
+    """Residuals of a Voigt profile for the calculated lines, relative to their height, for both kinds and all 32
+    lines."""
     out = []
     for kind in KINDS:
         (path,) = (FOLDER / group / "Sim").glob(f"*_{kind}_offset_sim.csv")
@@ -192,7 +193,7 @@ FAMILIES = {
 
 
 def by_moments(lines, s, flux, spread):
-    """The same equations from a few odd moments of what the fit of every line leaves, for each family."""
+    """The same equations from odd moments of the residuals of every line, for each family."""
     v = lines["valid"][s]
     f, odd = lines["f"][s][v], lines["odd"][:, s][:, v]
     rest, weight = lines["y"][s][v] - f, 1.0 / (np.maximum(f, 1.0) * spread[v, None])

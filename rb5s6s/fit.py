@@ -25,7 +25,8 @@ from .noise import running_mean
 
 @dataclass
 class Condition:
-    """The repeats of one condition: frequency (MHz), signal (V) and noise (V) of each trace, and what they share."""
+    """The repeats of one condition: frequency (MHz), signal (V) and noise (V) of each trace, and their shared
+    quantities."""
 
     key: tuple
     traces: list

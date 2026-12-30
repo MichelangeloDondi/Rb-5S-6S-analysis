@@ -1,4 +1,4 @@
-"""Chapter 6. Copies of the line behind a phase modulator. Writes images/modulator.png and the tables of the page."""
+"""Chapter 6. Replicas of the line behind a phase modulator. Writes images/modulator.png and the tables of the page."""
 
 import sys
 from pathlib import Path
@@ -20,14 +20,14 @@ from rb5s6s.spectrum import at  # noqa: E402
 from rb5s6s.style import BLUE, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
 
 SETTING = Setting(length=COLLECTION_HALF_LENGTH)
-EQUAL = 1.43  # index of the pair of photons at which the copies -1, 0 and +1 have the same height
-FREE = {f"share:{k}": 1.0 for k in range(-3, 4) if k}  # the couplings of all copies but the central one
+EQUAL = 1.43  # two-photon modulation index at which the replicas -1, 0 and +1 have the same height
+FREE = {f"share:{k}": 1.0 for k in range(-3, 4) if k}  # the couplings of all replicas but the central one
 COLORS = (INK, BLUE, GREEN, VIOLET)
 AROUND = np.linspace(-6, 7, 14)  # MHz
 
 
 class WithoutPush(Copies):
-    """Copies that do not shift each other."""
+    """Replicas that do not shift each other."""
 
     def curves(self, **quantities):
         kept, line_model.push = line_model.push, lambda *_: 0.0
@@ -38,7 +38,7 @@ class WithoutPush(Copies):
 
 
 def displacement(frequency, full):
-    """Shift of the first copy by the others in kHz, from the closed push or from the modulated light itself."""
+    """Shift of the first replica by the others in kHz, from the closed-form expression or from the modulated field."""
     s = Setting()
     without = at(curves(s, share=jv(1, EQUAL))["line"], AROUND)
     if full:
@@ -83,9 +83,9 @@ def draw(points):
     s.plot(*zip(*points.items()), "o", color=INK, mfc="white")
 
     p.set(xlim=(-45, 47), ylim=(-1.7, 0.85), xlabel="detuning (MHz)", ylabel="signal", yticks=())
-    q.set(xlim=(0, 4), ylim=(0, 1.02), xlabel="index of the pair of photons", ylabel="height of a copy")
-    r.set(xlim=(0, 1.02), ylim=(0.7, 1.01), xlabel="coupling of the copy", ylabel="height / weak drive")
-    s.set(xlim=(10, 60), ylim=(-11, 0), xlabel="modulation frequency (MHz)", ylabel="shift of the copy (kHz)")
+    q.set(xlim=(0, 4), ylim=(0, 1.02), xlabel="two-photon modulation index", ylabel="height of a replica")
+    r.set(xlim=(0, 1.02), ylim=(0.7, 1.01), xlabel="Rabi frequency of the replica", ylabel="height / weak-field height")
+    s.set(xlim=(10, 60), ylim=(-11, 0), xlabel="modulation frequency (MHz)", ylabel="shift of the replica (kHz)")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "modulator.png")

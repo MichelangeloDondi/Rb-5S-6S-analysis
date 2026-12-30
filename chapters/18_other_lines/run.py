@@ -1,4 +1,4 @@
-"""Chapter 18. The method on other lines and other atoms.
+"""Chapter 18. Tests of the model on other transitions.
 
 python run.py hydrogen    results/hydrogen.csv, joint fit of the published lines of 1S-2S, five minutes
 python measured.py        results/measured_*.csv, the measured lines of 2S-6P, see there
@@ -189,9 +189,9 @@ def draw(magic):
     s.set_yticks([-i for i in range(len(magic))], [f"{w:.0f} nm" for w in magic])
     s.legend(loc="lower right", handletextpad=0.1, borderpad=0, labelspacing=0.25)
     p.set(xlim=(-60, 60), ylim=(0, None), xlabel="detuning (kHz)", ylabel="signal / highest value")
-    q.set(xlim=(0, 2.9), xlabel="light shift / coupling")
+    q.set(xlim=(0, 2.9), xlabel="light shift / Rabi frequency")
     r.set(xlabel="transit rate b (MHz)", ylabel="light shift $S_0$ (MHz)", ylim=(2e-3, 20), xlim=(1.5e-4, 300))
-    s.set(xscale="log", ylim=(-3.2, 0.5), xlabel="error (nm)")
+    s.set(xscale="log", ylim=(-3.2, 0.5), xlabel="uncertainty (nm)")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "other_lines.png")

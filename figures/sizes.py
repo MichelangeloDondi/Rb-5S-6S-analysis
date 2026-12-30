@@ -34,21 +34,21 @@ def sizes() -> tuple[dict, dict]:
     doppler = ANGLE * np.sqrt(KB * 403.15 / MASS[85]) / WAVELENGTH * 1e-6  # rms, for an angle between the beams
     widths = {
         "natural width of 6S": natural,
-        "time in the beam": 2 * np.log(2) * weak.transit,
-        "trapped light": width(seen.with_(trapped=True)) - width(seen),
+        "transit time": 2 * np.log(2) * weak.transit,
+        "radiation trapping": width(seen.with_(trapped=True)) - width(seen),
         "saturation": width(strong) - bare,
         "laser noise, 0.37 MHz (rms)": width(weak, sigma2=LASER**2) - bare,
         "collisions": width(weak, lorentz=collision_width(130.0)) - bare,
-        "angle of 1 mrad between the beams": width(weak, sigma2=doppler**2) - bare,
-        "distribution of the light shifts": width(weak, alpha=1.0) - bare,
+        "beam tilt of 1 mrad": width(weak, sigma2=doppler**2) - bare,
+        "variation of the light shift": width(weak, alpha=1.0) - bare,
     }
     square = 3 * KB * 403.15 / MASS[85]  # mean square of the speed
     shifts = {
-        "light shift, mean": 2 / 3 * strong.shift,
+        "mean light shift": 2 / 3 * strong.shift,
         "collisions ": SHIFT_OVER_WIDTH * collision_width(130.0),
         "magnetic field of the Earth": 1e-3 * magnetic(0.5),
-        "time dilation": -1e-6 * 100 * C * E_6S_CM * square / (2 * C**2),
-        "heat radiation": -0.0002,
+        "second-order Doppler effect": -1e-6 * 100 * C * E_6S_CM * square / (2 * C**2),
+        "blackbody radiation": -0.0002,
     }
     return widths, shifts
 
@@ -66,7 +66,7 @@ def main():
             ax.text(1.4 * abs(value), -i, words.replace("-", "−"), va="center", color=INK, size=7)
     ax.set_yticks([-i for i, row in enumerate(rows) if row], [row[0].strip() for row in rows if row])
     ax.text(60, -5, "width", color=BLUE, ha="right"), ax.text(60, -12, "displacement", color=ORANGE, ha="right")
-    ax.set(xlim=(1e-4, 80), ylim=(-len(rows) + 0.4, 0.6), xlabel="size on the axis of the transition (MHz)")
+    ax.set(xlim=(1e-4, 80), ylim=(-len(rows) + 0.4, 0.6), xlabel="magnitude on the transition axis (MHz)")
     save(fig, "sizes")
     print({name: round(v, 4) for name, v in (widths | shifts).items()})
 

@@ -1,54 +1,54 @@
-# 5. Collisions and laser
+# 5. Collisions, radiation trapping and laser noise
 
-Collisions between the rubidium atoms add a Lorentzian width of <!--v:width at 130 °C-->0.12 MHz<!--/v--> at 130 °C, and the noise of the laser adds a Gaussian one. Both keep the line symmetric, and a series of temperatures separates them. A dense vapor also absorbs the light of its own decay, which is known as radiation trapping. At 130 °C and 225 mW it lowers the line by <!--v:height lost at 130 °C-->4.5%<!--/v-->, nearly as much as the saturation, and makes it <!--v:width added at 130 °C-->0.17 MHz<!--/v--> wider.
+Collisions between rubidium atoms contribute a Lorentzian width of <!--v:width at 130 °C-->0.12 MHz<!--/v--> at 130 °C, and the frequency noise of the laser contributes a Gaussian width. Both leave the line symmetric, and a temperature series separates them. A dense vapor also reabsorbs its own fluorescence, which is known as radiation trapping. At 130 °C and 225 mW it reduces the height of the line by <!--v:height lost at 130 °C-->4.5%<!--/v-->, nearly as much as the saturation, and increases its width by <!--v:width added at 130 °C-->0.17 MHz<!--/v-->.
 
-This chapter adds the collisions, the trapped light and the laser noise to the model.
+This chapter adds collisions, radiation trapping and laser noise to the model.
 
 <p align="center">
-  <img src="images/common_broadening.png" width="100%" alt="Parts of the width against the density, factors of the Fourier transform, change of the line, and errors of the collisional coefficient and the laser noise">
+  <img src="images/common_broadening.png" width="100%" alt="Contributions to the width against the density, factors of the Fourier transform, change of the line, and uncertainties of the collisional coefficient and the laser noise">
 </p>
 
-**Fig. 5.1. Broadening that all atoms share.** *(a) Parts of the width at 225 mW against the density, between 60 and 160 °C. (b) Factor of the Fourier transform for the collisions at 130 °C and for a laser noise of 0.37 MHz. (c) Change of the line by each of them. (d) Errors of the coefficient β and of the laser noise, from 100 sweeps at 130 °C or at each of four temperatures.*
+**Fig. 5.1. Broadening mechanisms common to all atoms.** *(a) Contributions to the width at 225 mW against the density, between 60 and 160 °C. (b) Factor of the Fourier transform for the collisions at 130 °C and for a laser noise of 0.37 MHz. (c) Change of the line by each mechanism. (d) Uncertainties of the coefficient β and of the laser noise, from 100 sweeps at 130 °C or at each of four temperatures.*
 
-## Collisions
+## Self-broadening
 
-An atom that passes nearby disturbs the phase of the excitation, so the coherence decays faster. The width grows with the density $n$ of the vapor:
+A collision with another rubidium atom perturbs the phase of the atomic coherence, which increases its decay rate. The collisional width is proportional to the density $n$ of the vapor:
 
 $$ \Gamma_{\text{coll}} = \beta n . $$
 
-The [theory](../../rb5s6s/collisions.py) gives β = <!--v:coefficient-->3.5 ± 0.4 kHz<!--/v--> per 10¹² cm⁻³ at 130 °C, where the density is <!--v:density at 130 °C-->36 × 10¹² cm⁻³<!--/v-->. At 70 °C the density is 48 times smaller, and the width is only <!--v:width at 70 °C-->2 kHz<!--/v-->.
+The [theory](../../rb5s6s/collisions.py) gives β = <!--v:coefficient-->3.5 ± 0.4 kHz<!--/v--> per 10¹² cm⁻³ at 130 °C, where the density is <!--v:density at 130 °C-->36 × 10¹² cm⁻³<!--/v-->. At 70 °C the density is 48 times lower, and the width is only <!--v:width at 70 °C-->2 kHz<!--/v-->.
 
-The collisions also move the line to lower frequency, by <!--v:shift at 130 °C-->45 kHz<!--/v--> at 130 °C. This shift does not depend on the power.
+The collisions also shift the line to lower frequency, by <!--v:shift at 130 °C-->45 kHz<!--/v--> at 130 °C. This shift is independent of the power.
 
-Helium from the air passes slowly through the glass of the cell ([chapter 15](../15_self_calibration/README.md)). Its width does not follow the density of rubidium. For the similar line 5S → 5D it would reach 0.2 MHz ([Zameroski et al. 2014](https://doi.org/10.1088/0953-4075/47/22/225205)).
+Atmospheric helium permeates slowly through the glass of the cell ([chapter 15](../15_self_calibration/README.md)). Its collisional width is independent of the rubidium density. For the similar 5S → 5D line it would reach 0.2 MHz ([Zameroski et al. 2014](https://doi.org/10.1088/0953-4075/47/22/225205)).
 
-## Trapped light
+## Radiation trapping
 
-At 130 °C a photon of 780 nm from the decay travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom is away for 27 ns in 5P, and it may end in the other ground level. The infrared photon from the first step of the decay meets the other excited atoms and lets them decay earlier. The [appendix](APPENDIX.md) calculates both. At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
+At 130 °C a fluorescence photon of 780 nm travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom remains in 5P for 27 ns, and it may decay to the other hyperfine ground level. The infrared photon from the first step of the decay causes stimulated emission from other excited atoms, which shortens their lifetime. The [appendix](APPENDIX.md) calculates both effects. At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
 
-Along the beam the infrared light is even amplified. At 130 °C and 225 mW it adds <!--v:stimulated, 43 µm-->0.22%<!--/v--> to the decays, but for a focus of 25 µm it would add <!--v:stimulated, 25 µm-->3<!--/v--> times as many as the spontaneous ones. From chapter 8 on the simulated vapor therefore has 110 °C, and 95 °C in chapter 17.
+Along the beam axis the infrared fluorescence is amplified. At 130 °C and 225 mW the stimulated decays along the beam amount to <!--v:stimulated, 43 µm-->0.22%<!--/v--> of the spontaneous ones, but for a waist of 25 µm they would be <!--v:stimulated, 25 µm-->3<!--/v--> times as frequent. From chapter 8 on the simulated vapor therefore has a temperature of 110 °C, and of 95 °C in chapter 17.
 
-The vapor also scatters the light that the detector counts. At 110 °C half of the photons seem to come from more than <!--v:seen from closer-->0.8 mm<!--/v--> away along the beam, so the detected length has soft ends.
+The vapor also scatters the fluorescence on its path to the detector. At 110 °C half of the detected photons appear to originate from positions that are displaced by more than <!--v:seen from closer-->0.8 mm<!--/v--> along the beam. The collection efficiency therefore decreases gradually at the ends of the detected length.
 
-## Laser
+## Laser frequency noise
 
-Slow changes of the laser frequency move the detuning for all atoms together. The line is then averaged over a Gaussian of the variance $\sigma^2$. Changes faster than the flight of an atom act like collisions.
+Slow fluctuations of the laser frequency shift the detuning of all atoms equally. The recorded line is then an average over a Gaussian distribution of detunings with the variance $\sigma^2$. Fluctuations that are faster than the transit of an atom have the same effect as collisions.
 
-Collisions and slow noise multiply the Fourier transform of the line by a real factor:
+Collisions and slow noise multiply the Fourier transform of the line by real factors:
 
 $$ \exp(-\pi \Gamma_{\text{coll}} t) \quad \text{and} \quad \exp(-2 \pi^2 \sigma^2 t^2) . $$
 
-A real factor does not change the phase, which contains the light shift. One line hardly separates the two widths. Without foreign gas 100 sweeps at 130 °C give β to <!--v:error of the coefficient, 130 °C-->2.1%<!--/v-->, and 100 at each of four temperatures to <!--v:error of the coefficient, four temperatures-->1.6%<!--/v-->.
+A real factor does not change the phase, which contains the light shift. A single line separates the two widths only weakly. Without foreign gas 100 sweeps at 130 °C determine β to <!--v:error of the coefficient, 130 °C-->2.1%<!--/v-->, and 100 sweeps at each of four temperatures to <!--v:error of the coefficient, four temperatures-->1.6%<!--/v-->.
 
-## Effect on the polarizability
+## Bias of the polarizability
 
-None of these effects moves the center of the line, and all of them change its shape. At 130 °C an analysis of the shape that ignores the trapped light finds more than twice the true polarizability. Without the laser noise it is wrong by <!--v:laser, shape-->+74.0%<!--/v--> and without the collisions by <!--v:collisions, shape-->+10.4%<!--/v-->. The errors of the joint fit are about half as large ([figure of the overview](../README.md)).
+The line center is insensitive to these effects, whereas the line shape depends on all of them. At 130 °C a line-shape analysis without radiation trapping yields more than twice the true polarizability. Its bias is <!--v:laser, shape-->+74.0%<!--/v--> without the laser noise and <!--v:collisions, shape-->+10.4%<!--/v--> without the collisions. The biases of the joint fit are about half as large ([overview](../README.md)).
 
-## How to repeat
+## Reproducing the results
 
 ```bash
-python chapters/05_collisions_laser/run.py photons   # follows the photons for Fig. A5.1, a minute
+python chapters/05_collisions_laser/run.py photons   # Monte Carlo simulation of the photons for Fig. A5.1, one minute
 python chapters/05_collisions_laser/run.py           # figures and numbers, half a minute
-python chapters/05_collisions_laser/checks.py        # checks, a minute
-python -m rb5s6s.trapped                             # the table of the trapped light, half an hour
+python chapters/05_collisions_laser/checks.py        # checks, one minute
+python -m rb5s6s.trapped                             # table of the radiation trapping, half an hour
 ```

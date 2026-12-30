@@ -27,7 +27,7 @@ def infrared_gain(modulated=True):
     """Largest exponent of the infrared gain of the hot settings over its limit, for the strongest component.
 
     The model of the line does not contain this gain (appendix of chapter 5). The gain follows from the drive, so a
-    setting that is always modulated counts with the power that has the drive of its strongest copy.
+    setting that is always modulated counts with the power that has the drive of its strongest replica.
     """
     out = []
     for s in (s for s in plan.SETTINGS if s.temperature > 100.0):
@@ -51,7 +51,7 @@ def derivatives():
 def axis_of_a_recording():
     """Median error in MHz of the axis of one recording at its lines, after the calibration and for a straight axis.
 
-    The recording has the noise of the detector and of the laser, and an axis that the analysis does not know.
+    The recording has the noise of the detector and of the laser, and an axis that is hidden from the analysis.
     """
     experiment, kind, number = Experiment(5), KINDS["wide"], 6
     axes, true = Axes(experiment), experiment.axis_of(kind, number)[0]
@@ -67,7 +67,7 @@ def axis_of_a_recording():
 
 
 def distance_of_the_copies():
-    """Scatter of the distance between the outer copies of a line, which the noise of the laser changes from sweep to
+    """Scatter of the distance between the outer replicas of a line, which the noise of the laser changes from sweep to
     sweep: that of simulated sweeps over the calculated one, minus 1."""
     experiment, kind = Experiment(4), KINDS["narrow"]
     x, weight = 0.5 * kind.span * kind.times, 0.0
@@ -84,8 +84,8 @@ def distance_of_the_copies():
 
 
 def slope_of_chi2():
-    """Difference between the change of chi squared and what its derivatives say, for the parameters in proportions in
-    which they nearly compensate each other, in units of one error.
+    """Difference between the change of chi squared and the prediction of its derivatives, for the parameters in
+    proportions in which they nearly compensate each other, in units of one error.
 
     The spectra are the narrow ones of three settings, with noise, a blur of the laser and a small saturation. A fit
     stops beside its minimum if the two do not agree.

@@ -1,4 +1,4 @@
-"""Chapter 9. Which quantities a set of sweeps can tell apart. Writes images/identifiability.png and the tables."""
+"""Chapter 9. Identifiability of the parameters. Writes images/identifiability.png and the tables."""
 
 import sys
 from pathlib import Path
@@ -12,12 +12,12 @@ from rb5s6s.collisions import collision_width  # noqa: E402
 from rb5s6s.design import QUANTITIES, Run, errors, information  # noqa: E402
 from rb5s6s.model import COMPLETE, Setting, curves  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
-from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
+from rb5s6s.style import BLUE, FAINT, GREEN, INK, MUTED, ORANGE, VIOLET, WIDTH, letter, save, technical  # noqa: E402
 
 POWERS, TEMPERATURES = (0.025, 0.075, 0.125, 0.175, 0.225), (70.0, 85.0, 100.0)
 SWEEPS = 500
 CHANGES = {"power": 1, "temperature": 2, "waist": 3, "return": 4}
-#: Exponents by hand: how each term grows with power, temperature, waist and power of the returning beam
+#: Exponents by hand: how each term grows with power, temperature, waist and power of the retroreflected beam
 BY_HAND = {
     "light shift": (1, 0, -2, 0.94 / 1.94),
     "coupling": (1, 0, -2, 0.5),
@@ -49,11 +49,10 @@ def terms(power=0.225, temperature=130.0, waist=43e-6, retro=0.94) -> dict:
 
 
 def held_back(**setting) -> dict:
-    """Shares of the height that the line loses by the saturation and by the light that stays in the vapor (chapter 5).
+    """Relative loss of height by the saturation and by radiation trapping (chapter 5).
 
-    Both are taken for a weak drive. The loss by the saturation grows with the square of the coupling and with the time
-    that an atom needs for the beam, which is longer for a wide beam and for slow atoms.
-    """
+    Both are taken in the weak-field limit. The loss by the saturation grows with the square of the coupling and with
+    the time that an atom needs for the beam, which is longer for a wide beam and for slow atoms."""
     s = Setting(**setting)
     lost = lambda more, less: 1.0 - curves(s.with_(**more))["line"].max() / curves(s.with_(**less))["line"].max()  # noqa: E731
     return {"saturation": lost({}, {"strong": False}), "trapped light": lost({"trapped": True}, {"trapped": False})}
@@ -122,11 +121,11 @@ def sizes(setting, values) -> dict:
 
 #: The terms that are drawn, with their colors and names
 CURVES = {
-    "light shift": (BLUE, "light shift, coupling"),
+    "light shift": (BLUE, "light shift, Rabi frequency"),
     "saturation": (ORANGE, "saturation"),
     "transit": (GREEN, "transit"),
     "collisions": (VIOLET, "collisions"),
-    "trapped light": (INK, "trapped light"),
+    "trapped light": (INK, "radiation trapping"),
 }
 AXES = {
     "power": (np.geomspace(0.05, 0.45, 9), 1e3, "power (mW)", (50, 100, 200, 400)),
@@ -156,7 +155,7 @@ def draw(found):
         ax.xaxis.set_minor_formatter("")
         ax.set_yticks((0.1, 1), ("0.1", "1"))
         letter(ax, name)
-    axes["a"].set_ylabel("size of the term")
+    axes["a"].set_ylabel("relative magnitude")
     fig.legend(*axes["a"].get_legend_handles_labels(), loc="outside upper center", ncols=5, columnspacing=1.2)
     ax = axes["d"]
     for i, (design, here) in enumerate(found.items()):
@@ -166,8 +165,8 @@ def draw(found):
             color, marker = MARKS[n]
             full = {} if n != "sigma2" and n != "gas" else {"mfc": "white"}
             ax.plot(100 * here[n], -i, marker, color=color, ms=5.5, label=NAMES[n] if i == 0 else None, **full)
-    ax.set_yticks([-i for i in range(len(found))], list(found))
-    ax.set(xscale="log", xlim=(0.3, 60), ylim=(-len(found) + 0.4, 0.6), xlabel="error of the quantity (%)")
+    ax.set_yticks([-i for i in range(len(found))], [technical(design) for design in found])
+    ax.set(xscale="log", xlim=(0.3, 60), ylim=(-len(found) + 0.4, 0.6), xlabel="uncertainty (%)")
     ax.set_xticks((0.5, 1, 2, 5, 10, 20, 50), ("0.5", "1", "2", "5", "10", "20", "50"))
     ax.xaxis.set_minor_formatter("")
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))

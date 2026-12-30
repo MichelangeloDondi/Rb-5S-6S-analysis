@@ -1,4 +1,4 @@
-"""Modulation sidebands and a two-photon line: the light, the pairs of photons, and the copies on both axes."""
+"""Modulation sidebands and a two-photon line: the light, the pairs of photons, and the replicas on both axes."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,11 +10,11 @@ from rb5s6s.line import Lines, interpolate
 
 DEPTH = 0.85  # modulation index of the light, close to that of the calibration sweeps of 2025
 ORDERS = np.arange(-2, 3)
-SHADE = {0: INK, 1: BLUE, 2: "#7fb0e8"}  # color of a copy by the size of its order
+SHADE = {0: INK, 1: BLUE, 2: "#7fb0e8"}  # color of a replica by the size of its order
 
 
 def name(k: int) -> str:
-    """Order of a copy with its sign."""
+    """Order of a replica with its sign."""
     return f"{k:+d}".replace("-", "−") if k else "0"
 
 
@@ -41,7 +41,7 @@ def main():
         ylabel="fraction of the power",
     )
 
-    # Every pair (m, n) of sidebands on a diagonal has the same sum and feeds the same copy.
+    # Every pair (m, n) of sidebands on a diagonal has the same sum and feeds the same replica.
     for k in ORDERS:
         color = SHADE[abs(k)]
         ends = [(m, k - m) for m in ORDERS if abs(k - m) <= 2]
@@ -57,7 +57,7 @@ def main():
         yticks=ORDERS,
         aspect="equal",
         xlabel="sideband of the\nforward photon",
-        ylabel="sideband of the\nreturning photon",
+        ylabel="sideband of the\nretroreflected photon",
     )
 
     profile = Lines()(130, 85).profile(0.2, 0.4)
