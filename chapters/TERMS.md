@@ -30,7 +30,7 @@ The infrared fluorescence of the decay is amplified along the beam, with a gain 
 
 Neighboring replicas also drive an atom off resonance, which reduces the height of a replica by up to 0.2% at 25 µm, 225 mW and 40 MHz. This would change the polarizability of the campaign by 0.15% and the intensity by 1.2% ([chapter 17](17_new_campaign/APPENDIX.md#verifying-the-line-with-a-three-dimensional-simulation)). The analysis of measured recordings has to include this effect.
 
-Two effects of 2025 have no calculated magnitude. The beam may have heated the modulator, which would cause a power-dependent waist. The laser frequency also performed a random walk while a sweep crossed the line, by 55 kHz on average, which gives every line an asymmetry of random sign ([chapter 8](08_recording/README.md)). This increases the uncertainties of 500 sweeps by one third ([chapter 11](11_shape/APPENDIX.md#performance-under-other-conditions)). Sweeps that are ten times faster avoid the effect.
+Two effects of 2025 have no calculated magnitude. The beam may have heated the modulator, which would cause a power-dependent waist. The spectra also indicate a random walk of the laser frequency while a sweep crossed the line, by 55 kHz on average, which gives every line an asymmetry of random sign ([chapter 8](08_recording/README.md)). This increases the uncertainties of 500 sweeps by one third ([chapter 11](11_shape/APPENDIX.md#performance-under-other-conditions)). Sweeps that are ten times faster avoid the effect.
 
 ## Terms that depend on the vapor density
 
