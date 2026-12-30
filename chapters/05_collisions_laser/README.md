@@ -16,7 +16,7 @@ A collision with another rubidium atom perturbs the phase of the atomic coherenc
 
 $$ \Gamma_{\text{coll}} = \beta n . $$
 
-The [theory](../../rb5s6s/collisions.py) gives β = <!--v:coefficient-->3.5 ± 0.4 kHz<!--/v--> per 10¹² cm⁻³ at 130 °C, where the density is <!--v:density at 130 °C-->36 × 10¹² cm⁻³<!--/v-->. At 70 °C the density is 48 times lower, and the width is only <!--v:width at 70 °C-->2 kHz<!--/v-->.
+The [theory](../../rb5s6s/collisions.py) gives β = <!--v:coefficient-->3.5 ± 0.4 kHz<!--/v--> per 10¹² cm⁻³ at 130 °C, where the density is <!--v:density at 130 °C-->36 × 10¹² cm⁻³<!--/v-->. At 70 °C (Fig. 5.1a) the density is 48 times lower, and the width is only <!--v:width at 70 °C-->2 kHz<!--/v-->.
 
 The collisions also shift the line to lower frequency, by <!--v:shift at 130 °C-->45 kHz<!--/v--> at 130 °C. This shift is independent of the power.
 
@@ -24,7 +24,7 @@ Atmospheric helium permeates slowly through the glass of the cell ([chapter 15](
 
 ## Radiation trapping
 
-At 130 °C a fluorescence photon of 780 nm travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom remains in 5P for 27 ns, and it may decay to the other hyperfine ground level. The infrared photon from the first step of the decay causes stimulated emission from other excited atoms, which shortens their lifetime. The [appendix](APPENDIX.md) calculates both effects. At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
+At 130 °C a fluorescence photon of 780 nm travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom remains in 5P for 27 ns, and it may decay to the other hyperfine ground level. The infrared photon from the first step of the decay causes stimulated emission from other excited atoms, which shortens their lifetime. The [appendix](APPENDIX.md) calculates both effects. Their contribution to the width increases with the density (Fig. 5.1a). At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
 
 Along the beam axis the infrared fluorescence is amplified. At 130 °C and 225 mW the stimulated decays along the beam amount to <!--v:stimulated, 43 µm-->0.22%<!--/v--> of the spontaneous ones, but for a waist of 25 µm they would be <!--v:stimulated, 25 µm-->3<!--/v--> times as frequent. From chapter 8 on the simulated vapor therefore has a temperature of 110 °C, and of 95 °C in chapter 17.
 

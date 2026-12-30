@@ -24,7 +24,7 @@ where σ² is the variance of the transit-time broadening. The second term is th
 
 ## Application to a measurement of the light shift
 
-The line center follows the light shift, but it also changes when the laser drifts. The asymmetry is insensitive to slow drifts. It is small and therefore requires many sweeps. Its sign is known only if the direction of the frequency sweep is recorded, as planned for the [next campaign](../CAMPAIGN.md). The [methods](../METHODS.md#distribution-of-the-light-shift) describe the details for the beam of this experiment.
+The line center follows the light shift, but it also changes when the laser drifts. The asymmetry (Fig. 1c) is insensitive to slow drifts. It is small and therefore requires many sweeps. Its sign is known only if the direction of the frequency sweep is recorded, as planned for the [next campaign](../CAMPAIGN.md). The [methods](../METHODS.md#distribution-of-the-light-shift) describe the details for the beam of this experiment.
 
 ## Example
 

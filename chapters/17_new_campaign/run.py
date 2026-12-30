@@ -3,7 +3,8 @@
 python run.py measure 251 350   results/measurements.csv: simulated measurements 251 to 350, recording by recording,
                              and their joint fits. One of them takes ten minutes to an hour, and four run at the same
                              time. The analysis was completed on the numbers 1 to 24 and 201 to 232
-python run.py settings       results/settings.csv: calculated errors while the settings are added, two minutes
+python run.py settings       results/settings.csv and results/separation.csv: calculated errors while the settings are
+                             added, two minutes
 python run.py faults         results/faults.csv: joint fits of spectra with an unexpected imperfection, half an hour
 python run.py axis           results/axis.csv: error of the frequency axis of the recordings, two minutes
 python run.py                images and numbers of the page, a minute
@@ -24,10 +25,12 @@ from calibration import JITTER, RATE, grid, measure  # noqa: E402
 from fit import MAIN, SharedFit, at_rest, fit, slow_noise, spectrum  # noqa: E402
 from focus import flight  # noqa: E402
 from plan import COMPONENTS, COPY, FAR, FROM, OF_BEAMS, PLACE, SECONDS, SETTINGS, STEP, STRONGEST, TO, WAYS  # noqa: E402
-from plan import first, law, line, noise, of_line, priors, schedule, volts  # noqa: E402
+from plan import first, law, line, noise, of_line, priors, schedule, setting, volts  # noqa: E402
 from recordings import BEFORE, KINDS, WALK, Experiment  # noqa: E402
 
 from rb5s6s.design import errors  # noqa: E402
+from rb5s6s.model import Copies, Line, evaluate  # noqa: E402
+from rb5s6s.modulator import push  # noqa: E402
 from rb5s6s.reference import LABORATORIES  # noqa: E402
 from rb5s6s.report import write_numbers, write_rows  # noqa: E402
 from rb5s6s.style import BLUE, FAINT, GREEN, INK, LIGHT, MUTED, ORANGE, VIOLET, WIDTH, letter, save  # noqa: E402
@@ -181,12 +184,39 @@ STEPS = {  # settings, share of the time with the modulator, share of narrow rec
 }
 
 
+def separation(info, hours, modulated=0.5):
+    """Errors in percent of the intensity at the atoms, of the polarizability and of their product, the light shift,
+    with the correlation of the first two."""
+    names, shares = list(first()), {True: 2 * modulated, False: 2 * (1 - modulated)}
+    parts = [h * share * info[n, kind, on] for (n, kind), h in hours.items() for on, share in shares.items()]
+    matrix, shared = sum(parts)
+    for name, (_, error) in known(hours).items():
+        matrix[names.index(name), names.index(name)] += error**-2
+    free = np.flatnonzero(np.diag(matrix) > 0)
+    scale = np.diag(matrix)[free] ** -0.5
+    inverse = np.linalg.pinv(matrix[np.ix_(free, free)] * np.outer(scale, scale), 1e-9, True) * np.outer(scale, scale)
+    covariance = inverse + inverse @ shared[np.ix_(free, free)] @ inverse
+    rows = np.zeros((3, len(names)))
+    r = SETTINGS[0].returned
+    # the intensity that excites the atoms follows the root of the product of both beams, the light shift their sum
+    for name, coupling, shift in (("power", 1.0, 1.0), ("waist", -2.0, -2.0), ("ratio", 0.5, r / (1 + r))):
+        rows[0, names.index(name)], rows[2, names.index(name)] = coupling, shift
+    rows[1, names.index("alpha")] = rows[2, names.index("alpha")] = 1.0
+    found = rows[:, free] @ covariance @ rows[:, free].T
+    error = np.sqrt(np.diag(found))
+    out = dict(zip(("intensity", "polarizability", "light shift"), 100 * error))
+    return out | {"correlation": found[0, 1] / error[0] / error[1]}
+
+
 def calculate_settings():
     """Errors while the settings are added, always for the same hours, and those of the plan if more is known."""
     jobs = [(n, kind, on) for n in range(len(SETTINGS)) for kind in KINDS for on in (True, False)]
     with ProcessPoolExecutor(4) as pool:
         info = dict(zip(jobs, pool.map(information, jobs)))
     cases = {name: (hours_of(n, narrow), on, {}) for name, (n, on, narrow) in STEPS.items()}
+    planes = [{"case": name} | separation(info, hours, on) for name, (hours, on, _) in cases.items()]
+    planes = [{k: v if k == "case" else f"{v:.4g}" for k, v in r.items()} for r in planes]
+    write_rows(HERE / "results" / "separation.csv", planes)
     plan = hours_of(range(len(SETTINGS)))
     beams = {name: (value, 5 * error) for name, (value, error) in OF_BEAMS.items()}
     cases |= {"beams five times less known": (plan, 0.5, beams)}
@@ -359,6 +389,79 @@ def draw_campaign(experiment, pulls):
     save(fig, HERE / "images" / "new_campaign.png")
 
 
+def of_replicas(index=SETTINGS[0].index):
+    """The strongest line in the first setting without and with modulation, and for its five middle replicas the loss of
+    height in percent and the shift by the other replicas in kHz."""
+    strong, weak = (setting(SETTINGS[0], STRONGEST, strong=strong) for strong in (True, False))
+    nu, widths = np.arange(-100.0, 100.01, 0.05), {"sigma2": 0.12, "lorentz": 0.08}
+    names, orders = ["line", "detuning", "square"], range(-2, 3)
+    found, faint = (Copies(s, COPY, 4).curves(index=index, **widths) for s in (strong, weak))
+    parts = {k: evaluate(c, nu - k * COPY, names) for k, c in found.items()}
+    weakly = {k: evaluate(faint[k], nu - k * COPY, ["line"])["line"] for k in orders}
+    lost = [100 * (1 - parts[k]["line"].max() / weakly[k].max()) for k in orders]
+    moved = []
+    for k in orders:  # the displacement whose slope describes the change of the replica best
+        change, slope = push(k, strong.coupling, index, COPY) * parts[k]["square"], parts[k]["detuning"]
+        moved.append(-1e3 * (change @ slope) / (slope @ slope))
+    alone = [Line(s).evaluate(nu, ["line"], **widths)["line"] for s in (strong, weak)]
+    whole = {"alone": alone[0], "modulated": sum(part["line"] for part in parts.values())}
+    return nu, whole, 100 * (1 - alone[0].max() / alone[1].max()), np.array(lost), np.array(moved), strong.shift
+
+
+def draw_principle(planes, measurements):
+    """What the light does to each replica of a line, and the plane of the intensity and the polarizability."""
+    nu, lines, lost_alone, lost, moved, shift = of_replicas()
+    fig = plt.figure(figsize=(0.95 * WIDTH, 3.3), layout="constrained")
+    grid = fig.add_gridspec(4, 2, height_ratios=(2.4, 1, 1, 1), width_ratios=(1.25, 1), wspace=0.06, hspace=0.04)
+    p, q, r, s = (fig.add_subplot(grid[i, 0]) for i in range(4))
+    plane = fig.add_subplot(grid[:, 1])
+    top, places = lines["alone"].max(), COPY * np.arange(-2, 3)
+    p.plot(nu, lines["alone"] / top, color=MUTED, lw=1.0)
+    p.plot(nu, lines["modulated"] / top, color=BLUE)
+    p.text(5, 0.85, "without modulation", color=MUTED)
+    p.text(98, 0.42, "with modulation", color=BLUE, ha="right")
+    p.set(ylim=(0, 1.08), yticks=(0, 0.5, 1), ylabel="signal")
+    panels = (
+        (q, np.full(5, shift), "light shift\n(MHz)", (0, 3.4), (0, 2)),
+        (r, lost, "loss of\nheight (%)", (0, 21), (0, 10, 20)),
+        (s, moved, "displace-\nment (kHz)", (-24, 24), (-20, 0, 20)),
+    )
+    for ax, values, text, limits, ticks in panels:
+        ax.vlines(places, 0, values, color=BLUE, lw=1.0)
+        ax.plot(places, values, "o", color=BLUE)
+        ax.set(ylim=limits, yticks=ticks, ylabel=text)
+    r.plot(0, lost_alone, "o", color=MUTED)
+    s.axhline(0, color=MUTED, lw=0.6)
+    for ax in (p, q, r, s):
+        ax.set(xlim=(-100, 100), xticks=(-80, -40, 0, 40, 80))
+        ax.tick_params(labelbottom=ax is s)
+    s.set_xlabel("detuning (MHz)")
+    fig.align_ylabels((p, q, r, s))
+    x, full = np.linspace(0.78, 1.22, 200), planes["narrow recordings"]
+    band, wide = 0.01 * float(full["light shift"]), 0.01 * float(full["intensity"])
+    plane.fill_between(x, (1 - band) / x, (1 + band) / x, color=BLUE, alpha=0.3, lw=0, label="light shift")
+    plane.axvspan(1 - wide, 1 + wide, color=ORANGE, alpha=0.3, lw=0, label="intensity")
+    angle = np.linspace(0, 2 * np.pi, 200)
+    stages = {"one setting": ("one setting", MUTED), "modulator": ("with modulation", BLUE)}
+    for case, (name, color) in (stages | {"narrow recordings": ("all settings", INK)}).items():
+        a, b, c = (float(planes[case][k]) for k in ("intensity", "polarizability", "correlation"))
+        y = c * np.cos(angle) + (1 - c**2) ** 0.5 * np.sin(angle)
+        plane.plot(1 + 0.01 * a * np.cos(angle), 1 + 0.01 * b * y, color=color, lw=1.2, label=name)
+    ratio = {}
+    for row in measurements:
+        ratio.setdefault(row["measurement"], {})[row["quantity"]] = float(row["found"]) / float(row["hidden"])
+    dots = np.array([(m["power"] / m["waist"] ** 2 * m["ratio"] ** 0.5, m["alpha"]) for m in ratio.values()])
+    plane.plot(*dots.T, "o", color=ORANGE, ms=2.0, mew=0, label="simulated")
+    plane.legend(loc="upper right", borderaxespad=0.0, labelspacing=0.3)
+    ticks = (0.8, 0.9, 1.0, 1.1, 1.2)
+    plane.set(xlim=(0.8, 1.2), ylim=(0.8, 1.2), xticks=ticks, yticks=ticks)
+    plane.set(xlabel="intensity / calculated value", ylabel="polarizability / calculated value")
+    for ax, name in zip((p, q, r, s, plane), "abcde"):
+        letter(ax, name)
+    save(fig, HERE / "images" / "principle.png")
+    return {"product": (dots[:, 0] * dots[:, 1]).std(), "intensity": dots[:, 0].std(), "alpha": dots[:, 1].std()}
+
+
 def draw_settings(rows):
     fig, ax = plt.subplots(figsize=(WIDTH, 2.7), layout="constrained")
     ticks = {
@@ -496,9 +599,12 @@ def numbers(pulls):
 def main():
     experiment, pulls = Experiment(2026), deviations()
     draw_campaign(experiment, pulls)
+    scatter = draw_principle({r["case"]: r for r in read("separation")}, read("measurements"))
     draw_settings({r["case"]: r for r in read("settings")})
     draw_axis(experiment)
-    write_numbers(HERE, numbers(pulls))
+    names = {"product": "scatter of the light shift", "intensity": "scatter of the intensity"}
+    more = {name: f"{100 * scatter[key]:.1f}%" for key, name in names.items()}
+    write_numbers(HERE, numbers(pulls) | more)
 
 
 if __name__ == "__main__":

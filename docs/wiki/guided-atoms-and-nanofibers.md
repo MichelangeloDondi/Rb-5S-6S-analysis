@@ -10,7 +10,7 @@ An optical fiber can guide light to atoms and maintain a high intensity over cen
 
 ## Distribution of the light shifts
 
-The [linear distribution](the-light-shift-distribution.md) in the focused beam is a property of the Gaussian profile. In the hollow core the profile is that of a Bessel function, and large shifts have a slightly higher weight. Around the nanofiber the field decreases slowly with the distance, and more atoms have small shifts. The distribution is almost flat, and the mean shift is 0.56 of the largest one, compared with 0.67 in the beam.
+The [linear distribution](the-light-shift-distribution.md) in the focused beam is a property of the Gaussian profile. In the hollow core the profile is that of a Bessel function, and large shifts have a slightly higher weight (Fig. 1e). Around the nanofiber the field decreases slowly with the distance, and more atoms have small shifts. The distribution is almost flat (Fig. 1f), and the mean shift is 0.56 of the largest one, compared with 0.67 in the beam.
 
 Cold atoms do not fill the space uniformly. A trap confines them to one part of the light field, which narrows the distribution. The temperature of the atoms and the shape of the trap then affect the line.
 

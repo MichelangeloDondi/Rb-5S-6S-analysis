@@ -4,25 +4,25 @@ The analysis derives the self-broadening coefficient from the oscilloscope trace
 
 ## Calibrating the frequency axis
 
-The modulator adds sidebands to the light at multiples of 12.5 MHz from the carrier. The two photons can originate from different sidebands, so a sweep with the modulator on contains replicas of the line (Fig. M1a). Between neighboring replicas the laser frequency changes by 6.25 MHz, half of the modulation frequency, and the sum of the two photon frequencies by 12.5 MHz ([explanation](wiki/modulation-sidebands.md)). The time between two replicas yields the sweep rate. The 105 calibration sweeps were recorded before and after the power series of each component, and at each temperature of the temperature series.
-
 <p align="center">
   <img src="../figures/calibration.png" width="100%" alt="A sweep with the modulator on, the deviation from a linear sweep, and the sweep rates">
 </p>
 
 **Fig. M1. Frequency calibration.** *(a) One calibration sweep with the fit of seven equidistant lines. The arrow indicates this distance for the laser frequency and for the sum of the two photon frequencies. (b) Position of the lines after a linear fit, averaged over the sweeps above 70 °C with at least four lines. (c) Sweep rate of each calibration block on the transition axis.*
 
+The modulator adds sidebands to the light at multiples of 12.5 MHz from the carrier. The two photons can originate from different sidebands, so a sweep with the modulator on contains replicas of the line (Fig. M1a). Between neighboring replicas the laser frequency changes by 6.25 MHz, half of the modulation frequency, and the sum of the two photon frequencies by 12.5 MHz ([explanation](wiki/modulation-sidebands.md)). The time between two replicas yields the sweep rate. The 105 calibration sweeps were recorded before and after the power series of each component, and at each temperature of the temperature series.
+
 The sweep is linear within 25 kHz over the recorded second. Its rate varies by 0.34% from sweep to sweep and changes by 0.8% (rms) during a power series. Both variations exceed the statistical uncertainty. The rate of a calibration block is therefore known to 0.5 to 0.8%, and this uncertainty enters the fits as described below.
 
 ## Modeling the noise
-
-The second differences of neighboring samples contain the noise and are insensitive to the line. Their variance increases in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This contribution is the shot noise of the detected light. Every sample is weighted with the noise of the model σ² = a² + bV, where a² is the variance at the baseline. The strongest lines have a higher noise on their slopes, which originates from fast frequency noise of the laser. This third term, introduced in [chapter 8](../chapters/08_recording/README.md), changes the coefficient below by less than 0.1.
 
 <p align="center">
   <img src="../figures/noise_and_signal.png" width="100%" alt="Variance of the noise against the signal, height of the line against the power, and the mean residual of all fits">
 </p>
 
 **Fig. M2. Noise, signal and residuals.** *(a) Variance of the noise above that of the baseline, for the 32 conditions. (b) Height of the lines at 130 °C against the drive power. The straight lines are square laws through the last point. (c) Mean residual of the 159 fitted profiles in bins of 0.5 MHz, in units of its standard error.*
+
+The second differences of neighboring samples contain the noise and are insensitive to the line. Their variance increases in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This contribution is the shot noise of the detected light. Every sample is weighted with the noise of the model σ² = a² + bV, where a² is the variance at the baseline. The strongest lines have a higher noise on their slopes, which originates from fast frequency noise of the laser. This third term, introduced in [chapter 8](../chapters/08_recording/README.md), changes the coefficient below by less than 0.1.
 
 The height of the lines increases by two orders of magnitude with the drive power. It deviates by up to 30% from the square law of a weak two-photon transition, for a reason not yet known ([chapter 16](../chapters/16_data_2025/README.md)). The mean residual of all fits is consistent with zero (χ² = 82 for 72 bins), which tests the line model beyond the noise of a single sweep.
 
@@ -48,7 +48,7 @@ The [beam](../rb5s6s/beam.py) is clipped by the 3 mm aperture of the modulator a
 
 **Fig. M3. Effect of the light shift on the line.** *(a) Distribution of the light shift, weighted with the signal. (b) Line at 130 °C for three light shifts at the center of the focus. (c) Third central moment of the line before the natural, collisional and laser broadening. Points: model. Orange line: formula below. Dashed: the same without the correlation between transit and light shift.*
 
-For a thin slice of a Gaussian beam the density of the light shifts increases linearly up to the maximum shift $S_0$. The central moments of the line are then
+For a thin slice of a Gaussian beam the density of the light shifts increases linearly up to the maximum shift $S_0$ (Fig. M3a). The central moments of the line are then
 
 $$ \mu_1 = \frac{2}{3} S_0 , \qquad \mu_2 = \sigma^2 + \frac{S_0^2}{18} , \qquad \mu_3 = \frac{2}{9} S_0 \sigma^2 - \frac{S_0^3}{135} , $$
 
@@ -72,9 +72,9 @@ The vapor density follows from the temperature of the cell and the vapor pressur
   <img src="../figures/robustness.png" width="100%" alt="The coefficient for other choices of the analysis, and the contributions to its uncertainty">
 </p>
 
-**Fig. M4. Robustness and uncertainty of the coefficient.** *(a) Result for other choices of the analysis, with the uncertainty of the fit. (b) Contributions to the uncertainty.*
+**Fig. M4. Dependence of the coefficient on the analysis, and its uncertainty.** *(a) Result for other choices of the analysis, with the uncertainty of the fit. (b) Contributions to the uncertainty.*
 
-Within the uncertainties the result is independent of the selected subset of the data and of the assumed beam profile. The two isotopes differ by two standard uncertainties. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference. The uncertainty of the density originates from the 2 °C tolerance of the thermocouples and from the 5% accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) yields a density that is 17% lower and a coefficient of 7.0. A nonlinear detector could explain the missing power broadening of the lines, and the coefficient would then be <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> ([chapter 16](../chapters/16_data_2025/README.md)).
+Within the uncertainties the result is independent of the selected subset of the data and of the assumed beam profile (Fig. M4a). The two isotopes differ by two standard uncertainties. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference. The uncertainty of the density originates from the 2 °C tolerance of the thermocouples and from the 5% accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) yields a density that is 17% lower and a coefficient of 7.0. A nonlinear detector could explain the missing power broadening of the lines, and the coefficient would then be <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> ([chapter 16](../chapters/16_data_2025/README.md)).
 
 The [theory](../rb5s6s/collisions.py) starts from the measured self-broadening of the 5S → 7S line (Zameroski et al. 2014). The van der Waals interaction broadens a line in proportion to the 2/5 power of the difference of the C₆ coefficients of the two states. The coefficients are calculated from sums over dipole matrix elements, for 7S with those of Safronova et al. (2004). Their ratio scales the measured rate to 5S → 6S. The result is 3.50 ± 0.37 kHz per 10¹² cm⁻³ at 130 °C. Most of the uncertainty is that of the measured rate, 10%. The impact formula alone, without the measured rate, gives 3.49.
 

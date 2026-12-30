@@ -2,7 +2,7 @@
 
 The files of this folder verify the calculation of the line with a second program, [`second_program.py`](second_program.py). A separate instance of an AI assistant wrote it from the equations below, without access to this repository. It uses its own time integration, its own averages over the atoms and its own treatment of the standing wave.
 
-The program then drew four sets of hidden parameters, wrote the lines to [`lines.csv`](lines.csv) and stored the parameters in [`hidden.json`](hidden.json). This file was opened only after the joint fit of all lines had been completed. The fits were later repeated with noise of the laser frequency and with improved derivatives, which changes the result without noise by at most 0.4%.
+The program then drew four sets of undisclosed parameters, wrote the lines to [`lines.csv`](lines.csv) and stored the parameters in [`hidden.json`](hidden.json). This file was opened only after the joint fit of all lines had been completed. The fits were later repeated with noise of the laser frequency and with improved derivatives, which changes the result without noise by at most 0.4%.
 
 ## Equations provided to the second program
 
@@ -24,4 +24,4 @@ with Γ/2π = 3.4925 MHz, τ = 26.74 ns and B = 0.7517. The atom contributes the
 
 The most probable speed of the vapor is U = 280.98 m/s. The line is the integral over z from −H to H with H = 3.375 mm · h, over all r, over v with the weight $v f(v)$ and $f(v) = 2 v / U^2 \exp(-v^2/U^2)$, over $v_z$ and over the phase. It is averaged over a Gaussian of the variance s2 and shifted by nu0.
 
-The hidden parameters are the relative polarizability a, power g, waist q and length h, the collisional width y, s2 and nu0.
+The undisclosed parameters are the relative polarizability a, power g, waist q and length h, the collisional width y, s2 and nu0.

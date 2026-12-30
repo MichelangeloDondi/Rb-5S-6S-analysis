@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from rb5s6s import hydrogen  # noqa: E402
 from rb5s6s.experiment import light_shift, transit_rate  # noqa: E402
+from rb5s6s.nanofiber import attraction  # noqa: E402
 from rb5s6s.other_lines import ratios  # noqa: E402
 from rb5s6s.model import Setting  # noqa: E402
 from rb5s6s.polarizability import DELTA_ALPHA, delta_alpha  # noqa: E402
@@ -246,6 +247,24 @@ def draw_measured():
     save(fig, HERE / "images" / "measured_lines.png")
 
 
+def draw_distance():
+    """Shift of the atoms near the nanofiber against their distance from the glass, at the lowest and highest power."""
+    around = script("nanofiber").Atoms("linear")
+    shape = (-1, 36)  # distances, then six angles and six phases of the standing wave
+    distance = 1e3 * (attraction() / -around.glass.reshape(shape)[:, 0]) ** (1 / 3)
+    glass, light = around.glass.reshape(shape)[:, 0], around.shift.reshape(shape).mean(1)
+    fig, ax = plt.subplots(figsize=(0.55 * WIDTH, 2.4), layout="constrained")
+    ax.axhline(0, color=MUTED, lw=0.6)
+    ax.plot(distance, 2.4 * light + glass, color=BLUE, lw=1.8, label="2.4 mW")
+    ax.plot(distance, 0.2 * light + glass, color=BLUE, lw=0.9, label="0.2 mW")
+    ax.plot(distance, glass, color=MUTED, lw=1.2, ls=(0, (1, 1.5)), label="without light")
+    opposite = -0.9656 * 2.4 * light + glass
+    ax.plot(distance, opposite, color=ORANGE, lw=1.4, ls=(0, (4, 2)), label="2.4 mW, light shift of Orson et al.")
+    ax.legend(loc="lower right", handlelength=2.4, borderaxespad=0.2)
+    ax.set(xlim=(0, 400), ylim=(-30, 15), xlabel="distance from the glass (nm)", ylabel="shift (MHz)")
+    save(fig, HERE / "images" / "distance.png")
+
+
 def draw_nanofiber():
     """Rubidium near a nanofiber. The measured points are not in the repository, see nanofiber.py."""
     folder = os.environ.get("RB5S6S_NANOFIBER")
@@ -419,6 +438,7 @@ def main():
     magic = magic_errors()
     draw(magic)
     draw_measured()
+    draw_distance()
     draw_nanofiber()
     draw_published()
     last = read("hydrogen")[-1]

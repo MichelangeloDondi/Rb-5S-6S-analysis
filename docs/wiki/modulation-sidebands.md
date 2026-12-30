@@ -10,7 +10,7 @@ A phase modulator adds sidebands to the laser light at exact distances from the 
 
 ## Intervals between the replicas
 
-The modulator is driven at the frequency Ω = 12.5 MHz. The light then contains the frequencies f + mΩ with integer m. Two photons from the sidebands m and n are resonant if
+The modulator is driven at the frequency Ω = 12.5 MHz. The light then contains the frequencies f + mΩ with integer m (Fig. 1a). Two photons from the sidebands m and n are resonant if
 
 $$ 2f + (m + n) \Omega = f_0 , $$
 
@@ -23,7 +23,7 @@ The light has no component at 6.25 MHz from the carrier. The factor of two resul
 
 ## Heights of the replicas
 
-The amplitude of the sideband m is the Bessel function $J_m(\beta)$, where β is the modulation index. All pairs of one replica interfere, and their sum is $J_k(2\beta)$. The height of the replica k is therefore proportional to $J_k(2\beta)^2$. These heights add up to one for every β, so the modulation distributes the signal over the replicas without loss.
+The amplitude of the sideband m is the Bessel function $J_m(\beta)$, where β is the modulation index. All pairs of one replica interfere (Fig. 1b), and their sum is $J_k(2\beta)$. The height of the replica k is therefore proportional to $J_k(2\beta)^2$. These heights add up to one for every β, so the modulation distributes the signal over the replicas without loss.
 
 The heights of 2025 deviate from this expression, because the half-wave plate before the modulator was rotated on purpose. Only a part of the light was then modulated. The two parts interfere in the excitation, which results in high first sidebands at a weak modulation. The frequency intervals remain exact.
 

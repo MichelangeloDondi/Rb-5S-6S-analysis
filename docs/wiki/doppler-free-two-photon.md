@@ -10,7 +10,7 @@ An atom in a thermal vapor experiences a Doppler shift of the laser frequency. F
 
 ## Cancellation of the first-order Doppler shift
 
-The 5S and 6S states have the same parity, so an electric dipole transition with a single photon is forbidden. Two photons of 993 nm excite the transition. A mirror retroreflects the laser beam, and the atom absorbs one photon from each direction. The sum of the two frequencies in the rest frame of the atom is
+The 5S and 6S states have the same parity, so an electric dipole transition with a single photon is forbidden. Two photons of 993 nm excite the transition. A mirror retroreflects the laser beam, and the atom absorbs one photon from each direction (Fig. 1a). The sum of the two frequencies in the rest frame of the atom is
 
 $$ f\left(1 - \frac{v}{c}\right) + f\left(1 + \frac{v}{c}\right) = 2f $$
 

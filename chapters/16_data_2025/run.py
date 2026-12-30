@@ -833,6 +833,39 @@ def draw_effects(theory):
     save(fig, HERE / "images" / "effects.png")
 
 
+def draw_models(theory):
+    """The coefficient of the joint fit for different models, and the width at zero density of the complete one."""
+    joint = {r["case"]: r for r in read("joint")}
+    fig, (p, q) = plt.subplots(1, 2, figsize=(0.95 * WIDTH, 2.5), width_ratios=(1.7, 1), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.05, wspace=0.05)
+    p.axvspan(theory["value"] - theory["error"], theory["value"] + theory["error"], color=MUTED, alpha=0.25, lw=0)
+    p.text(theory["value"], 0.72, "theory", color=MUTED, size=7, ha="center", va="center")
+    fitted = {
+        "complete": {k: of_effects("2025", k)["nothing"] for k in LIMITS},
+        "without\nradiation trapping": {k: of_effects("2025", k)["trapped light"] for k in LIMITS},
+        "simplified": {k: of_effects("2025", k)["all from the aperture on"] for k in LIMITS},
+        "without saturation and\nradiation trapping": {"noise": joint["weak drive, one width"]},
+        "complete, one width\nfor all powers": {"noise": joint["complete model, one width"]},
+        "nonlinear detector": {"noise": joint["free detector, one width"]},
+    }
+    marks = {"none": (0.24, "o", "white"), "noise": (0.0, "o", BLUE), "noise and width": (-0.24, "s", BLUE)}
+    for i, found in enumerate(fitted.values()):
+        for limit, r in found.items():
+            up, mark, face = marks[limit]
+            value = float(r["beta"]), up - i
+            p.errorbar(*value, xerr=float(r["beta_error"]), fmt=mark, color=BLUE, mfc=face, ms=4.0, lw=1.0, mew=0.9)
+    p.set_yticks([-i for i in range(len(fitted))], list(fitted))
+    p.set(xlim=(0, 9.5), ylim=(-5.5, 1.0), xlabel="coefficient (kHz per 10$^{12}$ cm$^{-3}$)")
+    best, powers = joint["complete model, a width for each power"], (25, 75, 125, 175, 225)
+    width, error = ([1e3 * float(best[f"{name} {power} mW"]) for power in powers] for name in ("gas", "error"))
+    q.axhline(0, color=MUTED, lw=0.6)
+    q.errorbar(powers, width, error, fmt="o", color=BLUE, ms=4.0, lw=1.0)
+    q.set(xlim=(0, 250), ylim=(-130, 330), xticks=powers, xlabel="power (mW)", ylabel="width at zero density (kHz)")
+    letter(p, "a")
+    letter(q, "b")
+    save(fig, HERE / "images" / "models.png")
+
+
 def draw_sizes():
     """Square root of the increase of chi squared against the scale factor of the two effects."""
     rows = read("sizes")
@@ -901,6 +934,7 @@ def main():
     rows, joint, copies = read("widths"), {r["case"]: r for r in read("joint")}, read("copies")
     draw(rows, joint, copies, self_broadening(130.0))
     draw_sizes()
+    draw_models(self_broadening(130.0))
     draw_effects(self_broadening(130.0))
     without = {limit: of_effects("2025", limit) for limit in LIMITS}
     lower = float(without["noise"]["nothing"]["chi2"]) - float(without["none"]["nothing"]["chi2"])

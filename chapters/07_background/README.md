@@ -22,7 +22,7 @@ with $R = 0$ for equal beams and parallel polarizations.
 
 ## Relation between background area and beam mismatch
 
-Chapter 4 showed that every mismatch increases the ratio of light shift to Rabi frequency. The same integrals determine the background, since the mean of $(S/\Omega)^2$ over the line is $1 + R/2$ times its minimum. An excess $R$ therefore corresponds to an increase of the ratio by $R/4$ if the beams differ in power, size or position. If their polarizations differ, the Rabi frequency is reduced everywhere and the ratio increases by $R/2$.
+Chapter 4 showed that every mismatch increases the ratio of light shift to Rabi frequency. The same integrals determine the background, since the mean of $(S/\Omega)^2$ over the line is $1 + R/2$ times its minimum. An excess $R$ therefore corresponds to an increase of the ratio by $R/4$ if the beams differ in power, size or position (Fig. 7.1b). If their polarizations differ, the Rabi frequency is reduced everywhere and the ratio increases by $R/2$.
 
 A displacement by 0.2 waists gives $R$ = <!--v:excess for 0.2 waists-->4.1%<!--/v--> and increases the ratio by 1.0%. A sweep over several GHz records the background and determines $R$. It is insensitive to an elliptical polarization common to both beams, and it is only partially sensitive to a tilt or an axial displacement of the focus.
 

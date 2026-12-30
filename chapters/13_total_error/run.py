@@ -1,4 +1,4 @@
-"""Chapter 13. Uncertainty budget with instrumental imperfections.
+"""Chapter 13. Uncertainty with instrumental imperfections.
 
 python run.py cut      results/cut_beam.csv, the lines of the beam of 2025 at five powers, two minutes
 python run.py blind    results/blind.csv, analysis of the hidden lines of the second program

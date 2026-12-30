@@ -12,7 +12,7 @@ This chapter shows which experimental settings have to be varied to determine ea
 
 ## Degeneracy of the parameters
 
-A fit can separate two parameters only if they change the signal in different ways. All Lorentzian widths add up to one width, so collisions, foreign gas and fast laser noise are exactly degenerate for a line at a single temperature. Other parameters are nearly degenerate. The light shift displaces the line, and so does an error of the laser frequency. The two differ only in the asymmetry, which is 0.5% of the height at 43 µm and 2.5% at 25 µm ([chapter 17](../17_new_campaign/APPENDIX.md)). Light shift and saturation also broaden the line in similar ways. Power and waist enter light shift and Rabi frequency only as $P / w_0^2$.
+A fit can separate two parameters only if they change the signal in different ways. All Lorentzian widths add up to one width, so collisions, foreign gas and fast laser noise are exactly degenerate for a line at a single temperature (Fig. 9.1d). Other parameters are nearly degenerate. The light shift displaces the line, and so does an error of the laser frequency. The two differ only in the asymmetry, which is 0.5% of the height at 43 µm and 2.5% at 25 µm ([chapter 17](../17_new_campaign/APPENDIX.md)). Light shift and saturation also broaden the line in similar ways. Power and waist enter light shift and Rabi frequency only as $P / w_0^2$.
 
 The Fisher matrix quantifies the information in the sweeps. Its elements are sums over all samples of the products of two derivatives of the signal, divided by the variance of the noise. Its inverse is the covariance matrix of a fit in which every parameter is free. The uncertainty of a parameter that is exactly degenerate with another one is infinite.
 

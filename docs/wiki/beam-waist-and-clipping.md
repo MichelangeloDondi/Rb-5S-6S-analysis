@@ -18,13 +18,13 @@ $$ E(r) \propto \int_0^a e^{-\rho^2/w^2} J_0\left(\frac{2\pi r \rho}{\lambda f}\
 
 Three properties follow for the 3 mm aperture and the 150 mm lens of the experiment.
 
-- The waist depends only weakly on the input beam. It lies between 41 and 43 µm for input radii from 2 to 4 mm, which determines it to about 1 µm without a measurement.
+- The waist depends only weakly on the input beam (Fig. 1c). It lies between 41 and 43 µm for input radii from 2 to 4 mm, which determines it to about 1 µm without a measurement.
 - Rings surround the focus. The first one has 1% of the central intensity.
 - The intensity varies slowly along the axis. At the ends of the detected length it is still about 90% of that at the center, compared with 75% for a Gaussian beam with the same waist.
 
 ## Waist of the 2025 experiment
 
-The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern. The profile at the focus was not measured in 2025, and the fits assume 43 ± 1 µm.
+The [beam](../../rb5s6s/beam.py) of the line model is this diffraction pattern (Fig. 1a and b). The profile at the focus was not measured in 2025, and the fits assume 43 ± 1 µm.
 
 The lines also yield a waist if it is a free parameter of the fit. All 159 sweeps with a model in the weak-field limit yield 43.4 ± 0.3 µm ([table](../../results/waist_from_the_line.csv)). The waist was also fitted with the complete model of [chapter 16](../../chapters/16_data_2025/README.md), to the sweeps at 130 °C alone. This fit yields 43.7 ± 0.4 µm at the calculated intensity and 42.7 ± 0.4 µm at the intensity that describes these lines best. The values differ because the models and the selected sweeps differ. All of them lie within 1 µm of the assumed waist.
 

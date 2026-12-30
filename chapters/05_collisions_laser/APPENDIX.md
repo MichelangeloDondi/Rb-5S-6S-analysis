@@ -57,13 +57,13 @@ According to this equation the mode with the highest gain is amplified by a fact
 
 ## Scattering of the detected fluorescence
 
-The detector counts photons at 795 nm. In the experiment of 2025 the beam passed 2 mm below the wall of the cell. At 110 °C a photon is absorbed 50 times on average before it leaves the cell on this side. The function `leave` of [`window.py`](../../rb5s6s/window.py) simulates this process. The lens images the position of the last emission, which is displaced along the beam (Fig. A5.2b). The detector therefore loses some light from the central region and receives some from beyond its ends (Fig. A5.2c). Between 90 and 130 °C this effect depends only weakly on the temperature. The infrared fluorescence is unaffected, since the vapor does not absorb it.
-
 <p align="center">
   <img src="images/detected.png" width="100%" alt="Exponent of the infrared gain against the temperature, distance along the beam from which photons appear to originate, and detection efficiency along the beam">
 </p>
 
 **Fig. A5.2. Infrared gain and detection efficiency along the beam.** *(a) Exponent of the gain at 1367 nm at 225 mW. The dashed line is the limit adopted here. (b) Fraction of the detected photons whose last emission lies within a given distance along the beam. (c) Detection efficiency against the position along the beam. Gray: vapor without scattering.*
+
+The detector counts photons at 795 nm. In the experiment of 2025 the beam passed 2 mm below the wall of the cell. At 110 °C a photon is absorbed 50 times on average before it leaves the cell on this side. The function `leave` of [`window.py`](../../rb5s6s/window.py) simulates this process. The lens images the position of the last emission, which is displaced along the beam (Fig. A5.2b). The detector therefore loses some light from the central region and receives some from beyond its ends (Fig. A5.2c). Between 90 and 130 °C this effect depends only weakly on the temperature. The infrared fluorescence is unaffected, since the vapor does not absorb it.
 
 ## Verifying the calculation
 

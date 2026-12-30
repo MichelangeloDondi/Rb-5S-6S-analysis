@@ -36,11 +36,11 @@ The Bloch equations with the modulated field confirm this result within 2%. The 
 
 ## Deviations from ideal phase modulation
 
-A part of the light can pass the crystal in the orthogonal polarization and remain unmodulated. In 2025 this was intended. A half-wave plate before the modulator was rotated so that only a part of the light was modulated. The two parts interfere in the excitation, which results in high sidebands at a weak modulation. The heights then deviate from the Bessel functions, whereas the frequency intervals remain exact. The Rabi frequency of every replica is therefore a free parameter of the fits.
+A part of the light can pass the crystal in the orthogonal polarization and remain unmodulated. In 2025 this was intended. A half-wave plate before the modulator was rotated so that only a part of the light was modulated. The two parts interfere in the excitation, which results in high sidebands at a weak modulation. The heights then deviate from the Bessel functions (Fig. 6.1b), whereas the frequency intervals remain exact. The Rabi frequency of every replica is therefore a free parameter of the fits.
 
 ## Bias of the polarizability
 
-With a modulation at 40 MHz and $2\beta$ = 1.43 the mutual shifts of the replicas change the polarizability by less than 0.1%. A central replica that is 1% stronger than calculated changes it by at most 0.2% if its Rabi frequency is fixed in the fit. For a known intensity the modulation reduces the precision, since the light is distributed over the replicas. The uncertainty of the joint fit is then <!--v:error, joint-->4.8%<!--/v-->. The modulation is advantageous if the intensity is unknown (chapter 14).
+With a modulation at 40 MHz and $2\beta$ = 1.43 the mutual shifts of the replicas (Fig. 6.1d) change the polarizability by less than 0.1%. A central replica that is 1% stronger than calculated changes it by at most 0.2% if its Rabi frequency is fixed in the fit. For a known intensity the modulation reduces the precision, since the light is distributed over the replicas. The uncertainty of the joint fit is then <!--v:error, joint-->4.8%<!--/v-->. The modulation is advantageous if the intensity is unknown (chapter 14).
 
 ## Reproducing the results
 

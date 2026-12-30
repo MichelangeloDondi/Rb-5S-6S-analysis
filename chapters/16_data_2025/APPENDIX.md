@@ -2,13 +2,13 @@
 
 ## Influence of each effect on the coefficient
 
-The self-broadening coefficient of 2025 depends on only some of the terms of the complete model. Figure A16.1a shows the change of the coefficient if the joint fit of all sweeps omits one effect. A change below a third of the uncertainty is negligible, since it would increase the uncertainty by less than 6% if both are added in quadrature.
-
 <p align="center">
   <img src="images/effects.png" width="100%" alt="Change of the self-broadening coefficient without each of ten effects, relative to its uncertainty, and the coefficient of three models">
 </p>
 
 **Fig. A16.1. Influence of each effect on the self-broadening coefficient.** *(a) Change of the coefficient divided by its uncertainty if the fit omits one effect. Full symbols: the 159 sweeps of 2025. Open symbols: simulated sweeps. Triangles: below 0.004. The light shift is added, for the sweep direction with the larger change. (b) Coefficient of three models. The simplified model omits all effects from the aperture on. Open circles: no constraints, as in (a). Full circles: positive laser noise. Squares: positive laser noise and positive width at zero density. Gray: theory.*
+
+The self-broadening coefficient of 2025 depends on only some of the terms of the complete model. Figure A16.1a shows the change of the coefficient if the joint fit of all sweeps omits one effect. A change below a third of the uncertainty is negligible, since it would increase the uncertainty by less than 6% if both are added in quadrature.
 
 The laser noise, the radiation trapping, the aperture and the width at zero density are necessary. The light shift changes the coefficient by up to <!--v:light shift-->0.4<!--/v--> of its uncertainty. A simplified model with weak excitation in a Gaussian beam yields <!--v:beta, simple model-->3.7 ± 0.8<!--/v-->, compared with <!--v:beta, no limit-->4.1 ± 0.8<!--/v--> for the complete one.
 

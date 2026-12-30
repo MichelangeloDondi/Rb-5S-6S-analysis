@@ -10,7 +10,7 @@ The campaign of 2025 consists of 159 profiles. A joint fit describes all of them
 
 ## Parameters shared between sweeps
 
-A shared parameter corresponds to an assumption about the experiment. The self-broadening coefficient is a property of the atoms and is the same in every sweep. The stability of the laser may vary from day to day, so its linewidth is free for each condition. The height of the line depends on the alignment and the power, so it is free in each sweep.
+A shared parameter corresponds to an assumption about the experiment. The self-broadening coefficient is a property of the atoms and is the same in every sweep (Fig. 1). The stability of the laser may vary from day to day, so its linewidth is free for each condition. The height of the line depends on the alignment and the power, so it is free in each sweep.
 
 The assumption can be tested. With one laser linewidth for all conditions χ² increases by 268, so the laser was not equally stable. The coefficient changes by only 0.1 kHz per 10¹² cm⁻³.
 

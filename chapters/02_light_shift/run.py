@@ -1,4 +1,5 @@
-"""Chapter 2. The light shift on the path of every atom. Writes images/light_shift.png and the tables of the page."""
+"""Chapter 2. The light shift on the path of every atom. Writes images/single_atom.png, images/light_shift.png and the
+tables of the page."""
 
 import sys
 from pathlib import Path
@@ -85,8 +86,40 @@ def draw(setting):
     return np.abs(rest).max()
 
 
+def draw_single_atoms(setting):
+    """Light shift against the time for two trajectories at the most probable speed, and the spectra of the two atoms
+    without decay with their mirror images about the mean."""
+    fig, (p, q) = plt.subplots(1, 2, figsize=(0.8 * WIDTH, 2.3), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.05, wspace=0.05)
+    rate = 1.0 / (2 * np.pi * setting.transit)  # µs, waist over most probable speed
+    time, nu = np.linspace(-4.0, 4.0, 4001) * rate, np.linspace(-2.5, 7.5, 501)
+    step, highest = time[1] - time[0], None
+    for distance, color, name in ((0.0, LIGHT, "center"), (0.5, BLUE, "w$_0$/2")):
+        u = np.exp(-2 * distance**2 - 2 * (time / rate) ** 2)
+        chirp = np.exp(2j * np.pi * SHIFT * np.cumsum(u) * step)
+        around = SHIFT * (u**3).sum() / (u**2).sum()  # mean frequency of the spectrum
+        spectrum, mirror = (
+            np.abs(np.exp(-2j * np.pi * np.outer(x, time)) @ (u * chirp) * step) ** 2 for x in (nu, 2 * around - nu)
+        )
+        highest = highest or spectrum.max()
+        p.plot(time, SHIFT * u, color=color)
+        q.plot(nu, mirror / highest, color=color, lw=0.9, ls=(0, (3, 1.6)))
+        q.plot(nu, spectrum / highest, color=color)
+    p.text(0.10, 2.35, "through\nthe center", color=LIGHT, va="center")
+    p.text(-0.275, 1.35, "at a distance\nof w$_0$/2", color=BLUE, va="center")
+    q.text(4.0, 0.80, "center", color=LIGHT)
+    q.text(-0.35, 0.36, "w$_0$/2", color=BLUE, ha="right")
+    q.text(7.45, 0.62, "dashed:\nmirror image", color=MUTED, ha="right", va="center")
+    p.set(xlim=(-0.3, 0.3), ylim=(0, 3.3), xlabel="time (µs)", ylabel="light shift (MHz)")
+    q.set(xlim=(-2.5, 7.5), ylim=(0, 1.08), xlabel="detuning (MHz)", ylabel="spectrum of the atom", yticks=(0, 0.5, 1))
+    for ax, name in ((p, "a"), (q, "b")):
+        letter(ax, name)
+    save(fig, HERE / "images" / "single_atom.png")
+
+
 def main():
     setting = Setting(strong=False)
+    draw_single_atoms(setting)
     rest = draw(setting)
     s, b = setting.shift, setting.transit
     found = three_ways(setting)

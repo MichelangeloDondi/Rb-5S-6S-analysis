@@ -18,7 +18,7 @@ Even moments measure the width and the wings. Odd moments vanish for a symmetric
 
 ## Integration window
 
-The wings of the line decrease only as $1/\nu^2$. The second moment therefore diverges with the range of the integral, and higher moments diverge faster. A measured sweep also has a finite range, and its wings contain mostly noise. The integral has to end at a specified distance from the center. This window belongs to the definition of the moment, and the same line in another window has different moments.
+The wings of the line decrease only as $1/\nu^2$. The second moment therefore diverges with the range of the integral, and higher moments diverge faster. A measured sweep also has a finite range, and its wings contain mostly noise. The integral has to end at a specified distance from the center (Fig. 1a). This window belongs to the definition of the moment, and the same line in another window has different moments.
 
 ## Comparison of moments and fit
 

@@ -10,13 +10,13 @@ The transition consists of four lines, since the nuclear spin splits each of the
 
 ## Origin of the hyperfine splitting
 
-The magnetic moments of the electron and the nucleus interact. The energy of the atom depends on their relative orientation, which the quantum number F describes. For ⁸⁵Rb F is 2 or 3, and for ⁸⁷Rb it is 1 or 2. The splitting is largest in 5S, where the electron density at the nucleus is highest. In 6S it is about four times smaller.
+The magnetic moments of the electron and the nucleus interact. The energy of the atom depends on their relative orientation, which the quantum number F describes. For ⁸⁵Rb F is 2 or 3, and for ⁸⁷Rb it is 1 or 2 (Fig. 1a). The splitting is largest in 5S, where the electron density at the nucleus is highest. In 6S it is about four times smaller.
 
 Two photons of the same frequency and the same linear polarization conserve F. Each isotope therefore contributes two lines. Their separation is the splitting of 5S minus that of 6S, 2.32 GHz for ⁸⁵Rb and 5.22 GHz for ⁸⁷Rb.
 
 ## Strengths of the lines
 
-The height of a line is proportional to the number of atoms in its lower level. The natural abundance of ⁸⁵Rb is 72%. Within an isotope the atoms are distributed uniformly over all magnetic sublevels, 2F + 1 of them for each F. The resulting ratios are 1 : 0.71 : 0.41 : 0.25 for the four lines. The heights measured at 130 °C and 225 mW agree with these ratios within 11%.
+The height of a line is proportional to the number of atoms in its lower level. The natural abundance of ⁸⁵Rb is 72%. Within an isotope the atoms are distributed uniformly over all magnetic sublevels, 2F + 1 of them for each F. The resulting ratios are 1 : 0.71 : 0.41 : 0.25 for the four lines (Fig. 1b). The heights measured at 130 °C and 225 mW agree with these ratios within 11%.
 
 ## Use in this repository
 

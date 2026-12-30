@@ -24,7 +24,7 @@ It is smallest for equal intensities and parallel polarizations. An angle of 5°
 
 **Fig. 4.2. Misalignment of the retroreflected beam.** *Above: forward beam (blue) and retroreflected beam (orange) near the focus, with exaggerated differences. Below: change of the line at 225 mW if each difference causes a loss of 1% of the retroreflected light. Line: model. Points: solution on every trajectory with the fields of both beams.*
 
-A lateral displacement or a difference of the waists makes the two intensities unequal. This increases the ratio of light shift to Rabi frequency, by <!--v:ratio, 1% lost-->+0.25%<!--/v--> in the figure. A tilt or an axial displacement of the focus adds a spatially varying phase to the Rabi frequency. A moving atom experiences this phase as a detuning, which broadens the line.
+A lateral displacement or a difference of the waists makes the two intensities unequal. This increases the ratio of light shift to Rabi frequency, by <!--v:ratio, 1% lost-->+0.25%<!--/v--> in Fig. 4.2. A tilt or an axial displacement of the focus adds a spatially varying phase to the Rabi frequency. A moving atom experiences this phase as a detuning, which broadens the line (Fig. 4.2, below).
 
 Every effect is proportional to the square of the mismatch. If the beam is emitted by a single-mode fiber, the same squares determine the fraction of the light that is not coupled back into this fiber ([appendix](APPENDIX.md#misalignment-of-the-retroreflected-beam)). A single measurement therefore limits all four parameters. For 43 µm this fraction is 1% for a lateral displacement of <!--v:distance-->4.3 µm<!--/v-->, a tilt of <!--v:angle-->0.7 mrad<!--/v-->, a relative waist difference of 10% or an axial distance of the foci of <!--v:focus-->1.2 mm<!--/v-->.
 
@@ -34,7 +34,7 @@ The 3 mm bore of the modulator clips the beam. The focus becomes a diffraction p
 
 ## Detected length along the beam
 
-The Rayleigh length of a Gaussian beam with a waist of 43 µm is 5.8 mm. The detected length extends over 3.4 mm on each side of the focus, where the light shift decreases by up to 25%. The model therefore has to include the average over this length. A beam with the beam quality factor M² diverges M² times faster, which is equivalent to a longer detected length.
+The Rayleigh length of a Gaussian beam with a waist of 43 µm is 5.8 mm. The detected length extends over 3.4 mm on each side of the focus (Fig. 4.1c), where the light shift decreases by up to 25%. The model therefore has to include the average over this length. A beam with the beam quality factor M² diverges M² times faster, which is equivalent to a longer detected length.
 
 ## Bias of the polarizability
 

@@ -18,7 +18,7 @@ The waist is 25 µm, and the vapor temperature is 110 °C in all other series. T
 
 ## Determining each parameter
 
-The replicas of the line lie at exact multiples of the modulation frequency, which determines the frequency scale and the curvature of the sweep. A neutral density filter with a transmission of 30% changes only the signal. Without this filter the detector compression is determined to <!--v:loss of the detector, no gray filter-->0.3%<!--/v-->. The relative uncertainty of the radiation trapping is then <!--v:light held in the vapor, no gray filter-->3.5%<!--/v-->, compared with <!--v:light held in the vapor-->2.8%<!--/v--> for the complete schedule.
+The replicas of the line lie at exact multiples of the modulation frequency, which determines the frequency scale and the curvature of the sweep. A neutral density filter with a transmission of 30% changes only the signal. Without this filter the detector compression is determined to <!--v:loss of the detector, no gray filter-->0.3%<!--/v--> (Fig. 15.1a). The relative uncertainty of the radiation trapping is then <!--v:light held in the vapor, no gray filter-->3.5%<!--/v-->, compared with <!--v:light held in the vapor-->2.8%<!--/v--> for the complete schedule.
 
 The Doppler background has a width of 918 MHz at 110 °C and scales with the square root of the atomic temperature. The transit width determines only the ratio of speed and waist. With the speed from the background it yields the waist of the assumed profile. If the temperatures along and perpendicular to the beam differ by 5 K, this waist has an error of 0.7% that the spectra do not reveal.
 
@@ -34,15 +34,15 @@ Two measurements in borosilicate glass ([Dellis et al. 2016](https://doi.org/10.
 
 ## Measuring the magnetic field with a coil
 
-The linear Zeeman shifts of 5S and 6S are equal and cancel. The quadratic shift remains. For ⁸⁵Rb F = 3 it is 2.09 kHz in a field of 1 G for the sublevel m = 0 and zero for m = ±3 (Fig. 15.2a). The magnetic field of the Earth changes the separation of the two lines of ⁸⁵Rb by only <!--v:distance in 0.5 G-->0.7 kHz<!--/v-->, so the line alone does not resolve it.
-
-A coil makes a small field measurable. The field $b$ of the coil adds to the unknown field $B$ along its axis, and the quadratic shift contains the product $2bB$. This term changes its sign when the current is reversed. The sublevels m = ±3 are not shifted and provide a reference within the same line, so the measurement is insensitive to a drift of the laser.
-
 <p align="center">
   <img src="images/field.png" width="100%" alt="Quadratic shift of the sublevels against the magnetic field, the line without a field and at 50 G, and the uncertainty of the unknown field against the field of the coil">
 </p>
 
 **Fig. 15.2. Magnetometry with the two-photon line.** *(a) Shift of the sublevels m of ⁸⁵Rb F = 3, for positive m (solid) and negative m (dashed). (b) Line without a field and at 50 G. (c) Uncertainty of the unknown field after one hour, calculated (line) and from fits of simulated hours (circles).*
+
+The linear Zeeman shifts of 5S and 6S are equal and cancel. The quadratic shift remains. For ⁸⁵Rb F = 3 it is 2.09 kHz in a field of 1 G for the sublevel m = 0 and zero for m = ±3 (Fig. 15.2a). The magnetic field of the Earth changes the separation of the two lines of ⁸⁵Rb by only <!--v:distance in 0.5 G-->0.7 kHz<!--/v-->, so the line alone does not resolve it.
+
+A coil makes a small field measurable. The field $b$ of the coil adds to the unknown field $B$ along its axis, and the quadratic shift contains the product $2bB$. This term changes its sign when the current is reversed. The sublevels m = ±3 are not shifted and provide a reference within the same line, so the measurement is insensitive to a drift of the laser.
 
 One hour of sweeps with the spectrometer of 2025 determines the unknown field to <!--v:field, 20 G-->18 mG<!--/v--> with a coil of 20 G and to <!--v:field, 50 G-->1.6 mG<!--/v--> with 50 G. The recording time is divided equally between the two current directions and zero current. In <!--v:simulated hours-->160<!--/v--> simulated hours with hidden fields up to 0.5 G the fit recovers these fields, with deviations of <!--v:scatter of the field-->0.92 ± 0.05<!--/v--> times the reported uncertainty. The same fit yields the field of the coil per ampere. The current must have the same magnitude in both directions. A relative difference of 10⁻⁴ is equivalent to a field of <!--v:current, 50 G-->2.5 mG<!--/v--> at 50 G.
 

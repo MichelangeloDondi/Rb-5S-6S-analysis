@@ -22,7 +22,7 @@ A weaker retroreflected beam increases the light shift at the same Rabi frequenc
 
 ## Intensity from saturation and transit time
 
-The saturation yields the intensity through the calculated two-photon matrix element, which follows from published dipole matrix elements with an uncertainty of 0.2%. The transit time provides a second determination of the intensity. The transit width yields the waist, and the waist yields the intensity if the power at the atoms is known. A power known to 1% determines the polarizability to <!--v:transit, polarizability-->1.2%<!--/v--> without the matrix element.
+The saturation yields the intensity (Fig. 14.1c) through the calculated two-photon matrix element, which follows from published dipole matrix elements with an uncertainty of 0.2%. The transit time provides a second determination of the intensity. The transit width yields the waist, and the waist yields the intensity if the power at the atoms is known. A power known to 1% determines the polarizability to <!--v:transit, polarizability-->1.2%<!--/v--> without the matrix element.
 
 Saturation and transit time provide a mutual consistency test. With a power known to 1% the experiment measures the matrix element to <!--v:transit, matrix element-->1.1%<!--/v-->.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## After version 7.2.1
+
+No quoted result changes. Every figure stands before the text that uses it, and the text names it.
+
+- Four new figures show the physics of statements that only the text contained: the [origin of the asymmetry](chapters/02_light_shift/README.md#frequency-chirp-of-a-single-atom) in the spectrum of a single atom, the [self-broadening coefficient](chapters/16_data_2025/README.md#self-broadening-coefficient) of the 159 sweeps for six models, the [principle of the proposed measurement](chapters/17_new_campaign/README.md#separating-the-polarizability-from-the-intensity), and the [shift of atoms near a nanofiber](chapters/18_other_lines/README.md#rubidium-near-a-nanofiber-sign-of-the-light-shift) against their distance from the glass.
+- `python chapters/17_new_campaign/run.py settings` also writes `results/separation.csv`, the uncertainties and the correlation of intensity and polarizability while the settings are added.
+
 ## 7.2.1, 30 December 2026
 
 No quoted result changes in this version. It corrects statements that the data do not support, prevents the loss of stored results, and revises the terminology of all pages and figures.

@@ -29,7 +29,7 @@ The [terms of the model](TERMS.md) are listed with their magnitudes, including t
 10. [Line-center analysis](10_usual_analysis/README.md): regression of the line center against the power. Without corrections it yields <!--n:10:factor at 225 mW-->0.87<!--/n--> of the true value, and it requires a known intensity.
 11. [Generalized moments of the line shape](11_shape/README.md): four moments of each line in addition to its center, and a test for missing model terms.
 12. [Joint fit of centers and shapes](12_joint_fit/README.md): polarizability without a known intensity. After one hour the statistical uncertainty is <!--n:12:one hour, joint-->1.1%<!--/n-->.
-13. [Uncertainty budget with instrumental imperfections](13_total_error/README.md): <!--n:13:fitted-->3.3%<!--/n--> after one hour, and a blind test with a second program.
+13. [Uncertainty with instrumental imperfections](13_total_error/README.md): <!--n:13:fitted-->3.3%<!--/n--> after one hour, and a blind test with a second program.
 
 ## Calibration and applications
 

@@ -30,7 +30,7 @@ In the joint fits the true polarizability lies within one standard uncertainty i
 
 The line-shape analysis alone requires neither a stable laser frequency nor a known intensity.
 
-The line-center analysis divides a slope by an intensity. More sweeps reduce its statistical uncertainty, whereas the contributions of the intensity and of the detected length remain. After one hour it reaches <!--v:one hour, average-->4.1%<!--/v--> with a typical intensity calibration and <!--v:one hour, very good-->2.6%<!--/v--> with a precise one. The joint fit derives the intensity from the saturation of the same lines and improves with every sweep. It requires a complete model, with the beam profile and every term of the line.
+The line-center analysis divides a slope by an intensity. More sweeps reduce its statistical uncertainty, whereas the contributions of the intensity and of the detected length remain. After one hour it reaches <!--v:one hour, average-->4.1%<!--/v--> with a typical intensity calibration and <!--v:one hour, very good-->2.6%<!--/v--> with a precise one (Fig. 12.1d). The joint fit derives the intensity from the saturation of the same lines and improves with every sweep. It requires a complete model, with the beam profile and every term of the line.
 
 ## Reproducing the results
 

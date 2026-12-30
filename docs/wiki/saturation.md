@@ -10,7 +10,7 @@ In the weak-field limit the excitation rate of a two-photon transition is propor
 
 ## Steady state of an atom at rest
 
-Two photons excite the atom from 5S to 6S, and the same light also causes stimulated emission. The two-photon Rabi frequency Ω quantifies the strength of the excitation and is proportional to the intensity. The atom also decays with the natural width Γ. In the steady state the fraction of the time spent in 6S is
+Two photons excite the atom from 5S to 6S, and the same light also causes stimulated emission. The two-photon Rabi frequency Ω quantifies the strength of the excitation and is proportional to the intensity. The atom also decays with the natural width Γ. In the steady state the fraction of the time spent in 6S (Fig. 1a) is
 
 $$ n_e = \frac{1}{2} \frac{s}{1 + s + (2\nu/\Gamma)^2} , \qquad s = 2 \left( \frac{\Omega}{\Gamma} \right)^2 $$
 
@@ -24,7 +24,7 @@ A dense vapor reabsorbs the fluorescence of the decay, which is called radiation
 
 ## Consequences for the measurement
 
-- At 225 mW the line is 6% lower than predicted by the square law, and 0.14 MHz broader than without saturation.
+- At 225 mW the line is 6% lower than predicted by the square law, and 0.14 MHz broader than without saturation (Fig. 1b and c).
 - The light shift also broadens the line with increasing power. A model without saturation attributes one effect to the other ([chapter 3](../../chapters/03_strong_drive/README.md#bias-of-the-polarizability)).
 - Light shift and Rabi frequency are proportional to the same intensity. Their ratio is a property of the atom, 0.80 for this transition. The saturation therefore determines the intensity at the atoms.
 

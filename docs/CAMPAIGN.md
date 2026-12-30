@@ -14,7 +14,7 @@ A fit of the data of 2025 in the weak-field limit determines the self-broadening
 
 ### Calibrating the frequency scale in every sweep
 
-In 2025 the modulator was on only in separate calibration sweeps, and the sweep rate changed between them and the measurement. With the modulator always on, each sweep contains its own scale. For the strongest line the sidebands of a single sweep determine this scale to 0.07%, and to 0.2% for a typical condition. The uncertainty of the collisional width increases by only 10%. Before and after each condition, fast sweeps across all four components add the known hyperfine intervals as a scale of several gigahertz. The ramp is recorded with the signal, which determines the direction of every sweep and reveals the hysteresis between the two directions.
+In 2025 the modulator was on only in separate calibration sweeps, and the sweep rate changed between them and the measurement. With the modulator always on, each sweep contains its own scale (Fig. C1b). For the strongest line the sidebands of a single sweep determine this scale to 0.07%, and to 0.2% for a typical condition. The uncertainty of the collisional width increases by only 10%. Before and after each condition, fast sweeps across all four components add the known hyperfine intervals as a scale of several gigahertz. The ramp is recorded with the signal, which determines the direction of every sweep and reveals the hysteresis between the two directions.
 
 ### Filtering and measuring the beam profile
 

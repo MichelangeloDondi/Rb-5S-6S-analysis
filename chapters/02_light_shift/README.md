@@ -20,11 +20,17 @@ Here $\Delta\alpha$ is the polarizability of 6S minus that of 5S. The [calculate
 
 ## Frequency chirp of a single atom
 
+<p align="center">
+  <img src="images/single_atom.png" width="80%" alt="Light shift against time for two trajectories through the focus, and the spectra of the two atoms with their mirror images">
+</p>
+
+**Fig. 2.2. Origin of the asymmetry in the spectrum of a single atom.** *(a) Light shift along two trajectories, for an atom with the most probable speed and a light shift of 3 MHz at the center of the focus. (b) Calculated spectra of the two atoms without decay (solid) and their mirror images about the mean frequency (dashed).*
+
 The intensity $u(t)$ of chapter 1 excites the atom and simultaneously shifts the transition by $S_0 u(t)$. In the weak-field limit the spectrum of the atom is
 
 $$ P(\nu) \propto \left| \int u(t) \exp\left( 2 \pi i S_0 \int^t u dt' - 2 \pi i \nu t \right) dt \right|^2 . $$
 
-The transition frequency rises and falls while the atom crosses the beam. This chirp makes the spectrum of each atom asymmetric. Atoms far from the axis experience a lower intensity, which results in a smaller shift and a weaker signal.
+The transition frequency rises and falls while the atom crosses the beam (Fig. 2.2a). This chirp makes the spectrum of each atom asymmetric (Fig. 2.2b). Atoms far from the axis experience a lower intensity, which results in a smaller shift and a weaker signal.
 
 ## Moments of the line
 

@@ -12,7 +12,7 @@ This chapter compares moments of integer, fractional and negative orders with co
 
 ## Integration window
 
-A moment is the signal-weighted mean of a function of the distance from the center. The wings of the line decrease as $1/\nu^2$, so the second moment diverges with increasing window width. In a small window the signal is constant. The moment of any real order $x$, standardized with the second one, then becomes $3^{x/2}/(x+1)$ and is independent of the line. In a large window the wings dominate, and a moment of order $x > 1$ increases as the window width to the power $x - 1$. The information on the line lies between the two limits.
+A moment is the signal-weighted mean of a function of the distance from the center. The wings of the line decrease as $1/\nu^2$, so the second moment diverges with increasing window width. In a small window the signal is constant. The moment of any real order $x$, standardized with the second one, then becomes $3^{x/2}/(x+1)$ and is independent of the line (Fig. 11.1a). In a large window the wings dominate, and a moment of order $x > 1$ increases as the window width to the power $x - 1$. The information on the line lies between the two limits.
 
 ## Selecting four moments
 

@@ -20,13 +20,13 @@ All recordings are wide ones. The laser sweeps six times over all four component
 
 **Fig. A17.4. Settings of the campaign.** *Rabi frequency of the central replica at the center of the focus against the power. Blue: five modulation depths at 225 mW. Orange: three powers at a constant Rabi frequency of the central replica. The setting with the open symbol is repeated at 110 and 125 °C.*
 
-The series of the modulation depth changes the Rabi frequency at constant light shift, and the series with a constant carrier changes the light shift at constant Rabi frequency. The two higher temperatures separate collisions and radiation trapping from all other effects. The setting without modulation has the strongest excitation and takes one hour.
+The series of the modulation depth (Fig. A17.4) changes the Rabi frequency at constant light shift, and the series with a constant carrier changes the light shift at constant Rabi frequency. The two higher temperatures separate collisions and radiation trapping from all other effects. The setting without modulation has the strongest excitation and takes one hour.
 
 Every other setting takes half an hour. The first two series alternate from recording to recording, and their order is reversed after every cycle, so a linear drift of the laser cancels. The forecast assumes a residual drift of 3 kHz. A setting that is recorded twice in every cycle tests this assumption.
 
 ## Results of the simulation
 
-The simulated recordings contain <!--v:quantities-->95<!--/v--> unknown parameters, with all imperfections of [chapter 13](../13_total_error/README.md). In <!--v:campaigns-->200<!--/v--> campaigns <!--v:inside-->70%<!--/v--> of the main parameters lie within one standard uncertainty, as expected. The deviations of the polarizability divided by its uncertainty have the mean <!--v:mean deviation-->−0.01 ± 0.07<!--/v--> and the standard deviation <!--v:scatter-->0.96 ± 0.05<!--/v-->, so the reported uncertainty is correct.
+The simulated recordings contain <!--v:quantities-->95<!--/v--> unknown parameters, with all imperfections of [chapter 13](../13_total_error/README.md). In <!--v:campaigns-->200<!--/v--> campaigns <!--v:inside-->70%<!--/v--> of the main parameters lie within one standard uncertainty, as expected. The deviations of the polarizability divided by its uncertainty (Fig. A17.3c) have the mean <!--v:mean deviation-->−0.01 ± 0.07<!--/v--> and the standard deviation <!--v:scatter-->0.96 ± 0.05<!--/v-->, so the reported uncertainty is correct.
 
 The statistical contribution is <!--v:noise-->0.6%<!--/v-->. The mismatch of the beams adds <!--v:share, beams-->0.7%<!--/v-->, the drift of the laser <!--v:share, laser-->0.5%<!--/v-->, the power meter <!--v:share, meter-->0.3%<!--/v--> and the ripples of the sweep <!--v:share, ripples-->0.1%<!--/v-->. The calculated matrix element adds 0.2%. A drift of 10 kHz between the settings increases the uncertainty to <!--v:drift of 10 kHz-->1.6%<!--/v-->, one of 30 kHz to <!--v:drift of 30 kHz-->2.2%<!--/v--> and an unconstrained drift to <!--v:free laser-->2.4%<!--/v-->.
 
@@ -44,7 +44,7 @@ The mode of a fiber is not exactly Gaussian, and the retroreflected beam never c
 
 **Fig. A17.5. Fits to the lines of imperfect beams.** *(a) Intensity in the focal plane for a fiber mode (blue) and a Gaussian beam (gray). (b) Residuals of two fits of the strongest line, divided by the noise. (c) Polarizability from the two fits, relative to the true one.*
 
-A fit that assumes equal Gaussian beams has a bias of up to <!--v:real beams, gaussian fit-->1.3%<!--/v--> for the polarizability and <!--v:real beams, gaussian fit, intensity-->5.1%<!--/v--> for the intensity. The spectra do not reveal this bias, since $\chi^2$ increases by only <!--v:real beams, chi2-->31<!--/v-->. With twelve parameters for the deviations the polarizability is accurate to <!--v:real beams, full fit-->0.4%<!--/v-->. The forecast assumes that these parameters are known to about 1% of the light. If they are known five times less accurately, the uncertainty increases to <!--v:share, poor beams-->2.0%<!--/v-->.
+A fit that assumes equal Gaussian beams (Fig. A17.5c) has a bias of up to <!--v:real beams, gaussian fit-->1.3%<!--/v--> for the polarizability and <!--v:real beams, gaussian fit, intensity-->5.1%<!--/v--> for the intensity. The spectra do not reveal this bias, since $\chi^2$ increases by only <!--v:real beams, chi2-->31<!--/v-->. With twelve parameters for the deviations the polarizability is accurate to <!--v:real beams, full fit-->0.4%<!--/v-->. The forecast assumes that these parameters are known to about 1% of the light. If they are known five times less accurately, the uncertainty increases to <!--v:share, poor beams-->2.0%<!--/v-->.
 
 ## Reproducing the results
 

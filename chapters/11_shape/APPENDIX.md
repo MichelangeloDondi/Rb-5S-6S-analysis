@@ -53,27 +53,27 @@ The function also returns the derivative of every moment with respect to every s
 
 ## Performance under other conditions
 
-The sets were selected for one experiment. Figure A11.2 shows the uncertainties of the same moments for fifteen variations of this experiment. The four moments of the chapter stay within 10% of the fit for the polarizability and within 18% for the intensity. The best four integer orders, in windows of 3 and 12 MHz, stay within 13% and 26% if the laser frequency is stable. The orders 2 to 5 in one window of 7 MHz have an uncertainty that is 40% to 120% larger, and without a stable laser frequency they contain nearly no information.
-
-Two of the variations, with 130 °C and with twice the power, exceed the limit of the infrared gain (chapter 5) and serve only this comparison. Without a stable laser frequency the line center contains no information. The four moments then determine the polarizability to 6.4%, compared with 6.0% for the line shape of every sample. With a random walk of the laser frequency as inferred for 2025 ([chapter 8](../08_recording/README.md)) the uncertainties of all analyses increase. All samples then determine the polarizability to 4.4% and the intensity to 3.0%, and the four moments stay within 5% of these values. An analysis that neglects the random walk underestimates its uncertainties by one quarter.
-
 <p align="center">
   <img src="images/elsewhere.png" width="100%" alt="Uncertainty of polarizability and intensity from three sets of four moments relative to a fit to every sample, for sixteen experiments">
 </p>
 
 **Fig. A11.2. Performance of the moments in other experiments.** *Uncertainty of (a) the polarizability and (b) the intensity from the center and four moments, relative to a fit to every sample. Blue: the four moments of the chapter. Green: orders 2 and 4 in 12 MHz, and orders 2 and 3 in 3 MHz. Orange: orders 2 to 5 in 7 MHz.*
 
+The sets were selected for one experiment. Figure A11.2 shows the uncertainties of the same moments for fifteen variations of this experiment. The four moments of the chapter stay within 10% of the fit for the polarizability and within 18% for the intensity. The best four integer orders, in windows of 3 and 12 MHz, stay within 13% and 26% if the laser frequency is stable. The orders 2 to 5 in one window of 7 MHz have an uncertainty that is 40% to 120% larger, and without a stable laser frequency they contain nearly no information.
+
+Two of the variations, with 130 °C and with twice the power, exceed the limit of the infrared gain (chapter 5) and serve only this comparison. Without a stable laser frequency the line center contains no information. The four moments then determine the polarizability to 6.4%, compared with 6.0% for the line shape of every sample. With a random walk of the laser frequency as inferred for 2025 ([chapter 8](../08_recording/README.md)) the uncertainties of all analyses increase. All samples then determine the polarizability to 4.4% and the intensity to 3.0%, and the four moments stay within 5% of these values. An analysis that neglects the random walk underestimates its uncertainties by one quarter.
+
 A single window for all moments yields the largest uncertainties. The third moment weights the noise of the wings with a high power of the detuning, so it requires a small window. The second and the fourth moment require a large one, since collisions, laser noise and saturation differ in the wings.
 
 ## Ratios of moments
-
-Some ratios of moments are independent of the light shift, and others measure it. Figure A11.3a shows the exponent with which each of them depends on the light shift, in a window of 7 MHz. All odd moments increase in the same proportion, so their ratios are constant, for example $\mu_5 / \mu_3$. A change of such a ratio has a cause other than the light shift. The combinations $\mu_1^3 / \mu_3$ and $\mu_3^2 / \mu_2^3$ are proportional to the square of the light shift.
 
 <p align="center">
   <img src="images/uses.png" width="100%" alt="Exponents of nine ratios in the light shift, fraction of single sweeps with the correct sign against the power, and uncertainties for five loss functions of the residuals">
 </p>
 
 **Fig. A11.3. Ratios of moments, sign determination and loss functions.** *(a) Relative change of ratios of moments divided by that of the light shift. (b) Fraction of single sweeps that yield the correct sign of the light shift. Blue: χ² of a fit with both signs, from 400 sweeps (points) and expected (line). Orange: sine moment alone. Dashed: with an unknown curvature of the sweep. Violet: counted, with the random walk of the laser frequency inferred for 2025. (c) Uncertainty of the polarizability from the line shape for five loss functions of the residuals, relative to the least-squares fit.*
+
+Some ratios of moments are independent of the light shift, and others measure it. Figure A11.3a shows the exponent with which each of them depends on the light shift, in a window of 7 MHz. All odd moments increase in the same proportion, so their ratios are constant, for example $\mu_5 / \mu_3$. A change of such a ratio has a cause other than the light shift. The combinations $\mu_1^3 / \mu_3$ and $\mu_3^2 / \mu_2^3$ are proportional to the square of the light shift.
 
 ## Determining the sign from a single sweep
 

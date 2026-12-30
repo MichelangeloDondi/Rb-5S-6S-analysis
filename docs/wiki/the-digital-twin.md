@@ -1,6 +1,6 @@
 # Digital twin
 
-The digital twin is a simulation of the complete measurement, from the atoms to the samples of the oscilloscope. Its sweeps have the format of the measured ones and are processed by the same analysis.
+The digital twin is a simulation of the complete measurement, from the atoms to the samples of the oscilloscope. Its sweeps have the format of the measured ones (Fig. 1) and are processed by the same analysis.
 
 <p align="center">
   <img src="../../figures/wiki_twin.png" width="100%" alt="The experiment and the digital twin yield sweeps that are processed by the same noise model and joint fit">
@@ -23,7 +23,7 @@ The twin also quantifies the effect of an assumption, for example if the simulat
 
 The uncertainty of a new campaign can be calculated before the measurement. The twin shows that more sweeps alone would improve the self-broadening coefficient only slightly, and it identifies the calibrations that would improve it (Fig. C2c of the [campaign page](../CAMPAIGN.md#forecast-of-the-uncertainty)).
 
-A second twin simulates a proposed measurement of the polarizability recording by recording, with a nonlinear and drifting frequency sweep. The injected values are hidden from its analysis, which recovers them within the reported uncertainties ([chapter 17](../../chapters/17_new_campaign/README.md#results-of-100-simulated-measurements)).
+A second twin simulates a proposed measurement of the polarizability recording by recording, with a nonlinear and drifting frequency sweep. Its analysis does not use the injected values and recovers them within the reported uncertainties ([chapter 17](../../chapters/17_new_campaign/README.md#results-of-100-simulated-measurements)).
 
 ## Limitations
 

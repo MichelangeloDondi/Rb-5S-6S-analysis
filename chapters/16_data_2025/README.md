@@ -18,9 +18,15 @@ Several conditions of 2025 were not controlled. The waist and the power of the r
 
 ## Self-broadening coefficient
 
+<p align="center">
+  <img src="images/models.png" width="95%" alt="Self-broadening coefficient from joint fits of the same sweeps with six models, and the width at zero density of the complete model at five powers">
+</p>
+
+**Fig. 16.2. Coefficient from the same 159 sweeps with different models.** *(a) Self-broadening coefficient at 130 °C. The first three models have a width at zero density for each power, the others have a common one. Open circles: no limit on the parameters. Full circles: positive variance of the laser noise. Squares: positive variance and positive width at zero density. Gray: theory. (b) Width at zero density of the complete model for each power, with a positive variance of the laser noise.*
+
 All sweeps share one coefficient. Each power has its own width at zero density and each condition its own laser noise. The reduced $\chi^2$ is <!--v:chi2-->1.002<!--/v-->. The density contributes an uncertainty of 13%.
 
-The width at zero density should be the same at every power, but it decreases from <!--v:width at no density, 75 mW-->0.11 ± 0.03 MHz<!--/v--> at 75 mW to <!--v:width at no density-->−0.07 ± 0.02 MHz<!--/v--> at 225 mW. A negative width is unphysical, so the model overestimates the broadening at high power. With one such width for all powers the coefficient becomes <!--v:beta, one width-->5.7 ± 0.7<!--/v--> and $\chi^2$ increases by <!--v:each power, better by-->74<!--/v-->. The lower powers were recorded at 130 °C only, so an error in the modeled power dependence resembles an increase with the density.
+The width at zero density should be the same at every power, but it decreases from <!--v:width at no density, 75 mW-->0.11 ± 0.03 MHz<!--/v--> at 75 mW to <!--v:width at no density-->−0.07 ± 0.02 MHz<!--/v--> at 225 mW (Fig. 16.2b). A negative width is unphysical, so the model overestimates the broadening at high power. With one such width for all powers the coefficient (Fig. 16.2a) becomes <!--v:beta, one width-->5.7 ± 0.7<!--/v--> and $\chi^2$ increases by <!--v:each power, better by-->74<!--/v-->. The lower powers were recorded at 130 °C only, so an error in the modeled power dependence is indistinguishable from an increase with the density.
 
 A model without saturation attributes the effect of [radiation trapping](../05_collisions_laser/README.md#radiation-trapping) to the collisions. It yields <!--v:beta, weak drive-->5.6 ± 0.7<!--/v--> with one width for all powers, and its $\chi^2$ is lower by <!--v:weak drive, better by-->73<!--/v-->. A nonlinear detector yields <!--v:beta, detector-->8.2 ± 0.7<!--/v-->, and the sweeps at 225 mW alone yield <!--v:beta, 225 mW-->3.9 ± 0.7<!--/v-->.
 
@@ -32,7 +38,7 @@ At 130 °C the width beyond the natural width decreases from <!--v:width at 75 m
 
 The intensity at the atoms may have been lower than calculated. A common intensity factor for all powers reduces $\chi^2$ by <!--v:less light, better by-->478<!--/v-->, and $\chi^2$ decreases down to the lowest intensity considered, a tenth of the calculated one. The power was measured [behind the cell](../14_intensity/APPENDIX.md#measuring-the-power-behind-the-cell), which excludes a loss at the windows. A misaligned retroreflected beam also [broadens the lines](../04_beams/APPENDIX.md#defocus-of-the-retroreflected-beam). For the calculated waist the lens behind the cell was displaced by at most <!--v:lens, at most-->3.5 mm<!--/v--> or the beams were separated by at most <!--v:beams apart, at most-->10 µm<!--/v-->, which leaves at least <!--v:light left, at least-->87%<!--/v--> of the intensity. A distorted beam, an incorrect power meter or an elliptical polarization remain possible.
 
-The detector may have been nonlinear. A gain that increases by <!--v:detector, growth-->24%<!--/v--> up to the strongest signal conceals the saturation and reduces $\chi^2$ by <!--v:detector, better by-->359<!--/v-->.
+The linearity of the detector was not measured. A gain that increases by <!--v:detector, growth-->24%<!--/v--> up to the strongest signal compensates the saturation and reduces $\chi^2$ by <!--v:detector, better by-->359<!--/v-->.
 
 The laser noise may also have changed. With a free laser noise in every condition $\chi^2$ decreases by <!--v:laser noise of each line, better by-->466<!--/v--> with 19 additional parameters. A lower intensity reduces it by a further <!--v:less light, free laser noise-->164<!--/v-->, if less than <!--v:most light-->47%<!--/v--> of the intensity remains. A misaligned retroreflected beam accounts for <!--v:returning beam, better by-->64<!--/v--> of this reduction, but only with a waist of <!--v:returning beam, waist-->57 µm<!--/v-->. A smaller focus at low power also explains the widths, but for three of the four lines the signal at 75 mW is only <!--v:signal at 75 mW-->72%<!--/v--> of the value expected in this case.
 
@@ -40,19 +46,19 @@ A lower intensity also explains the negative width, whereas the detector does no
 
 ## Scale factor of saturation and radiation trapping
 
-The magnitude of the two effects can also be a free parameter of the joint fit, as a scale factor relative to the calculated magnitude. A common scale factor is fitted as <!--v:size-->−0.07 ± 0.18<!--/v--> from all 159 sweeps (Fig. 16.2). At half the calculated magnitude $\chi^2$ is larger by <!--v:half the size, worse by-->19<!--/v--> and at the full magnitude by <!--v:full size, worse by-->146<!--/v-->. The uncertainty does not include the random walk of the laser frequency during a sweep ([chapter 8](../08_recording/README.md)), which would increase it.
-
 <p align="center">
   <img src="images/sizes.png" width="55%" alt="Square root of the increase of chi squared against the scale factor of the saturation and of the radiation trapping, for both together and for each one alone">
 </p>
 
-**Fig. 16.2. Scale factor of saturation and radiation trapping.** *Square root of the increase of χ² in the joint fit if the scale factor of both effects, or of only one of them, is fixed at a given value. A negative scale factor (gray) has no physical meaning.*
+**Fig. 16.3. Scale factor of saturation and radiation trapping.** *Square root of the increase of χ² in the joint fit if the scale factor of both effects, or of only one of them, is fixed at a given value. A negative scale factor (gray) has no physical meaning.*
+
+The magnitude of the two effects can also be a free parameter of the joint fit, as a scale factor relative to the calculated magnitude. A common scale factor is fitted as <!--v:size-->−0.07 ± 0.18<!--/v--> from all 159 sweeps (Fig. 16.3). At half the calculated magnitude $\chi^2$ is larger by <!--v:half the size, worse by-->19<!--/v--> and at the full magnitude by <!--v:full size, worse by-->146<!--/v-->. The uncertainty does not include the random walk of the laser frequency during a sweep ([chapter 8](../08_recording/README.md)), which would increase it.
 
 With separate scale factors the fit yields <!--v:size of the saturation-->0.0 ± 0.4<!--/v--> for the saturation and <!--v:size of the trapped light-->−0.2 ± 0.7<!--/v--> for the radiation trapping. The spectra therefore do not separate the two effects. In the fit with a common scale factor the laser noise is free in every condition and decreases with the power, from <!--v:laser noise, 25 mW-->0.46 MHz<!--/v--> at 25 mW to <!--v:laser noise, 225 mW-->0.31 MHz<!--/v--> at 225 mW. The power is adjusted behind the laser and should not change its noise. A laser that became noisier while the power was lowered would cause the same trend. With the same noise in all conditions the common scale factor would be <!--v:size, one laser noise-->−0.6 ± 0.1<!--/v-->, since the lines become narrower at high power, and $\chi^2$ is larger by <!--v:one laser noise, worse by-->122<!--/v-->.
 
 ## Testing on simulated data sets
 
-The joint fit of <!--v:copies-->120<!--/v--> simulated data sets returns the coefficient without a bias (Fig. 16.1d), for <!--v:copies, inside-->61%<!--/v--> of them within one standard uncertainty.
+The joint fit of <!--v:copies-->120<!--/v--> simulated data sets yields the coefficient without a bias (Fig. 16.1d), for <!--v:copies, inside-->61%<!--/v--> of them within one standard uncertainty.
 
 ## Reproducing the results
 

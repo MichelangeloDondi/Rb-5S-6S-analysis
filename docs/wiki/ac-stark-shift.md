@@ -16,7 +16,7 @@ $$ \Delta E = -\frac{1}{2} \alpha(\omega) E^2 , $$
 
 where E is the rms field of the light and E² is proportional to the intensity. A positive polarizability lowers the energy of the state. The transition frequency changes by the difference of the two level shifts, which is proportional to the differential polarizability α(6S) − α(5S).
 
-At 993 nm the polarizability of 5S is positive, because the frequency of the drive is lower than that of the D lines. The polarizability of 6S is negative, because the transitions from 6S to 6P, 7P and 8P have lower frequencies than the drive. The light lowers 5S and raises 6S, which shifts the line to higher frequency.
+At 993 nm the polarizability of 5S is positive (Fig. 1a), because the frequency of the drive is lower than that of the D lines. The polarizability of 6S is negative (Fig. 1b), because the transitions from 6S to 6P, 7P and 8P have lower frequencies than the drive. The light lowers 5S and raises 6S, which shifts the line to higher frequency.
 
 The [calculation](../../rb5s6s/polarizability.py) is a sum over the transitions to the P levels. The [methods](../METHODS.md#polarizabilities) state its sources and compare it with measurements.
 

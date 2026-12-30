@@ -34,3 +34,5 @@ second program,0.9%
 "axis, linear",170 MHz
 "axis, near",0.2 MHz
 "axis, between",0.5 MHz
+scatter of the light shift,1.0%
+scatter of the intensity,2.9%

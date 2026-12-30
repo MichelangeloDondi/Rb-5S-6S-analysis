@@ -20,7 +20,7 @@ with the density n and the self-broadening coefficient β.
 
 ## Vapor density
 
-The cell contains solid or liquid rubidium in equilibrium with its vapor. The vapor pressure depends only on the temperature of the coldest point of the cell. The density increases by 5.5% per degree at 130 °C, and by a factor of 48 from 70 to 130 °C. An error of 2 °C in the temperature therefore causes an error of 11% in β.
+The cell contains solid or liquid rubidium in equilibrium with its vapor. The vapor pressure depends only on the temperature of the coldest point of the cell. The density increases by 5.5% per degree at 130 °C, and by a factor of 48 from 70 to 130 °C (Fig. 1a). An error of 2 °C in the temperature therefore causes an error of 11% in β.
 
 ## Coefficient of the 5S-6S line
 

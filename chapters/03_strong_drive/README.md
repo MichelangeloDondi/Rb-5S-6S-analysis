@@ -38,7 +38,7 @@ The excitation probability is highest at the center of the line, where saturatio
 
 ## Comparing the line with published calculations
 
-[Gustafson and Robicheaux (2021)](https://doi.org/10.1088/1361-6455/ac2c8a) calculated the 1S-2S line of trapped antihydrogen with an independent program. The same equations are solved here with their constants and without any adjusted parameter. All eight published lines agree within 0.6%.
+[Gustafson and Robicheaux (2021)](https://doi.org/10.1088/1361-6455/ac2c8a) calculated the 1S-2S line of trapped antihydrogen with an independent program. The same equations are solved here with their constants and without any adjusted parameter. All eight published lines agree within 0.6% (Fig. 3.1d).
 
 The [other checks](checks.py) compare one atom with a general-purpose solver (6 × 10⁻⁵) and the table with a direct sum at 20 random settings (1.2 × 10⁻⁶ of the height).
 

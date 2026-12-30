@@ -10,7 +10,7 @@ The effect of laser frequency noise on the line depends on the time scale of the
 
 ## Slow noise, fast noise and drift
 
-- Slow noise changes the frequency only negligibly during the lifetime of an excited atom, which is 46 ns. Each atom then interacts with light of a constant frequency that deviates slightly from the nominal one. The recorded line is the average over these frequencies. For a Gaussian distribution of the deviations this adds a Gaussian width.
+- Slow noise changes the frequency only negligibly during the lifetime of an excited atom, which is 46 ns. Each atom then interacts with light of a constant frequency that deviates slightly from the nominal one. The recorded line is the average over these frequencies. For a Gaussian distribution of the deviations this adds a Gaussian width (Fig. 1b).
 - Fast noise changes the frequency many times during the lifetime of the atom. The atom responds only to the average of the phase, and the line acquires an additional Lorentzian width. This broadening is indistinguishable from a [collisional broadening](self-broadening-and-vapor-density.md).
 - A drift over seconds displaces the entire line. A steady drift during one sweep stretches or compresses the line. A random drift causes an asymmetry, as in the sweeps of 2025 ([chapter 8](../../chapters/08_recording/README.md)). A drift between two sweeps displaces the center.
 
