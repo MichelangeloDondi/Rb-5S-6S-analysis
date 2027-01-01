@@ -32,7 +32,7 @@ The detector and its amplifier follow the light with a delay. This delay is equi
 
 ## Frequency axis
 
-The replicas of chapter 6 convert the time axis of a sweep into a frequency axis. On average the sweeps of 2025 were linear within 20 kHz ([calibration](../../analysis/README.md)). A curvature of the sweep stretches one side of the line and compresses the other, which causes an asymmetry and a bias of the polarizability (Fig. 8.1d). A ripple has the same effect if its period is close to the linewidth.
+The replicas of chapter 6 convert the time axis of a sweep into a frequency axis. Between 0.2 and 0.9 s after their start the sweeps of 2025 were on average linear within 20 kHz ([calibration](../../docs/METHODS.md#calibrating-the-frequency-axis)). A curvature of the sweep stretches one side of the line and compresses the other, which causes an asymmetry and a bias of the polarizability (Fig. 8.1d). A ripple has the same effect if its period is close to the linewidth.
 
 ## Bias of the polarizability
 

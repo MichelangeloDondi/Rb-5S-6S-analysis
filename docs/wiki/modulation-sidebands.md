@@ -29,7 +29,7 @@ The heights of 2025 deviate from this expression, because the half-wave plate be
 
 ## Calibration sweeps of 2025
 
-The modulator was on in the 105 calibration sweeps of 2025. The time between neighboring replicas yields the sweep rate, about 85 MHz per second on the transition axis and half of this value for the laser. The heights of the replicas are free in the [fit](../../rb5s6s/calibration.py), because the light was also modulated in amplitude. The [methods](../METHODS.md#calibrating-the-frequency-axis) state the rates and their uncertainties.
+The modulator was on in the 105 calibration sweeps of 2025. The time between neighboring replicas yields the sweep rate, about 85 MHz per second on the transition axis and half of this value for the laser. The heights of the replicas are free in the [fit](../../rb5s6s/calibration.py), because only one polarization component of the light was modulated. The [methods](../METHODS.md#calibrating-the-frequency-axis) state the rates and their uncertainties.
 
 ## Example
 

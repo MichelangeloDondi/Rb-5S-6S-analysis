@@ -90,9 +90,9 @@ def main():
     # The line after each step, from the paths alone to the fitted line. The natural width is a constant of the library.
     steps = [
         ("transit through the beam", fwhm(atoms)),
-        ("natural width", fwhm(Line(atoms).profile())),
-        ("collisions", fwhm(Line(atoms).profile(collisional))),
-        ("laser linewidth", fwhm(Line(atoms).profile(collisional, laser))),
+        ("+ natural width", fwhm(Line(atoms).profile())),
+        ("+ collisions", fwhm(Line(atoms).profile(collisional))),
+        ("+ laser linewidth", fwhm(Line(atoms).profile(collisional, laser))),
     ]
     before = 0.0
     for i, (name, width) in enumerate(steps):

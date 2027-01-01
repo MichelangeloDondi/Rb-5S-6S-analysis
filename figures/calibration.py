@@ -22,9 +22,10 @@ def main():
     t, v = traces[[r["file"] for r in rows].index(SWEEP)]
     fit = fit_comb(t, v, noise_model([v for _, v in traces]))
     model = comb(t, fit["center_ms"], fit["spacing_ms"], fit["width_ms"]) @ fit["heights"]
-    a.plot(t, v, ".", ms=1.4, color=BLUE, alpha=0.5, rasterized=True)
-    a.plot(t, model, color=INK, lw=1.0)
-    first, second = (fit["center_ms"] + k * fit["spacing_ms"] for k in (0, 1))
+    start = t[0]
+    a.plot(t - start, v, ".", ms=1.4, color=BLUE, alpha=0.5, rasterized=True)
+    a.plot(t - start, model, color=INK, lw=1.0)
+    first, second = (fit["center_ms"] + k * fit["spacing_ms"] - start for k in (0, 1))
     y = 1.06 * v.max()
     a.annotate(
         "",
@@ -46,13 +47,13 @@ def main():
         va="bottom",
         linespacing=1.15,
     )
-    a.set(xlim=(t[0], t[-1]), ylim=(-0.03 * v.max(), 1.36 * v.max()), xlabel="time (ms)", ylabel="signal (V)")
+    a.set(xlim=(0, t[-1] - start), ylim=(-0.03 * v.max(), 1.36 * v.max()), xlabel="time (ms)", ylabel="signal (V)")
 
     line = read_table("sweep_linearity")
     x, d, e = (np.array([r[k] for r in line]) for k in ("time_ms", "deviation_mhz", "error_mhz"))
     b.axhline(0, color=MUTED, lw=0.6)
     b.errorbar(x, 1e3 * d, 1e3 * e, fmt="o", color=BLUE, mec="white", mew=0.5, lw=1.0)
-    b.set(xlim=(-330, 730), ylim=(-60, 60), xlabel="time (ms)", ylabel="deviation from a\nlinear sweep (kHz)")
+    b.set(xlim=(0, 1000), ylim=(-180, 60), xlabel="time (ms)", ylabel="deviation from a\nlinear sweep (kHz)")
 
     position = 0
     for series, temperatures in (("power", (130,)), ("temperature", (110, 90, 70))):
@@ -82,7 +83,7 @@ def main():
         xticks=range(4),
         xticklabels=("130", "110", "90", "70"),
         xlabel="temperature (°C)",
-        ylabel="sweep rate of the\ntwo photons (MHz per s)",
+        ylabel="sweep rate,\ntransition axis (MHz/s)",
     )
     c.legend(loc="upper center", ncols=2, columnspacing=0.8, handletextpad=0.2, borderaxespad=0.1, fontsize=7)
     for ax, name in zip((a, b, c), "abc"):

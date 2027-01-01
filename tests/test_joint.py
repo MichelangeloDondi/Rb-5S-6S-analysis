@@ -39,6 +39,27 @@ def test_a_start_whose_fit_does_not_end_is_left_out():
         lowest(two_peaks(), ({"place": 3.5},), iterations=1, tolerance=0.0)
 
 
+def test_a_start_outside_the_table_of_the_line_is_refused():
+    """The joint fit of chapter 17 gives an infinite chi squared there, so that a step that leads outside is taken back.
+    Before the first values there is no step."""
+
+    class Outside(JointFit):
+        def _normal(self, p, local, keep=False):
+            return np.inf, 0.0, 0.0, [None], []
+
+    with pytest.raises(RuntimeError, match="first values"):
+        Outside(two_peaks(), {"place": 3.5}).run()
+
+
+@pytest.mark.parametrize("start", (1.0, -1.0))
+def test_a_ratio_changes_by_a_fifth_at_most_and_keeps_its_sign(start):
+    fit = JointFit([], {"gain": start, "place": start})
+    for push in (30.0, -30.0):  # a step of 30 in both parameters
+        (gain, place), _ = fit._step(fit.start, np.zeros((0, 3)), (0.0, np.eye(2), np.full(2, push), [], []), 0.0)
+        assert place == start + push
+        assert gain * start > 0.0 and abs(np.log(gain / start)) == pytest.approx(0.2)
+
+
 def test_a_restart_that_ends_higher_is_not_at_rest(monkeypatch):
     ends = iter([10.0] + 7 * [25.0] + [30.0, 30.2])
 

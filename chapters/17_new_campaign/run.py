@@ -3,6 +3,8 @@
 python run.py measure 251 350   results/measurements.csv: simulated measurements 251 to 350, recording by recording,
                              and their joint fits. One of them takes ten minutes to an hour, and four run at the same
                              time. The analysis was completed on the numbers 1 to 24 and 201 to 232
+python run.py signs 401 420     results/signs.csv: the same for measurements whose polarizability has a random sign.
+                             Every one is fitted from first values with either sign, which takes twice as long
 python run.py settings       results/settings.csv and results/separation.csv: calculated errors while the settings are
                              added, two minutes
 python run.py faults         results/faults.csv: joint fits of spectra with an unexpected imperfection, half an hour
@@ -22,10 +24,10 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE)]
 from averages import usual  # noqa: E402
 from calibration import JITTER, RATE, grid, measure  # noqa: E402
-from fit import MAIN, SharedFit, at_rest, fit, slow_noise, spectrum  # noqa: E402
+from fit import MAIN, SharedFit, at_rest, fit, fit_either_sign, slow_noise, spectrum  # noqa: E402
 from focus import flight  # noqa: E402
 from plan import COMPONENTS, COPY, FAR, FROM, OF_BEAMS, PLACE, SECONDS, SETTINGS, STEP, STRONGEST, TO, WAYS  # noqa: E402
-from plan import first, law, line, noise, of_line, priors, schedule, setting, volts  # noqa: E402
+from plan import first, hidden, law, line, noise, of_line, priors, schedule, setting, volts  # noqa: E402
 from recordings import BEFORE, KINDS, WALK, Experiment  # noqa: E402
 
 from rb5s6s.design import errors  # noqa: E402
@@ -90,6 +92,28 @@ def calculate_measurements(start, end, workers=4):
             others = [r for r in read("measurements") if int(r["measurement"]) != seed] if path.exists() else []
             write_rows(path, sorted(others + found, key=lambda r: int(r["measurement"])))
             print(f"measurement {seed} is stored", flush=True)
+
+
+def one_sign(seed):
+    """A simulated measurement whose polarizability has a random sign, fitted from first values with either sign."""
+    sign = int(np.random.default_rng([31, seed]).choice([-1, 1]))
+    experiment, measured = measure(seed, alpha=sign * hidden(seed)["alpha"])
+    fits = fit_either_sign(measured, workers=1)
+    best = min(fits.values(), key=lambda found: found.chi2)
+    row = {"measurement": seed, "hidden": f"{experiment.values['alpha']:.6g}", "found": f"{best['alpha']:.6g}"}
+    chi2 = {f"chi2 from {name}": f"{fits[s].chi2:.1f}" if s in fits else "" for name, s in (("plus", 1), ("minus", -1))}
+    return row | {"error": f"{best.error('alpha'):.4g}"} | chi2 | {"dof": best.dof}
+
+
+def calculate_signs(start, end, workers=4):
+    """Measurements `start` to `end` with a random sign, each stored at once."""
+    path = HERE / "results" / "signs.csv"
+    with ProcessPoolExecutor(workers) as pool:
+        for done in as_completed([pool.submit(one_sign, seed) for seed in range(start, end + 1)]):
+            row = done.result()
+            others = [r for r in read("signs") if int(r["measurement"]) != row["measurement"]] if path.exists() else []
+            write_rows(path, sorted([*others, row], key=lambda r: int(r["measurement"])))
+            print(f"measurement {row['measurement']} is stored", flush=True)
 
 
 def read(name):
@@ -348,7 +372,7 @@ def show_sweeps(ax, count, long, top, on):
     k = np.arange(count + 1)
     ax.plot(k * long, np.where(k % 2 == 0, 1.08, 1.26) * top, color=MUTED, lw=0.8)
     for q in np.flatnonzero(on[:count]):
-        ax.axvspan(q * long, (q + 1) * long, color=ORANGE, alpha=0.17, lw=0)
+        ax.axvspan(q * long, (q + 1) * long, color=BLUE, alpha=0.13, lw=0)
 
 
 def draw_campaign(experiment, pulls):
@@ -360,13 +384,13 @@ def draw_campaign(experiment, pulls):
     short = mean(v.ravel(), 10)
     top, on = short.max(), kind.on(number)
     show_sweeps(p, kind.sweeps, SECONDS / kind.sweeps, top, on)
-    p.plot((np.arange(short.size) + 0.5) * SECONDS / short.size, short, color=BLUE, lw=0.4)
+    p.plot((np.arange(short.size) + 0.5) * SECONDS / short.size, short, color=INK, lw=0.4)
     for k, state in enumerate(on):
         time = SECONDS / kind.sweeps * (k + 0.5)
         p.text(time, 1.43 * top, "on" if state else "off", ha="center", va="center", size=7)
     p.set(xlim=(0, SECONDS), ylim=(-0.06 * top, 1.6 * top), xlabel="time (s)", ylabel="signal (V)")
     true = experiment.axis(kind) - PLACE[STRONGEST]
-    for state, color, name in ((False, BLUE, "off"), (True, ORANGE, "on")):
+    for state, color, name in ((False, MUTED, "off"), (True, BLUE, "on")):
         k = np.flatnonzero(on == state)[0]
         near = np.abs(true[k]) < 145
         q.plot(mean(true[k][near], 6), mean(v[k][near], 6), color=color, lw=0.8, label=name)
@@ -424,7 +448,7 @@ def draw_principle(planes, measurements):
     panels = (
         (q, np.full(5, shift), "light shift\n(MHz)", (0, 3.4), (0, 2)),
         (r, lost, "loss of\nheight (%)", (0, 21), (0, 10, 20)),
-        (s, moved, "displace-\nment (kHz)", (-24, 24), (-20, 0, 20)),
+        (s, moved, "shift by other\nreplicas (kHz)", (-24, 24), (-20, 0, 20)),
     )
     for ax, values, text, limits, ticks in panels:
         ax.vlines(places, 0, values, color=BLUE, lw=1.0)
@@ -446,12 +470,12 @@ def draw_principle(planes, measurements):
     for case, (name, color) in (stages | {"narrow recordings": ("all settings", INK)}).items():
         a, b, c = (float(planes[case][k]) for k in ("intensity", "polarizability", "correlation"))
         y = c * np.cos(angle) + (1 - c**2) ** 0.5 * np.sin(angle)
-        plane.plot(1 + 0.01 * a * np.cos(angle), 1 + 0.01 * b * y, color=color, lw=1.2, label=name)
+        plane.plot(1 + 0.01 * a * np.cos(angle), 1 + 0.01 * b * y, color=color, lw=1.2, label=name, zorder=3)
     ratio = {}
     for row in measurements:
         ratio.setdefault(row["measurement"], {})[row["quantity"]] = float(row["found"]) / float(row["hidden"])
     dots = np.array([(m["power"] / m["waist"] ** 2 * m["ratio"] ** 0.5, m["alpha"]) for m in ratio.values()])
-    plane.plot(*dots.T, "o", color=ORANGE, ms=2.0, mew=0, label="simulated")
+    plane.plot(*dots.T, "o", color=ORANGE, ms=2.0, mew=0, label="simulated", zorder=2)
     plane.legend(loc="upper right", borderaxespad=0.0, labelspacing=0.3)
     ticks = (0.8, 0.9, 1.0, 1.1, 1.2)
     plane.set(xlim=(0.8, 1.2), ylim=(0.8, 1.2), xticks=ticks, yticks=ticks)
@@ -498,7 +522,7 @@ def draw_axis(experiment):
     short = mean(v[:8].ravel(), 5)
     top = short.max()
     show_sweeps(p, 8, 1e3 * long, top, kind.on(number))
-    p.plot((np.arange(short.size) + 0.5) * 8e3 * long / short.size, short, color=BLUE, lw=0.5)
+    p.plot((np.arange(short.size) + 0.5) * 8e3 * long / short.size, short, color=INK, lw=0.5)
     p.set(xlim=(0, 8e3 * long), ylim=(-0.07 * top, 1.36 * top), xlabel="time (ms)", ylabel="signal (V)")
     rows = read("axis")
     x = 1e-3 * np.array([float(r["frequency_MHz"]) for r in rows])
@@ -517,6 +541,29 @@ def draw_axis(experiment):
     for ax, name in zip((p, q), "ab"):
         letter(ax, name)
     save(fig, HERE / "images" / "calibration.png")
+
+
+def draw_signs():
+    """The line at two powers for either sign of the light shift, and the measurements with a random sign."""
+    rows, nu, widths = read("signs"), np.arange(-9.0, 9.01, 0.05), {"sigma2": 0.12, "lorentz": 0.08}
+    fig, (p, q) = plt.subplots(1, 2, figsize=(0.85 * WIDTH, 2.6), layout="constrained")
+    for alpha, color, name in ((1.0, BLUE, "calculated sign"), (-1.0, ORANGE, "opposite sign")):
+        for choice, style in ((SETTINGS[4], "--"), (SETTINGS[0], "-")):  # 75 and 225 mW
+            curve = Line(setting(choice, STRONGEST)).evaluate(nu, ["line"], alpha=alpha, **widths)["line"]
+            p.plot(nu, curve / curve.max(), style, color=color, lw=1.1, label=name if style == "-" else None)
+        true, found, error = ([float(r[k]) for r in rows] for k in ("hidden", "found", "error"))
+        own = np.sign(true) == alpha
+        q.errorbar(*(np.array(v)[own] for v in (true, found, error)), fmt="o", ms=3, lw=0.8, color=color)
+    p.set(xlim=(-9, 9), ylim=(0, 1.35), yticks=(0, 0.5, 1), xlabel="detuning (MHz)", ylabel="signal / maximum")
+    p.legend(loc="upper center", ncols=2, handlelength=1.2, columnspacing=1.0)
+    q.plot((-1.5, 1.5), (-1.5, 1.5), color=MUTED, lw=0.8, zorder=0)
+    ticks = (-1, 0, 1)
+    q.set(xlim=(-1.55, 1.55), ylim=(-1.55, 1.55), xticks=ticks, yticks=ticks)
+    p.set_xticks((-5, 0, 5))
+    q.set(xlabel="true / calculated polarizability", ylabel="fitted / calculated polarizability")
+    for ax, name in zip((p, q), "ab"):
+        letter(ax, name)
+    save(fig, HERE / "images" / "signs.png")
 
 
 def signed(value, error):
@@ -596,20 +643,35 @@ def numbers(pulls):
     }
 
 
+def numbers_of_signs():
+    """How often the analysis finds the sign, and what becomes of the fits that start from the other one."""
+    rows, right, worse = read("signs"), 0, []
+    for r in rows:
+        chi2 = {s: float(r[f"chi2 from {name}"] or "inf") for s, name in ((1.0, "plus"), (-1.0, "minus"))}
+        true = float(np.sign(float(r["hidden"])))
+        right += float(np.sign(float(r["found"]))) == true
+        worse.append(chi2[-true] - chi2[true])
+    ended = [v for v in worse if np.isfinite(v)]
+    out = {"random signs": str(len(rows)), "right signs": str(right), "wrong starts that end": str(len(ended))}
+    out["wrong sign, worse by at least"] = f"{min(ended) // 1000 * 1000:,.0f}" if ended else "none"
+    return out | {"sign, degrees of freedom": f"{round(int(rows[0]['dof']), -3):,}"}
+
+
 def main():
     experiment, pulls = Experiment(2026), deviations()
     draw_campaign(experiment, pulls)
     scatter = draw_principle({r["case"]: r for r in read("separation")}, read("measurements"))
     draw_settings({r["case"]: r for r in read("settings")})
     draw_axis(experiment)
+    draw_signs()
     names = {"product": "scatter of the light shift", "intensity": "scatter of the intensity"}
     more = {name: f"{100 * scatter[key]:.1f}%" for key, name in names.items()}
-    write_numbers(HERE, numbers(pulls) | more)
+    write_numbers(HERE, numbers(pulls) | more | numbers_of_signs())
 
 
 if __name__ == "__main__":
     modes = {"settings": calculate_settings, "faults": calculate_faults, "axis": calculate_axis}
-    if "measure" in sys.argv:
-        calculate_measurements(*map(int, sys.argv[2:]))
+    if sys.argv[1:2] in (["measure"], ["signs"]):
+        {"measure": calculate_measurements, "signs": calculate_signs}[sys.argv[1]](*map(int, sys.argv[2:]))
     else:
         next((calculate for name, calculate in modes.items() if name in sys.argv), main)()

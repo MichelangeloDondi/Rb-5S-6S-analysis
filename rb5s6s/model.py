@@ -106,7 +106,7 @@ def _with_trapped_light(setting, shift, coupling, transit, waist, lorentz, slice
 def _mirrored(found: dict) -> dict:
     """The curves for a light shift of the other sign, where every detuning changes its sign."""
     out = {name: v if name == "tilts" else v[::-1] for name, v in found.items()}
-    out["alpha"], out["detuning"] = -out["alpha"], -out["detuning"]
+    out |= {name: -out[name] for name in ("alpha", "detuning", "square") if name in out}  # they turn with the detuning
     out["tilts"] = {name: v if name == "alpha" else -v for name, v in found["tilts"].items()}
     return out
 

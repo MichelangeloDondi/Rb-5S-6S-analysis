@@ -1,8 +1,8 @@
 # Improving the self-broadening coefficient
 
-This page concerns one result of a new campaign, the collisional broadening of the line. The complete campaign, with the polarizability as its main result, is described in [chapter 17](../chapters/17_new_campaign/README.md).
+This page proposes a campaign that improves the self-broadening coefficient. It is independent of the campaign of [chapter 17](../chapters/17_new_campaign/README.md), whose main result is the polarizability.
 
-A fit of the data of 2025 in the weak-field limit determines the self-broadening coefficient with an uncertainty of 1.1 kHz per 10¹² cm⁻³. The complete model shows that the value also depends on assumptions that these data cannot test ([chapter 16](../chapters/16_data_2025/README.md)). The digital twin identifies the contributions that limit the uncertainty and the measures that reduce them. The proposal below is a separate campaign for this coefficient. It retains the apparatus and the conditions of 2025 and changes the calibrations.
+A fit of the data of 2025 in the weak-field limit determines the self-broadening coefficient with an uncertainty of 1.1 kHz per 10¹² cm⁻³. The complete model shows that the value also depends on assumptions that these data cannot test ([chapter 16](../chapters/16_data_2025/README.md)). The digital twin identifies the contributions that limit the uncertainty and the measures that reduce them. The campaign retains the laser, the cell and the conditions of 2025. It changes the beam path, the detection and the calibrations.
 
 <p align="center">
   <img src="../figures/campaign.png" width="100%" alt="Proposed layout, one simulated record of the frequency scan, and the schedule of eight days">
@@ -18,7 +18,7 @@ In 2025 the modulator was on only in separate calibration sweeps, and the sweep 
 
 ### Filtering and measuring the beam profile
 
-In 2025 the aperture of the modulator clipped the beam. A telescope now reduces the beam diameter below the aperture, and a single-mode fiber after the modulator provides a clean profile. The polarizer of 2025 is omitted, because the beam splitter already polarizes the light.
+In 2025 the aperture of the modulator clipped the beam. In the proposed setup a telescope reduces the beam diameter below the aperture, and a single-mode fiber after the modulator filters the spatial profile. The polarizer of 2025 is omitted, because the beam splitter already polarizes the light.
 
 The lens after the fiber and the first lens before the cell image the end face of the fiber onto the focus. The waist is the radius of the fiber mode times the ratio of the two focal lengths, so another lens after the fiber provides a second waist. A mirror on a flip mount after the first lens directs the beam to a camera in its focal plane. The waist is then known to 1%. The transit-time broadening changes with the waist and the collisional broadening is constant, which tests the separation of the two. The light that is coupled back into the fiber quantifies the overlap of both beams ([chapter 4](../chapters/04_beams/README.md#mismatch-of-the-retroreflected-beam)).
 

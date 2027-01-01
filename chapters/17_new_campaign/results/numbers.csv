@@ -36,3 +36,7 @@ second program,0.9%
 "axis, between",0.5 MHz
 scatter of the light shift,1.0%
 scatter of the intensity,2.9%
+random signs,20
+wrong starts that end,6
+"wrong sign, worse by at least","21,000"
+"sign, degrees of freedom","406,000"

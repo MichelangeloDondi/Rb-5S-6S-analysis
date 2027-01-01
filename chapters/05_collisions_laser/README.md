@@ -8,7 +8,7 @@ This chapter adds collisions, radiation trapping and laser noise to the model.
   <img src="images/common_broadening.png" width="100%" alt="Contributions to the width against the density, factors of the Fourier transform, change of the line, and uncertainties of the collisional coefficient and the laser noise">
 </p>
 
-**Fig. 5.1. Broadening mechanisms common to all atoms.** *(a) Contributions to the width at 225 mW against the density, between 60 and 160 °C. (b) Factor of the Fourier transform for the collisions at 130 °C and for a laser noise of 0.37 MHz. (c) Change of the line by each mechanism. (d) Uncertainties of the coefficient β and of the laser noise, from 100 sweeps at 130 °C or at each of four temperatures.*
+**Fig. 5.1. Broadening by collisions, radiation trapping and laser noise.** *(a) Contributions to the width at 225 mW against the density, between 60 and 145 °C. The transit is added to the natural width, and every other mechanism to the line with these two. (b) Factor of the Fourier transform for the collisions at 130 °C and for a laser noise of 0.37 MHz (rms). (c) Change of the line by the collisions and by the laser noise. (d) Coefficient β and variance of the laser noise from 100 sweeps at 130 °C (dashed) or at each of four temperatures (solid). Ellipses: one standard uncertainty.*
 
 ## Self-broadening
 
@@ -24,9 +24,9 @@ Atmospheric helium permeates slowly through the glass of the cell ([chapter 15](
 
 ## Radiation trapping
 
-At 130 °C a fluorescence photon of 780 nm travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom remains in 5P for 27 ns, and it may decay to the other hyperfine ground level. The infrared photon from the first step of the decay causes stimulated emission from other excited atoms, which shortens their lifetime. The [appendix](APPENDIX.md) calculates both effects. Their contribution to the width increases with the density (Fig. 5.1a). At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
+At 130 °C a fluorescence photon of 780 nm travels only <!--v:path of a photon-->24 µm<!--/v--> before another atom absorbs it. This atom remains in 5P for 27 ns, and it may decay to the other hyperfine ground level. The infrared photon from the first step of the decay causes stimulated emission from other excited atoms, which shortens their lifetime. The [appendix](APPENDIX.md) calculates both effects. Their contribution to the width increases with the density, as that of the collisions does (Fig. 5.1a). At 100 °C the line loses only <!--v:height lost at 100 °C-->1.0%<!--/v--> of its height.
 
-Along the beam axis the infrared fluorescence is amplified. At 130 °C and 225 mW the stimulated decays along the beam amount to <!--v:stimulated, 43 µm-->0.22%<!--/v--> of the spontaneous ones, but for a waist of 25 µm they would be <!--v:stimulated, 25 µm-->3<!--/v--> times as frequent. From chapter 8 on the simulated vapor therefore has a temperature of 110 °C, and of 95 °C in chapter 17.
+Along the beam axis the infrared fluorescence is amplified. At 130 °C and 225 mW the stimulated decays along the beam amount to <!--v:stimulated, 43 µm-->0.22%<!--/v--> of the spontaneous ones. For a waist of 25 µm they would be <!--v:stimulated, 25 µm-->3<!--/v--> times as frequent as the spontaneous decays. From chapter 8 on the simulated vapor therefore has a temperature of 110 °C, and of 95 °C in chapter 17.
 
 The vapor also scatters the fluorescence on its path to the detector. At 110 °C half of the detected photons appear to originate from positions that are displaced by more than <!--v:seen from closer-->0.8 mm<!--/v--> along the beam. The collection efficiency therefore decreases gradually at the ends of the detected length.
 
@@ -38,7 +38,7 @@ Collisions and slow noise multiply the Fourier transform of the line by real fac
 
 $$ \exp(-\pi \Gamma_{\text{coll}} t) \quad \text{and} \quad \exp(-2 \pi^2 \sigma^2 t^2) . $$
 
-A real factor does not change the phase, which contains the light shift. A single line separates the two widths only weakly. Without foreign gas 100 sweeps at 130 °C determine β to <!--v:error of the coefficient, 130 °C-->2.1%<!--/v-->, and 100 sweeps at each of four temperatures to <!--v:error of the coefficient, four temperatures-->1.6%<!--/v-->.
+A real factor does not change the phase, which contains the light shift. The two factors have different shapes (Fig. 5.1b and c), so a fit separates the two widths partially. If the cell contains no foreign gas, 100 sweeps at 130 °C determine β to <!--v:error of the coefficient, 130 °C-->2.1%<!--/v-->, and 400 sweeps, 100 at each of four temperatures, determine it to <!--v:error of the coefficient, four temperatures-->1.6%<!--/v--> (Fig. 5.1d). The temperature series is necessary because a foreign gas broadens the line independently of the rubidium density.
 
 ## Bias of the polarizability
 

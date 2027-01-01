@@ -78,6 +78,7 @@ def main():
     means = chapter.power_series(rows)
     change = means[75][0] - means[225][0]
     theory, beta = self_broadening(130.0), float(best["beta"])
+    one, spread = chapter.one_coefficient()
     better = [
         chapter.chi2_of(EACH, 1.0) - v
         for v in (chapter.chi2_of(EACH, 1.0, lambda o: o != chapter.Optics()), chapter.chi2_of(EACH))
@@ -96,11 +97,19 @@ def main():
                 against_the_fields(chapter.Optics(apart_waists=0.9)),
                 0.01,
             ),
+            "input beam of 1 mm, beams 64 µm apart, line against the fields at two times": (
+                against_the_fields(chapter.Optics(before_mm=1.0, apart_waists=1.5)),
+                0.01,
+            ),
             "other optics with free laser noise, share of what less light gives": (better[0] / better[1], 0.25),
             "both sizes 1, line against the complete one": (sizes(saturation=1.0, trapped=1.0), 1e-9),
             "coefficient against the theory, in errors with that of the density": (
                 (beta - theory["value"])
                 / np.sqrt(float(best["beta_error"]) ** 2 + theory["error"] ** 2 + (0.13 * beta) ** 2),
+                2.0,
+            ),
+            "one coefficient against the theory, in errors": (
+                (one - theory["value"]) / np.hypot(spread, theory["error"]),
                 2.0,
             ),
         },

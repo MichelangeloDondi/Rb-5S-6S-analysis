@@ -68,8 +68,8 @@ def main():
     b.axhspan(theory["value"] - theory["error"], theory["value"] + theory["error"], color=MUTED, alpha=0.22, lw=0)
     b.text(46.15, theory["value"], "theory", ha="right", va="center", color=INK)
     for name, color, place, text in (
-        ("with offset", BLUE, (44.0, 4.45), "offset free"),
-        ("without offset", ORANGE, (44.15, 8.35), "offset zero"),
+        ("with offset", BLUE, (41.75, 7.75), "width at zero\ndensity free"),
+        ("without offset", ORANGE, (43.35, 8.95), "width at zero\ndensity fixed\nat zero"),
     ):
         rows = [r for r in analyses if r["analysis"] == name]
         x, y, e = (np.array([r[k] for r in rows]) for k in ("waist_um", "beta_khz", "beta_err_khz"))

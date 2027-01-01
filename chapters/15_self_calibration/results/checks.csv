@@ -1,5 +1,5 @@
 check,value,limit,pass
-hidden values of a day without noise,-4.79e-08,0.001,True
+hidden values of a day without noise,0,0.001,True
 quantity lost without its series,0,0,True
 largest factor of the other quantities,1.45,20.0,True
 quadratic Zeeman shift by hand,3.15e-07,0.001,True

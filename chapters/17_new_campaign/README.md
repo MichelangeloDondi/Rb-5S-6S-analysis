@@ -6,7 +6,7 @@ The displacement of a line in a focused beam yields only the product of the pola
   <img src="images/new_campaign.png" width="100%" alt="A simulated recording of five seconds with 32 lines, the strongest component with and without modulation, deviation of the fitted polarizability from the true one in 100 simulated measurements, and normalized deviations of ten parameters">
 </p>
 
-**Fig. 17.1. Simulated measurements of the polarizability.** *(a) One wide recording of 5 s. Shaded: sweeps with the modulator on. Gray: voltage of the sweep. (b) Strongest component without and with modulation. (c) Deviation of the fitted polarizability from the true one in <!--v:measurements-->100<!--/v--> measurements. (d) Deviations of ten parameters divided by their uncertainties, with their means (diamonds).*
+**Fig. 17.1. Simulated measurements of the polarizability.** *(a) One wide recording of 5 s. Shaded: sweeps with the modulator on. Gray: voltage of the sweep (arbitrary scale). (b) Strongest component without and with modulation. (c) Deviation of the fitted polarizability from the true one in <!--v:measurements-->100<!--/v--> measurements. The true values were drawn at random. (d) Deviations of ten parameters divided by their uncertainties, with their means (diamonds). Shaded: one and two uncertainties. M² is the beam quality factor.*
 
 In <!--v:measurements-->100<!--/v--> simulated measurements with randomly drawn parameters the fitted polarizability deviates from the true one by <!--v:deviation-->3.0%<!--/v--> (root mean square, Fig. 17.1c). The statistical uncertainty of this value is <!--v:deviation, error-->0.3%<!--/v-->. The line-center analysis of the same hours would reach <!--v:usual, very good-->3.4%<!--/v--> if the intensity is measured to 1.7%, and <!--v:usual, average-->4.7%<!--/v--> if it is measured to 3.6%. The joint fit is therefore about as precise as the line-center analysis with an intensity measured to 1.7%, and it does not require this measurement. No experiment has tested this forecast yet.
 
@@ -16,7 +16,7 @@ In <!--v:measurements-->100<!--/v--> simulated measurements with randomly drawn 
   <img src="images/principle.png" width="100%" alt="The strongest component without and with phase modulation, light shift, loss of height and displacement of its replicas, and the plane of intensity and polarizability with the uncertainties of three stages of the measurement">
 </p>
 
-**Fig. 17.2. Principle of the measurement.** *(a) Calculated strongest component without and with phase modulation at 225 mW. (b) Light shift at the center of the focus, (c) loss of height by saturation and optical pumping and (d) displacement by the other replicas, for each replica. Gray: without modulation. (e) Intensity at the atoms, the geometric mean of both beams, and polarizability. Ellipses: calculated uncertainties for one setting, for one setting with modulation in half of the sweeps and for all settings. Bands: light shift and intensity as determined by all settings. Dots: the 100 simulated measurements, divided by the true values.*
+**Fig. 17.2. Principle of the measurement.** *(a) Calculated strongest component without and with phase modulation, at 225 mW with a waist of 25 µm and a modulation at 40 MHz. (b) Light shift at the center of the focus, (c) loss of height by saturation and optical pumping and (d) displacement by the other replicas, for each replica. Gray: without modulation. (e) Intensity at the atoms, the geometric mean of both beams, and polarizability. Ellipses: one standard uncertainty for the calculated saturation, for one setting, for one setting with modulation in half of the sweeps and for all settings. Bands: light shift and intensity as determined by all settings. Dots: the 100 simulated measurements divided by the true values, with scale factors of the saturation between zero and 1.1.*
 
 The light shift determines the product of the polarizability and the intensity, which is a falling curve in Fig. 17.2e. With one setting any point near this curve describes the line, and the polarizability is determined only to <!--v:one setting-->18%<!--/v-->.
 
@@ -36,7 +36,7 @@ The waist is 25 µm. It results from a fiber mode with a radius of 3.3 µm, a le
   <img src="images/settings.png" width="100%" alt="Calculated uncertainties of seven parameters while the settings of the campaign are added successively">
 </p>
 
-**Fig. 17.3. Separation of the parameters by the groups of settings.** *Calculated uncertainties of seven free parameters while the settings are added from left to right, always for <!--v:hours-->5.5<!--/v--> hours of recording. The intensity is that of the forward beam for the calculated waist. The prior uncertainty is 4% for the power ratio of the beams and 20% for the radiation trapping. The uncertainty of the self-broadening is given relative to 3.5 kHz per 10¹² cm⁻³. Uncertainties above 60% are omitted.*
+**Fig. 17.3. Separation of the parameters by the groups of settings.** *Calculated uncertainties of seven free parameters while the settings are added from left to right, always for <!--v:hours-->5.5<!--/v--> hours of recording. The intensity is that of the forward beam for the calculated waist. The prior uncertainty is 4% for the power ratio of the beams and 20% for the radiation trapping. M² is the beam quality factor, which determines the divergence of the beam. The uncertainty of the self-broadening is given relative to 3.5 kHz per 10¹² cm⁻³. Uncertainties above 60% are omitted.*
 
 Figure 17.3 shows the uncertainties while the settings are added. A single setting without modulation cannot separate the parameters, because a lower intensity with a larger scale factor of the saturation and a higher polarizability yields nearly the same line. The modulation reduces the uncertainty of the polarizability to <!--v:modulator-->4.5%<!--/v-->. Four modulation depths and four powers from 75 to 225 mW provide little further improvement, but they test the model.
 
@@ -50,21 +50,31 @@ In a wide recording the laser frequency is within 145 MHz of the strongest line 
   <img src="images/calibration.png" width="100%" alt="The first 0.2 seconds of a narrow recording, and the error of the frequency axis of the wide recordings before and after the calibration">
 </p>
 
-**Fig. 17.4. Calibration of the frequency axis of each recording.** *(a) First 0.2 s of a narrow recording. (b) Root mean square error of the axis of the wide recordings, for upward (solid) and downward sweeps (dashed). Dotted: the four components.*
+**Fig. 17.4. Calibration of the frequency axis of each recording.** *(a) First 0.2 s of a narrow recording. Shaded: sweeps with the modulator on. Gray: voltage of the sweep (arbitrary scale). (b) Root mean square error of the axis of the wide recordings, for upward (solid) and downward sweeps (dashed). Dotted: the four components.*
 
-In the simulation the laser frequency follows the voltage of the sweep with a hysteresis of about 2%, a creep after each turning point and a lag of 0.3 ms. A linear axis would have errors of up to <!--v:axis, linear-->170 MHz<!--/v-->. The replicas of a line are separated by 40 MHz and determine the local sweep rate. The intervals between the four components, assumed to be known to 0.1 MHz, determine the scale. After the calibration (Fig. 17.4b) the axis is accurate to <!--v:axis, near-->0.2 MHz<!--/v--> at the lines and to <!--v:axis, between-->0.5 MHz<!--/v--> between them.
+In the simulation the laser frequency follows the voltage of the sweep with a hysteresis of about 2%, a creep after each turning point and a lag of 0.3 ms. A linear axis would have errors of up to <!--v:axis, linear-->170 MHz<!--/v-->. The replicas of a line are separated by 40 MHz and determine the local sweep rate. The intervals between the four components, assumed to be known to 0.1 MHz, determine the scale. After the calibration (Fig. 17.4b) the root mean square error of the axis is <!--v:axis, near-->0.2 MHz<!--/v--> at the lines and <!--v:axis, between-->0.5 MHz<!--/v--> over the whole range between them.
 
 ## Results of 100 simulated measurements
 
-The true parameters of each measurement are drawn at random, and the analysis does not use them. The polarizability lies between 0.7 and 1.4 of the calculated one, for example, and the scale factor of the saturation between 0 and 1.1. The sign is always that of the [calculation](../../README.md#sign-of-the-light-shift). A measurement consists of <!--v:recordings-->3960<!--/v--> recordings, which yield 240 mean spectra for one joint fit. Before them, 52 recordings calibrate the sweep in four minutes. This time and the time to change the settings and to heat the cell are not included in the <!--v:hours-->5.5<!--/v--> hours.
+The true parameters of each measurement are drawn at random, and the analysis does not use them. The polarizability lies between 0.7 and 1.4 of the calculated one, for example, and the scale factor of the saturation between 0 and 1.1. The sign is that of the [calculation](../../README.md#sign-of-the-light-shift), and a [further test](#determining-the-sign) draws it at random. A measurement consists of <!--v:recordings-->3960<!--/v--> recordings, which yield 240 mean spectra for one joint fit. Before them, 52 recordings calibrate the sweep in four minutes. This time and the time to change the settings and to heat the cell are not included in the <!--v:hours-->5.5<!--/v--> hours.
 
-The analysis was completed on earlier simulations. One of them revealed an error in the derivatives of the fit, and the measurements shown here were simulated after its correction. The first stage of one of these fits converged to a secondary minimum, with almost four times the expected χ². In such a case the program restarts from other initial values. The uncertainties of the fit include the slow frequency noise of the laser, which displaces the replicas of a line relative to each other during a sweep. The fit estimates the magnitude of this noise from the scatter of the lines.
+The analysis was completed on earlier simulations, before the measurements shown here were simulated. In one of the fits the first stage converged to a secondary minimum, with almost four times the expected χ². In such a case the program restarts from other initial values. The uncertainties of the fit include the slow frequency noise of the laser, which displaces the replicas of a line relative to each other during a sweep. The fit estimates the magnitude of this noise from the scatter of the lines.
 
 I had planned 50 measurements. After 46 of them the deviations of the polarizability were 1.28 times the uncertainty (root mean square), above the limit of 1.25 that I had set in advance, so I simulated 50 more. This factor is <!--v:scatter, first half-->1.26 ± 0.13<!--/v--> for the first 50 measurements, <!--v:scatter, second half-->1.10 ± 0.11<!--/v--> for the second 50 and <!--v:scatter-->1.18 ± 0.08<!--/v--> for all of them. The fit therefore underestimates its uncertainties by about this factor.
 
 The fitted polarizability agrees with the true one within one uncertainty in <!--v:within one-->61<!--/v--> measurements and within two in <!--v:within two-->92<!--/v-->, where <!--v:expected within one-->68<!--/v--> and <!--v:expected within two-->95<!--/v--> are expected. The uncertainty depends on the true parameters and has a median of <!--v:error-->2.2%<!--/v-->. The deviation is below 3% in <!--v:within 3%-->78<!--/v--> measurements, and the largest one is <!--v:largest deviation-->13%<!--/v-->. The mean deviation of the polarizability is <!--v:mean deviation-->+0.05 ± 0.12<!--/v--> of its uncertainty. Among the other nine parameters in Fig. 17.1d the most significant mean deviation is that of the <!--v:most significant-->width at zero density<!--/v-->, with <!--v:its mean deviation-->+0.28 ± 0.10<!--/v-->.
 
 The light shift at the center of the focus is determined to <!--v:light shift-->0.9%<!--/v--> (median). The polarizability is therefore limited by its separation from the intensity (Fig. 17.2e, [chapter 9](../09_identifiability/README.md)).
+
+## Determining the sign
+
+<p align="center">
+  <img src="images/signs.png" width="85%" alt="Calculated lines at 75 and 225 mW for both signs of the light shift, and the fitted against the true polarizability in 20 simulated measurements">
+</p>
+
+**Fig. 17.5. Sign of the polarizability.** *(a) Calculated strongest component at 75 mW (dashed) and 225 mW (solid) for both signs of the light shift. (b) Fitted against true polarizability in <!--v:random signs-->20<!--/v--> simulated measurements with a random sign, with uncertainties of 0.01 to 0.05. Gray line: equal values.*
+
+The sign of the light shift is the direction in which the line moves with the power (Fig. 17.5a). In <!--v:random signs-->20<!--/v--> further simulated measurements it was drawn at random. The analysis fits each of them from initial values with either sign and accepts the fit with the lower χ². The accepted fit has the true sign in all of them (Fig. 17.5b). Of the 20 fits that start from the wrong sign, <!--v:wrong starts that end-->6<!--/v--> reach a minimum, with a χ² that exceeds that of the accepted fit by at least <!--v:wrong sign, worse by at least-->21,000<!--/v--> for <!--v:sign, degrees of freedom-->406,000<!--/v--> degrees of freedom.
 
 ## Deviations from the assumptions
 
@@ -84,7 +94,7 @@ The [measurement of the vapor density](../../docs/CAMPAIGN.md) for the self-broa
 
 1. Test the fast sweep over 8.6 GHz in 0.6 s, and record its ramp on the second channel.
 2. Translate the lens behind the cell along the beam until the light coupled back into the fiber is maximal. Image both foci, and measure the power of both beams at the cell. A known intensity reveals the effects that are [degenerate with it](../13_total_error/APPENDIX.md#effects-degenerate-with-the-intensity).
-3. Record one power series in random order, with and without a neutral density filter.
+3. Record one power series in random order, with and without a neutral density filter before the detector.
 4. Rotate one polarization by 90°. Only the Doppler background must remain.
 
 ## Reproducing the results
@@ -93,6 +103,7 @@ The [measurement of the vapor density](../../docs/CAMPAIGN.md) for the self-broa
 python chapters/17_new_campaign/run.py              # figures and numbers, one minute
 python chapters/17_new_campaign/checks.py           # checks
 python chapters/17_new_campaign/run.py measure 251 254 # four simulated measurements and their joint fits, half an hour
+python chapters/17_new_campaign/run.py signs 401 403 # three measurements with a random sign, fitted from either sign, one to two hours
 python chapters/17_new_campaign/run.py settings     # calculated uncertainties of all settings, two minutes
 python chapters/17_new_campaign/run.py faults       # fits with instrumental imperfections, half an hour
 python chapters/17_new_campaign/run.py axis         # error of the frequency axis, two minutes

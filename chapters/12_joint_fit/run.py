@@ -167,6 +167,8 @@ def draw(found, laboratory, joint, usual):
     q.set(xlabel="intensity / true value", ylabel="polarizability / true value")
     r.set(xlabel="intensity uncertainty (%)", ylabel="polarizability uncertainty (%)", ylim=(0.5, 30))
     s.set(xlabel="recording time (min)", ylabel="polarizability uncertainty (%)", ylim=(0.3, 10))
+    for axis in (r.xaxis, r.yaxis, s.xaxis, s.yaxis):
+        axis.set_major_formatter("{x:g}")
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)
     save(fig, HERE / "images" / "joint_fit.png")

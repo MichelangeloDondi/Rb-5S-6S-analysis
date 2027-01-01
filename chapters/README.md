@@ -8,7 +8,7 @@ The chapters compare the bias and the uncertainty of the polarizability for 500 
   <img src="../figures/effects.png" width="100%" alt="Bias of the polarizability in three analyses if one of twelve effects is neglected">
 </p>
 
-**Bias of the polarizability if one effect is neglected.** *Gray: line center against power. Orange: line shape alone. Blue: joint fit. Intensity and waist are known in this comparison. Open triangles: below 0.05%. The line shape depends on all of these effects, so its analysis requires a complete model.*
+**Bias of the polarizability if one effect is neglected.** *Gray: line center against power. Orange: line shape alone. Blue: joint fit. Vertical band: statistical uncertainty of 500 sweeps. Intensity and waist are known in this comparison. Open triangles: below 0.05%. The line shape depends on all of these effects, so its analysis requires a complete model.*
 
 The [terms of the model](TERMS.md) are listed with their magnitudes, including the terms that the model neglects.
 
@@ -35,7 +35,7 @@ The [terms of the model](TERMS.md) are listed with their magnitudes, including t
 
 14. [Measuring the intensity with the atoms](14_intensity/README.md): intensity at the position of the atoms from the saturation of the line.
 15. [Calibrating the experiment with its own spectra](15_self_calibration/README.md): waist, temperature, frequency axis, detector and beam overlap from one simulated day of recording.
-16. [Analyzing the spectra of 2025](16_data_2025/README.md): a model-dependent self-broadening coefficient, lines without power broadening, and no polarizability.
+16. [Analyzing the spectra of 2025](16_data_2025/README.md): a self-broadening coefficient of <!--n:16:one coefficient-->6 ± 2<!--/n--> kHz per 10¹² cm⁻³, lines without power broadening, and no polarizability.
 17. [Measuring the polarizability in a new campaign](17_new_campaign/README.md): a proposal of <!--n:17:hours-->5.5<!--/n--> hours. In simulated measurements the joint fit recovers the polarizability with a root mean square error of <!--n:17:deviation-->3.0%<!--/n-->, with free intensity and free scale factor of the saturation.
 18. [Testing the model on other transitions](18_other_lines/README.md): sign of the light shift from spectra near a nanofiber, and published lines of ytterbium, positronium and hydrogen.
 

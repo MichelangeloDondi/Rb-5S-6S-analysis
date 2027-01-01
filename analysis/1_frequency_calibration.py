@@ -17,7 +17,7 @@ from rb5s6s.noise import noise_model  # noqa: E402
 from rb5s6s.tables import write_table  # noqa: E402
 from rb5s6s.traces import groups, load_trace  # noqa: E402
 
-LINEARITY = 0.002  # relative error of the rate from the curvature of the sweep (results/sweep_linearity.csv)
+LINEARITY = 0.002  # relative error of the rate from deviations of the sweep from a straight line
 
 
 def fit_block(item):
@@ -41,12 +41,20 @@ def fit_block(item):
             }
         )
         order, center, error = fit_centers(t, v, model, fit)
+        inside = (center - t[0] > fit["width_ms"]) & (t[-1] - center > fit["width_ms"])  # not cut off by the ends
+        order, center, error = order[inside], center[inside], error[inside]
         if order.size >= 4 and temperature > 70:  # deviation of each line from an evenly spaced comb
             design = np.column_stack([np.ones_like(center), order]) / error[:, None]
             offset, spacing = np.linalg.lstsq(design, center / error, rcond=None)[0]
             scale = MODULATION_MHZ / spacing
-            deviations += zip(center, (center - offset - spacing * order) * scale, error * scale)
+            deviations += zip(center - t[0], (center - offset - spacing * order) * scale, error * scale)
     return out, deviations
+
+
+def weighted(values, errors):
+    """Weighted mean and its uncertainty."""
+    weights = errors**-2
+    return np.average(values, weights=weights), weights.sum() ** -0.5
 
 
 def main():
@@ -56,17 +64,20 @@ def main():
     write_table("calibration_traces", traces)
 
     time, deviation, error = np.array([d for _, block in results for d in block]).T
-    edges = np.arange(-300.0, 701.0, 100.0)
+    of_block = np.repeat(np.arange(len(results)), [len(block) for _, block in results])
     rows = []
-    for a, b in zip(edges, edges[1:]):
-        use = (time >= a) & (time < b)
-        weight = error[use] ** -2
+    for a in range(0, 1000, 100):  # ms since the start of the sweep
+        use = (time >= a) & (time < a + 100)
+        mean, noise = weighted(deviation[use], error[use])
+        blocks = [weighted(deviation[use & (of_block == i)], error[use & (of_block == i)]) for i in set(of_block[use])]
+        values, errors = np.array(blocks).T
+        scatter = np.sqrt(np.average((values - mean) ** 2, weights=errors**-2) / (len(blocks) - 1))
         rows.append(
             {
-                "time_ms": 0.5 * (a + b),
+                "time_ms": a + 50,
                 "lines": int(use.sum()),
-                "deviation_mhz": np.average(deviation[use], weights=weight),
-                "error_mhz": weight.sum() ** -0.5,
+                "deviation_mhz": mean,
+                "error_mhz": max(noise, scatter),  # the scatter is that between the calibration blocks
             }
         )
     write_table("sweep_linearity", rows)

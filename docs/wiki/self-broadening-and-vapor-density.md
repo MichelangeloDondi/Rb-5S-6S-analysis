@@ -24,9 +24,9 @@ The cell contains solid or liquid rubidium in equilibrium with its vapor. The va
 
 ## Coefficient of the 5S-6S line
 
-At 130 °C the collisions contribute about 0.2 MHz to a linewidth of 5.3 MHz. The coefficient follows from the change of the width with the density, in a [joint fit](joint-fit.md) of all profiles. It is 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([README](../../README.md#self-broadening-coefficient)). The [theory](../../rb5s6s/collisions.py) gives 3.5 ± 0.4. It starts from the measured broadening of the 5S → 7S line and scales it with the C₆ coefficients.
+At 130 °C the collisions contribute about 0.2 MHz to a linewidth of 5.3 MHz. The coefficient follows from the change of the width with the density, in a [joint fit](joint-fit.md) of all profiles. In the weak-field limit it is 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([README](../../README.md#self-broadening-coefficient)). The [theory](../../rb5s6s/collisions.py) gives 3.5 ± 0.4. It starts from the measured broadening of the 5S → 7S line and scales it with the C₆ coefficients.
 
-[Radiation trapping](../../chapters/05_collisions_laser/README.md#radiation-trapping) in a dense vapor broadens the line in the same way as collisions. The complete model of [chapter 16](../../chapters/16_data_2025/README.md) contains both effects and yields <!--n:16:beta-->3.7 ± 0.7<!--/n-->.
+[Radiation trapping](../../chapters/05_collisions_laser/README.md#radiation-trapping) in a dense vapor broadens the line in the same way as collisions. The complete model of [chapter 16](../../chapters/16_data_2025/README.md) contains both effects. It yields <!--n:16:beta-->3.7 ± 0.7<!--/n--> for the calculated magnitude of the trapping, and <!--n:16:one coefficient-->6 ± 2<!--/n--> if saturation and trapping each have a magnitude between zero and the calculated one.
 
 ## Example
 

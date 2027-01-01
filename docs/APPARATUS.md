@@ -10,29 +10,29 @@ I proposed, built and operated this experiment at OIST in 2025. The cell also se
 
 ## Laser
 
-The titanium-sapphire laser (M Squared SolsTiS) is pumped with 18.5 W at 532 nm (Coherent Verdi V-18) and operates at 993 nm, half the energy of the 5S → 6S transition (Fig. A1). A triangular ramp of its reference cavity sweeps the frequency. The four hyperfine components lie within 5.2 GHz on the transition axis. A fast sweep records them on both sides of its turning point (Fig. A2).
+The titanium-sapphire laser (M Squared SolsTiS) is pumped with 18.5 W at 532 nm (Coherent Verdi V-18) and operates at 993 nm, where two photons have the energy of the 5S → 6S transition (Fig. A1). A triangular ramp of its reference cavity sweeps the frequency. The four hyperfine components lie within 5.2 GHz on the transition axis. A fast sweep records them on both sides of its turning point (Fig. A2).
 
 <p align="center">
-  <img src="photographs/2025-06-10_spectrum_on_oscilloscope.jpg" width="60%" alt="Oscilloscope with the triangular ramp and the hyperfine components, which appear again after the turning point">
+  <img src="photographs/2025-06-10_spectrum_on_oscilloscope.jpg" width="75%" alt="Oscilloscope with the triangular ramp and the hyperfine components, which appear again after the turning point">
 </p>
 
-**Fig. A2. Spectrum of 10 June 2025.** *Yellow: ramp of the laser cavity. Green: fluorescence with three of the four components on each side of the turning point. The narrow lines are Doppler-free. The broad pedestals originate from atoms that absorb two photons from the same direction.*
+**Fig. A2. Spectrum of 10 June 2025.** *Photograph of the oscilloscope, 1 s per division, average of 32 sweeps. Yellow: ramp of the laser cavity. Green: fluorescence with three of the four components on each side of the turning point. The narrow lines are Doppler-free. The broad pedestals originate from atoms that absorb two photons from the same direction. They reach about 40% of the height of the narrow lines, compared with 0.4% calculated for two equal and coaxial beams ([chapter 7](../chapters/07_background/README.md)). A drift of the laser during the average and an imperfect overlap of the beams both lower the narrow lines.*
 
 The linewidth measurements use slower sweeps of 85 MHz per second across a single component, with 2000 samples in one second. The oscilloscope was not triggered by the ramp, and the ramp was not recorded. The direction of a sweep and the absolute frequency are therefore unknown, and only the line shape is used.
 
 <p align="center">
-  <img src="photographs/2025-07-18_laser_settling_after_lock.jpg" width="60%" alt="Wavemeter record of the laser frequency during the eight minutes after a lock">
+  <img src="photographs/2025-07-18_laser_settling_after_lock.jpg" width="85%" alt="Wavemeter record of the laser frequency during the eight minutes after a lock">
 </p>
 
-**Fig. A3. Laser frequency after a new lock, 18 July 2025.** *Record of the wavemeter over eight minutes. The vertical axis spans 40 MHz of the laser frequency.*
+**Fig. A3. Laser frequency after a new lock, 18 July 2025.** *Record of the wavemeter. Horizontal axis: 0 to 8.5 minutes. Vertical axis: laser frequency from 301.779612 to 301.779652 THz, with one line per MHz.*
 
 The laser is locked to its reference cavity. After a new lock its frequency decreases by 38 MHz in eight minutes and still drifts by about 1 MHz per minute at the end of this time (Fig. A3). With a settled lock a record of 53 minutes shows a drift of 0.2 MHz per minute (11 June 2025). A drift of 1 MHz per minute changes the sweep rate by 0.04%, which has no influence on the widths.
 
 ## Beam path and modulator
 
-An optical isolator (Isowave I-98T-5L) behind the laser blocks the light that returns from the cell. A half-wave plate and a polarizing beam splitter divide the light between the nanofiber experiment and the cell, which adjusts the power in the cell. A power meter between the cell and the mirror measures this power. A polarizer and a second half-wave plate are placed directly before the modulator.
+An optical isolator (Isowave I-98T-5L) behind the laser blocks the light that returns from the cell. A half-wave plate and a polarizing beam splitter divide the light between the nanofiber experiment and the cell. The angle of the half-wave plate sets the power in the cell. A power meter between the cell and the mirror measures this power. A polarizer and a second half-wave plate are placed directly before the modulator.
 
-The electro-optic modulator is resonant at 12.5 MHz. A function generator (Tektronix AFG31021) drives it with a sinusoidal voltage of 10 V from peak to peak. Ezra Kassa of the Experimental Quantum Information Physics Unit of OIST lent the modulator. For the calibration sweeps I rotated the second half-wave plate, so that the modulator changed both the phase and the amplitude of the light. The first sidebands are then high although the modulation is weak.
+The electro-optic modulator is resonant at 12.5 MHz. A function generator (Tektronix AFG31021) drives it with a sinusoidal voltage of 10 V from peak to peak. Ezra Kassa of the Experimental Quantum Information Physics Unit of OIST lent the modulator. For the calibration sweeps I rotated the second half-wave plate, so that the modulator changed the phase of only one polarization component of the light. The modulated and the unmodulated component interfere in the two-photon excitation, which results in high first sidebands at a weak modulation ([chapter 6](../chapters/06_modulator/README.md#deviations-from-ideal-phase-modulation)).
 
 No lens is placed between the laser and the modulator. The clear aperture of the modulator is 3 mm and clips the edge of the beam, which was visible on an infrared card. This clipping is relevant for the analysis, because the focus of a clipped beam differs from a Gaussian focus ([methods](METHODS.md#line-model)). A lens of 150 mm focal length focuses the beam into the cell. An identical lens behind the cell collimates it, and a flat mirror retroreflects it.
 
@@ -42,7 +42,7 @@ The modulator was off for the line profiles and on for the frequency calibration
   <img src="photographs/2025-07-15_sidebands_on_oscilloscope.jpg" width="60%" alt="Oscilloscope trace of the line with the sidebands of the modulator">
 </p>
 
-**Fig. A4. Calibration sweep, 15 July 2025.** *The line and its replicas. Between neighboring replicas the laser frequency changes by 6.25 MHz and the sum of the two photon frequencies by 12.5 MHz.*
+**Fig. A4. Calibration sweep, 15 July 2025.** *Photograph of the oscilloscope, 200 ms per division. Green: the line and its replicas. Yellow: ramp of the laser cavity, between two cursors. Between neighboring replicas the laser frequency changes by 6.25 MHz and the sum of the two photon frequencies by 12.5 MHz.*
 
 ## Vapor cell
 

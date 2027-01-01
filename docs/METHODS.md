@@ -8,11 +8,11 @@ The analysis derives the self-broadening coefficient from the oscilloscope trace
   <img src="../figures/calibration.png" width="100%" alt="A sweep with the modulator on, the deviation from a linear sweep, and the sweep rates">
 </p>
 
-**Fig. M1. Frequency calibration.** *(a) One calibration sweep with the fit of seven equidistant lines. The arrow indicates this distance for the laser frequency and for the sum of the two photon frequencies. (b) Position of the lines after a linear fit, averaged over the sweeps above 70 °C with at least four lines. (c) Sweep rate of each calibration block on the transition axis.*
+**Fig. M1. Frequency calibration.** *(a) One calibration sweep with the fit of seven equidistant lines. The arrow indicates this distance for the laser frequency and for the sum of the two photon frequencies. (b) Deviation of the replicas from a linear sweep against the time since the start of the sweep, averaged over the sweeps above 70 °C with at least four replicas. Error bars: from the scatter between the calibration blocks. (c) Sweep rate of each calibration block on the transition axis.*
 
 The modulator adds sidebands to the light at multiples of 12.5 MHz from the carrier. The two photons can originate from different sidebands, so a sweep with the modulator on contains replicas of the line (Fig. M1a). Between neighboring replicas the laser frequency changes by 6.25 MHz, half of the modulation frequency, and the sum of the two photon frequencies by 12.5 MHz ([explanation](wiki/modulation-sidebands.md)). The time between two replicas yields the sweep rate. The 105 calibration sweeps were recorded before and after the power series of each component, and at each temperature of the temperature series.
 
-The sweep is linear within 25 kHz over the recorded second. Its rate varies by 0.34% from sweep to sweep and changes by 0.8% (rms) during a power series. Both variations exceed the statistical uncertainty. The rate of a calibration block is therefore known to 0.5 to 0.8%, and this uncertainty enters the fits as described below.
+Between 0.2 and 0.9 s after its start the sweep is linear within 20 kHz (Fig. M1b). In the first 0.2 s it deviates by −0.13 MHz, which changes the sweep rate of a calibration block by at most 0.15%. The rate varies by 0.34% from sweep to sweep and changes by 0.8% (rms) during a power series (Fig. M1c). Both variations exceed the statistical uncertainty. The rate of a calibration block is therefore known to 0.5 to 0.8%, and this uncertainty enters the fits as described below.
 
 ## Modeling the noise
 
@@ -20,23 +20,23 @@ The sweep is linear within 25 kHz over the recorded second. Its rate varies by 0
   <img src="../figures/noise_and_signal.png" width="100%" alt="Variance of the noise against the signal, height of the line against the power, and the mean residual of all fits">
 </p>
 
-**Fig. M2. Noise, signal and residuals.** *(a) Variance of the noise above that of the baseline, for the 32 conditions. (b) Height of the lines at 130 °C against the drive power. The straight lines are square laws through the last point. (c) Mean residual of the 159 fitted profiles in bins of 0.5 MHz, in units of its standard error.*
+**Fig. M2. Noise, signal and residuals.** *(a) Variance of the noise above that of the baseline, for the 32 conditions. Line: median of the fitted slopes, b = 0.87 mV. (b) Height of the lines at 130 °C against the drive power. The straight lines are square laws through the last point. (c) Mean residual of the 159 fitted profiles in bins of 0.5 MHz, in units of its standard error. Gray: one standard error.*
 
-The second differences of neighboring samples contain the noise and are insensitive to the line. Their variance increases in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This contribution is the shot noise of the detected light. Every sample is weighted with the noise of the model σ² = a² + bV, where a² is the variance at the baseline. The strongest lines have a higher noise on their slopes, which originates from fast frequency noise of the laser. This third term, introduced in [chapter 8](../chapters/08_recording/README.md), changes the coefficient below by less than 0.1.
+The second differences of neighboring samples contain the noise and are insensitive to the line. Their variance increases in proportion to the signal, with the same coefficient in all conditions (Fig. M2a). This contribution is the shot noise of the detected light. Every sample is weighted with the inverse of its variance in the noise model, σ² = a² + bV, where a² is the variance at the baseline. The strongest lines have a higher noise on their slopes, which originates from fast frequency noise of the laser. The corresponding third term of the noise model ([chapter 8](../chapters/08_recording/README.md)) changes the self-broadening coefficient by less than 0.1 kHz per 10¹² cm⁻³.
 
-The height of the lines increases by two orders of magnitude with the drive power. It deviates by up to 30% from the square law of a weak two-photon transition, for a reason not yet known ([chapter 16](../chapters/16_data_2025/README.md)). The mean residual of all fits is consistent with zero (χ² = 82 for 72 bins), which tests the line model beyond the noise of a single sweep.
+The height of the lines increases by two orders of magnitude with the drive power (Fig. M2b). It deviates by up to 30% from the square law of a weak two-photon transition, for a reason not yet known ([chapter 16](../chapters/16_data_2025/README.md)). The mean residual of all fits is consistent with zero (χ² = 82 for 72 bins), which tests the line model beyond the noise of a single sweep.
 
 ## Line model
 
-An atom crosses the beam on a straight trajectory at the distance $b$ from the axis, at the axial position $z$ and with the transverse speed $v$. The two-photon excitation follows the intensity along the trajectory, $u(t)$ in units of the intensity at the center, and so does the light shift $S_0 u(t)$. In the weak-field limit the spectrum of this atom is the squared Fourier transform
+An atom crosses the beam on a straight trajectory at the distance $r$ from the axis, at the axial position $z$ and with the transverse speed $v$. The two-photon excitation follows the intensity along the trajectory, $u(t)$ in units of the intensity at the center, and so does the light shift $S_0 u(t)$. In the weak-field limit the spectrum of this atom is the squared Fourier transform
 
 $$ |a(\nu)|^2 = \left| \int u(t) \exp\left[ 2\pi i \left( S_0 \int^t u(t') dt' - \nu t \right) \right] dt \right|^2 . $$
 
 The line of the vapor is the integral over the flux of atoms through the detected length,
 
-$$ L(\nu) \propto \iiint v^2 e^{-v^2 / 2 s^2} |a(\nu)|^2 \quad dv \quad db \quad dz , \qquad s = \sqrt{k_B T / m} . $$
+$$ L(\nu) \propto \iiint v^2 e^{-v^2 / 2 s^2} |a(\nu)|^2 \quad dv \quad dr \quad dz , \qquad s = \sqrt{k_B T / m} . $$
 
-The natural width of 3.49 MHz and the collisional width are the same for every atom and enter as one Lorentzian. The laser linewidth enters as a Gaussian. The [code](../rb5s6s/line.py) evaluates the integral by quadrature. A Monte Carlo calculation with randomly sampled atoms yields the same width within its statistical uncertainty of 0.003 MHz. For a thin slice of a Gaussian beam the width agrees with the formula of Biraben et al. (1979).
+The natural width of 3.49 MHz and the collisional width are the same for every atom and enter as one Lorentzian. The frequency noise of the laser enters as a Gaussian. Its full width at half maximum is called the laser linewidth here. The chapters state its rms value, which is smaller by a factor of 2.355. The [code](../rb5s6s/line.py) evaluates the integral by quadrature. A Monte Carlo calculation with randomly sampled atoms yields the same width within its statistical uncertainty of 0.003 MHz. For a thin slice of a Gaussian beam the width agrees with the formula of Biraben et al. (1979).
 
 The [beam](../rb5s6s/beam.py) is clipped by the 3 mm aperture of the modulator and focused by a lens of 150 mm. Its field near the focus follows from the Fresnel integral. A clipped beam diverges less along the axis than a Gaussian beam with the same waist, which is relevant over the detected length of 6.8 mm. For an input beam of 2.5 mm radius the calculated waist is about 42 µm. The profile at the focus was not measured, and the fits assume 43 ± 1 µm.
 
@@ -50,9 +50,9 @@ The [beam](../rb5s6s/beam.py) is clipped by the 3 mm aperture of the modulator a
 
 For a thin slice of a Gaussian beam the density of the light shifts increases linearly up to the maximum shift $S_0$ (Fig. M3a). The central moments of the line are then
 
-$$ \mu_1 = \frac{2}{3} S_0 , \qquad \mu_2 = \sigma^2 + \frac{S_0^2}{18} , \qquad \mu_3 = \frac{2}{9} S_0 \sigma^2 - \frac{S_0^3}{135} , $$
+$$ \mu_1 = \frac{2}{3} S_0 , \qquad \mu_2 = \sigma_t^2 + \frac{S_0^2}{18} , \qquad \mu_3 = \frac{2}{9} S_0 \sigma_t^2 - \frac{S_0^3}{135} , $$
 
-where $\sigma^2$ is the variance of the transit-time broadening. The first term of $\mu_3$ results from the common trajectory of excitation and light shift. A model with independent transit broadening and light shift contains only the second term, so it predicts a weaker asymmetry of the opposite sign. Over the detected length of the clipped beam the third moment is about half as large as in the thin slice. The third moment is therefore a signature of the atomic trajectories. Its use requires the direction of the frequency sweep, which was not recorded in 2025. The fits of these data therefore fix the light shift at zero.
+where $\sigma_t^2$ is the variance of the transit-time broadening. The light shift displaces the line and makes it asymmetric (Fig. M3b and c). The first term of $\mu_3$ results from the common trajectory of excitation and light shift. A model with independent transit broadening and light shift contains only the second term, so it predicts a weaker asymmetry of the opposite sign. Over the detected length of the clipped beam the third moment is about half as large as in the thin slice. The third moment is therefore a signature of the atomic trajectories. Its use requires the direction of the frequency sweep, which was not recorded in 2025. The fits of these data therefore fix the light shift at zero.
 
 ## Fitting all conditions jointly
 
@@ -62,11 +62,11 @@ In the fit of the campaign the collisional width is the same function of the den
 
 $$ \Gamma_{\text{coll}} = \beta n + \Gamma_0 . $$
 
-The offset $\Gamma_0$ represents every Lorentzian broadening that is independent of the density. It absorbs the error of the assumed waist, and also a broadening by helium that may have permeated into the cell. The laser linewidth is free in each condition. Its fitted values lie between 0 and 1.6 MHz. This spread exceeds the uncertainties, so the laser was not equally stable in all conditions. With one linewidth for all of them χ² increases by 268, while the coefficient changes by only 0.1. A single condition can yield a negative collisional width, because the parameter has no lower bound and its statistical scatter averages out in the joint fit.
+The width at zero density $\Gamma_0$ represents every Lorentzian broadening that is independent of the density. It absorbs the error of the assumed waist, and also a broadening by helium that may have permeated into the cell. The laser linewidth is free in each condition. Its fitted values lie between 0 and 1.5 MHz. This spread exceeds the uncertainties, so the laser was not equally stable in all conditions. With one linewidth for all of them χ² increases by 268, while the coefficient changes by only 0.1. A single condition can yield a negative collisional width, because the parameter has no lower bound and its statistical scatter averages out in the joint fit.
 
 ## Self-broadening coefficient
 
-The vapor density follows from the temperature of the cell and the vapor pressure of Alcock et al. (1984). It increases by a factor of 48 from 70 to 130 °C, while the transit width changes by 8%. The joint fit yields β = 5.8 kHz per 10¹² cm⁻³ and an offset of 22 ± 18 kHz.
+The vapor density follows from the temperature of the cell and the vapor pressure of Alcock et al. (1984). It increases by a factor of 48 from 70 to 130 °C, while the transit width changes by 8%. The joint fit yields β = 5.8 kHz per 10¹² cm⁻³ and a width at zero density of 22 ± 18 kHz.
 
 <p align="center">
   <img src="../figures/robustness.png" width="100%" alt="The coefficient for other choices of the analysis, and the contributions to its uncertainty">
@@ -74,7 +74,9 @@ The vapor density follows from the temperature of the cell and the vapor pressur
 
 **Fig. M4. Dependence of the coefficient on the analysis, and its uncertainty.** *(a) Result for other choices of the analysis, with the uncertainty of the fit. (b) Contributions to the uncertainty.*
 
-Within the uncertainties the result is independent of the selected subset of the data and of the assumed beam profile (Fig. M4a). The two isotopes differ by two standard uncertainties. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference. The uncertainty of the density originates from the 2 °C tolerance of the thermocouples and from the 5% accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) yields a density that is 17% lower and a coefficient of 7.0. A nonlinear detector could explain the missing power broadening of the lines, and the coefficient would then be <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> ([chapter 16](../chapters/16_data_2025/README.md)).
+The result changes by less than its uncertainty if one temperature or the lower powers are omitted, or if another beam profile is assumed (Fig. M4a). The coefficients of the two isotopes, fitted separately, differ by two standard uncertainties. The variant with the calculated light shift assumes that all sweeps run toward higher frequency, which is not known, and its χ² is higher by 90 than that of the reference.
+
+The uncertainty of the density (Fig. M4b) originates from the 2 °C tolerance of the thermocouples and from the 5% accuracy of the vapor-pressure law. The older law of Nesmeyanov (1963) yields a density that is 17% lower and a coefficient of 7.0. A nonlinear detector could explain the missing power broadening of the lines, and the coefficient would then be <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> ([chapter 16](../chapters/16_data_2025/README.md)).
 
 The [theory](../rb5s6s/collisions.py) starts from the measured self-broadening of the 5S → 7S line (Zameroski et al. 2014). The van der Waals interaction broadens a line in proportion to the 2/5 power of the difference of the C₆ coefficients of the two states. The coefficients are calculated from sums over dipole matrix elements, for 7S with those of Safronova et al. (2004). Their ratio scales the measured rate to 5S → 6S. The result is 3.50 ± 0.37 kHz per 10¹² cm⁻³ at 130 °C. Most of the uncertainty is that of the measured rate, 10%. The impact formula alone, without the measured rate, gives 3.49.
 
@@ -98,7 +100,7 @@ The published sign corresponds to Equation (2) of Martin et al. (2019), which ha
 
 ## Limits of the model
 
-- The excitation is treated in the weak-field limit. Saturation and the depletion of the ground state are neglected, consistent with the square law of Fig. M2b. The complete model of [chapter 16](../chapters/16_data_2025/README.md) contains both effects and radiation trapping. Radiation trapping broadens the lines in the same way as collisions, so the coefficient is smaller. It is <!--n:16:beta-->3.7 ± 0.7<!--/n--> kHz per 10¹² cm⁻³ with the uncertainty of the fit, or <!--n:16:beta, both limits-->1.5 ± 0.4<!--/n--> if the width at zero density is constrained to positive values.
+- The excitation is treated in the weak-field limit. Saturation and the depletion of the ground state are neglected. The complete model of [chapter 16](../chapters/16_data_2025/README.md) contains both effects and radiation trapping. Radiation trapping broadens the lines in the same way as collisions. With the calculated magnitudes of these effects the coefficient is therefore smaller, <!--n:16:beta-->3.7 ± 0.7<!--/n--> kHz per 10¹² cm⁻³. If saturation and radiation trapping each have a magnitude between zero and the calculated one, it is <!--n:16:one coefficient-->6 ± 2<!--/n-->.
 - The retroreflected beam is assumed to overlap the forward beam with the same focus.
 - The collisional width is assumed to be the same for all speeds and all temperatures at a given density. The impact theory predicts an increase with the 0.3 power of the temperature, by 5% between 70 and 130 °C.
 - The temperature of the vapor is that of the thermocouples on the copper block. A colder point in the cell would reduce the density and increase the coefficient.

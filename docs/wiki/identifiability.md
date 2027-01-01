@@ -23,7 +23,7 @@ More sweeps reduce the uncertainties of both parameters and leave their correlat
 
 ## Beam waist and self-broadening coefficient
 
-The beam waist was not measured. An incorrect waist causes an error of the transit width that is the same at every density, and a free width at zero density absorbs it (Fig. 7b of the [README](../../README.md#self-broadening-coefficient)). The self-broadening coefficient then depends only weakly on the assumed waist, but its statistical uncertainty is larger.
+The beam waist was not measured. An incorrect waist causes an error of the transit width that is the same at every density, and a free width at zero density absorbs it (Fig. 8b of the [README](../../README.md#self-broadening-coefficient)). The self-broadening coefficient then depends only weakly on the assumed waist, but its statistical uncertainty is larger.
 
 ## Example
 

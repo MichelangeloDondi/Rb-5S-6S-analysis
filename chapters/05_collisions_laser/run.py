@@ -42,13 +42,22 @@ def fwhm(line):
     return right - left
 
 
-def budget(temperature):
-    """Width of the line when its parts are switched on one after the other."""
-    weak = SETTING.with_(temperature=temperature, strong=False)
-    strong, collisions = weak.with_(strong=True), collision_width(temperature)
-    steps = [curves(weak, alpha=0.0), curves(strong), curves(strong, sigma2=SIGMA2)]
-    steps.append(curves(strong, sigma2=SIGMA2, lorentz=collisions))
-    return [GAMMA_NAT] + [fwhm(step["line"]) for step in steps]
+def contributions(temperature):
+    """Natural width, and the width that every other mechanism adds to the line, in MHz.
+
+    The transit is added to the natural width. Each of the other mechanisms is added to the line with these two.
+    """
+    weak = Setting(temperature=temperature, strong=False)
+    width = lambda setting, **quantities: fwhm(curves(setting, alpha=0.0, **quantities)["line"])  # noqa: E731
+    bare, seen = width(weak), SETTING.with_(temperature=temperature, soft=True)
+    return {
+        "natural width": GAMMA_NAT,
+        "transit": bare - GAMMA_NAT,
+        "saturation": width(weak.with_(strong=True)) - bare,
+        "laser noise": width(weak, sigma2=SIGMA2) - bare,
+        "radiation trapping": width(seen.with_(trapped=True)) - width(seen),
+        "collisions": width(weak, lorentz=collision_width(temperature)) - bare,
+    }
 
 
 def errors(temperatures):
@@ -180,20 +189,19 @@ def main():
     fig, (p, q, r, s) = plt.subplots(1, 4, figsize=(WIDTH, 2.35), width_ratios=(1.15, 1, 1, 1), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.03, wspace=0.05)
 
-    temperatures = np.linspace(60, 160, 26)
+    temperatures = np.linspace(60, 145, 18)
     n = np.array([density(t) for t in temperatures])
-    parts = np.array([budget(t) for t in temperatures]).T
-    names = ("natural width", "transit", "light", "laser", "collisions")
-    colors = ("#dcdbd6", "#9cc3ef", LIGHT, ORANGE, VIOLET)
-    lower = np.zeros(n.size)
-    for name, color, upper in zip(names, colors, parts):
-        p.fill_between(n, lower, upper, color=color, lw=0)
-        lower = upper
-    for name, y, color in (("natural width", 3.2, INK), ("transit", 4.2, INK)):
-        p.text(0.7, y, name, color=color, va="center")
-    for name, color, x, y, place in (("trapping", LIGHT, 0.9, 4.97, 0.45), ("laser", ORANGE, 5.0, 5.14, 6.0)):
-        p.annotate(name, (x, y), (place, 5.6), color=color, arrowprops={"arrowstyle": "-", "color": color, "lw": 0.7})
-    p.text(70, 5.95, "collisions", color=VIOLET, ha="right")
+    parts = [contributions(t) for t in temperatures]
+    for name, color, x, y, style in (
+        ("natural width", MUTED, 0.45, 4.2, "-"),
+        ("transit", BLUE, 0.45, 1.75, "-"),
+        ("saturation", GREEN, 0.45, 0.175, "-"),
+        ("laser noise", ORANGE, 0.45, 0.076, (0, (3, 3))),
+        ("radiation\ntrapping", LIGHT, 0.45, 0.0178, "-"),
+        ("collisions", VIOLET, 11, 0.0125, "-"),
+    ):
+        p.plot(n, [v[name.replace("\n", " ")] for v in parts], color=color, ls=style)
+        p.text(x, y, name, color=color)
 
     t = np.linspace(0, 0.6, 100)
     q.plot(t, np.exp(-np.pi * WIDTHS["lorentz"] * t), color=VIOLET)
@@ -211,22 +219,25 @@ def main():
     one, four = errors([130]), errors([70, 90, 110, 130])
     center = (self_broadening(130.0)["value"], SIGMA2)
     ellipse(s, one, center, color=MUTED, ls=(0, (4, 2)))
-    ellipse(s, four, center, color=GREEN)
+    ellipse(s, four, center, color=INK)
     s.plot(*center, "+", color=INK)
     s.text(3.475, 0.1413, "130 °C only", color=MUTED, ha="center")
-    s.text(3.41, 0.1322, "four\ntemperatures", color=GREEN, ha="left")
+    s.text(3.41, 0.1322, "four\ntemperatures", color=INK, ha="left")
     alone, series = one[0, 0] ** 0.5, four[0, 0] ** 0.5
 
     p.set(
         xscale="log",
         xlim=(n[0], n[-1]),
-        ylim=(2.8, 6.2),
+        yscale="log",
+        ylim=(1e-3, 9),
         xlabel="density (10¹² cm$^{-3}$)",
-        ylabel="width of the line (MHz)",
+        ylabel="contribution to the width (MHz)",
     )
+    p.set_xticks((1, 10), ("1", "10"))
+    p.set_yticks((0.001, 0.01, 0.1, 1), ("0.001", "0.01", "0.1", "1"))
     q.set(xlim=(0, 0.6), ylim=(0.35, 1.02), xlabel="time (µs)", ylabel="factor of the transform")
     r.set(xlim=(-15, 15), xlabel="detuning (MHz)", ylabel="change of the line (% of the height)")
-    s.set(xlabel="β (kHz per 10¹² cm$^{-3}$)", ylabel="variance of the laser (MHz²)")
+    s.set(xlabel="β (kHz per 10¹² cm$^{-3}$)", ylabel="variance of the laser frequency (MHz²)")
     s.set(xlim=(3.40, 3.60), ylim=(0.1315, 0.1425))
     for ax, name in zip((p, q, r, s), "abcd"):
         letter(ax, name)

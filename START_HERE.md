@@ -10,6 +10,8 @@ A titanium-sapphire laser at 993 nm is focused into a glass cell with hot rubidi
   <img src="figures/experiment.png" width="85%" alt="Optical setup, energy levels of the 5S-6S transition, and photographs of the setup and of the vapor cell">
 </p>
 
+**Fig. 1. Experiment.** *(a) Optical setup. (b) Energy levels of the two-photon transition and of the decay. (c) Setup at OIST. Red: beam path. (d) Vapor cell in its copper block. The [README](README.md) describes the figure in detail.*
+
 ## Running a first simulation
 
 The package requires Python 3.12 or later.
@@ -81,7 +83,7 @@ The simulated sweeps contain no noise, so the fit reproduces the injected values
 
 1. The replicas of the line in the 105 calibration sweeps are separated by 12.5 MHz. Their separation in time yields the sweep rate of 85 MHz per second ([step 1](analysis/1_frequency_calibration.py)).
 2. The five sweeps of a condition share a collisional width and a laser linewidth. Every sweep has its own height, center and background ([step 2](analysis/2_line_fits.py)).
-3. The collisional width is proportional to the vapor density, plus an offset common to all conditions. The joint fit of all 159 sweeps yields a coefficient of 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([step 3](analysis/3_self_broadening.py)).
+3. The Lorentzian width beyond the natural width is the collisional width, proportional to the vapor density, plus a width at zero density that is common to all conditions. In the weak-field limit the joint fit of all 159 sweeps yields a coefficient of 5.8 ± 1.1 kHz per 10¹² cm⁻³ ([step 3](analysis/3_self_broadening.py)).
 
 The collisional and the laser contributions have different line shapes, which separates them only partially. The temperature series separates them more effectively, because the vapor density changes by a factor of 48 while the laser noise is independent of the temperature. Steps 1 to 3 require the raw traces. Their tables are stored in [`results/`](results), so the later steps and the figures run without the traces.
 
@@ -111,11 +113,11 @@ The model requires the mass of the atom, the wavelength and the natural width. I
 
 ## Open questions
 
-The model predicts power broadening for the lines of 2025, which the data do not show. In the complete model the width beyond the natural width decreases from <!--n:16:width at 75 mW-->0.30 ± 0.04 MHz<!--/n--> at 75 mW to <!--n:16:width at 225 mW-->0.05 ± 0.04 MHz<!--/n--> at 225 mW. Possible reasons are a lower intensity at the atoms than calculated, a nonlinear detector, a change of the laser noise, or an error of the model. These data cannot distinguish between them, because several experimental conditions were not controlled ([chapter 16](chapters/16_data_2025/README.md)). The self-broadening coefficient of the complete model is <!--n:16:beta-->3.7 ± 0.7<!--/n--> kHz per 10¹² cm⁻³ if the width at zero density may be negative, and <!--n:16:beta, both limits-->1.5 ± 0.4<!--/n--> if this width is constrained to positive values. It is <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> if the detector is the reason.
+The model predicts power broadening for the lines of 2025, which the data do not show. In the complete model the width beyond the natural width decreases from <!--n:16:width at 75 mW-->0.30 ± 0.04 MHz<!--/n--> at 75 mW to <!--n:16:width at 225 mW-->0.05 ± 0.04 MHz<!--/n--> at 225 mW. Possible reasons are a lower intensity at the atoms than calculated, a nonlinear detector, a change of the laser noise, or an error of the model. These data cannot distinguish between them, because several experimental conditions were not controlled ([chapter 16](chapters/16_data_2025/README.md)). The self-broadening coefficient is <!--n:16:one coefficient-->6 ± 2<!--/n--> kHz per 10¹² cm⁻³ if saturation and radiation trapping each have a magnitude between zero and the calculated one. It is <!--n:16:beta, detector-->8.2 ± 0.7<!--/n--> if the detector is the reason.
 
 The direction of the sweeps was not recorded. The sign of the asymmetry is therefore unknown, and the line shape does not determine the light shift. The light shift at 993 nm has not been measured, and two calculations disagree about its sign. Spectra that another group recorded near a nanofiber agree better with the sign used here ([chapter 18](chapters/18_other_lines/README.md)).
 
-The focus was not measured. The analysis calculates a waist of 43 ± 1 µm from the aperture and the lens. The vapor density follows from the temperature of the copper block, and a colder point in the cell would change it.
+The focus was not measured. The aperture and the lens yield a waist of 41 to 43 µm for input radii from 2 to 4 mm, and the analysis assumes 43 ± 1 µm. The vapor density follows from the temperature of the copper block, and a colder point in the cell would change it.
 
 The [proposed campaign](chapters/17_new_campaign/README.md) addresses these questions. On the first day in the laboratory the ramp of the laser can be recorded on a second channel and the focus can be imaged with a camera. One power series in random order, with and without a neutral density filter before the detector, then tests the detector linearity and the laser drift.
 

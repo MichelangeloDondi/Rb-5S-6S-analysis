@@ -81,7 +81,8 @@ def main():
     return write_checks(
         HERE,
         {
-            "hidden values of a day without noise": (hidden_day(), 1e-3),
+            # Below a millionth it is the rounding of the computer, which differs from run to run
+            "hidden values of a day without noise": (abs(round(hidden_day(), 6)), 1e-3),
             "quantity lost without its series": (known, 0),
             "largest factor of the other quantities": (kept, 20.0),
             "quadratic Zeeman shift by hand": (chapter.zeeman() / (2.086 * (0.5556 + 0.7778)) - 1, 1e-3),

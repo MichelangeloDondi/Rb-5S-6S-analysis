@@ -1,5 +1,8 @@
 number,text
 "beta, both limits",1.5 ± 0.4
+one coefficient,6 ± 2
+"one coefficient, two digits",5.8 ± 1.6
+"one coefficient, each width",5.4 ± 1.7
 waist,42.7 ± 0.4 µm
 "waist, calculated light",43.7 ± 0.4 µm
 "less light, better by",478
@@ -38,3 +41,7 @@ size of the trapped light,−0.2 ± 0.7
 "laser noise, 225 mW",0.31 MHz
 "size, one laser noise",−0.6 ± 0.1
 "one laser noise, worse by",122
+"focus of 60 µm, worse by",591
+"clipped beams, worse by at least",65
+"Gaussian beams 56 µm apart, worse by",7
+"half the coupling, worse by",3

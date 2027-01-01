@@ -85,7 +85,7 @@ class JointFit:
     """`start` gives the shared parameters with their first values, `priors` the calibrations {name: (value, error)}.
 
     The parameters in `positive` cannot become negative. Those that begin with a word of `ratios` change by a fifth at
-    most in one step.
+    most in one step and keep their sign.
     """
 
     def __init__(self, conditions, start: dict, priors=None, positive=("sigma2",), ratios=RATIOS):
@@ -93,7 +93,7 @@ class JointFit:
         self.start = np.array([float(start[n]) for n in self.names])
         self.priors = priors or {}
         self.bounded = np.array([n in positive for n in self.names])
-        self.ratio = np.array([n.split()[0] in ratios for n in self.names]) & (self.start > 0.0)
+        self.ratio = np.array([n.split()[0] in ratios for n in self.names]) & (self.start != 0.0)
 
     def quantities(self, condition, p):
         """Quantities of the line, and those of the sweep."""
@@ -241,6 +241,8 @@ class JointFit:
         """
         p, local = self.start.copy(), self.first_offsets(self.start)
         state, damping, calm = self._normal(p, local), 0.0, 0
+        if not np.isfinite(state[0]):  # there is no step that could be taken back
+            raise RuntimeError("the lines cannot be calculated for the first values of the fit")
         for _ in range(iterations):
             trial, moved, new = p, local, state
             for _ in range(2):
